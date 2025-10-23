@@ -40,7 +40,7 @@ namespace fs = std::filesystem;
 
 namespace {
 
-loot::SourcedMessage createInitErrorMessage(const std::string& text) {
+loot::SourcedMessage createInitErrorMessage(std::string_view text) {
   return loot::createPlainTextSourcedMessage(
       loot::MessageType::error, loot::MessageSource::init, text);
 }
@@ -102,7 +102,7 @@ LootState::LootState(LootPaths&& paths) :
     xboxGamingRootPaths_(findXboxGamingRootPaths()),
     preferredUILanguages_(getPreferredUILanguages()) {}
 
-void LootState::init(const std::string& cmdLineGame,
+void LootState::init(std::string_view cmdLineGame,
                      const std::filesystem::path& cmdLineGamePath,
                      bool autoSort) {
   const auto lazyMessageCreators = loadSettings();
@@ -281,7 +281,7 @@ void LootState::applyCliOptions(std::string_view gameFolderName,
   }
 }
 
-void LootState::setInitialGame(const std::string& cliGameValue) {
+void LootState::setInitialGame(std::string_view cliGameValue) {
   const auto logger = getLogger();
 
   auto gameSettings = getInitialGameSettings(cliGameValue);
@@ -380,8 +380,8 @@ gui::Game LootState::createGameObject(GameSettings&& gameSettings) {
 }
 
 std::optional<GameSettings> LootState::getInitialGameSettings(
-    const std::string& cliGameValue) const {
-  std::string preferredGame = cliGameValue;
+    std::string_view cliGameValue) const {
+  std::string preferredGame = std::string(cliGameValue);
 
   if (preferredGame.empty()) {
     // Get preferred game from settings.

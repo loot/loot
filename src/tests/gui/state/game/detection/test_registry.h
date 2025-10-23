@@ -44,7 +44,7 @@ public:
     return std::nullopt;
   }
 
-  void SetStringValue(const std::string& subKey, const std::string& value) {
+  void SetStringValue(const std::string& subKey, std::string_view value) {
     stringValues_[subKey] = value;
   }
 

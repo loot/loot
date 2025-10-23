@@ -145,19 +145,19 @@ const char* getDriveTypeText(UINT driveType) {
 
 namespace loot {
 #ifdef _WIN32
-std::wstring toWinWide(const std::string& str) {
+std::wstring toWinWide(std::string_view str) {
   int len = MultiByteToWideChar(
-      CP_UTF8, 0, str.c_str(), static_cast<int>(str.length()), 0, 0);
+      CP_UTF8, 0, str.data(), static_cast<int>(str.length()), 0, 0);
   std::wstring wstr(static_cast<size_t>(len), 0);
   MultiByteToWideChar(
-      CP_UTF8, 0, str.c_str(), static_cast<int>(str.length()), &wstr[0], len);
+      CP_UTF8, 0, str.data(), static_cast<int>(str.length()), &wstr[0], len);
   return wstr;
 }
 
-std::string fromWinWide(const std::wstring& wstr) {
+std::string fromWinWide(std::wstring_view wstr) {
   int len = WideCharToMultiByte(CP_UTF8,
                                 0,
-                                wstr.c_str(),
+                                wstr.data(),
                                 static_cast<int>(wstr.length()),
                                 NULL,
                                 0,
@@ -166,7 +166,7 @@ std::string fromWinWide(const std::wstring& wstr) {
   std::string str(static_cast<size_t>(len), 0);
   WideCharToMultiByte(CP_UTF8,
                       0,
-                      wstr.c_str(),
+                      wstr.data(),
                       static_cast<int>(wstr.length()),
                       &str[0],
                       len,
@@ -426,7 +426,7 @@ std::optional<std::filesystem::path> findXboxGamingRootPath(
   return driveRootPath / relativePath;
 }
 
-int compareFilenames(const std::string& lhs, const std::string& rhs) {
+int compareFilenames(std::string_view lhs, std::string_view rhs) {
 #ifdef _WIN32
   // On Windows, use CompareStringOrdinal as that will perform case conversion
   // using the operating system uppercase table information, which (I think)

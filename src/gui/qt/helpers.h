@@ -54,6 +54,8 @@ struct FileRevision {
 
 QString qTranslate(const char* text);
 
+QString fromUtf8(std::string_view text);
+
 void scaleCardHeading(QLabel& label);
 
 std::string calculateGitBlobHash(const QByteArray& data);
@@ -72,13 +74,13 @@ bool updateFileWithData(const std::filesystem::path& filePath,
 bool updateFile(const std::filesystem::path& source,
                 const std::filesystem::path& destination);
 
-bool isValidUrl(const std::string& location);
+bool isValidUrl(std::string_view location);
 
 std::optional<QByteArray> readHttpResponse(QNetworkReply* reply);
 
-void showInvalidRegexTooltip(QWidget& widget, const std::string& details);
+void showInvalidRegexTooltip(QWidget& widget, std::string_view details);
 
-void copyToClipboard(const std::string& text);
+void copyToClipboard(std::string_view text);
 
 void openInDefaultApplication(const std::filesystem::path& path);
 

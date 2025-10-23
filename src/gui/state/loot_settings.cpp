@@ -114,8 +114,7 @@ bool isNehrim(const toml::table& table) {
       (isBaseGameInstance.has_value() && !isBaseGameInstance.value());
 }
 
-bool isEnderal(const toml::table& table,
-               const std::string& expectedLocalFolder) {
+bool isEnderal(const toml::table& table, std::string_view expectedLocalFolder) {
   const auto installPath = table["path"].value<std::string>();
 
   if (installPath.has_value() && !installPath.value().empty()) {
@@ -183,7 +182,7 @@ std::optional<std::string> getOldDefaultRepoUrl(GameId gameId) {
   }
 }
 
-bool isLocalPath(const std::string& location, const std::string& filename) {
+bool isLocalPath(std::string_view location, std::string_view filename) {
   if (startsWith(location, "http://") || startsWith(location, "https://")) {
     return false;
   }
@@ -205,7 +204,7 @@ bool isLocalPath(const std::string& location, const std::string& filename) {
 }
 
 bool isBranchCheckedOut(const std::filesystem::path& localGitRepo,
-                        const std::string& branch) {
+                        std::string_view branch) {
   auto headFilePath = localGitRepo / ".git" / "HEAD";
 
   std::ifstream in(headFilePath);
@@ -217,22 +216,13 @@ bool isBranchCheckedOut(const std::filesystem::path& localGitRepo,
   std::getline(in, line);
   in.close();
 
-  return line == "ref: refs/heads/" + branch;
+  return line == fmt::format("ref: refs/heads/{}", branch);
 }
 
-std::optional<std::string> migrateMasterlistRepoSettings(const std::string& url,
-                                                         std::string branch) {
+std::optional<std::string> migrateMasterlistRepoSettings(
+    std::string_view url,
+    std::string_view branch) {
   auto logger = getLogger();
-
-  if (OLD_DEFAULT_BRANCHES.count(branch) == 1) {
-    // Update to the latest masterlist branch.
-    if (logger) {
-      logger->info("Updating masterlist repository branch from {} to {}",
-                   branch,
-                   DEFAULT_MASTERLIST_BRANCH);
-    }
-    branch = DEFAULT_MASTERLIST_BRANCH;
-  }
 
   if (isLocalPath(url, MASTERLIST_FILENAME)) {
     auto localRepoPath = std::filesystem::u8path(url);
@@ -251,8 +241,8 @@ std::optional<std::string> migrateMasterlistRepoSettings(const std::string& url,
     return (localRepoPath / MASTERLIST_FILENAME).u8string();
   }
 
-  std::smatch regexMatches;
-  std::regex_match(url, regexMatches, GITHUB_REPO_URL_REGEX);
+  std::match_results<std::string_view::const_iterator> regexMatches;
+  std::regex_match(url.begin(), url.end(), regexMatches, GITHUB_REPO_URL_REGEX);
   if (regexMatches.size() != 3) {
     if (logger) {
       logger->warn(
@@ -265,84 +255,93 @@ std::optional<std::string> migrateMasterlistRepoSettings(const std::string& url,
   auto githubOwner = regexMatches.str(1);
   auto githubRepo = regexMatches.str(2);
 
-  return "https://raw.githubusercontent.com/" + githubOwner + "/" + githubRepo +
-         "/" + branch + "/masterlist.yaml";
+  return fmt::format(
+      "https://raw.githubusercontent.com/{}/{}/{}/masterlist.yaml",
+      githubOwner,
+      githubRepo,
+      branch);
 }
 
 std::optional<std::string> migrateMasterlistRepoSettings(
     GameId gameId,
-    std::optional<std::string> url,
-    std::optional<std::string> branch) {
+    const std::optional<std::string>& urlOpt,
+    const std::optional<std::string>& branchOpt) {
   auto logger = getLogger();
 
-  if (!url && !branch) {
+  if (!urlOpt && !branchOpt) {
     if (logger) {
       logger->debug("Masterlist URL and branch are not configured.");
     }
     return std::nullopt;
   }
 
-  if (!url) {
+  std::string url;
+  if (urlOpt) {
+    url = urlOpt.value();
+  } else {
     // No url, it would be set to a game-type-dependent default.
-    url = getOldDefaultRepoUrl(gameId);
+    const auto oldDefaultUrl = getOldDefaultRepoUrl(gameId);
 
-    if (!url.has_value()) {
+    if (!oldDefaultUrl.has_value()) {
       if (logger) {
         logger->debug("Game has no old default URL, no need for migration.");
       }
       return std::nullopt;
     }
 
+    url = oldDefaultUrl.value();
     if (logger) {
       logger->warn(
           "Found game branch config property but not repo, "
           "defaulting repo to {} for migration.",
-          *url);
+          url);
     }
   }
 
-  if (!branch) {
+  std::string branch;
+  if (branchOpt) {
+    branch = branchOpt.value();
+  } else {
     // No branch, it would be set to the default, which was v0.17 in the last
     // version of LOOT to have a branch config property.
-    branch = std::string("v0.17");
+    branch = "v0.17";
     if (logger) {
       logger->warn(
           "Found repo config property but not branch, "
           "defaulting branch to {} for migration.",
-          *branch);
+          branch);
     }
   }
 
-  auto migratedSource = migrateMasterlistRepoSettings(*url, *branch);
+  if (OLD_DEFAULT_BRANCHES.count(branch) == 1) {
+    // Update to the latest masterlist branch.
+    if (logger) {
+      logger->info("Updating masterlist repository branch from {} to {}",
+                   branch,
+                   DEFAULT_MASTERLIST_BRANCH);
+    }
+    branch = DEFAULT_MASTERLIST_BRANCH;
+  }
+
+  auto migratedSource = migrateMasterlistRepoSettings(url, branch);
   if (migratedSource.has_value() && logger) {
     logger->info(
         "Migrated masterlist repository URL {} and branch {} to source {}",
-        *url,
-        *branch,
+        url,
+        branch,
         migratedSource.value());
   } else if (logger) {
     logger->warn("Failed to migrate masterlist repository URL {} and branch {}",
-                 *url,
-                 *branch);
+                 url,
+                 branch);
   }
 
   return migratedSource;
 }
 
-std::optional<std::string> migratePreludeRepoSettings(const std::string& url,
-                                                      std::string branch) {
+std::optional<std::string> migratePreludeRepoSettings(std::string_view url,
+                                                      std::string_view branch) {
   auto logger = getLogger();
-
-  if (OLD_DEFAULT_BRANCHES.count(branch) == 1) {
-    // Update to the latest masterlist prelude branch.
-    if (logger) {
-      logger->info(
-          "Updating masterlist prelude repository branch from {} to {}",
-          branch,
-          DEFAULT_MASTERLIST_BRANCH);
-    }
-    branch = DEFAULT_MASTERLIST_BRANCH;
-  }
 
   auto filename = "prelude.yaml";
   if (isLocalPath(url, filename)) {
@@ -362,8 +361,8 @@ std::optional<std::string> migratePreludeRepoSettings(const std::string& url,
     return (localRepoPath / filename).u8string();
   }
 
-  std::smatch regexMatches;
-  std::regex_match(url, regexMatches, GITHUB_REPO_URL_REGEX);
+  std::match_results<std::string_view::const_iterator> regexMatches;
+  std::regex_match(url.begin(), url.end(), regexMatches, GITHUB_REPO_URL_REGEX);
   if (regexMatches.size() != 3) {
     if (logger) {
       logger->warn(
@@ -376,55 +375,75 @@ std::optional<std::string> migratePreludeRepoSettings(const std::string& url,
   auto githubOwner = regexMatches.str(1);
   auto githubRepo = regexMatches.str(2);
 
-  return "https://raw.githubusercontent.com/" + githubOwner + "/" + githubRepo +
-         "/" + branch + "/prelude.yaml";
+  return fmt::format("https://raw.githubusercontent.com/{}/{}/{}/prelude.yaml",
+                     githubOwner,
+                     githubRepo,
+                     branch);
 }
 
 std::optional<std::string> migratePreludeRepoSettings(
-    std::optional<std::string> url,
-    std::optional<std::string> branch) {
+    const std::optional<std::string>& urlOpt,
+    const std::optional<std::string>& branchOpt) {
   auto logger = getLogger();
 
-  if (!url && !branch) {
+  if (!urlOpt && !branchOpt) {
     if (logger) {
       logger->debug("Prelude URL and branch are not configured.");
     }
     return std::nullopt;
   }
 
-  if (!url) {
-    url = std::string("https://github.com/loot/prelude.git");
+  std::string url;
+  if (urlOpt) {
+    url = urlOpt.value();
+  } else {
+    url = "https://github.com/loot/prelude.git";
     if (logger) {
       logger->info(
           "Found prelude branch config but not prelude repository URL, "
           "defaulting the latter to {} for migration.",
-          *url);
+          url);
     }
   }
 
-  if (!branch) {
+  std::string branch;
+  if (branchOpt) {
+    branch = branchOpt.value();
+  } else {
     // No branch, it would be set to the default, which was v0.17 in the last
     // version of LOOT to have a branch config property.
-    branch = std::string("v0.17");
+    branch = "v0.17";
     if (logger) {
       logger->info(
           "Found prelude repository URL config but not prelude branch, "
           "defaulting the latter to {} for migration.",
-          *branch);
+          branch);
     }
   }
 
-  auto migratedSource = migratePreludeRepoSettings(*url, *branch);
+  if (OLD_DEFAULT_BRANCHES.count(branch) == 1) {
+    // Update to the latest masterlist prelude branch.
+    if (logger) {
+      logger->info(
+          "Updating masterlist prelude repository branch from {} to {}",
+          branch,
+          DEFAULT_MASTERLIST_BRANCH);
+    }
+    branch = DEFAULT_MASTERLIST_BRANCH;
+  }
+
+  auto migratedSource = migratePreludeRepoSettings(std::string_view(url),
+                                                   std::string_view(branch));
   if (migratedSource.has_value() && logger) {
     logger->info(
         "Migrated prelude repository URL {} and branch {} to source {}.",
-        *url,
-        *branch,
+        url,
+        branch,
         migratedSource.value());
   } else if (logger) {
     logger->warn("Failed to migrate prelude repository URL {} and branch {}.",
-                 *url,
-                 *branch);
+                 url,
+                 branch);
   }
 
   return migratedSource;
@@ -459,7 +478,7 @@ std::optional<std::string> migrateMasterlistSource(std::string_view source,
   return std::nullopt;
 }
 
-std::string migrateMasterlistSource(const std::string& source) {
+std::string migrateMasterlistSource(std::string_view source) {
   static constexpr std::array<std::string_view, 11> OFFICIAL_MASTERLIST_REPOS =
       {{"morrowind",
         "oblivion",
@@ -494,10 +513,10 @@ std::string migrateMasterlistSource(const std::string& source) {
     return migrated.value();
   }
 
-  return source;
+  return std::string(source);
 }
 
-std::string migratePreludeSource(const std::string& source) {
+std::string migratePreludeSource(std::string_view source) {
   for (const auto& branch : OLD_DEFAULT_BRANCHES) {
     const auto url = "https://raw.githubusercontent.com/loot/prelude/" +
                      branch + "/prelude.yaml";
@@ -515,10 +534,10 @@ std::string migratePreludeSource(const std::string& source) {
     }
   }
 
-  return source;
+  return std::string(source);
 }
 
-GameId mapGameId(const std::string& gameId) {
+GameId mapGameId(std::string_view gameId) {
   if (gameId == toString(GameId::tes3)) {
     return GameId::tes3;
   } else if (gameId == toString(GameId::tes4)) {
@@ -1143,7 +1162,7 @@ const std::vector<Language>& LootSettings::getLanguages() const {
   return languages_;
 }
 
-void LootSettings::setLanguage(const std::string& language) {
+void LootSettings::setLanguage(std::string_view language) {
   lock_guard<recursive_mutex> guard(mutex_);
 
   generalSettings_.language = language;
@@ -1156,7 +1175,7 @@ void LootSettings::storeGeneralSettings(
   generalSettings_ = generalSettings;
 }
 
-void LootSettings::storeLastGame(const std::string& lastGame) {
+void LootSettings::storeLastGame(std::string_view lastGame) {
   lock_guard<recursive_mutex> guard(mutex_);
 
   this->lastGame_ = lastGame;
@@ -1204,7 +1223,7 @@ void LootSettings::updateLastVersion() {
 std::optional<std::string> findPreferredLanguage(
     const std::vector<std::string>& preferredUILanguages,
     const std::vector<Language>& supportedLanguages) {
-  const auto findLocale = [&](const std::string& locale) {
+  const auto findLocale = [&](std::string_view locale) {
     return std::find_if(supportedLanguages.begin(),
                         supportedLanguages.end(),
                         [&](const Language& l) { return l.locale == locale; });

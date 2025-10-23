@@ -65,9 +65,9 @@ protected:
     FilesystemTest::TearDown();
   }
 
-  void checkoutBranch(const std::string& branch) {
+  void checkoutBranch(std::string_view branch) {
     std::ofstream out(gitRepoPath_ / ".git" / "HEAD");
-    out << "ref: refs/heads/" + branch;
+    out << "ref: refs/heads/" << branch;
     out.close();
   }
 

@@ -40,18 +40,18 @@ using loot::DARK_THEME_SUFFIX;
 using loot::LIGHT_THEME_SUFFIX;
 using loot::translate;
 
-std::string getThemeLabel(const std::string& theme) {
+std::string getThemeLabel(std::string_view theme) {
   if (loot::str::endsWith(theme, DARK_THEME_SUFFIX)) {
-    const auto name = theme.substr(0, theme.size() - DARK_THEME_SUFFIX.size());
-    return fmt::format(translate("{0} (Dark)"), name);
+    theme.remove_suffix(DARK_THEME_SUFFIX.size());
+    return fmt::format(translate("{0} (Dark)"), theme);
   }
 
   if (loot::str::endsWith(theme, LIGHT_THEME_SUFFIX)) {
-    const auto name = theme.substr(0, theme.size() - LIGHT_THEME_SUFFIX.size());
-    return fmt::format(translate("{0} (Light)"), name);
+    theme.remove_suffix(LIGHT_THEME_SUFFIX.size());
+    return fmt::format(translate("{0} (Light)"), theme);
   }
 
-  return theme;
+  return std::string(theme);
 }
 }
 

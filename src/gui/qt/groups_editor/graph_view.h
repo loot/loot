@@ -49,9 +49,9 @@ public:
                  const std::set<std::string>& installedPluginGroups,
                  const std::vector<GroupNodePosition>& nodePositions);
 
-  bool addGroup(const std::string& name);
-  void renameGroup(const std::string& oldName, const std::string& newName);
-  void setGroupContainsInstalledPlugins(const std::string& name,
+  bool addGroup(std::string_view name);
+  void renameGroup(std::string_view oldName, std::string_view newName);
+  void setGroupContainsInstalledPlugins(std::string_view name,
                                         bool containsInstalledPlugins);
   void autoLayout();
   void registerUserLayoutChange();
@@ -59,7 +59,7 @@ public:
   std::vector<Group> getUserGroups() const;
   std::vector<GroupNodePosition> getNodePositions() const;
   bool hasUnsavedLayoutChanges() const;
-  bool isUserGroup(const std::string& name) const;
+  bool isUserGroup(std::string_view name) const;
 
   void handleGroupRemoved(const QString& name);
   void handleGroupSelected(const QString& name);

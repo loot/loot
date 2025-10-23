@@ -27,6 +27,7 @@
 #include <QtCore/QTextStream>
 #include <set>
 
+#include "gui/qt/helpers.h"
 #include "gui/state/logging.h"
 #include "gui/string_algorithms.h"
 
@@ -56,7 +57,7 @@ std::optional<QString> loadStyleSheet(const QString& resourcePath) {
 
 namespace loot {
 std::optional<QString> loadStyleSheet(const std::filesystem::path& themesPath,
-                                      const std::string& themeName) {
+                                      std::string_view themeName) {
   // First try loading the theme from the filesystem, then try loading from
   // built-in resources, then fall back to the default theme (which itself
   // will load from filesystem then built-in resources).
@@ -67,7 +68,7 @@ std::optional<QString> loadStyleSheet(const std::filesystem::path& themesPath,
   }
 
   const auto filesystemPath =
-      (themesPath / (themeName + std::string(QSS_SUFFIX)));
+      (themesPath / fmt::format("{}{}", themeName, QSS_SUFFIX));
   auto styleSheet =
       ::loadStyleSheet(QString::fromStdString(filesystemPath.u8string()));
   if (styleSheet.has_value()) {
@@ -82,7 +83,7 @@ std::optional<QString> loadStyleSheet(const std::filesystem::path& themesPath,
   }
 
   const auto builtInPath =
-      QString(":/themes/%1.theme.qss").arg(QString::fromStdString(themeName));
+      QString(":/themes/%1.theme.qss").arg(fromUtf8(themeName));
   styleSheet = ::loadStyleSheet(builtInPath);
   if (styleSheet.has_value()) {
     return styleSheet.value();
@@ -121,21 +122,21 @@ std::vector<std::string> findThemes(const std::filesystem::path& themesPath) {
       logger->debug("Found theme QSS file: {}", filename);
     }
 
-    const auto themeFullName =
-        filename.substr(0, filename.size() - QSS_SUFFIX.size());
+    std::string_view themeFullName(filename);
+    themeFullName.remove_suffix(QSS_SUFFIX.size());
 
     std::string themeName;
     if (str::endsWith(themeFullName, LIGHT_THEME_SUFFIX)) {
-      themeName = themeFullName.substr(
-          0, themeFullName.size() - LIGHT_THEME_SUFFIX.size());
+      themeFullName.remove_suffix(LIGHT_THEME_SUFFIX.size());
+      themeName = themeFullName;
     } else if (str::endsWith(themeFullName, DARK_THEME_SUFFIX)) {
-      themeName = themeFullName.substr(
-          0, themeFullName.size() - DARK_THEME_SUFFIX.size());
+      themeFullName.remove_suffix(DARK_THEME_SUFFIX.size());
+      themeName = themeFullName;
     } else {
       themeName = themeFullName;
     }
 
-    themes.insert(themeFullName);
+    themes.insert(std::string(themeFullName));
     themes.insert(themeName);
   }
 

@@ -52,8 +52,8 @@ class UpdateMasterlistTask : public NetworkTask {
   Q_OBJECT
 public:
   explicit UpdateMasterlistTask(const gui::Game& game);
-  UpdateMasterlistTask(const std::string& gameFolderName,
-                       const std::string& masterlistSource,
+  UpdateMasterlistTask(std::string_view gameFolderName,
+                       std::string_view masterlistSource,
                        const std::filesystem::path& masterlistPath);
 
 public slots:

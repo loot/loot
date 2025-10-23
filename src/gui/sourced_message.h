@@ -77,7 +77,7 @@ bool operator!=(const SourcedMessage& lhs, const SourcedMessage& rhs);
 
 SourcedMessage createPlainTextSourcedMessage(const MessageType type,
                                              const MessageSource source,
-                                             const std::string& text);
+                                             std::string_view text);
 
 std::string messagesAsMarkdown(const std::vector<SourcedMessage>& messages);
 

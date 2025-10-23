@@ -40,7 +40,7 @@ bool operator!=(const SourcedMessage& lhs, const SourcedMessage& rhs) {
 
 SourcedMessage createPlainTextSourcedMessage(const MessageType type,
                                              const MessageSource source,
-                                             const std::string& text) {
+                                             std::string_view text) {
   return SourcedMessage{type, source, escapeMarkdownASCIIPunctuation(text)};
 }
 

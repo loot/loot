@@ -112,10 +112,10 @@ public:
   const FilterSettings& getFilters() const;
   const std::vector<Language>& getLanguages() const;
 
-  void setLanguage(const std::string& languageLocaleCode);
+  void setLanguage(std::string_view languageLocaleCode);
 
   void storeGeneralSettings(const GeneralSettings& generalSettings);
-  void storeLastGame(const std::string& lastGame);
+  void storeLastGame(std::string_view lastGame);
   void storeMainWindowPosition(const WindowPosition& position);
   void storeGroupsEditorWindowPosition(const WindowPosition& position);
   void storeCompareLoadOrdersWindowPosition(const WindowPosition& position);

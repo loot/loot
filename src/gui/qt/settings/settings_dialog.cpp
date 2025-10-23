@@ -70,7 +70,7 @@ std::string deriveFolderName(
   int suffixIndex = 1;
   while (std::any_of(existingFolderNames.begin(),
                      existingFolderNames.end(),
-                     [&](const std::string& existingName) {
+                     [&](std::string_view existingName) {
                        return loot::compareFilenames(name, existingName) == 0;
                      })) {
     name = baseName + " (" + std::to_string(suffixIndex) + ")";

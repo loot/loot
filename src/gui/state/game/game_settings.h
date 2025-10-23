@@ -35,7 +35,7 @@ namespace loot {
 static constexpr const char* MASTERLIST_FILENAME = "masterlist.yaml";
 static constexpr const char* DEFAULT_MASTERLIST_BRANCH = "v0.29";
 
-std::string getDefaultMasterlistUrl(const std::string& repositoryName);
+std::string getDefaultMasterlistUrl(std::string_view repositoryName);
 
 std::string getDefaultMasterlistUrl(const GameId gameId);
 
@@ -49,7 +49,7 @@ bool operator==(const HiddenMessage& lhs, const HiddenMessage& rhs);
 class GameSettings {
 public:
   GameSettings() = default;
-  GameSettings(const GameId gameId, const std::string& lootFolder);
+  GameSettings(const GameId gameId, std::string_view lootFolder);
 
   GameId getId() const;
   std::string getName() const;
@@ -63,20 +63,19 @@ public:
 
   const std::vector<HiddenMessage>& getHiddenMessages() const;
 
-  bool pluginHasHiddenMessages(const std::string& pluginName) const;
+  bool pluginHasHiddenMessages(std::string_view pluginName) const;
 
-  GameSettings& setName(const std::string& name);
-  GameSettings& setMaster(const std::string& masterFile);
+  GameSettings& setName(std::string_view name);
+  GameSettings& setMaster(std::string_view masterFile);
   GameSettings& setMinimumHeaderVersion(float minimumHeaderVersion);
-  GameSettings& setMasterlistSource(const std::string& source);
+  GameSettings& setMasterlistSource(std::string_view source);
   GameSettings& setGamePath(const std::filesystem::path& path);
   GameSettings& setGameLocalPath(const std::filesystem::path& gameLocalPath);
 
   GameSettings& setHiddenMessages(
       const std::vector<HiddenMessage>& hiddenMessages);
 
-  void hideMessage(const std::string& pluginName,
-                   const std::string& messageText);
+  void hideMessage(std::string_view pluginName, std::string_view messageText);
 
   bool hasHiddenGeneralMessages() const;
 

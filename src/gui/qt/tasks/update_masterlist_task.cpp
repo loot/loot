@@ -106,8 +106,8 @@ UpdateMasterlistTask::UpdateMasterlistTask(const gui::Game& game) :
                          game.getMasterlistPath()) {}
 
 UpdateMasterlistTask::UpdateMasterlistTask(
-    const std::string& gameFolderName,
-    const std::string& masterlistSource,
+    std::string_view gameFolderName,
+    std::string_view masterlistSource,
     const std::filesystem::path& masterlistPath) :
     gameFolderName(gameFolderName),
     masterlistSource(masterlistSource),

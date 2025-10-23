@@ -121,13 +121,13 @@ private:
   bool hasUnsavedChanges();
 
   void refreshPluginLists();
-  const PluginItem* getPluginItem(const std::string& pluginName) const;
+  const PluginItem* getPluginItem(std::string_view pluginName) const;
   const std::string getPluginGroup(const PluginItem& pluginItem) const;
-  bool containsMoreThanOnePlugin(const std::string& groupName) const;
+  bool containsMoreThanOnePlugin(std::string_view groupName) const;
 
   void handleException(const std::exception& exception);
 
-  void setListTitles(const std::string& groupName);
+  void setListTitles(std::string_view groupName);
 
   std::vector<const PluginItem*> getPluginsToAdd() const;
 

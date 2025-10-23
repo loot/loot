@@ -402,7 +402,7 @@ void GroupsEditorDialog::refreshPluginLists() {
 }
 
 const PluginItem* GroupsEditorDialog::getPluginItem(
-    const std::string& pluginName) const {
+    std::string_view pluginName) const {
   for (const auto& plugin : pluginItemModel->getPluginItems()) {
     if (compareFilenames(plugin.name, pluginName) == 0) {
       return &plugin;
@@ -422,7 +422,7 @@ const std::string GroupsEditorDialog::getPluginGroup(
 }
 
 bool GroupsEditorDialog::containsMoreThanOnePlugin(
-    const std::string& groupName) const {
+    std::string_view groupName) const {
   size_t pluginsCount = 0;
 
   for (const auto& plugin : pluginItemModel->getPluginItems()) {
@@ -454,7 +454,7 @@ void GroupsEditorDialog::handleException(const std::exception& exception) {
   QMessageBox::critical(this, qTranslate("Error"), message);
 }
 
-void GroupsEditorDialog::setListTitles(const std::string& groupName) {
+void GroupsEditorDialog::setListTitles(std::string_view groupName) {
   groupPluginsList->setTitle(QString::fromStdString(
       fmt::format(translate("Plugins in {0}"), groupName)));
 

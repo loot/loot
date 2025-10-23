@@ -601,11 +601,17 @@ std::vector<LoadOrderBackup> findLoadOrderBackups(
   return ::findLoadOrderBackups(backupDirectory);
 }
 
-std::string escapeMarkdownASCIIPunctuation(const std::string& text) {
+std::string escapeMarkdownASCIIPunctuation(std::string_view text) {
   // As defined by <https://github.github.com/gfm/#ascii-punctuation-character>.
   static const std::regex ASCII_PUNCTUATION_CHARACTERS(
       "([!\"#$%&'()*+,\\-./:;<=>?@\\[\\\\\\]^_`{|}~])");
-  return std::regex_replace(text, ASCII_PUNCTUATION_CHARACTERS, "\\$1");
+  std::string result;
+  std::regex_replace(std::back_inserter(result),
+                     text.begin(),
+                     text.end(),
+                     ASCII_PUNCTUATION_CHARACTERS,
+                     "\\$1");
+  return result;
 }
 
 std::string describeCycle(const std::vector<Vertex>& cycle) {
@@ -678,12 +684,11 @@ std::vector<Tag> readBashTagsFile(std::istream& in) {
 }
 
 std::vector<Tag> readBashTagsFile(const std::filesystem::path& dataPath,
-                                  const std::string& pluginName) {
+                                  std::string_view pluginName) {
   static constexpr size_t PLUGIN_EXTENSION_LENGTH = 4;
-  const auto filename =
-      pluginName.substr(0, pluginName.length() - PLUGIN_EXTENSION_LENGTH) +
-      ".txt";
-  const auto filePath = dataPath / "BashTags" / filename;
+  pluginName.remove_suffix(PLUGIN_EXTENSION_LENGTH);
+  const auto filePath =
+      dataPath / "BashTags" / fmt::format("{}.txt", pluginName);
 
   if (!std::filesystem::exists(filePath)) {
     return {};
@@ -736,7 +741,7 @@ std::vector<std::string> getTagConflicts(const std::vector<Tag>& tags1,
   return conflicts;
 }
 
-bool hasPluginFileExtension(const std::string& filename) {
+bool hasPluginFileExtension(std::string_view filename) {
   return str::aciEndsWith(filename, ".esp") ||
          str::aciEndsWith(filename, ".esm") ||
          str::aciEndsWith(filename, ".esl") ||
@@ -749,7 +754,7 @@ std::optional<std::filesystem::path> resolveGameFilePath(
     GameId gameId,
     const std::vector<std::filesystem::path>& externalDataPaths,
     const std::filesystem::path& dataPath,
-    const std::string& filename) {
+    std::string_view filename) {
   const auto filePath = std::filesystem::u8path(filename);
 
   const auto externalPath =

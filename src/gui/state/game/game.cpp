@@ -92,7 +92,7 @@ GameType getGameType(const GameId gameId) {
 }
 
 std::filesystem::path getLOOTGamePath(const std::filesystem::path& lootDataPath,
-                                      const std::string& folderName) {
+                                      std::string_view folderName) {
   return lootDataPath / "games" / std::filesystem::u8path(folderName);
 }
 
@@ -438,7 +438,7 @@ std::vector<Group>::const_iterator findGroup(const std::vector<Group>& groups,
 void addGroup(std::vector<Group>& groups,
               std::string_view targetGroupName,
               std::vector<std::string>&& afterGroups,
-              std::optional<std::string> description) {
+              const std::optional<std::string>& description) {
   auto existingGroup = findGroup(groups, targetGroupName);
 
   if (existingGroup != groups.end()) {
@@ -704,7 +704,7 @@ void initLootGameFolder(const std::filesystem::path& lootDataPath,
 }
 
 std::string getMetadataAsBBCodeYaml(const gui::Game& game,
-                                    const std::string& pluginName) {
+                                    std::string_view pluginName) {
   auto logger = getLogger();
   if (logger) {
     logger->debug("Copying metadata for plugin {}", pluginName);
@@ -985,7 +985,7 @@ std::optional<short> Game::getActiveLoadOrderIndex(
   }
 
   short numberOfActivePlugins = 0;
-  for (const std::string& otherPluginName : loadOrder) {
+  for (const auto& otherPluginName : loadOrder) {
     if (compareFilenames(plugin.GetName(), otherPluginName) == 0) {
       return numberOfActivePlugins;
     }
@@ -1249,9 +1249,10 @@ void Game::checkForRecoveredGroups() {
         return message.source == MessageSource::recoveredGroup &&
                std::none_of(recoveredGroupNames.begin(),
                             recoveredGroupNames.end(),
-                            [&](const std::string& groupName) {
-                              return str::contains(message.text,
-                                                   "\"" + groupName + "\"");
+                            [&](std::string_view groupName) {
+                              return str::contains(
+                                  message.text,
+                                  fmt::format("\"{}\"", groupName));
                             });
       });
 
@@ -1289,7 +1290,7 @@ std::vector<Group> Game::getUserGroups() const {
 }
 
 std::optional<PluginMetadata> Game::getMasterlistMetadata(
-    const std::string& pluginName,
+    std::string_view pluginName,
     bool evaluateConditions) const {
   return gameHandle_->GetDatabase().GetPluginMetadata(
       pluginName, false, evaluateConditions);
@@ -1325,7 +1326,7 @@ bool Game::evaluateConstraint(const File& file) const {
 }
 
 std::optional<PluginMetadata> Game::getUserMetadata(
-    const std::string& pluginName,
+    std::string_view pluginName,
     bool evaluateConditions) const {
   return gameHandle_->GetDatabase().GetPluginUserMetadata(pluginName,
                                                           evaluateConditions);
@@ -1426,14 +1427,14 @@ void Game::removeMessagesFrom(const std::set<MessageSource>& sources) {
 }
 
 std::optional<std::filesystem::path> Game::resolveGameFilePath(
-    const std::string& filePath) const {
+    std::string_view filePath) const {
   return loot::resolveGameFilePath(settings_.getId(),
                                    gameHandle_->GetAdditionalDataPaths(),
                                    settings_.getDataPath(),
                                    filePath);
 }
 
-bool Game::fileExists(const std::string& filePath) const {
+bool Game::fileExists(std::string_view filePath) const {
   return resolveGameFilePath(filePath).has_value();
 }
 

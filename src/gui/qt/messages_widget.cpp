@@ -53,10 +53,10 @@ QString getPropertyValue(MessageType messageType) {
   }
 }
 
-QString getHtmlText(const std::string& markdownText) {
+QString getHtmlText(std::string_view markdownText) {
   QTextDocument document;
 
-  document.setMarkdown(QString::fromStdString(markdownText),
+  document.setMarkdown(loot::fromUtf8(markdownText),
                        {QTextDocument::MarkdownNoHTML,
                         QTextDocument::MarkdownDialectCommonMark});
 

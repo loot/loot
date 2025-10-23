@@ -65,8 +65,8 @@ std::filesystem::path getFileMetadataPath(std::filesystem::path filePath) {
 }
 
 void writeFileRevision(const std::filesystem::path& filePath,
-                       const std::string& id,
-                       const std::string& date) {
+                       std::string_view id,
+                       std::string_view date) {
   auto metadataPath = getFileMetadataPath(filePath);
 
   auto logger = getLogger();
@@ -90,7 +90,7 @@ void writeFileRevision(const std::filesystem::path& filePath,
 }
 
 bool isFileUpToDate(const std::filesystem::path& filePath,
-                    const std::string& expectedHash) {
+                    std::string_view expectedHash) {
   if (!std::filesystem::exists(filePath)) {
     return false;
   }
@@ -141,6 +141,10 @@ FileRevisionSummary FileRevision::toSummary() const {
 
 QString qTranslate(const char* text) {
   return QString::fromStdString(translate(text));
+}
+
+QString fromUtf8(std::string_view text) {
+  return QString::fromUtf8(text.data(), static_cast<qsizetype>(text.size()));
 }
 
 void scaleCardHeading(QLabel& label) {
@@ -342,8 +346,8 @@ bool updateFile(const std::filesystem::path& source,
   return hasChanged;
 }
 
-bool isValidUrl(const std::string& location) {
-  auto url = QUrl(QString::fromStdString(location), QUrl::StrictMode);
+bool isValidUrl(std::string_view location) {
+  auto url = QUrl(fromUtf8(location), QUrl::StrictMode);
   auto scheme = url.scheme().toStdString();
   return url.isValid() && !url.isLocalFile() &&
          (scheme == "http" || scheme == "https");
@@ -375,7 +379,7 @@ std::optional<QByteArray> readHttpResponse(QNetworkReply* reply) {
   return data;
 }
 
-void showInvalidRegexTooltip(QWidget& widget, const std::string& details) {
+void showInvalidRegexTooltip(QWidget& widget, std::string_view details) {
   auto message =
       fmt::format(translate("Invalid regular expression: {0}"), details);
 
@@ -384,7 +388,7 @@ void showInvalidRegexTooltip(QWidget& widget, const std::string& details) {
                      &widget);
 }
 
-void copyToClipboard(const std::string& text) {
+void copyToClipboard(std::string_view text) {
   const auto clipboard = QGuiApplication::clipboard();
   if (!clipboard) {
     const auto logger = getLogger();
@@ -395,7 +399,7 @@ void copyToClipboard(const std::string& text) {
     return;
   }
 
-  clipboard->setText(QString::fromStdString(text));
+  clipboard->setText(fromUtf8(text));
 }
 
 void openInDefaultApplication(const std::filesystem::path& path) {

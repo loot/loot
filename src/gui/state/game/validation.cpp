@@ -238,7 +238,7 @@ SourcedMessage createInvalidUpdatePluginMessage(const PluginInterface& plugin) {
 }
 
 SourcedMessage createUnsupportedLightPluginMessage(
-    const std::string& pluginName,
+    std::string_view pluginName,
     GameId gameId) {
   auto logger = getLogger();
   if (logger) {
@@ -295,7 +295,7 @@ SourcedMessage createUnsupportedLightPluginMessage(
 }
 
 SourcedMessage createUnsupportedBlueprintPluginMessage(
-    const std::string& pluginName) {
+    std::string_view pluginName) {
   const auto logger = getLogger();
   if (logger) {
     logger->warn(
@@ -316,7 +316,7 @@ SourcedMessage createUnsupportedBlueprintPluginMessage(
 }
 
 SourcedMessage createBlueprintShipsWrongFileExtensionMessage(
-    const std::string& pluginName) {
+    std::string_view pluginName) {
   const auto logger = getLogger();
   if (logger) {
     logger->warn(
@@ -339,7 +339,7 @@ SourcedMessage createBlueprintShipsWrongFileExtensionMessage(
 }
 
 SourcedMessage createUnsupportedBlueprintShipsPluginMessage(
-    const std::string& pluginName) {
+    std::string_view pluginName) {
   const auto logger = getLogger();
   if (logger) {
     logger->warn(
@@ -497,7 +497,7 @@ bool containsFilterTag(const std::vector<loot::Tag>& tags) {
 }
 
 bool containsFilterTag(const std::vector<std::string>& tags) {
-  return std::any_of(tags.cbegin(), tags.cend(), [](const std::string& tag) {
+  return std::any_of(tags.cbegin(), tags.cend(), [](std::string_view tag) {
     return tag == "Filter";
   });
 }
@@ -507,7 +507,7 @@ void validateMasters(
     const loot::gui::Game& game,
     const PluginInterface& plugin,
     const loot::PluginMetadata& metadata,
-    std::function<bool(const std::string& filename)> fileExists) {
+    std::function<bool(std::string_view filename)> fileExists) {
   const auto logger = getLogger();
 
   const auto expectActiveMasters = game.isPluginActive(plugin.GetName()) &&

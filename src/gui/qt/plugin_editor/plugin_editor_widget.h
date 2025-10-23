@@ -40,14 +40,14 @@ class PluginEditorWidget : public QWidget {
 public:
   PluginEditorWidget(QWidget* parent,
                      const std::vector<Language>& languages,
-                     const std::string& language);
+                     std::string_view language);
 
   void setLanguage(std::string&& language);
   void setBashTagCompletions(const std::vector<std::string>& knownBashTags);
   void setFilenameCompletions(const std::vector<std::string>& knownFilenames);
 
   void initialiseInputs(const std::vector<std::string>& groups,
-                        const std::string& pluginName,
+                        std::string_view pluginName,
                         const std::optional<PluginMetadata>& nonUserMetadata,
                         const std::optional<PluginMetadata>& userMetadata);
 

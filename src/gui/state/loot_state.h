@@ -39,7 +39,7 @@ class LootState : public GamesManager {
 public:
   LootState(LootPaths&& paths);
 
-  void init(const std::string& cmdLineGame,
+  void init(std::string_view cmdLineGame,
             const std::filesystem::path& cmdLineGamePath,
             bool autoSort);
 
@@ -66,14 +66,14 @@ private:
   void applyCliOptions(std::string_view gameFolderName,
                        const std::filesystem::path& gamePath,
                        bool autoSort);
-  void setInitialGame(const std::string& cliGameValue);
+  void setInitialGame(std::string_view cliGameValue);
 
   bool isInstalled(const GameSettings& gameSettings) const override;
 
   gui::Game createGameObject(GameSettings&& gameSettings) override;
 
   std::optional<GameSettings> getInitialGameSettings(
-      const std::string& cliGameValue) const;
+      std::string_view cliGameValue) const;
 
   LootPaths paths_;
   std::vector<std::filesystem::path> xboxGamingRootPaths_;

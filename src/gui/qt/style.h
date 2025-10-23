@@ -35,7 +35,7 @@ constexpr std::string_view DARK_THEME_SUFFIX = "-dark";
 constexpr std::string_view LIGHT_THEME_SUFFIX = "-light";
 
 std::optional<QString> loadStyleSheet(const std::filesystem::path& themesPath,
-                                      const std::string& themeName);
+                                      std::string_view themeName);
 
 std::vector<std::string> findThemes(const std::filesystem::path& themesPath);
 }

@@ -36,7 +36,7 @@ using loot::LOOT_VERSION_MAJOR;
 using loot::LOOT_VERSION_MINOR;
 using loot::LOOT_VERSION_PATCH;
 
-int compareLOOTVersion(const std::string& version) {
+int compareLOOTVersion(std::string_view version) {
   const auto parts = loot::str::split(version, '.');
 
   if (parts.size() != 3) {
@@ -77,7 +77,7 @@ int compareLOOTVersion(const std::string& version) {
 }
 
 std::optional<QDate> getDateFromCommitJson(const QJsonDocument& document,
-                                           const std::string& commitHash) {
+                                           std::string_view commitHash) {
   // Committer can be null, but that will just result in an Undefined value.
   const auto dateString = document["commit"]["committer"]["date"].toString();
   if (dateString.isEmpty()) {
@@ -115,9 +115,9 @@ void CheckForUpdateTask::execute() {
 }
 
 void CheckForUpdateTask::sendHttpRequest(
-    const std::string& url,
+    std::string_view url,
     void (CheckForUpdateTask::*onFinished)()) {
-  QNetworkRequest request(QUrl(QString::fromStdString(url)));
+  QNetworkRequest request(QUrl(fromUtf8(url)));
   request.setTransferTimeout(TRANSFER_TIMEOUT_MS);
   request.setRawHeader("Accept", "application/vnd.github.v3+json");
 

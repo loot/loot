@@ -28,7 +28,7 @@
 namespace {
 using loot::MessageType;
 
-MessageType MapMessageType(const std::string& type) {
+MessageType MapMessageType(std::string_view type) {
   if (type == "say") {
     return MessageType::say;
   } else if (type == "warn") {

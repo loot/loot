@@ -105,7 +105,7 @@ bool executableExists(const GameId& gameType,
 void sortPathsByPreferredLanguage(
     std::vector<loot::LocalisedGameInstallPath>& paths,
     const std::vector<std::string>& uiPreferredLanguages) {
-  const auto findPreferredLanguageIndex = [&](const std::string& language) {
+  const auto findPreferredLanguageIndex = [&](std::string_view language) {
     // The input languages are two-letter ISO-639-1 codes.
     // Preferred languages may be ISO-639-1 codes or they may be more
     // like IETF BCP 47 language codes, so only compare the first two

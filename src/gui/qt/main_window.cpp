@@ -287,7 +287,7 @@ void logColorScheme() {
 #endif
 
 std::optional<std::string> getStyleSuffixForTheme(
-    const std::string& themeName,
+    std::string_view themeName,
     std::string_view initialQtStyleName) {
 #ifdef _WIN32
   if (initialQtStyleName == "fusion" &&
@@ -1243,7 +1243,7 @@ void MainWindow::refreshSearch() {
   on_searchToolBar_textChanged(searchToolBar->getSearchText());
 }
 
-void MainWindow::refreshPluginRawData(const std::string& pluginName) {
+void MainWindow::refreshPluginRawData(std::string_view pluginName) {
   const auto loadOrder = state->getCurrentGame().getLoadOrder();
 
   for (int i = 1; i < pluginItemModel->rowCount(); i += 1) {
@@ -1563,11 +1563,10 @@ void MainWindow::executeBackgroundQuery(
       });
 }
 
-void MainWindow::handleError(const std::string& message) {
+void MainWindow::handleError(std::string_view message) {
   progressDialog->reset();
 
-  QMessageBox::critical(
-      this, qTranslate("Error"), QString::fromStdString(message));
+  QMessageBox::critical(this, qTranslate("Error"), fromUtf8(message));
 }
 
 void MainWindow::handleException(const std::exception& exception) {
@@ -3102,7 +3101,7 @@ void MainWindow::handleUpdateCheckFinished(QueryResult result) {
   }
 }
 
-void MainWindow::handleUpdateCheckError(const std::string&) {
+void MainWindow::handleUpdateCheckError(std::string_view) {
   try {
     const auto text = translate(
         "Failed to check for LOOT updates! You can check your "

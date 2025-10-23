@@ -219,7 +219,7 @@ private:
   void setFiltersState(PluginFiltersState&& state,
                        std::vector<std::string>&& overlappingPluginNames);
   void refreshSearch();
-  void refreshPluginRawData(const std::string& pluginName);
+  void refreshPluginRawData(std::string_view pluginName);
 
   bool hasErrorMessages() const;
 
@@ -237,7 +237,7 @@ private:
                               void (MainWindow::*onComplete)(QueryResult),
                               ProgressUpdater* progressUpdater);
 
-  void handleError(const std::string& message);
+  void handleError(std::string_view message);
   void handleException(const std::exception& exception);
 
   void handleGameDataLoaded(QueryResult result);
@@ -328,7 +328,7 @@ private slots:
   void handleOverlapFilterChecked(QueryResult result);
   void handleProgressUpdate(const QString& message);
   void handleUpdateCheckFinished(QueryResult result);
-  void handleUpdateCheckError(const std::string&);
+  void handleUpdateCheckError(std::string_view);
 
   void handleIconColorChanged();
   void handleSidebarTextColorChanged();

@@ -52,7 +52,7 @@ SourcedMessage createEvalFailedMessage(std::string_view pluginName,
 }
 
 std::variant<std::optional<PluginMetadata>, SourcedMessage>
-evaluateMasterlistMetadata(const Game& game, const std::string& pluginName) {
+evaluateMasterlistMetadata(const Game& game, std::string_view pluginName) {
   try {
     return game.getMasterlistMetadata(pluginName, true);
   } catch (const std::exception& e) {
@@ -70,7 +70,7 @@ evaluateMasterlistMetadata(const Game& game, const std::string& pluginName) {
 }
 
 std::variant<std::optional<PluginMetadata>, SourcedMessage>
-evaluateUserlistMetadata(const Game& game, const std::string& pluginName) {
+evaluateUserlistMetadata(const Game& game, std::string_view pluginName) {
   try {
     return game.getUserMetadata(pluginName, true);
   } catch (const std::exception& e) {
@@ -89,7 +89,7 @@ evaluateUserlistMetadata(const Game& game, const std::string& pluginName) {
 
 std::pair<PluginMetadata, std::vector<SourcedMessage>> evaluateMetadata(
     const Game& game,
-    const std::string& pluginName) {
+    std::string_view pluginName) {
   std::vector<SourcedMessage> evalErrors;
 
   const auto evaluatedMasterlistMetadata =

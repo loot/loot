@@ -34,7 +34,7 @@
 namespace loot {
 PluginEditorWidget::PluginEditorWidget(QWidget* parent,
                                        const std::vector<Language>& languages,
-                                       const std::string& language) :
+                                       std::string_view language) :
     QWidget(parent), languages(&languages), language(language) {
   setupUi();
 }
@@ -63,10 +63,10 @@ void PluginEditorWidget::setFilenameCompletions(
 
 void PluginEditorWidget::initialiseInputs(
     const std::vector<std::string>& groups,
-    const std::string& pluginName,
+    std::string_view pluginName,
     const std::optional<PluginMetadata>& nonUserMetadata,
     const std::optional<PluginMetadata>& userMetadata) {
-  pluginLabel->setText(QString::fromStdString(pluginName));
+  pluginLabel->setText(fromUtf8(pluginName));
 
   filenameCompletions = allFilenameCompletions;
   filenameCompletions.removeOne(pluginLabel->text());

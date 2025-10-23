@@ -23,6 +23,8 @@
 
 #include "gui/state/game/game_settings.h"
 
+#include <fmt/format.h>
+
 #include <algorithm>
 
 namespace {
@@ -99,9 +101,11 @@ std::string getDefaultMasterlistRepositoryName(const GameId gameId) {
 }
 
 namespace loot {
-std::string getDefaultMasterlistUrl(const std::string& repositoryName) {
-  return std::string("https://raw.githubusercontent.com/loot/") +
-         repositoryName + "/" + DEFAULT_MASTERLIST_BRANCH + "/masterlist.yaml";
+std::string getDefaultMasterlistUrl(std::string_view repositoryName) {
+  return fmt::format(
+      "https://raw.githubusercontent.com/loot/{}/{}/masterlist.yaml",
+      repositoryName,
+      DEFAULT_MASTERLIST_BRANCH);
 }
 
 std::string getDefaultMasterlistUrl(const GameId gameId) {
@@ -114,7 +118,7 @@ bool operator==(const HiddenMessage& lhs, const HiddenMessage& rhs) {
   return lhs.pluginName == rhs.pluginName && lhs.text == rhs.text;
 }
 
-GameSettings::GameSettings(const GameId gameId, const std::string& lootFolder) :
+GameSettings::GameSettings(const GameId gameId, std::string_view lootFolder) :
     id_(gameId),
     name_(getGameName(gameId)),
     masterFile_(loot::getMasterFilename(gameId)),
@@ -152,12 +156,12 @@ const std::vector<HiddenMessage>& GameSettings::getHiddenMessages() const {
   return hiddenMessages_;
 }
 
-GameSettings& GameSettings::setName(const std::string& name) {
+GameSettings& GameSettings::setName(std::string_view name) {
   name_ = name;
   return *this;
 }
 
-GameSettings& GameSettings::setMaster(const std::string& masterFile) {
+GameSettings& GameSettings::setMaster(std::string_view masterFile) {
   masterFile_ = masterFile;
   return *this;
 }
@@ -168,7 +172,7 @@ GameSettings& GameSettings::setMinimumHeaderVersion(
   return *this;
 }
 
-GameSettings& GameSettings::setMasterlistSource(const std::string& source) {
+GameSettings& GameSettings::setMasterlistSource(std::string_view source) {
   masterlistSource_ = source;
   return *this;
 }
@@ -190,8 +194,8 @@ GameSettings& GameSettings::setHiddenMessages(
   return *this;
 }
 
-void GameSettings::hideMessage(const std::string& pluginName,
-                               const std::string& messageText) {
+void GameSettings::hideMessage(std::string_view pluginName,
+                               std::string_view messageText) {
   HiddenMessage message;
   if (!pluginName.empty()) {
     message.pluginName = pluginName;
@@ -214,8 +218,7 @@ bool GameSettings::hasHiddenGeneralMessages() const {
   return false;
 }
 
-bool GameSettings::pluginHasHiddenMessages(
-    const std::string& pluginName) const {
+bool GameSettings::pluginHasHiddenMessages(std::string_view pluginName) const {
   for (const auto& hiddenMessage : hiddenMessages_) {
     if (hiddenMessage.pluginName == pluginName) {
       return true;

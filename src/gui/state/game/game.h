@@ -121,10 +121,10 @@ public:
   std::vector<Group> getUserGroups() const;
 
   std::optional<PluginMetadata> getMasterlistMetadata(
-      const std::string& pluginName,
+      std::string_view pluginName,
       bool evaluateConditions = false) const;
   std::optional<PluginMetadata> getUserMetadata(
-      const std::string& pluginName,
+      std::string_view pluginName,
       bool evaluateConditions = false) const;
   std::optional<PluginMetadata> getNonUserMetadata(
       const PluginInterface& plugin) const;
@@ -141,14 +141,14 @@ public:
   std::string getLoadOrderAsTextTable(
       const std::vector<std::string>& loadOrder) const;
 
-  bool fileExists(const std::string& file) const;
+  bool fileExists(std::string_view file) const;
 
 private:
   std::filesystem::path getLOOTGamePath() const;
   std::filesystem::path getBackupsPath() const;
   std::vector<std::filesystem::path> getInstalledPluginPaths() const;
   std::optional<std::filesystem::path> resolveGameFilePath(
-      const std::string& pluginName) const;
+      std::string_view pluginName) const;
 
   void appendMessages(const std::vector<SourcedMessage>& messages);
   void removeMessagesFrom(const std::set<MessageSource>& sources);
@@ -167,7 +167,7 @@ private:
 }
 
 std::string getMetadataAsBBCodeYaml(const gui::Game& game,
-                                    const std::string& pluginName);
+                                    std::string_view pluginName);
 }
 
 #endif

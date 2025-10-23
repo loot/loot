@@ -280,16 +280,17 @@ std::vector<HeroicGame> getInstalledEgsGames(
 
 std::filesystem::path getGameLocalPath(
     const std::filesystem::path& heroicConfigPath,
-    const std::string& appName,
-    const std::string& gameFolderName) {
+    std::string_view appName,
+    std::string_view gameFolderName) {
   const auto logger = getLogger();
 
   const auto gameConfigPath =
-      heroicConfigPath / "GamesConfig" / (appName + ".json");
+      heroicConfigPath / "GamesConfig" / fmt::format("{}.json", appName);
 
   const auto json = readJsonObjectFromFile(gameConfigPath);
 
-  const auto config = json.value(QString::fromStdString(appName));
+  const auto config = json.value(QString::fromUtf8(
+      appName.data(), static_cast<qsizetype>(appName.size())));
 
   if (config == QJsonValue::Undefined) {
     if (logger) {

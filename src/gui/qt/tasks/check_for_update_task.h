@@ -38,7 +38,7 @@ private:
   QNetworkAccessManager* networkAccessManager{nullptr};
   std::optional<QDate> tagCommitDate;
 
-  void sendHttpRequest(const std::string& url,
+  void sendHttpRequest(std::string_view url,
                        void (CheckForUpdateTask::*onFinished)());
 
 private slots:

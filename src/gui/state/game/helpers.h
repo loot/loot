@@ -45,7 +45,7 @@ std::vector<LoadOrderBackup> findLoadOrderBackups(
     const std::filesystem::path& backupDirectory);
 
 // Escape any Markdown special characters in the input text.
-std::string escapeMarkdownASCIIPunctuation(const std::string& text);
+std::string escapeMarkdownASCIIPunctuation(std::string_view text);
 
 std::string describeCycle(const std::vector<Vertex>& cycle);
 
@@ -56,20 +56,20 @@ std::vector<std::string> checkForRemovedPlugins(
 std::vector<Tag> readBashTagsFile(std::istream& in);
 
 std::vector<Tag> readBashTagsFile(const std::filesystem::path& dataPath,
-                                  const std::string& pluginName);
+                                  std::string_view pluginName);
 
 // Return a list of tag names that are added by one source but removed by the
 // other.
 std::vector<std::string> getTagConflicts(const std::vector<Tag>& tags1,
                                          const std::vector<Tag>& tags2);
 
-bool hasPluginFileExtension(const std::string& filename);
+bool hasPluginFileExtension(std::string_view filename);
 
 std::optional<std::filesystem::path> resolveGameFilePath(
     GameId gameId,
     const std::vector<std::filesystem::path>& externalDataPaths,
     const std::filesystem::path& dataPath,
-    const std::string& filename);
+    std::string_view filename);
 
 bool isOfficialPlugin(const GameId gameId, const std::string& pluginName);
 }

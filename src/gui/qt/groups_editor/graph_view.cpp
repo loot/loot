@@ -33,6 +33,7 @@
 #include "gui/qt/groups_editor/edge.h"
 #include "gui/qt/groups_editor/layout.h"
 #include "gui/qt/groups_editor/node.h"
+#include "gui/qt/helpers.h"
 #include "gui/state/logging.h"
 
 namespace {
@@ -167,8 +168,8 @@ void GraphView::setGroups(const std::vector<Group>& masterlistGroups,
   doLayout(nodePositions);
 }
 
-bool GraphView::addGroup(const std::string& name) {
-  auto qName = QString::fromStdString(name);
+bool GraphView::addGroup(std::string_view name) {
+  auto qName = fromUtf8(name);
 
   for (const auto item : scene()->items()) {
     auto node = qgraphicsitem_cast<Node*>(item);
@@ -189,23 +190,23 @@ bool GraphView::addGroup(const std::string& name) {
   return true;
 }
 
-void GraphView::renameGroup(const std::string& oldName,
-                            const std::string& newName) {
-  auto qOldName = QString::fromStdString(oldName);
+void GraphView::renameGroup(std::string_view oldName,
+                            std::string_view newName) {
+  auto qOldName = fromUtf8(oldName);
 
   for (const auto item : scene()->items()) {
     auto node = qgraphicsitem_cast<Node*>(item);
     if (node && node->getName() == qOldName) {
-      node->setName(QString::fromStdString(newName));
+      node->setName(fromUtf8(newName));
       return;
     }
   }
 }
 
 void GraphView::setGroupContainsInstalledPlugins(
-    const std::string& name,
+    std::string_view name,
     bool containsInstalledPlugins) {
-  const auto qName = QString::fromStdString(name);
+  const auto qName = fromUtf8(name);
 
   for (const auto item : scene()->items()) {
     auto node = qgraphicsitem_cast<Node*>(item);
@@ -280,8 +281,8 @@ bool GraphView::hasUnsavedLayoutChanges() const {
   return hasUnsavedLayoutChanges_;
 }
 
-bool GraphView::isUserGroup(const std::string& name) const {
-  auto qName = QString::fromStdString(name);
+bool GraphView::isUserGroup(std::string_view name) const {
+  auto qName = fromUtf8(name);
 
   for (const auto item : scene()->items()) {
     auto node = qgraphicsitem_cast<Node*>(item);
