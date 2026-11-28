@@ -106,7 +106,7 @@ LootState::LootState(LootPaths&& paths) :
 void LootState::init(const std::string& cmdLineGame,
                      const std::filesystem::path& cmdLineGamePath,
                      bool autoSort) {
-  loadSettings();
+  const auto lazyErrorCreator = loadSettings();
 
   enableDebugLogging(settings_.isDebugLoggingEnabled());
 
@@ -115,6 +115,10 @@ void LootState::init(const std::string& cmdLineGame,
   if (settings_.getLanguage() != MessageContent::DEFAULT_LANGUAGE) {
     std::locale::global(generateLocaleForTranslations(settings_.getLanguage(),
                                                       paths_.getL10nPath()));
+  }
+
+  if (lazyErrorCreator.has_value()) {
+    initMessages_.push_back(lazyErrorCreator.value()());
   }
 
   // Check settings after handling translations so that any messages
@@ -183,17 +187,19 @@ const LootPaths& LootState::getPaths() const { return paths_; }
 
 bool LootState::isAutoSortEnabled() const { return autoSort_; }
 
-void LootState::loadSettings() {
+std::optional<std::function<SourcedMessage(void)>> LootState::loadSettings() {
   if (fs::exists(paths_.getSettingsPath())) {
     try {
       settings_.load(paths_.getSettingsPath(), preferredUILanguages_);
     } catch (const exception& e) {
-      initMessages_.push_back(createInitErrorMessage(format(
-          /* translators: This error is displayed when LOOT is unable to
-             load its own settings file. The placeholder is for additional
-             detail about what went wrong. */
-          translate("Error: Settings parsing failed. {0}"),
-          e.what())));
+      return [errorMessage = std::string(e.what())]() {
+        return createInitErrorMessage(format(
+            /* translators: This error is displayed when LOOT is unable to
+               load its own settings file. The placeholder is for additional
+               detail about what went wrong. */
+            translate("Error: Settings parsing failed. {0}"),
+            errorMessage));
+      };
     }
   } else {
     // There's no settings file on first run (e.g. on Linux, where there's no
@@ -204,6 +210,8 @@ void LootState::loadSettings() {
       settings_.setLanguage(language.value());
     }
   }
+
+  return std::nullopt;
 }
 
 void LootState::checkSettingsFile() {

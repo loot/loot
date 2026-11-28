@@ -54,7 +54,7 @@ public:
   bool isAutoSortEnabled() const;
 
 private:
-  void loadSettings();
+  std::optional<std::function<SourcedMessage(void)>> loadSettings();
   void checkSettingsFile();
   void overrideGamePath(const std::string& gameFolderName,
                         const std::filesystem::path& gamePath);
