@@ -179,38 +179,25 @@ GameSettings LootState::getGameSettings(std::string_view folderName) const {
   return *it;
 }
 
-std::vector<std::string> LootState::getInstalledGameFolderNames() const {
+std::vector<InstalledGame> LootState::getInstalledGames() const {
   const auto logger = getLogger();
 
-  std::vector<std::string> installedGameFolderNames;
+  std::vector<InstalledGame> installedGames;
   for (const auto& gameSettings : settings_.getGameSettings()) {
     if (isInstalled(gameSettings)) {
       auto folderName = gameSettings.getFolderName();
       if (logger) {
         logger->trace("Recording installed game folder name: {}", folderName);
       }
-      installedGameFolderNames.push_back(folderName);
+
+      InstalledGame installedGame;
+      installedGame.name = gameSettings.getName();
+      installedGame.folderName = folderName;
+      installedGames.push_back(installedGame);
     }
   }
 
-  return installedGameFolderNames;
-}
-
-std::optional<std::string> LootState::getFirstInstalledGameFolderName() const {
-  for (const auto& gameSettings : settings_.getGameSettings()) {
-    if (isInstalled(gameSettings)) {
-      auto folderName = gameSettings.getFolderName();
-
-      const auto logger = getLogger();
-      if (logger) {
-        logger->trace("Found installed game folder name: {}", folderName);
-      }
-
-      return folderName;
-    }
-  }
-
-  return std::nullopt;
+  return installedGames;
 }
 
 std::vector<std::function<SourcedMessage(void)>> LootState::loadSettings() {
@@ -297,13 +284,9 @@ void LootState::applyCliOptions(std::string_view gameFolderName,
 void LootState::setInitialGame(const std::string& cliGameValue) {
   const auto logger = getLogger();
 
-  auto gameFolderName = getPreferredGameFolderName(cliGameValue);
+  auto gameSettings = getInitialGameSettings(cliGameValue);
 
-  if (!gameFolderName.has_value()) {
-    gameFolderName = getFirstInstalledGameFolderName();
-  }
-
-  if (!gameFolderName.has_value()) {
+  if (!gameSettings.has_value()) {
     if (logger) {
       logger->error(
           "Initial game could not be selected: no supported games were "
@@ -319,15 +302,20 @@ void LootState::setInitialGame(const std::string& cliGameValue) {
   }
 
   if (logger) {
-    logger->debug("Selecting game with folder name {}", gameFolderName.value());
+    logger->debug("Selecting game with folder name {}",
+                  gameSettings.value().getFolderName());
   }
 
+  // Take a copy of the folder name for the error message before the value is
+  // moved.
+  const std ::string folderName = gameSettings.value().getFolderName();
+
   try {
-    setCurrentGame(getGameSettings(gameFolderName.value()));
+    setCurrentGame(std::move(gameSettings.value()));
 
     if (logger) {
-      logger->debug("Game named {} has been initialised",
-                    getCurrentGame().getSettings().getName());
+      logger->debug("Game with folder name {} has been initialised",
+                    getCurrentGame().getSettings().getFolderName());
     }
   } catch (const exception& e) {
     if (logger) {
@@ -337,7 +325,7 @@ void LootState::setInitialGame(const std::string& cliGameValue) {
         translate(
             "The initial game with folder name \"{0}\" could not be set. If it "
             "is installed, try running its launcher then restarting LOOT."),
-        gameFolderName.value())));
+        folderName)));
   }
 }
 
@@ -391,7 +379,7 @@ gui::Game LootState::createGameObject(GameSettings&& gameSettings) {
   return game;
 }
 
-std::optional<std::string> LootState::getPreferredGameFolderName(
+std::optional<GameSettings> LootState::getInitialGameSettings(
     const std::string& cliGameValue) const {
   std::string preferredGame = cliGameValue;
 
@@ -404,14 +392,30 @@ std::optional<std::string> LootState::getPreferredGameFolderName(
     }
   }
 
-  if (!preferredGame.empty()) {
-    for (const auto& settings : settings_.getGameSettings()) {
-      if (settings.getFolderName() == preferredGame && isInstalled(settings)) {
-        return preferredGame;
+  const auto logger = getLogger();
+
+  std::optional<GameSettings> gameSettings;
+  for (const auto& settings : settings_.getGameSettings()) {
+    if (!preferredGame.empty() && settings.getFolderName() == preferredGame &&
+        isInstalled(settings)) {
+      if (logger) {
+        logger->trace("Found installed game folder name: {}",
+                      settings.getFolderName());
       }
+
+      return settings;
+    }
+
+    if (!gameSettings.has_value() && isInstalled(settings)) {
+      if (logger) {
+        logger->trace("Found installed game folder name: {}",
+                      settings.getFolderName());
+      }
+
+      gameSettings = settings;
     }
   }
 
-  return std::nullopt;
+  return gameSettings;
 }
 }

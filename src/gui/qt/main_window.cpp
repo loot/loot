@@ -1680,20 +1680,12 @@ void MainWindow::checkForAmbiguousLoadOrder() {
 }
 
 void MainWindow::refreshGamesDropdown() {
-  const auto installedGames = state->getInstalledGameFolderNames();
-
   gameComboBox->clear();
 
-  for (const auto& gameSettings : state->getSettings().getGameSettings()) {
-    auto installedGame = std::find(installedGames.cbegin(),
-                                   installedGames.cend(),
-                                   gameSettings.getFolderName());
-
-    if (installedGame != installedGames.cend()) {
+  for (const auto& installedGame : state->getInstalledGames()) {
       gameComboBox->addItem(
-          QString::fromStdString(gameSettings.getName()),
-          QString::fromStdString(gameSettings.getFolderName()));
-    }
+          QString::fromStdString(installedGame.name),
+          QString::fromStdString(installedGame.folderName));
   }
 
   if (state->hasCurrentGame()) {

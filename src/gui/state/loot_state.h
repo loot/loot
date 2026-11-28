@@ -30,6 +30,11 @@
 #include "gui/state/loot_settings.h"
 
 namespace loot {
+struct InstalledGame {
+  std::string name;
+  std::string folderName;
+};
+
 class LootState : public GamesManager {
 public:
   LootState(LootPaths&& paths);
@@ -54,9 +59,7 @@ public:
 
   GameSettings getGameSettings(std::string_view folderName) const;
 
-  std::vector<std::string> getInstalledGameFolderNames() const;
-
-  std::optional<std::string> getFirstInstalledGameFolderName() const;
+  std::vector<InstalledGame> getInstalledGames() const;
 
 private:
   std::vector<std::function<SourcedMessage(void)>> loadSettings();
@@ -69,7 +72,7 @@ private:
 
   gui::Game createGameObject(GameSettings&& gameSettings) override;
 
-  std::optional<std::string> getPreferredGameFolderName(
+  std::optional<GameSettings> getInitialGameSettings(
       const std::string& cliGameValue) const;
 
   LootPaths paths_;
