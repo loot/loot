@@ -83,6 +83,15 @@ std::filesystem::path compressDirectory(const std::filesystem::path& dir) {
 void createBackup(const std::filesystem::path& sourceDir,
                   const std::filesystem::path& destDir) {
   auto logger = getLogger();
+
+  if (!std::filesystem::exists(sourceDir)) {
+    if (logger) {
+      logger->error("Cannot backup {} because it does not exist",
+                    destDir.u8string());
+    }
+    return;
+  }
+
   if (logger) {
     logger->trace("Creating backup of {} in {}",
                   sourceDir.u8string(),
@@ -117,7 +126,9 @@ void createBackup(const std::filesystem::path& sourceDir,
 
     auto destPath = destDir / path.lexically_relative(sourceDir);
 
-    std::filesystem::create_directories(destPath.parent_path());
+    if (destPath.has_parent_path()) {
+      std::filesystem::create_directories(destPath.parent_path());
+    }
 
     std::filesystem::copy(path, destPath);
   }

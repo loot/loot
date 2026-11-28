@@ -54,10 +54,8 @@ public:
   bool isAutoSortEnabled() const;
 
 private:
-  void createLootDataPath();
   void loadSettings(const std::string& cmdLineGame, bool autoSort);
   void checkSettingsFile();
-  void createPreludeDirectory();
   void overrideGamePath(const std::string& gameFolderName,
                         const std::filesystem::path& gamePath);
   void setInitialGame(const std::string& cliGameValue);

@@ -654,6 +654,10 @@ void initLootGameFolder(const std::filesystem::path& lootDataPath,
           "a directory");
     }
 
+    if (lootGamePath.has_parent_path()) {
+        fs::create_directories(lootGamePath.parent_path());
+    }
+
     std::vector<fs::path> legacyGamePaths{lootDataPath /
                                           u8path(settings.getFolderName())};
 
@@ -676,13 +680,12 @@ void initLootGameFolder(const std::filesystem::path& lootDataPath,
               "subdirectory...");
         }
 
-        fs::create_directories(lootGamePath.parent_path());
         fs::rename(legacyGamePath, lootGamePath);
         break;
       }
     }
 
-    fs::create_directories(lootGamePath);
+    fs::create_directory(lootGamePath);
   }
 
   const auto masterlistPath = getMasterlistPath(lootDataPath, settings);

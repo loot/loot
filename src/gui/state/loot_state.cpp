@@ -76,12 +76,16 @@ void apiLogCallback(LogLevel level, std::string_view message) {
 }
 
 void setUpLogging(const std::filesystem::path& logPath) {
-  fs::remove(logPath);
-  loot::setLogPath(logPath);
-  SetLoggingCallback(apiLogCallback);
+  if (logPath.has_parent_path()) {
+    std::filesystem::create_directories(logPath.parent_path());
+  }
 
-  // Initially enable debug loggingto capture as much information as possible if
-  // settings can't be loaded.
+  std::filesystem::remove(logPath);
+  loot::setLogPath(logPath);
+  loot::SetLoggingCallback(apiLogCallback);
+
+  // Initially enable debug logging to capture as much information as possible
+  // if settings can't be loaded.
   loot::enableDebugLogging(true);
 }
 
@@ -125,10 +129,6 @@ LootState::LootState(LootPaths&& paths) :
     GamesManager(paths.getLootDataPath()),
     paths_(paths),
     preferredUILanguages_(getPreferredUILanguages()) {
-  // Check if the LOOT local app data folder exists, and create it if not.
-  createLootDataPath();
-
-  // Initialise logging.
   setUpLogging(paths_.getLogPath());
 }
 
@@ -148,9 +148,6 @@ void LootState::init(const std::string& cmdLineGame,
   if (preferredUILanguages_.empty() && settings_.getLanguage().size() > 1) {
     preferredUILanguages_ = {settings_.getLanguage()};
   }
-
-  // Check if the prelude directory exists and create it if not.
-  createPreludeDirectory();
 
   // Override game path if given as a command line parameter.
   overrideGamePath(cmdLineGame, cmdLineGamePath);
@@ -207,20 +204,6 @@ ChangeCount& LootState::getUnappliedChangeCount() {
 const LootPaths& LootState::getPaths() const { return paths_; }
 
 bool LootState::isAutoSortEnabled() const { return autoSort_; }
-
-void LootState::createLootDataPath() {
-  if (fs::exists(paths_.getLootDataPath())) {
-    return;
-  }
-
-  try {
-    fs::create_directory(paths_.getLootDataPath());
-  } catch (const exception& e) {
-    initMessages_.push_back(createInitErrorMessage(
-        format(translate("Error: Could not create LOOT data directory. {0}"),
-               e.what())));
-  }
-}
 
 void LootState::loadSettings(const std::string& cmdLineGame, bool autoSort) {
   if (fs::exists(paths_.getSettingsPath())) {
@@ -311,19 +294,6 @@ void LootState::checkSettingsFile() {
            detail about what went wrong. */
         translate("Error: Settings parsing failed. {0}"),
         e.what())));
-  }
-}
-
-void LootState::createPreludeDirectory() {
-  auto preludeDir = paths_.getPreludePath().parent_path();
-  if (!fs::exists(preludeDir)) {
-    try {
-      fs::create_directory(preludeDir);
-    } catch (const exception& e) {
-      initMessages_.push_back(createInitErrorMessage(format(
-          translate("Error: Could not create LOOT prelude directory. {0}"),
-          e.what())));
-    }
   }
 }
 

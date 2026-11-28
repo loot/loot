@@ -268,6 +268,10 @@ bool updateFileWithData(const std::filesystem::path& filePath,
   auto hasChanged = !isFileUpToDate(filePath, newHash);
 
   if (hasChanged) {
+    if (filePath.has_parent_path()) {
+      std::filesystem::create_directories(filePath.parent_path());
+    }
+
     QFile masterlist(QString::fromStdString(filePath.u8string()));
     if (!masterlist.open(QIODevice::WriteOnly)) {
       if (logger) {
@@ -314,6 +318,10 @@ bool updateFile(const std::filesystem::path& source,
   const auto hasChanged = !isFileUpToDate(destination, newHash);
 
   if (hasChanged) {
+    if (destination.has_parent_path()) {
+      std::filesystem::create_directories(destination.parent_path());
+    }
+
     std::filesystem::copy_file(
         source, destination, std::filesystem::copy_options::overwrite_existing);
   }
@@ -463,11 +471,16 @@ std::vector<HiddenMessage> readOldMessages(
 
 void writeOldMessages(const std::filesystem::path& filePath,
                       const std::vector<HiddenMessage>& oldMessages) {
+  if (filePath.has_parent_path()) {
+    std::filesystem::create_directories(filePath.parent_path());
+  }
+
   QFile file(QString::fromStdString(filePath.u8string()));
 
   auto result = file.open(QIODevice::WriteOnly);
   if (!result) {
-    throw std::runtime_error(filePath.u8string() + " is not a regular file");
+    throw std::runtime_error(filePath.u8string() +
+                             " could not be opened for writing");
   }
 
   QJsonArray messages;

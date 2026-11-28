@@ -107,8 +107,11 @@ std::vector<GroupNodePosition> loadGroupNodePositions(
 
 void saveGroupNodePositions(const std ::filesystem::path& filePath,
                             const std::vector<GroupNodePosition>& positions) {
-  // Don't care about endianness because the files don't need to be portable.
+  if (filePath.has_parent_path()) {
+    std::filesystem::create_directories(filePath.parent_path());
+  }
 
+  // Don't care about endianness because the files don't need to be portable.
   std::ofstream out(
       filePath,
       std::ios_base::out | std::ios_base::binary | std::ios_base::trunc);
