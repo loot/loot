@@ -139,9 +139,13 @@ int main(int argc, char* argv[]) {
       std::filesystem::u8path(parser.value("game-path").toStdString());
   auto autoSort = parser.isSet("auto-sort");
 
-  loot::LootState state(loot::LootPaths("", lootDataPath));
+  loot::LootPaths lootPaths("", lootDataPath);
+
+  loot::setUpLogging(lootPaths.getLogPath());
 
   logRuntimeEnvironment();
+
+  loot::LootState state(std::move(lootPaths));
 
   state.init(startupGameFolder, gamePath, autoSort);
 

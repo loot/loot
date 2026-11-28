@@ -23,6 +23,7 @@
 
 #include "gui/state/logging.h"
 
+#include <loot/api.h>
 #include <spdlog/sinks/basic_file_sink.h>
 #include <spdlog/sinks/stdout_sinks.h>
 
@@ -31,6 +32,8 @@
 #include "gui/helpers.h"
 
 namespace {
+using loot::LogLevel;
+
 static constexpr const char* LOGGER_NAME = "loot_logger";
 
 std::vector<std::pair<std::string, std::string>> getStringsToCensor() {
@@ -42,9 +45,6 @@ std::vector<std::pair<std::string, std::string>> getStringsToCensor() {
   return {{userProfilePath.u8string(), "$HOME"}};
 #endif
 }
-}
-
-namespace loot {
 
 class CensoringFileSink : public spdlog::sinks::sink {
 public:
@@ -104,25 +104,6 @@ private:
   }
 };
 
-std::shared_ptr<spdlog::logger> getLogger() {
-  auto logger = spdlog::get(LOGGER_NAME);
-
-  if (!logger) {
-    spdlog::set_pattern("[%T.%f] [%l]: %v");
-    try {
-      logger = spdlog::stdout_logger_mt(LOGGER_NAME);
-
-      if (logger) {
-        logger->flush_on(spdlog::level::trace);
-      }
-    } catch (...) {
-      return nullptr;
-    }
-  }
-
-  return logger;
-}
-
 void setLogPath(const std::filesystem::path& outputFile) {
   spdlog::set_pattern("[%T.%f] [%l]: %v");
 
@@ -142,6 +123,69 @@ void setLogPath(const std::filesystem::path& outputFile) {
     throw std::runtime_error("Error: Could not initialise logging.");
   }
   logger->flush_on(spdlog::level::trace);
+}
+
+void apiLogCallback(LogLevel level, std::string_view message) {
+  auto logger = loot::getLogger();
+  if (!logger) {
+    return;
+  }
+
+  switch (level) {
+    case LogLevel::trace:
+      logger->trace(message);
+      break;
+    case LogLevel::debug:
+      logger->debug(message);
+      break;
+    case LogLevel::info:
+      logger->info(message);
+      break;
+    case LogLevel::warning:
+      logger->warn(message);
+      break;
+    case LogLevel::error:
+      logger->error(message);
+      break;
+    default:
+      logger->trace(message);
+      break;
+  }
+}
+}
+
+namespace loot {
+std::shared_ptr<spdlog::logger> getLogger() {
+  auto logger = spdlog::get(LOGGER_NAME);
+
+  if (!logger) {
+    spdlog::set_pattern("[%T.%f] [%l]: %v");
+    try {
+      logger = spdlog::stdout_logger_mt(LOGGER_NAME);
+
+      if (logger) {
+        logger->flush_on(spdlog::level::trace);
+      }
+    } catch (...) {
+      return nullptr;
+    }
+  }
+
+  return logger;
+}
+
+void setUpLogging(const std::filesystem::path& logFilePath) {
+  if (logFilePath.has_parent_path()) {
+    std::filesystem::create_directories(logFilePath.parent_path());
+  }
+
+  std::filesystem::remove(logFilePath);
+  setLogPath(logFilePath);
+  SetLoggingCallback(apiLogCallback);
+
+  // Initially enable debug logging to capture as much information as possible
+  // if settings can't be loaded.
+  enableDebugLogging(true);
 }
 
 void enableDebugLogging(bool enable) {

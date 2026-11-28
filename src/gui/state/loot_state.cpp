@@ -32,7 +32,6 @@
 #include "gui/state/logging.h"
 #include "gui/state/loot_paths.h"
 #include "gui/translate.h"
-#include "loot/api.h"
 
 using fmt::format;
 using std::exception;
@@ -40,53 +39,10 @@ using std::exception;
 namespace fs = std::filesystem;
 
 namespace {
-using loot::LogLevel;
 
 loot::SourcedMessage createInitErrorMessage(const std::string& text) {
   return loot::createPlainTextSourcedMessage(
       loot::MessageType::error, loot::MessageSource::init, text);
-}
-
-void apiLogCallback(LogLevel level, std::string_view message) {
-  auto logger = loot::getLogger();
-  if (!logger) {
-    return;
-  }
-
-  switch (level) {
-    case LogLevel::trace:
-      logger->trace(message);
-      break;
-    case LogLevel::debug:
-      logger->debug(message);
-      break;
-    case LogLevel::info:
-      logger->info(message);
-      break;
-    case LogLevel::warning:
-      logger->warn(message);
-      break;
-    case LogLevel::error:
-      logger->error(message);
-      break;
-    default:
-      logger->trace(message);
-      break;
-  }
-}
-
-void setUpLogging(const std::filesystem::path& logPath) {
-  if (logPath.has_parent_path()) {
-    std::filesystem::create_directories(logPath.parent_path());
-  }
-
-  std::filesystem::remove(logPath);
-  loot::setLogPath(logPath);
-  loot::SetLoggingCallback(apiLogCallback);
-
-  // Initially enable debug logging to capture as much information as possible
-  // if settings can't be loaded.
-  loot::enableDebugLogging(true);
 }
 
 std::vector<std::filesystem::path> findXboxGamingRootPaths() {
@@ -128,9 +84,7 @@ namespace loot {
 LootState::LootState(LootPaths&& paths) :
     GamesManager(paths.getLootDataPath()),
     paths_(paths),
-    preferredUILanguages_(getPreferredUILanguages()) {
-  setUpLogging(paths_.getLogPath());
-}
+    preferredUILanguages_(getPreferredUILanguages()) {}
 
 void LootState::init(const std::string& cmdLineGame,
                      const std::filesystem::path& cmdLineGamePath,

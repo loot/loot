@@ -38,7 +38,7 @@
 namespace loot {
 std::shared_ptr<spdlog::logger> getLogger();
 
-void setLogPath(const std::filesystem::path& outputFile);
+void setUpLogging(const std::filesystem::path& logFilePath);
 
 void enableDebugLogging(bool enable);
 }
