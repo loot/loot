@@ -54,11 +54,12 @@ public:
   bool isAutoSortEnabled() const;
 
 private:
-  void loadSettings(const std::string& cmdLineGame, bool autoSort);
+  void loadSettings();
   void checkSettingsFile();
   void overrideGamePath(const std::string& gameFolderName,
                         const std::filesystem::path& gamePath);
   void setInitialGame(const std::string& cliGameValue);
+  void setAutoSort(bool autoSort, std::string_view cmdLineGame);
 
   bool isInstalled(const GameSettings& gameSettings) const override;
 

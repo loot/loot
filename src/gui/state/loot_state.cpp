@@ -78,6 +78,22 @@ std::vector<std::filesystem::path> findXboxGamingRootPaths() {
   return {};
 #endif
 }
+
+std::locale generateLocaleForTranslations(
+    std::string_view language,
+    const std::filesystem::path& l10nPath) {
+  const auto logger = loot::getLogger();
+  if (logger) {
+    logger->debug("Generating locale for language {} using messages path {}",
+                  language,
+                  l10nPath.u8string());
+  }
+
+  boost::locale::generator gen;
+  gen.add_messages_path(l10nPath.u8string());
+  gen.add_messages_domain("loot");
+  return gen(std::string(language) + ".UTF-8");
+}
 }
 
 namespace loot {
@@ -90,7 +106,16 @@ LootState::LootState(LootPaths&& paths) :
 void LootState::init(const std::string& cmdLineGame,
                      const std::filesystem::path& cmdLineGamePath,
                      bool autoSort) {
-  loadSettings(cmdLineGame, autoSort);
+  loadSettings();
+
+  enableDebugLogging(settings_.isDebugLoggingEnabled());
+
+  // Now that settings have been loaded, set the locale again to handle
+  // translations.
+  if (settings_.getLanguage() != MessageContent::DEFAULT_LANGUAGE) {
+    std::locale::global(generateLocaleForTranslations(settings_.getLanguage(),
+                                                      paths_.getL10nPath()));
+  }
 
   // Check settings after handling translations so that any messages
   // are correctly translated.
@@ -99,6 +124,8 @@ void LootState::init(const std::string& cmdLineGame,
   if (preferredUILanguages_.empty() && settings_.getLanguage().size() > 1) {
     preferredUILanguages_ = {settings_.getLanguage()};
   }
+
+  setAutoSort(autoSort, cmdLineGame);
 
   // Override game path if given as a command line parameter.
   overrideGamePath(cmdLineGame, cmdLineGamePath);
@@ -156,7 +183,7 @@ const LootPaths& LootState::getPaths() const { return paths_; }
 
 bool LootState::isAutoSortEnabled() const { return autoSort_; }
 
-void LootState::loadSettings(const std::string& cmdLineGame, bool autoSort) {
+void LootState::loadSettings() {
   if (fs::exists(paths_.getSettingsPath())) {
     try {
       settings_.load(paths_.getSettingsPath(), preferredUILanguages_);
@@ -176,38 +203,6 @@ void LootState::loadSettings(const std::string& cmdLineGame, bool autoSort) {
     if (language.has_value()) {
       settings_.setLanguage(language.value());
     }
-  }
-
-  if (autoSort && cmdLineGame.empty()) {
-    initMessages_.push_back(createInitErrorMessage(
-        /* translators: --auto-sort and --game are command-line arguments and
-           shouldn't be translated. */
-        translate("Error: --auto-sort was passed but no --game parameter was "
-                  "provided.")));
-  } else {
-    autoSort_ = autoSort;
-  }
-
-  // Apply debug logging settings.
-  enableDebugLogging(settings_.isDebugLoggingEnabled());
-
-  // Now that settings have been loaded, set the locale again to handle
-  // translations.
-  if (settings_.getLanguage() != MessageContent::DEFAULT_LANGUAGE) {
-    const auto l10nPath = paths_.getL10nPath().u8string();
-    const auto logger = getLogger();
-    if (logger) {
-      logger->debug("Initialising language settings.");
-      logger->debug("Selected language: {}", settings_.getLanguage());
-      logger->debug("Loading language messages from subdirectories in {}",
-                    l10nPath);
-    }
-
-    // Boost.Locale initialisation: Generate and imbue locales.
-    boost::locale::generator gen;
-    gen.add_messages_path(l10nPath);
-    gen.add_messages_domain("loot");
-    std::locale::global(gen(settings_.getLanguage() + ".UTF-8"));
   }
 }
 
@@ -326,6 +321,18 @@ void LootState::setInitialGame(const std::string& cliGameValue) {
             "The initial game with folder name \"{0}\" could not be set. If it "
             "is installed, try running its launcher then restarting LOOT."),
         gameFolderName.value())));
+  }
+}
+
+void LootState::setAutoSort(bool autoSort, std::string_view cmdLineGame) {
+  if (autoSort && cmdLineGame.empty()) {
+    initMessages_.push_back(createInitErrorMessage(
+        /* translators: --auto-sort and --game are command-line arguments and
+           shouldn't be translated. */
+        translate("Error: --auto-sort was passed but no --game parameter was "
+                  "provided.")));
+  } else {
+    autoSort_ = autoSort;
   }
 }
 
