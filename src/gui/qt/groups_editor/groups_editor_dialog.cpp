@@ -36,6 +36,7 @@
 
 #include "gui/helpers.h"
 #include "gui/qt/icon_factory.h"
+#include "gui/state/logging.h"
 #include "gui/translate.h"
 
 namespace {

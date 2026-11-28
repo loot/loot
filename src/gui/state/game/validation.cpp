@@ -25,12 +25,15 @@
 
 #include "gui/state/game/validation.h"
 
+#include <fmt/format.h>
+
 #include <boost/algorithm/string/join.hpp>
 #include <boost/algorithm/string/predicate.hpp>
 #include <boost/locale/conversion.hpp>
 #include <unordered_set>
 
 #include "gui/state/game/helpers.h"
+#include "gui/state/logging.h"
 #include "gui/translate.h"
 
 namespace {

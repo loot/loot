@@ -27,6 +27,7 @@ along with LOOT.  If not, see
 
 #include <memory>
 
+#include "gui/state/game/mapping.h"
 #include "gui/state/logging.h"
 #include "gui/translate.h"
 

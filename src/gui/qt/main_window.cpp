@@ -26,7 +26,7 @@
 
 #include "gui/qt/main_window.h"
 
-#include <fmt/base.h>
+#include <fmt/format.h>
 
 #include <QtCore/QTimer>
 #include <QtCore/QUrl>
@@ -50,6 +50,7 @@
 #include "gui/qt/tasks/check_for_update_task.h"
 #include "gui/qt/tasks/update_masterlist_task.h"
 #include "gui/query/queries.h"
+#include "gui/state/logging.h"
 #include "gui/translate.h"
 #include "gui/version.h"
 
@@ -1180,11 +1181,10 @@ void MainWindow::updateSidebarColumnWidths() {
   static constexpr size_t DEFAULT_LOAD_ORDER_SIZE_ESTIMATE = 255;
 
   const auto positionSectionWidth =
-      state->hasCurrentGame()
-          ? calculateSidebarPositionSectionWidth(
-                state->getCurrentGame().getPlugins().size())
-          : calculateSidebarPositionSectionWidth(
-                DEFAULT_LOAD_ORDER_SIZE_ESTIMATE);
+      state->hasCurrentGame() ? calculateSidebarPositionSectionWidth(
+                                    state->getCurrentGame().getPlugins().size())
+                              : calculateSidebarPositionSectionWidth(
+                                    DEFAULT_LOAD_ORDER_SIZE_ESTIMATE);
 
   const auto indexSectionHeaderWidth = calculateSidebarHeaderWidth(
       *sidebarPluginsView, PluginItemModel::SIDEBAR_INDEX_COLUMN);
@@ -1676,9 +1676,8 @@ void MainWindow::refreshGamesDropdown() {
   gameComboBox->clear();
 
   for (const auto& installedGame : state->getInstalledGames()) {
-      gameComboBox->addItem(
-          QString::fromStdString(installedGame.name),
-          QString::fromStdString(installedGame.folderName));
+    gameComboBox->addItem(QString::fromStdString(installedGame.name),
+                          QString::fromStdString(installedGame.folderName));
   }
 
   if (state->hasCurrentGame()) {

@@ -30,6 +30,7 @@
 #include <boost/algorithm/string/split.hpp>
 
 #include "gui/qt/helpers.h"
+#include "gui/state/logging.h"
 #include "gui/version.h"
 
 namespace {

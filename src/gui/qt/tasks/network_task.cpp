@@ -23,6 +23,7 @@
 
 #include "gui/qt/tasks/network_task.h"
 
+#include "gui/state/logging.h"
 #include "gui/translate.h"
 
 namespace loot {

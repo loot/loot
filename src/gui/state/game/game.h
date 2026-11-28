@@ -24,36 +24,14 @@
 #ifndef LOOT_GUI_STATE_GAME_GAME
 #define LOOT_GUI_STATE_GAME_GAME
 
-#ifndef _WIN32
-#ifdef emit
-// The TBB library is used on Linux to provide the implementation of the
-// standard library parallel execution algorithms, but oneTBB 2021.8.0 defines
-// an emit() function that clashes with Qt's emit macro, which may be defined
-// when this header is included. As such, undefine the macro before including
-// the standard library headers, and redefine it afterwards.
-#undef emit
-#define LOOT_SHOULD_REDEFINE_EMIT
-#endif
-#endif
-
-#include <execution>
 #include <filesystem>
-#include <functional>
 #include <optional>
 #include <string>
-#include <variant>
-
-#ifdef LOOT_SHOULD_REDEFINE_EMIT
-// Assume emit was Qt's emit macro, which is empty.
-#define emit
-#undef LOOT_SHOULD_REDEFINE_EMIT
-#endif
 
 #include "gui/sourced_message.h"
 #include "gui/state/change_count.h"
 #include "gui/state/game/game_settings.h"
 #include "gui/state/game/load_order_backup.h"
-#include "gui/state/logging.h"
 #include "loot/api.h"
 
 namespace loot {
@@ -190,73 +168,6 @@ private:
 
 std::string getMetadataAsBBCodeYaml(const gui::Game& game,
                                     const std::string& pluginName);
-
-typedef std::
-    tuple<std::shared_ptr<const PluginInterface>, std::optional<short>, bool>
-        LoadOrderTuple;
-
-std::vector<LoadOrderTuple> mapToLoadOrderTuples(
-    const gui::Game& game,
-    const std::vector<std::string>& loadOrder);
-
-template<typename T>
-std::vector<T> mapFromLoadOrderData(
-    const gui::Game& game,
-    const std::vector<std::string>& loadOrder,
-    const std::function<T(std::shared_ptr<const PluginInterface>,
-                          std::optional<short>,
-                          bool)>& mapper) {
-  const auto data = mapToLoadOrderTuples(game, loadOrder);
-
-  // Now perform the mapping in a second loop that can be parallelised
-  // (because sometimes the mapper is slow).
-  //
-  // Store mapped data in an std::variant because if the transformation is
-  // fallible then there needs to be some way of detecting that. The second
-  // type in the variant holds the exception message string if an exception
-  // is thrown by the mapper.
-  typedef std::variant<T, std::string> MappedDataOrError;
-  const auto transformer = [&mapper](const LoadOrderTuple& loadOrderTuple) {
-    try {
-      const auto& [plugin, activeLoadOrderIndex, isActive] = loadOrderTuple;
-
-      const auto mappedData = mapper(plugin, activeLoadOrderIndex, isActive);
-
-      return MappedDataOrError(mappedData);
-    } catch (const std::exception& e) {
-      const auto logger = getLogger();
-      if (logger) {
-        logger->error(
-            "Failed to map load order data to output type, exception is: {}",
-            e.what());
-      }
-      return MappedDataOrError(e.what());
-    }
-  };
-
-  // Can't use std::back_inserter as the output iterator when running the
-  // transform in parallel, so presize the vector.
-  std::vector<MappedDataOrError> maybeMappedData(data.size());
-
-  std::transform(std::execution::par_unseq,
-                 data.cbegin(),
-                 data.cend(),
-                 maybeMappedData.begin(),
-                 transformer);
-
-  std::vector<T> mappedData;
-  mappedData.reserve(maybeMappedData.size());
-
-  for (const auto& mappedDataOrError : maybeMappedData) {
-    if (std::holds_alternative<T>(mappedDataOrError)) {
-      mappedData.push_back(std::get<T>(mappedDataOrError));
-    } else {
-      throw std::runtime_error(std::get<std::string>(mappedDataOrError));
-    }
-  }
-
-  return mappedData;
-}
 }
 
 #endif

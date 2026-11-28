@@ -24,6 +24,7 @@
 #include "gui/qt/tasks/update_masterlist_task.h"
 
 #include "gui/qt/helpers.h"
+#include "gui/state/logging.h"
 
 namespace loot {
 UpdatePreludeTask::UpdatePreludeTask(std::string_view preludeSource,

@@ -727,65 +727,6 @@ std::string getMetadataAsBBCodeYaml(const gui::Game& game,
   return "[spoiler][code]\n" + metadata.AsYaml() + "\n[/code][/spoiler]";
 }
 
-std::vector<LoadOrderTuple> mapToLoadOrderTuples(
-    const gui::Game& game,
-    const std::vector<std::string>& loadOrder) {
-  const auto logger = getLogger();
-
-  std::vector<LoadOrderTuple> data;
-  data.reserve(loadOrder.size());
-
-  short numberOfActiveLightPlugins = 0;
-  short numberOfActiveMediumPlugins = 0;
-  short numberOfActiveFullPlugins = 0;
-
-  // First get all the necessary data to call the mapper, as this is fast.
-  for (const auto& pluginName : loadOrder) {
-    auto plugin = game.getPlugin(pluginName);
-    if (!plugin) {
-      if (logger) {
-        logger->warn(
-            "The plugin \"{}\" appears in the given load order but is not "
-            "loaded",
-            pluginName);
-      }
-
-      continue;
-    }
-
-    const auto isLight = plugin->IsLightPlugin();
-    const auto isMedium = plugin->IsMediumPlugin();
-    const auto isActive = game.isPluginActive(pluginName);
-
-    short numberOfActivePlugins;
-    if (isLight) {
-      numberOfActivePlugins = numberOfActiveLightPlugins;
-    } else if (isMedium) {
-      numberOfActivePlugins = numberOfActiveMediumPlugins;
-    } else {
-      numberOfActivePlugins = numberOfActiveFullPlugins;
-    }
-
-    const auto activeLoadOrderIndex =
-        isActive ? std::optional(numberOfActivePlugins) : std::nullopt;
-
-    data.push_back(std::make_tuple(
-        std::shared_ptr(std::move(plugin)), activeLoadOrderIndex, isActive));
-
-    if (isActive) {
-      if (isLight) {
-        ++numberOfActiveLightPlugins;
-      } else if (isMedium) {
-        ++numberOfActiveMediumPlugins;
-      } else {
-        ++numberOfActiveFullPlugins;
-      }
-    }
-  }
-
-  return data;
-}
-
 void CreationClubPlugins::load(GameId gameId,
                                const std::filesystem::path& gamePath) {
   const auto logger = getLogger();

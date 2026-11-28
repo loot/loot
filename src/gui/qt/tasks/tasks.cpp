@@ -25,6 +25,7 @@
 
 #include <QtConcurrent/QtConcurrent>
 
+#include "gui/state/logging.h"
 #include "gui/translate.h"
 
 namespace {

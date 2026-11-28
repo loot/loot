@@ -29,6 +29,7 @@
 #include <variant>
 
 #include "gui/helpers.h"
+#include "gui/state/game/mapping.h"
 #include "gui/state/logging.h"
 #include "gui/translate.h"
 

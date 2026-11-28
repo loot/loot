@@ -24,6 +24,7 @@
 #include "gui/state/game/games_manager.h"
 
 #include "gui/state/game/detection.h"
+#include "gui/state/logging.h"
 
 namespace {
 bool gameNeedsRecreating(const loot::GameSettings& currentSettings,
