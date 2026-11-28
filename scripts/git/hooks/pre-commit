@@ -29,8 +29,7 @@ xgettext \
   src/gui/qt/plugin_editor/models/*.cpp \
   src/gui/qt/settings/*.cpp \
   src/gui/qt/tasks/*.cpp \
-  src/gui/query/*.h \
-  src/gui/query/types/*.h \
+  src/gui/query/*.cpp \
   src/gui/state/*.cpp \
   src/gui/state/game/*.cpp
 
