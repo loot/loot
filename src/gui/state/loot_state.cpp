@@ -125,10 +125,6 @@ LootState::LootState(LootPaths&& paths) :
     GamesManager(paths.getLootDataPath()),
     paths_(paths),
     preferredUILanguages_(getPreferredUILanguages()) {
-  // Do some preliminary locale / UTF-8 support setup.
-  boost::locale::generator gen;
-  std::locale::global(gen("en.UTF-8"));
-
   // Check if the LOOT local app data folder exists, and create it if not.
   createLootDataPath();
 
