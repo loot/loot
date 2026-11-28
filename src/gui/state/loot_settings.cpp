@@ -630,11 +630,12 @@ HiddenMessage convertHiddenMessageTable(const toml::table& table) {
   return hiddenMessage;
 }
 
-GameSettings convertGameTable(const toml::table& table) {
+std::pair<GameSettings, bool> convertGameTable(const toml::table& table) {
   const auto gameId = getGameId(table);
   const auto folder = getGameFolder(table);
 
   GameSettings game(gameId, folder);
+  bool masterlistMigrationFailed = false;
 
   auto name = table["name"].value<std::string>();
   if (name) {
@@ -662,6 +663,8 @@ GameSettings convertGameTable(const toml::table& table) {
         migrateMasterlistRepoSettings(game.getId(), url, branch);
     if (migratedSource.has_value()) {
       game.setMasterlistSource(migratedSource.value());
+    } else if (url || branch) {
+      masterlistMigrationFailed = true;
     }
   }
 
@@ -697,7 +700,7 @@ GameSettings convertGameTable(const toml::table& table) {
     game.setHiddenMessages(hiddenMessages);
   }
 
-  return game;
+  return std::make_pair(game, masterlistMigrationFailed);
 }
 
 Language convertLanguageTable(const toml::table& table) {
@@ -765,64 +768,20 @@ const std::string DEFAULT_PRELUDE_SOURCE = fmt::format(
     "https://raw.githubusercontent.com/loot/prelude/{}/prelude.yaml",
     DEFAULT_MASTERLIST_BRANCH);
 
-CheckSettingsResult checkSettingsFile(const std::filesystem::path& filePath) {
-  CheckSettingsResult result;
-
-  // Don't use toml::parse_file() as it just uses a std stream,
-  // which don't support UTF-8 paths on Windows.
-  std::ifstream in(filePath);
-  if (!in.is_open()) {
-    throw std::runtime_error(filePath.u8string() +
-                             " could not be opened for parsing");
-  }
-
-  auto settings = toml::parse(in);
-
-  auto preludeUrl = settings["preludeRepo"].value<std::string>();
-  auto preludeBranch = settings["preludeBranch"].value<std::string>();
-
-  if (preludeUrl || preludeBranch) {
-    auto migratedSource = migratePreludeRepoSettings(preludeUrl, preludeBranch);
-    if (!migratedSource.has_value()) {
-      result.preludeMigrationFailed = true;
-    }
-  }
-
-  if (settings["games"].is_array_of_tables()) {
-    const auto games = settings["games"].as_array();
-    for (const auto& game : *games) {
-      if (!game.is_table()) {
-        throw std::runtime_error("games array element is not a table");
-      }
-
-      const auto gameId = getGameId(*game.as_table());
-
-      auto url = game.at_path("repo").value<std::string>();
-      auto branch = game.at_path("branch").value<std::string>();
-
-      if (url || branch) {
-        auto migratedSource =
-            migrateMasterlistRepoSettings(gameId, url, branch);
-        if (!migratedSource.has_value()) {
-          result.masterlistMigrationFailed = true;
-        }
-      }
-    }
-  }
-
-  return result;
-}
-
-void LootSettings::load(const std::filesystem::path& file,
-                        const std::vector<std::string>& preferredUILanguages) {
+LoadSettingsResult LootSettings::load(
+    const std::filesystem::path& file,
+    const std::vector<std::string>& preferredUILanguages) {
   lock_guard<recursive_mutex> guard(mutex_);
+
+  LoadSettingsResult result;
 
   // Don't use toml::parse_file() as it just uses a std stream,
   // which don't support UTF-8 paths on Windows.
   std::ifstream in(file);
-  if (!in.is_open())
+  if (!in.is_open()) {
     throw std::runtime_error(file.u8string() +
                              " could not be opened for parsing");
+  }
 
   const auto settings = toml::parse(in, file.u8string());
 
@@ -856,6 +815,8 @@ void LootSettings::load(const std::filesystem::path& file,
     auto migratedSource = migratePreludeRepoSettings(url, branch);
     if (migratedSource.has_value()) {
       generalSettings_.preludeSource = migratedSource.value();
+    } else if (url || branch) {
+      result.preludeMigrationFailed = true;
     }
   }
 
@@ -878,7 +839,11 @@ void LootSettings::load(const std::filesystem::path& file,
           throw std::runtime_error("games array element is not a table");
         }
 
-        gameSettings_.push_back(convertGameTable(*game.as_table()));
+        const auto [gameSettings, masterlistMigrationFailed] =
+            convertGameTable(*game.as_table());
+
+        gameSettings_.push_back(gameSettings);
+        result.masterlistMigrationFailed |= masterlistMigrationFailed;
       } catch (const std::exception& e) {
         // Skip invalid games.
         if (logger) {
@@ -953,6 +918,8 @@ void LootSettings::load(const std::filesystem::path& file,
       generalSettings_.language = preferredLanguage.value();
     }
   }
+
+  return result;
 }
 
 void LootSettings::save(const std::filesystem::path& file) {

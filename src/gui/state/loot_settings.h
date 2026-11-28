@@ -39,12 +39,10 @@
 namespace loot {
 extern const std::string DEFAULT_PRELUDE_SOURCE;
 
-struct CheckSettingsResult {
+struct LoadSettingsResult {
   bool preludeMigrationFailed{false};
   bool masterlistMigrationFailed{false};
 };
-
-CheckSettingsResult checkSettingsFile(const std::filesystem::path& filePath);
 
 struct WindowPosition {
   int top{0};
@@ -91,8 +89,8 @@ struct GeneralSettings {
 
 class LootSettings {
 public:
-  void load(const std::filesystem::path& file,
-            const std::vector<std::string>& preferredUILanguages);
+  LoadSettingsResult load(const std::filesystem::path& file,
+                          const std::vector<std::string>& preferredUILanguages);
   void save(const std::filesystem::path& file);
 
   bool isDebugLoggingEnabled() const;

@@ -106,7 +106,7 @@ LootState::LootState(LootPaths&& paths) :
 void LootState::init(const std::string& cmdLineGame,
                      const std::filesystem::path& cmdLineGamePath,
                      bool autoSort) {
-  const auto lazyErrorCreator = loadSettings();
+  const auto lazyMessageCreators = loadSettings();
 
   enableDebugLogging(settings_.isDebugLoggingEnabled());
 
@@ -117,13 +117,9 @@ void LootState::init(const std::string& cmdLineGame,
                                                       paths_.getL10nPath()));
   }
 
-  if (lazyErrorCreator.has_value()) {
-    initMessages_.push_back(lazyErrorCreator.value()());
+  for (const auto& lazyMessageCreator : lazyMessageCreators) {
+    initMessages_.push_back(lazyMessageCreator());
   }
-
-  // Check settings after handling translations so that any messages
-  // are correctly translated.
-  checkSettingsFile();
 
   if (preferredUILanguages_.empty() && settings_.getLanguage().size() > 1) {
     preferredUILanguages_ = {settings_.getLanguage()};
@@ -187,19 +183,47 @@ const LootPaths& LootState::getPaths() const { return paths_; }
 
 bool LootState::isAutoSortEnabled() const { return autoSort_; }
 
-std::optional<std::function<SourcedMessage(void)>> LootState::loadSettings() {
+std::vector<std::function<SourcedMessage(void)>> LootState::loadSettings() {
+  std::vector<std::function<SourcedMessage(void)>> lazyMessageCreators;
+
   if (fs::exists(paths_.getSettingsPath())) {
     try {
-      settings_.load(paths_.getSettingsPath(), preferredUILanguages_);
+      const auto result =
+          settings_.load(paths_.getSettingsPath(), preferredUILanguages_);
+
+      if (result.preludeMigrationFailed) {
+        lazyMessageCreators.push_back([]() {
+          return createPlainTextSourcedMessage(
+              MessageType::warn,
+              MessageSource::init,
+              translate(
+                  "Your masterlist prelude repository URL and branch settings "
+                  "could not be migrated! You can check your LOOTDebugLog.txt "
+                  "(you can get to it through the File menu) for more "
+                  "information."));
+        });
+      }
+
+      if (result.masterlistMigrationFailed) {
+        lazyMessageCreators.push_back([]() {
+          return createPlainTextSourcedMessage(
+              MessageType::warn,
+              MessageSource::init,
+              translate("Your masterlist repository URL and branch settings "
+                        "could not be migrated! You can check your "
+                        "LOOTDebugLog.txt (you can get to it through the File "
+                        "menu) for more information."));
+        });
+      }
     } catch (const exception& e) {
-      return [errorMessage = std::string(e.what())]() {
+      lazyMessageCreators.push_back([errorMessage = std::string(e.what())]() {
         return createInitErrorMessage(format(
             /* translators: This error is displayed when LOOT is unable to
                load its own settings file. The placeholder is for additional
                detail about what went wrong. */
             translate("Error: Settings parsing failed. {0}"),
             errorMessage));
-      };
+      });
     }
   } else {
     // There's no settings file on first run (e.g. on Linux, where there's no
@@ -211,44 +235,7 @@ std::optional<std::function<SourcedMessage(void)>> LootState::loadSettings() {
     }
   }
 
-  return std::nullopt;
-}
-
-void LootState::checkSettingsFile() {
-  if (!fs::exists(paths_.getSettingsPath())) {
-    return;
-  }
-
-  try {
-    const auto result = loot::checkSettingsFile(paths_.getSettingsPath());
-
-    if (result.preludeMigrationFailed) {
-      initMessages_.push_back(createPlainTextSourcedMessage(
-          MessageType::warn,
-          MessageSource::init,
-          translate(
-              "Your masterlist prelude repository URL and branch settings "
-              "could not be migrated! You can check your LOOTDebugLog.txt (you "
-              "can get to it through the File menu) for more information.")));
-    }
-
-    if (result.masterlistMigrationFailed) {
-      initMessages_.push_back(createPlainTextSourcedMessage(
-          MessageType::warn,
-          MessageSource::init,
-          translate(
-              "Your masterlist repository URL and branch settings could not be "
-              "migrated! You can check your LOOTDebugLog.txt (you can get to "
-              "it through the File menu) for more information.")));
-    }
-  } catch (const exception& e) {
-    initMessages_.push_back(createInitErrorMessage(format(
-        /* translators: This error is displayed when LOOT is unable to
-           load its own settings file. The placeholder is for additional
-           detail about what went wrong. */
-        translate("Error: Settings parsing failed. {0}"),
-        e.what())));
-  }
+  return lazyMessageCreators;
 }
 
 void LootState::overrideGamePath(const std::string& gameFolderName,
