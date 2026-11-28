@@ -84,6 +84,7 @@ namespace loot {
 LootState::LootState(LootPaths&& paths) :
     GamesManager(paths.getLootDataPath()),
     paths_(paths),
+    xboxGamingRootPaths_(findXboxGamingRootPaths()),
     preferredUILanguages_(getPreferredUILanguages()) {}
 
 void LootState::init(const std::string& cmdLineGame,
@@ -94,10 +95,6 @@ void LootState::init(const std::string& cmdLineGame,
   // Check settings after handling translations so that any messages
   // are correctly translated.
   checkSettingsFile();
-
-  // Find Xbox gaming root paths for detection of games installed through the
-  // Microsoft Store / Xbox app.
-  xboxGamingRootPaths_ = findXboxGamingRootPaths();
 
   if (preferredUILanguages_.empty() && settings_.getLanguage().size() > 1) {
     preferredUILanguages_ = {settings_.getLanguage()};
