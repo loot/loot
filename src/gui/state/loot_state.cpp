@@ -98,7 +98,6 @@ std::locale generateLocaleForTranslations(
 
 namespace loot {
 LootState::LootState(LootPaths&& paths) :
-    GamesManager(paths.getLootDataPath()),
     paths_(paths),
     xboxGamingRootPaths_(findXboxGamingRootPaths()),
     preferredUILanguages_(getPreferredUILanguages()) {}
@@ -136,33 +135,12 @@ void LootState::init(const std::string& cmdLineGame,
   setInitialGame(cmdLineGame);
 }
 
-void LootState::initCurrentGame() {
-  auto logger = getLogger();
-
-  try {
-    getCurrentGame().init();
-    if (logger) {
-      logger->debug("Game named {} has been initialised",
-                    getCurrentGame().getSettings().getName());
-    }
-  } catch (const exception& e) {
-    if (logger) {
-      logger->error("Game-specific settings could not be initialised: {}",
-                    e.what());
-    }
-    initMessages_.push_back(createInitErrorMessage(format(
-        translate(
-            "Error: Game-specific settings could not be initialised. {0}"),
-        e.what())));
-  }
-}
-
 void LootState::enrichAndStoreGameSettings(
     const std::vector<GameSettings>& gamesSettings) {
   auto allGamesSettings = findInstalledGames(
       gamesSettings, xboxGamingRootPaths_, preferredUILanguages_);
 
-  setInstalledGames(allGamesSettings);
+  updateCurrentGameSettings(allGamesSettings);
 
   settings_.storeGameSettings(allGamesSettings);
 }
@@ -182,6 +160,61 @@ ChangeCount& LootState::getUnappliedChangeCount() {
 const LootPaths& LootState::getPaths() const { return paths_; }
 
 bool LootState::isAutoSortEnabled() const { return autoSort_; }
+
+GameSettings LootState::getGameSettings(std::string_view folderName) const {
+  const auto& gamesSettings = settings_.getGameSettings();
+  auto it = std::find_if(gamesSettings.begin(),
+                         gamesSettings.end(),
+                         [&](const GameSettings& settings) {
+                           return settings.getFolderName() == folderName;
+                         });
+
+  if (it == gamesSettings.end()) {
+    const auto logger = getLogger();
+    if (logger) {
+      logger->error("Could not find settings for game with folder name {}",
+                    folderName);
+    }
+    throw std::runtime_error(fmt::format(
+        "Could not find settings for game with folder name {}", folderName));
+  }
+
+  return *it;
+}
+
+std::vector<std::string> LootState::getInstalledGameFolderNames() const {
+  const auto logger = getLogger();
+
+  std::vector<std::string> installedGameFolderNames;
+  for (const auto& gameSettings : settings_.getGameSettings()) {
+    if (isInstalled(gameSettings)) {
+      auto folderName = gameSettings.getFolderName();
+      if (logger) {
+        logger->trace("Recording installed game folder name: {}", folderName);
+      }
+      installedGameFolderNames.push_back(folderName);
+    }
+  }
+
+  return installedGameFolderNames;
+}
+
+std::optional<std::string> LootState::getFirstInstalledGameFolderName() const {
+  for (const auto& gameSettings : settings_.getGameSettings()) {
+    if (isInstalled(gameSettings)) {
+      auto folderName = gameSettings.getFolderName();
+
+      const auto logger = getLogger();
+      if (logger) {
+        logger->trace("Found installed game folder name: {}", folderName);
+      }
+
+      return folderName;
+    }
+  }
+
+  return std::nullopt;
+}
 
 std::vector<std::function<SourcedMessage(void)>> LootState::loadSettings() {
   std::vector<std::function<SourcedMessage(void)>> lazyMessageCreators;
@@ -301,10 +334,15 @@ void LootState::setInitialGame(const std::string& cliGameValue) {
     return;
   }
 
+  if (logger) {
+    logger->debug("Selecting game with folder name {}", gameFolderName.value());
+  }
+
   try {
-    setCurrentGame(gameFolderName.value());
+    setCurrentGame(getGameSettings(gameFolderName.value()));
+
     if (logger) {
-      logger->debug("Game selected is {}",
+      logger->debug("Game named {} has been initialised",
                     getCurrentGame().getSettings().getName());
     }
   } catch (const exception& e) {
@@ -335,7 +373,12 @@ bool LootState::isInstalled(const GameSettings& gameSettings) const {
   return loot::isInstalled(gameSettings);
 }
 
-void LootState::initialiseGameData(gui::Game& game) { game.init(); }
+gui::Game LootState::createGameObject(const GameSettings& gameSettings) {
+  gui::Game game(gameSettings, paths_.getLootDataPath());
+  initLootGameFolder(paths_.getLootDataPath(), game.getSettings());
+
+  return game;
+}
 
 std::optional<std::string> LootState::getPreferredGameFolderName(
     const std::string& cliGameValue) const {
@@ -350,8 +393,12 @@ std::optional<std::string> LootState::getPreferredGameFolderName(
     }
   }
 
-  if (!preferredGame.empty() && isGameInstalled(preferredGame)) {
-    return preferredGame;
+  if (!preferredGame.empty()) {
+    for (const auto& settings : settings_.getGameSettings()) {
+      if (settings.getFolderName() == preferredGame && isInstalled(settings)) {
+        return preferredGame;
+      }
+    }
   }
 
   return std::nullopt;

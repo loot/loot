@@ -411,10 +411,6 @@ void MainWindow::initialise() {
       showFirstRunDialog();
     }
 
-    if (state->hasCurrentGame()) {
-      state->initCurrentGame();
-    }
-
     std::vector<SourcedMessage> initMessages = state->getInitMessages();
     const auto initHasErrored =
         std::any_of(initMessages.begin(),
@@ -1191,7 +1187,7 @@ void MainWindow::updateSidebarColumnWidths() {
   static constexpr size_t DEFAULT_LOAD_ORDER_SIZE_ESTIMATE = 255;
 
   const auto positionSectionWidth =
-      state->hasCurrentGame() && state->getCurrentGame().isInitialised()
+      state->hasCurrentGame()
           ? calculateSidebarPositionSectionWidth(
                 state->getCurrentGame().getPlugins().size())
           : calculateSidebarPositionSectionWidth(
@@ -2327,9 +2323,9 @@ void MainWindow::on_gameComboBox_activated(int index) {
 
     std::unique_ptr<Query> query =
         std::make_unique<ChangeGameQuery>(*state,
+                                          state->getGameSettings(folderName),
                                           state->getPaths().getPreludePath(),
                                           state->getSettings().getLanguage(),
-                                          std::move(folderName),
                                           sendProgressUpdate);
 
     executeBackgroundQuery(

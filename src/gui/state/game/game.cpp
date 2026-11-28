@@ -640,6 +640,12 @@ std::filesystem::path getMasterlistPath(
 
 void initLootGameFolder(const std::filesystem::path& lootDataPath,
                         const GameSettings& settings) {
+  const auto logger = getLogger();
+  if (logger) {
+    logger->info("Initialising filesystem-related data for game: {}",
+                 settings.getName());
+  }
+
   if (lootDataPath.empty()) {
     throw std::runtime_error("LOOT data path cannot be empty");
   }
@@ -667,8 +673,6 @@ void initLootGameFolder(const std::filesystem::path& lootDataPath,
       legacyGamePaths.insert(legacyGamePaths.begin(),
                              lootDataPath / "SkyrimSE");
     }
-
-    const auto logger = getLogger();
 
     for (const auto& legacyGamePath : legacyGamePaths) {
       if (fs::is_directory(legacyGamePath)) {
@@ -831,6 +835,9 @@ namespace gui {
 Game::Game(const GameSettings& gameSettings,
            const std::filesystem::path& lootDataPath) :
     settings_(gameSettings),
+    gameHandle_(CreateGameHandle(getGameType(settings_.getId()),
+                                 settings_.getGamePath(),
+                                 settings_.getGameLocalPath())),
     lootDataPath_(lootDataPath),
     supportsLightPlugins_(
         ::supportsLightPlugins(settings_.getId(), settings_.getDataPath())) {}
@@ -872,29 +879,6 @@ const CreationClubPlugins& Game::getCreationClubPlugins() const {
 CreationClubPlugins& Game::getCreationClubPlugins() {
   return creationClubPlugins_;
 }
-
-void Game::init() {
-  auto logger = getLogger();
-  if (logger) {
-    logger->info("Initialising filesystem-related data for game: {}",
-                 settings_.getName());
-  }
-
-  // Reset data that is dependent on the libloot game handle.
-  messages_.clear();
-  sortCount_.reset();
-  pluginsFullyLoaded_ = false;
-  supportsLightPlugins_ =
-      ::supportsLightPlugins(settings_.getId(), settings_.getDataPath());
-
-  gameHandle_ = CreateGameHandle(getGameType(settings_.getId()),
-                                 settings_.getGamePath(),
-                                 settings_.getGameLocalPath());
-
-  initLootGameFolder(lootDataPath_, settings_);
-}
-
-bool Game::isInitialised() const { return gameHandle_ != nullptr; }
 
 std::unique_ptr<const PluginInterface> Game::getPlugin(
     std::string_view name) const {

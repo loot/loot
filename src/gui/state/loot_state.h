@@ -37,7 +37,6 @@ public:
   void init(const std::string& cmdLineGame,
             const std::filesystem::path& cmdLineGamePath,
             bool autoSort);
-  void initCurrentGame();
 
   void enrichAndStoreGameSettings(
       const std::vector<GameSettings>& gamesSettings);
@@ -53,6 +52,12 @@ public:
 
   bool isAutoSortEnabled() const;
 
+  GameSettings getGameSettings(std::string_view folderName) const;
+
+  std::vector<std::string> getInstalledGameFolderNames() const;
+
+  std::optional<std::string> getFirstInstalledGameFolderName() const;
+
 private:
   std::vector<std::function<SourcedMessage(void)>> loadSettings();
   void overrideGamePath(const std::string& gameFolderName,
@@ -62,7 +67,7 @@ private:
 
   bool isInstalled(const GameSettings& gameSettings) const override;
 
-  void initialiseGameData(gui::Game& game) override;
+  gui::Game createGameObject(const GameSettings& gameSettings) override;
 
   std::optional<std::string> getPreferredGameFolderName(
       const std::string& cliGameValue) const;

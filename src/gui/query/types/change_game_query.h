@@ -30,19 +30,18 @@ namespace loot {
 class ChangeGameQuery : public Query {
 public:
   ChangeGameQuery(GamesManager& gamesManager,
+                  GameSettings&& gameSettings,
                   std::filesystem::path&& preludePath,
                   std::string&& language,
-                  std::string&& gameFolder,
                   std::function<void(std::string)>&& sendProgressUpdate) :
       gamesManager_(&gamesManager),
       preludePath_(std::move(preludePath)),
-      gameFolder_(std::move(gameFolder)),
+      gameSettings_(std::move(gameSettings)),
       language_(std::move(language)),
       sendProgressUpdate_(std::move(sendProgressUpdate)) {}
 
   QueryResult executeLogic() override {
-    gamesManager_->setCurrentGame(gameFolder_);
-    gamesManager_->getCurrentGame().init();
+    gamesManager_->setCurrentGame(std::move(gameSettings_));
 
     GetGameDataQuery subQuery(gamesManager_->getCurrentGame(),
                               std::move(preludePath_),
@@ -55,7 +54,7 @@ public:
 private:
   GamesManager* gamesManager_;
   std::filesystem::path preludePath_;
-  std::string gameFolder_;
+  GameSettings gameSettings_;
   std::string language_;
   std::function<void(std::string)> sendProgressUpdate_;
 };

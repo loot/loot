@@ -145,7 +145,7 @@ protected:
 
   Game createInitialisedGame() const {
     Game game(defaultGameSettings, lootDataPath);
-    game.init();
+    initLootGameFolder(lootDataPath, defaultGameSettings);
     return game;
   }
 
@@ -249,112 +249,114 @@ TEST_P(GameTest, constructingFromGameSettingsShouldUseTheirValues) {
   EXPECT_EQ(lootGamePath / "old_messages.json", game.getOldMessagesPath());
 }
 
-TEST_P(GameTest, initShouldThrowIfGamePathWasNotGiven) {
+TEST_P(GameTest, constructorShouldThrowIfGamePathWasNotGiven) {
   GameSettings settings =
       GameSettings(GetParam(), "").setGameLocalPath(localPath);
-  Game game(settings, "");
-  EXPECT_THROW(game.init(), std::invalid_argument);
+  EXPECT_THROW(Game(settings, ""), std::invalid_argument);
 }
 
 #ifndef _WIN32
-TEST_P(GameTest,
-       initShouldNotThrowOnLinuxIfLocalPathWasNotGivenAndGameIsMorrowind) {
+TEST_P(
+    GameTest,
+    constructorShouldNotThrowOnLinuxIfLocalPathWasNotGivenAndGameIsMorrowind) {
   GameSettings settings =
       GameSettings(GetParam(), "folder").setGamePath(gamePath);
-  Game game(settings, lootDataPath);
 
   if (GetParam() == GameId::tes3) {
-    EXPECT_NO_THROW(game.init());
+    EXPECT_NO_THROW(Game(settings, lootDataPath));
   } else {
-    EXPECT_THROW(game.init(), std::runtime_error);
+    EXPECT_THROW(Game(settings, lootDataPath), std::runtime_error);
   }
 }
 #else
-TEST_P(GameTest, initShouldNotThrowOnWindowsIfLocalPathWasNotGiven) {
+TEST_P(GameTest, constructorShouldNotThrowOnWindowsIfLocalPathWasNotGiven) {
   GameSettings settings =
       GameSettings(GetParam(), "folder").setGamePath(gamePath);
-  Game game(settings, lootDataPath);
-  EXPECT_NO_THROW(game.init());
+  EXPECT_NO_THROW(Game(settings, lootDataPath));
 }
 #endif
 
-TEST_P(GameTest, initShouldThrowIfTheLootDataPathIsEmpty) {
+TEST_P(GameTest, constructorShouldNotThrowIfGameAndLocalPathsAreNotEmpty) {
+  EXPECT_NO_THROW(Game(defaultGameSettings, lootDataPath));
+}
+
+TEST_P(GameTest, initLootGameFolderShouldThrowIfTheLootDataPathIsEmpty) {
   using std::filesystem::u8path;
-  Game game(defaultGameSettings, "");
 
   auto lootGamePath =
-      lootDataPath / "games" / u8path(game.getSettings().getFolderName());
+      lootDataPath / "games" / u8path(defaultGameSettings.getFolderName());
   ASSERT_FALSE(std::filesystem::exists(lootGamePath));
-  EXPECT_THROW(game.init(), std::runtime_error);
+  EXPECT_THROW(initLootGameFolder("", defaultGameSettings), std::runtime_error);
 
   EXPECT_FALSE(std::filesystem::exists(lootGamePath));
 }
 
-TEST_P(GameTest, initShouldCreateAGameFolderIfTheLootDataPathIsNotEmpty) {
+TEST_P(
+    GameTest,
+    initLootGameFolderShouldNotCreateAGameFolderIfTheLootDataPathIsNotEmpty) {
   using std::filesystem::u8path;
-  Game game(defaultGameSettings, lootDataPath);
 
   auto lootGamePath =
-      lootDataPath / "games" / u8path(game.getSettings().getFolderName());
+      lootDataPath / "games" / u8path(defaultGameSettings.getFolderName());
   ASSERT_FALSE(std::filesystem::exists(lootGamePath));
-  EXPECT_NO_THROW(game.init());
+  EXPECT_NO_THROW(initLootGameFolder(lootDataPath, defaultGameSettings));
 
   EXPECT_TRUE(std::filesystem::exists(lootGamePath));
 }
 
-TEST_P(GameTest, initShouldThrowIfTheLootGamePathExistsAndIsNotADirectory) {
+TEST_P(GameTest,
+       initLootGameFolderShouldThrowIfTheLootGamePathExistsAndIsNotADirectory) {
   using std::filesystem::u8path;
-  Game game(defaultGameSettings, lootDataPath);
 
   std::filesystem::create_directory(lootDataPath / "games");
   auto lootGamePath =
-      lootDataPath / "games" / u8path(game.getSettings().getFolderName());
+      lootDataPath / "games" / u8path(defaultGameSettings.getFolderName());
   std::ofstream out(lootGamePath);
   out << "";
   out.close();
 
   ASSERT_TRUE(std::filesystem::exists(lootGamePath));
   ASSERT_FALSE(std::filesystem::is_directory(lootGamePath));
-  EXPECT_ANY_THROW(game.init());
+  EXPECT_ANY_THROW(initLootGameFolder(lootDataPath, defaultGameSettings));
 }
 
-TEST_P(GameTest, initShouldMoveTheLegacyGameFolderIfItExists) {
+TEST_P(GameTest, initLootGameFolderShouldMoveTheLegacyGameFolderIfItExists) {
   using std::filesystem::u8path;
-  Game game(defaultGameSettings, lootDataPath);
 
   auto legacyGamePath =
-      lootDataPath / u8path(game.getSettings().getFolderName());
+      lootDataPath / u8path(defaultGameSettings.getFolderName());
   std::filesystem::create_directory(legacyGamePath);
   std::ofstream out(legacyGamePath / "file.txt");
   out << "";
   out.close();
 
   auto lootGamePath =
-      lootDataPath / "games" / u8path(game.getSettings().getFolderName());
+      lootDataPath / "games" / u8path(defaultGameSettings.getFolderName());
 
   ASSERT_FALSE(std::filesystem::exists(lootGamePath));
-  EXPECT_NO_THROW(game.init());
+  EXPECT_NO_THROW(initLootGameFolder(lootDataPath, defaultGameSettings));
 
   EXPECT_FALSE(std::filesystem::exists(legacyGamePath));
   EXPECT_TRUE(std::filesystem::exists(lootGamePath));
   EXPECT_TRUE(std::filesystem::exists(lootGamePath / "file.txt"));
 }
 
-TEST_P(GameTest, initShouldNotMoveAFileWithTheSamePathAsTheLegacyGameFolder) {
+TEST_P(
+    GameTest,
+    initLootGameFolderShouldNotMoveAFileWithTheSamePathAsTheLegacyGameFolder) {
   using std::filesystem::u8path;
-  Game game(defaultGameSettings, lootDataPath);
 
   auto legacyGamePath =
-      lootDataPath / u8path(game.getSettings().getFolderName());
+      lootDataPath / u8path(defaultGameSettings.getFolderName());
   std::ofstream out(legacyGamePath);
   out << "";
   out.close();
 
   auto lootGamePath =
-      lootDataPath / "games" / u8path(game.getSettings().getFolderName());
+      lootDataPath / "games" / u8path(defaultGameSettings.getFolderName());
 
   ASSERT_FALSE(std::filesystem::exists(lootGamePath));
-  EXPECT_NO_THROW(game.init());
+  EXPECT_NO_THROW(initLootGameFolder(lootDataPath, defaultGameSettings));
 
   EXPECT_TRUE(std::filesystem::exists(legacyGamePath));
   EXPECT_TRUE(std::filesystem::is_directory(lootGamePath));
@@ -362,12 +364,11 @@ TEST_P(GameTest, initShouldNotMoveAFileWithTheSamePathAsTheLegacyGameFolder) {
 
 TEST_P(
     GameTest,
-    initShouldCreateTheGamesFolderWhenItDoesNotExistAndMigratingALegacyGameFolder) {
+    initLootGameFolderShouldCreateTheGamesFolderWhenItDoesNotExistAndMigratingALegacyGameFolder) {
   using std::filesystem::u8path;
-  Game game(defaultGameSettings, lootDataPath);
 
   auto legacyGamePath =
-      lootDataPath / u8path(game.getSettings().getFolderName());
+      lootDataPath / u8path(defaultGameSettings.getFolderName());
   std::filesystem::create_directory(legacyGamePath);
   std::ofstream out(legacyGamePath / "file.txt");
   out << "";
@@ -377,24 +378,22 @@ TEST_P(
   std::filesystem::remove_all(lootGamesPath);
 
   ASSERT_FALSE(std::filesystem::exists(lootGamesPath));
-  EXPECT_NO_THROW(game.init());
+  EXPECT_NO_THROW(initLootGameFolder(lootDataPath, defaultGameSettings));
 
   auto lootGamePath =
-      lootGamesPath / u8path(game.getSettings().getFolderName());
+      lootGamesPath / u8path(defaultGameSettings.getFolderName());
 
   EXPECT_FALSE(std::filesystem::exists(legacyGamePath));
   EXPECT_TRUE(std::filesystem::exists(lootGamePath));
   EXPECT_TRUE(std::filesystem::exists(lootGamePath / "file.txt"));
 }
 
-TEST_P(GameTest, initShouldMigrateTheSkyrimSEGameFolder) {
+TEST_P(GameTest, initLootGameFolderShouldMigrateTheSkyrimSEGameFolder) {
   using std::filesystem::u8path;
 
   if (GetParam() != GameId::tes5se) {
     return;
   }
-
-  Game game(defaultGameSettings, lootDataPath);
 
   const auto legacyGamePath = lootDataPath / "SkyrimSE";
   std::filesystem::create_directory(legacyGamePath);
@@ -406,20 +405,14 @@ TEST_P(GameTest, initShouldMigrateTheSkyrimSEGameFolder) {
   std::filesystem::remove_all(lootGamesPath);
 
   ASSERT_FALSE(std::filesystem::exists(lootGamesPath));
-  EXPECT_NO_THROW(game.init());
+  EXPECT_NO_THROW(initLootGameFolder(lootDataPath, defaultGameSettings));
 
   const auto lootGamePath =
-      lootGamesPath / u8path(game.getSettings().getFolderName());
+      lootGamesPath / u8path(defaultGameSettings.getFolderName());
 
   EXPECT_FALSE(std::filesystem::exists(legacyGamePath));
   EXPECT_TRUE(std::filesystem::exists(lootGamePath));
   EXPECT_TRUE(std::filesystem::exists(lootGamePath / "file.txt"));
-}
-
-TEST_P(GameTest, initShouldNotThrowIfGameAndLocalPathsAreNotEmpty) {
-  Game game(defaultGameSettings, lootDataPath);
-
-  EXPECT_NO_THROW(game.init());
 }
 
 TEST_P(GameTest, checkInstallValidityShouldCheckThatRequirementsArePresent) {

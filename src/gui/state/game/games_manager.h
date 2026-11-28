@@ -35,7 +35,7 @@
 namespace loot {
 class GamesManager {
 public:
-  GamesManager(const std::filesystem::path& lootDataPath);
+  GamesManager() = default;
   GamesManager(const GamesManager&) = delete;
   GamesManager(GamesManager&&) = delete;
   virtual ~GamesManager() = default;
@@ -44,7 +44,8 @@ public:
   GamesManager& operator=(GamesManager&&) = delete;
 
   // Updates or recreates the current game as necessary.
-  void setInstalledGames(const std::vector<GameSettings>& gamesSettings);
+  void updateCurrentGameSettings(
+      const std::vector<GameSettings>& gamesSettings);
 
   bool hasCurrentGame() const;
 
@@ -52,22 +53,14 @@ public:
 
   const gui::Game& getCurrentGame() const;
 
-  void setCurrentGame(const std::string& newGameFolder);
-
-  std::vector<std::string> getInstalledGameFolderNames() const;
-
-  std::optional<std::string> getFirstInstalledGameFolderName() const;
-
-  bool isGameInstalled(const std::string& gameFolder) const;
+  void setCurrentGame(const GameSettings& gameSettings);
 
 private:
   virtual bool isInstalled(const GameSettings& gameSettings) const = 0;
 
-  virtual void initialiseGameData(gui::Game& game) = 0;
+  virtual gui::Game createGameObject(const GameSettings& gameSettings) = 0;
 
-  std::filesystem::path lootDataPath_;
-  std::vector<gui::Game> installedGames_;
-  std::vector<gui::Game>::iterator currentGame_{installedGames_.end()};
+  std::optional<gui::Game> currentGame_;
 
   // Mutex used to protect access to member variables.
   mutable std::recursive_mutex mutex_;

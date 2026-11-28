@@ -26,21 +26,16 @@
 #include "gui/state/game/detection.h"
 
 namespace {
-bool gameNeedsRecreating(const loot::gui::Game& game,
+bool gameNeedsRecreating(const loot::GameSettings& currentSettings,
                          const loot::GameSettings& newSettings) {
-  return game.getSettings().getGamePath() != newSettings.getGamePath() ||
-         game.getSettings().getGameLocalPath() !=
-             newSettings.getGameLocalPath() ||
-         game.getSettings().getMasterFilename() !=
-             newSettings.getMasterFilename();
+  return currentSettings.getGamePath() != newSettings.getGamePath() ||
+         currentSettings.getGameLocalPath() != newSettings.getGameLocalPath() ||
+         currentSettings.getMasterFilename() != newSettings.getMasterFilename();
 }
 }
 
 namespace loot {
-GamesManager::GamesManager(const std::filesystem::path& lootDataPath) :
-    lootDataPath_(lootDataPath) {}
-
-void GamesManager::setInstalledGames(
+void GamesManager::updateCurrentGameSettings(
     const std::vector<GameSettings>& gamesSettings) {
   std::lock_guard<std::recursive_mutex> guard(mutex_);
 
@@ -50,146 +45,102 @@ void GamesManager::setInstalledGames(
   }
 
   std::optional<std::string> currentGameFolder;
-  if (currentGame_ != installedGames_.end()) {
-    currentGameFolder = currentGame_->getSettings().getFolderName();
+  if (currentGame_.has_value()) {
+    currentGameFolder = currentGame_.value().getSettings().getFolderName();
   }
 
-  bool currentGameUpdated = false;
-  std::vector<gui::Game> installedGames;
+  bool currentGameSeen = false;
   for (const auto& gameSettings : gamesSettings) {
-    if (!isInstalled(gameSettings)) {
-      if (logger) {
-        logger->info(
-            "Could not find paths for game with LOOT folder name \"{}\".",
-            gameSettings.getFolderName());
+    if (isInstalled(gameSettings)) {
+      if (gameSettings.getFolderName() == currentGameFolder) {
+        currentGameSeen = true;
+
+        if (gameNeedsRecreating(getCurrentGame().getSettings(), gameSettings)) {
+          setCurrentGame(gameSettings);
+        } else {
+          if (logger) {
+            logger->trace("Updating settings for game with folder name: {}",
+                          gameSettings.getFolderName());
+          }
+
+          getCurrentGame()
+              .getSettings()
+              .setName(gameSettings.getName())
+              .setMinimumHeaderVersion(gameSettings.getMinimumHeaderVersion())
+              .setMasterlistSource(gameSettings.getMasterlistSource());
+        }
       }
-      continue;
-    }
-
-    if (currentGameFolder.has_value() &&
-        currentGameFolder.value() == gameSettings.getFolderName() &&
-        !gameNeedsRecreating(getCurrentGame(), gameSettings)) {
-      if (logger) {
-        logger->trace("Updating game entry for: {}",
-                      gameSettings.getFolderName());
-      }
-
-      getCurrentGame()
-          .getSettings()
-          .setName(gameSettings.getName())
-          .setMinimumHeaderVersion(gameSettings.getMinimumHeaderVersion())
-          .setMasterlistSource(gameSettings.getMasterlistSource());
-
-      installedGames.push_back(std::move(getCurrentGame()));
-      currentGameUpdated = true;
-    } else {
-      if (logger) {
-        logger->trace("Adding new installed game entry for: {}",
-                      gameSettings.getFolderName());
-      }
-
-      installedGames.push_back(
-          gui::Game(gameSettings, lootDataPath_));
+    } else if (logger) {
+      logger->info(
+          "Could not find paths for game with LOOT folder name \"{}\".",
+          gameSettings.getFolderName());
     }
   }
-  installedGames_ = std::move(installedGames);
 
-  if (currentGameUpdated) {
-    setCurrentGame(currentGameFolder.value());
-  } else if (currentGameFolder.has_value()) {
-    setCurrentGame(currentGameFolder.value());
-    initialiseGameData(getCurrentGame());
-  } else {
-    currentGame_ = installedGames_.end();
+  if (currentGame_.has_value() && !currentGameSeen) {
+    const auto folderName = currentGame_.value().getSettings().getFolderName();
+
+    if (logger) {
+      logger->debug("The current game \"{}\" is not installed", folderName);
+    }
+
+    currentGame_ = std::nullopt;
+
+    throw GameDetectionError("The current game \"" + folderName +
+                             "\" is not installed");
   }
 }
 
 bool GamesManager::hasCurrentGame() const {
   std::lock_guard<std::recursive_mutex> guard(mutex_);
 
-  return currentGame_ != installedGames_.end();
+  return currentGame_.has_value();
 }
 
 gui::Game& GamesManager::getCurrentGame() {
   std::lock_guard<std::recursive_mutex> guard(mutex_);
 
-  if (currentGame_ == installedGames_.end()) {
+  if (!currentGame_.has_value()) {
     throw std::runtime_error("No current game to get.");
   }
 
-  return *currentGame_;
+  return currentGame_.value();
 }
 
 const gui::Game& GamesManager::getCurrentGame() const {
   std::lock_guard<std::recursive_mutex> guard(mutex_);
 
-  if (currentGame_ == installedGames_.end()) {
+  if (!currentGame_.has_value()) {
     throw std::runtime_error("No current game to get.");
   }
 
-  return *currentGame_;
+  return currentGame_.value();
 }
 
-void GamesManager::setCurrentGame(const std::string& newGameFolder) {
+void GamesManager::setCurrentGame(const GameSettings& gameSettings) {
   std::lock_guard<std::recursive_mutex> guard(mutex_);
 
   auto logger = getLogger();
   if (logger) {
     logger->debug("Setting the current game to that with folder: {}",
-                  newGameFolder);
+                  gameSettings.getFolderName());
   }
 
-  currentGame_ =
-      find_if(installedGames_.begin(),
-              installedGames_.end(),
-              [&](const gui::Game& game) {
-                return newGameFolder == game.getSettings().getFolderName();
-              });
-
-  if (currentGame_ == installedGames_.end()) {
+  if (!isInstalled(gameSettings)) {
     logger->error(
         "Cannot set the current game: the game with folder \"{}\" is not "
         "installed.",
-        newGameFolder);
-    throw GameDetectionError("The game with folder \"" + newGameFolder +
-                             "\" cannot be found.");
+        gameSettings.getFolderName());
+    throw GameDetectionError(
+        fmt::format("The game with folder \"{}\" cannot be found.",
+                    gameSettings.getFolderName()));
   }
+
+  currentGame_ = createGameObject(gameSettings);
 
   if (logger) {
-    logger->debug("New game is: {}", currentGame_->getSettings().getName());
+    logger->debug("The current game is now: {}",
+                  currentGame_->getSettings().getName());
   }
 }
-
-std::vector<std::string> GamesManager::getInstalledGameFolderNames() const {
-  std::lock_guard<std::recursive_mutex> guard(mutex_);
-
-  std::vector<std::string> installedGames;
-  for (const auto& game : installedGames_) {
-    installedGames.push_back(game.getSettings().getFolderName());
-  }
-
-  return installedGames;
-}
-
-std::optional<std::string> GamesManager::getFirstInstalledGameFolderName()
-    const {
-  std::lock_guard<std::recursive_mutex> guard(mutex_);
-
-  if (!installedGames_.empty()) {
-    return installedGames_.front().getSettings().getFolderName();
-  }
-
-  return std::nullopt;
-}
-
-bool GamesManager::isGameInstalled(const std::string& gameFolder) const {
-  std::lock_guard<std::recursive_mutex> guard(mutex_);
-
-  return std::any_of(installedGames_.cbegin(),
-                     installedGames_.cend(),
-                     [&](const gui::Game& game) {
-                       return gameFolder == game.getSettings().getFolderName();
-                     });
-}
-
 }

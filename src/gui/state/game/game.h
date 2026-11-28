@@ -93,9 +93,6 @@ public:
   const CreationClubPlugins& getCreationClubPlugins() const;
   CreationClubPlugins& getCreationClubPlugins();
 
-  void init();
-  bool isInitialised() const;
-
   std::unique_ptr<const PluginInterface> getPlugin(std::string_view name) const;
   std::vector<std::unique_ptr<const PluginInterface>> getPlugins() const;
   std::vector<SourcedMessage> checkInstallValidity(
