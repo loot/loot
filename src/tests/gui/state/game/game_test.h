@@ -144,8 +144,8 @@ protected:
   }
 
   Game createInitialisedGame() const {
-    Game game(defaultGameSettings, lootDataPath);
-    initLootGameFolder(lootDataPath, defaultGameSettings);
+    Game game(GameSettings(defaultGameSettings), lootDataPath);
+    initLootGameFolder(lootDataPath, game.getSettings());
     return game;
   }
 
@@ -226,7 +226,7 @@ TEST_P(GameTest, constructingFromGameSettingsShouldUseTheirValues) {
   settings.setName("foo");
   settings.setMaster(BLANK_ESM);
   settings.setMasterlistSource("foo");
-  Game game(settings, lootDataPath);
+  Game game(GameSettings(settings), lootDataPath);
 
   EXPECT_EQ(settings.getId(), game.getSettings().getId());
   EXPECT_EQ(settings.getName(), game.getSettings().getName());
@@ -252,7 +252,7 @@ TEST_P(GameTest, constructingFromGameSettingsShouldUseTheirValues) {
 TEST_P(GameTest, constructorShouldThrowIfGamePathWasNotGiven) {
   GameSettings settings =
       GameSettings(GetParam(), "").setGameLocalPath(localPath);
-  EXPECT_THROW(Game(settings, ""), std::invalid_argument);
+  EXPECT_THROW(Game(std::move(settings), ""), std::invalid_argument);
 }
 
 #ifndef _WIN32
@@ -263,21 +263,21 @@ TEST_P(
       GameSettings(GetParam(), "folder").setGamePath(gamePath);
 
   if (GetParam() == GameId::tes3) {
-    EXPECT_NO_THROW(Game(settings, lootDataPath));
+    EXPECT_NO_THROW(Game(std::move(settings), lootDataPath));
   } else {
-    EXPECT_THROW(Game(settings, lootDataPath), std::runtime_error);
+    EXPECT_THROW(Game(std::move(settings), lootDataPath), std::runtime_error);
   }
 }
 #else
 TEST_P(GameTest, constructorShouldNotThrowOnWindowsIfLocalPathWasNotGiven) {
   GameSettings settings =
       GameSettings(GetParam(), "folder").setGamePath(gamePath);
-  EXPECT_NO_THROW(Game(settings, lootDataPath));
+  EXPECT_NO_THROW(Game(std::move(settings), lootDataPath));
 }
 #endif
 
 TEST_P(GameTest, constructorShouldNotThrowIfGameAndLocalPathsAreNotEmpty) {
-  EXPECT_NO_THROW(Game(defaultGameSettings, lootDataPath));
+  EXPECT_NO_THROW(Game(GameSettings(defaultGameSettings), lootDataPath));
 }
 
 TEST_P(GameTest, initLootGameFolderShouldThrowIfTheLootDataPathIsEmpty) {

@@ -78,8 +78,7 @@ private:
 namespace gui {
 class Game {
 public:
-  Game(const GameSettings& gameSettings,
-       const std::filesystem::path& lootDataPath);
+  Game(GameSettings&& gameSettings, const std::filesystem::path& lootDataPath);
   Game(const Game& game) = delete;
   Game(Game&& game) noexcept;
   ~Game() = default;

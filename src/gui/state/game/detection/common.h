@@ -54,8 +54,8 @@ struct LocalisedGameInstallPath {
   std::string language;
 };
 
-bool isValidGamePath(const GameId gameId,
-                     const std::string& masterFilename,
+bool isValidGamePath(GameId gameId,
+                     std::string_view masterFilename,
                      const std::filesystem::path& pathToCheck);
 
 std::optional<std::filesystem::path> getLocalisedGameInstallPath(

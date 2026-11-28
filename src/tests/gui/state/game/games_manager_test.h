@@ -49,7 +49,7 @@ private:
            gameSettings.getId() == GameId::fonv;
   }
 
-  gui::Game createGameObject(const GameSettings& settings) override {
+  gui::Game createGameObject(GameSettings&& settings) override {
     auto it = initialiseCounts_.find(settings.getFolderName());
     if (it == initialiseCounts_.end()) {
       initialiseCounts_.emplace(settings.getFolderName(), 1);
@@ -57,20 +57,16 @@ private:
       it->second++;
     }
 
-    return gui::Game(settings, lootDataPath_);
+    return gui::Game(std::move(settings), lootDataPath_);
   }
 
   std::map<std::string, unsigned int> initialiseCounts_;
   std::filesystem::path lootDataPath_;
 };
 
-class InstalledGamesTest : public FilesystemTest {
+class GamesManagerTest : public FilesystemTest {
 protected:
-  const std::vector<GameSettings> TEST_GAMES_SETTINGS = {
-      createSettings(GameId::tes4),
-      createSettings(GameId::tes5),
-      createSettings(GameId::fonv),
-  };
+  TestGamesManager manager = TestGamesManager(rootPath_);
 
   GameSettings createSettings(GameId gameId) const {
     return GameSettings(gameId, getDefaultLootFolderName(gameId))
@@ -79,18 +75,13 @@ protected:
   }
 };
 
-class GamesManagerTest : public InstalledGamesTest {
-protected:
-  TestGamesManager manager = TestGamesManager(rootPath_);
-};
-
 TEST_F(
     GamesManagerTest,
     updateCurrentGameSettingsShouldThrowAnExceptionIfTheCurrentGameIsNoLongerInstalled) {
-  manager.setCurrentGame(TEST_GAMES_SETTINGS[1]);
+  manager.setCurrentGame(createSettings(GameId::tes5));
 
   std::vector<GameSettings> newGames(
-      {TEST_GAMES_SETTINGS[0], TEST_GAMES_SETTINGS[2]});
+      {createSettings(GameId::tes4), createSettings(GameId::fonv)});
 
   EXPECT_THROW(manager.updateCurrentGameSettings(newGames), GameDetectionError);
 }
@@ -98,8 +89,8 @@ TEST_F(
 TEST_F(
     GamesManagerTest,
     updateCurrentGameSettingsShouldReinitialiseTheCurrentGameObjectIfItsPathHasChanged) {
-  const auto& currentGameSettings = TEST_GAMES_SETTINGS[1];
-  manager.setCurrentGame(currentGameSettings);
+  const auto& currentGameSettings = createSettings(GameId::tes5);
+  manager.setCurrentGame(GameSettings(currentGameSettings));
 
   const auto newGamePath = rootPath_ / "different";
   std::filesystem::create_directory(newGamePath);
@@ -116,8 +107,8 @@ TEST_F(
 TEST_F(
     GamesManagerTest,
     updateCurrentGameSettingsShouldReinitialiseTheCurrentGameObjectIfItsLocalPathHasChanged) {
-  const auto& currentGameSettings = TEST_GAMES_SETTINGS[1];
-  manager.setCurrentGame(currentGameSettings);
+  const auto& currentGameSettings = createSettings(GameId::tes5);
+  manager.setCurrentGame(GameSettings(currentGameSettings));
 
   manager.updateCurrentGameSettings({
       createSettings(currentGameSettings.getId())
@@ -132,8 +123,8 @@ TEST_F(
 TEST_F(
     GamesManagerTest,
     updateCurrentGameSettingsShouldReinitialiseTheCurrentGameObjectIfItsMasterHasChanged) {
-  const auto& currentGameSettings = TEST_GAMES_SETTINGS[1];
-  manager.setCurrentGame(currentGameSettings);
+  const auto& currentGameSettings = createSettings(GameId::tes5);
+  manager.setCurrentGame(GameSettings(currentGameSettings));
 
   manager.updateCurrentGameSettings({
       createSettings(currentGameSettings.getId()).setMaster("different"),
@@ -147,8 +138,8 @@ TEST_F(
 TEST_F(
     GamesManagerTest,
     updateCurrentGameSettingsShouldUpdateTheCurrentGameIfItsPathsAndMasterAreUnchanged) {
-  const auto& currentGameSettings = TEST_GAMES_SETTINGS[1];
-  manager.setCurrentGame(currentGameSettings);
+  const auto& currentGameSettings = createSettings(GameId::tes5);
+  manager.setCurrentGame(GameSettings(currentGameSettings));
 
   GameSettings newGameSettings = createSettings(currentGameSettings.getId())
                                      .setName("different")
@@ -178,17 +169,18 @@ TEST_F(GamesManagerTest,
 }
 
 TEST_F(GamesManagerTest, setCurrentGameShouldUpdateStoredReference) {
-  manager.setCurrentGame(TEST_GAMES_SETTINGS[1]);
+  const auto gameSettings = createSettings(GameId::tes5);
+  manager.setCurrentGame(GameSettings(gameSettings));
 
-  EXPECT_EQ(TEST_GAMES_SETTINGS[1].getFolderName(),
+  EXPECT_EQ(gameSettings.getFolderName(),
             manager.getCurrentGame().getSettings().getFolderName());
 }
 
 TEST_F(GamesManagerTest, setCurrentGameShouldInitialiseGameData) {
-  manager.setCurrentGame(TEST_GAMES_SETTINGS[1]);
+  const auto gameSettings = createSettings(GameId::tes5);
+  manager.setCurrentGame(GameSettings(gameSettings));
 
-  EXPECT_EQ(1,
-            manager.getInitialiseCount(TEST_GAMES_SETTINGS[1].getFolderName()));
+  EXPECT_EQ(1, manager.getInitialiseCount(gameSettings.getFolderName()));
 }
 }
 }

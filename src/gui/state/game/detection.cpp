@@ -33,14 +33,16 @@
 using std::filesystem::u8path;
 
 namespace loot {
-bool isInstalled(const GameSettings& settings) {
+bool isInstalled(GameId gameId,
+                 std::string_view gameName,
+                 std::string_view masterFilename,
+                 const std::filesystem::path& gamePath) {
   const auto logger = getLogger();
   if (logger) {
-    logger->trace("Checking if game \"{}\" is installed.", settings.getName());
+    logger->trace("Checking if game \"{}\" is installed.", gameName);
   }
 
-  return isValidGamePath(
-      settings.getId(), settings.getMasterFilename(), settings.getGamePath());
+  return isValidGamePath(gameId, masterFilename, gamePath);
 }
 
 std::vector<GameSettings> findInstalledGames(

@@ -40,7 +40,10 @@ public:
   using std::runtime_error::runtime_error;
 };
 
-bool isInstalled(const GameSettings& settings);
+bool isInstalled(GameId gameId,
+                 std::string_view gameName,
+                 std::string_view masterFilename,
+                 const std::filesystem::path& gamePath);
 
 // Detect installed games and add GameSettings objects for those that
 // aren't already represented by the objects that already exist. Also update

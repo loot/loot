@@ -124,10 +124,7 @@ void LootState::init(const std::string& cmdLineGame,
     preferredUILanguages_ = {settings_.getLanguage()};
   }
 
-  setAutoSort(autoSort, cmdLineGame);
-
-  // Override game path if given as a command line parameter.
-  overrideGamePath(cmdLineGame, cmdLineGamePath);
+  applyCliOptions(cmdLineGame, cmdLineGamePath, autoSort);
 
   // Detect installed games.
   enrichAndStoreGameSettings(settings_.getGameSettings());
@@ -271,42 +268,29 @@ std::vector<std::function<SourcedMessage(void)>> LootState::loadSettings() {
   return lazyMessageCreators;
 }
 
-void LootState::overrideGamePath(const std::string& gameFolderName,
-                                 const std::filesystem::path& gamePath) {
-  if (gamePath.empty()) {
-    return;
-  }
-
-  if (gameFolderName.empty()) {
+void LootState::applyCliOptions(std::string_view gameFolderName,
+                                const std::filesystem::path& gamePath,
+                                bool autoSort) {
+  if (autoSort && gameFolderName.empty()) {
     initMessages_.push_back(createInitErrorMessage(
-        /* translators: --game and --game-path are command-line arguments and
+        /* translators: --auto-sort and --game are command-line arguments and
            shouldn't be translated. */
-        translate("Error: --game-path was passed but no --game parameter was "
+        translate("Error: --auto-sort was passed but no --game parameter was "
                   "provided.")));
+  } else {
+    autoSort_ = autoSort;
   }
 
-  std::vector<GameSettings> gamesSettings = settings_.getGameSettings();
-  auto it = std::find_if(gamesSettings.begin(),
-                         gamesSettings.end(),
-                         [&](const GameSettings& settings) {
-                           return settings.getFolderName() == gameFolderName;
-                         });
-
-  if (it == gamesSettings.end()) {
-    initMessages_.push_back(createInitErrorMessage(format(
-        translate("Error: failed to override game path, the game {0} was not "
-                  "recognised."),
-        gameFolderName)));
-  } else {
-    const auto logger = getLogger();
-    if (logger) {
-      logger->info("Overriding path for game {} from {} to {}",
-                   gameFolderName,
-                   it->getGamePath().u8string(),
-                   gamePath.u8string());
+  if (!gamePath.empty()) {
+    if (gameFolderName.empty()) {
+      initMessages_.push_back(createInitErrorMessage(
+          /* translators: --game and --game-path are command-line arguments and
+             shouldn't be translated. */
+          translate("Error: --game-path was passed but no --game parameter was "
+                    "provided.")));
+    } else {
+      gamePathOverride_ = std::make_pair(gameFolderName, gamePath);
     }
-    it->setGamePath(gamePath);
-    settings_.storeGameSettings(gamesSettings);
   }
 }
 
@@ -357,24 +341,51 @@ void LootState::setInitialGame(const std::string& cliGameValue) {
   }
 }
 
-void LootState::setAutoSort(bool autoSort, std::string_view cmdLineGame) {
-  if (autoSort && cmdLineGame.empty()) {
-    initMessages_.push_back(createInitErrorMessage(
-        /* translators: --auto-sort and --game are command-line arguments and
-           shouldn't be translated. */
-        translate("Error: --auto-sort was passed but no --game parameter was "
-                  "provided.")));
-  } else {
-    autoSort_ = autoSort;
-  }
-}
-
 bool LootState::isInstalled(const GameSettings& gameSettings) const {
-  return loot::isInstalled(gameSettings);
+  if (gamePathOverride_.has_value() &&
+      gamePathOverride_.value().first == gameSettings.getFolderName()) {
+    const auto& newGamePath = gamePathOverride_.value().second;
+
+    const auto logger = getLogger();
+    if (logger) {
+      logger->info(
+          "Overriding path for game {} from {} to {} for install check",
+          gameSettings.getFolderName(),
+          gameSettings.getGamePath().u8string(),
+          newGamePath.u8string());
+    }
+
+    return loot::isInstalled(gameSettings.getId(),
+                             gameSettings.getName(),
+                             gameSettings.getMasterFilename(),
+                             newGamePath);
+  }
+
+  return loot::isInstalled(gameSettings.getId(),
+                           gameSettings.getName(),
+                           gameSettings.getMasterFilename(),
+                           gameSettings.getGamePath());
 }
 
-gui::Game LootState::createGameObject(const GameSettings& gameSettings) {
-  gui::Game game(gameSettings, paths_.getLootDataPath());
+gui::Game LootState::createGameObject(GameSettings&& gameSettings) {
+  // Override the game path if an override was provided using CLI parameters.
+  if (gamePathOverride_.has_value() &&
+      gamePathOverride_.value().first == gameSettings.getFolderName()) {
+    const auto& newGamePath = gamePathOverride_.value().second;
+
+    const auto logger = getLogger();
+    if (logger) {
+      logger->info(
+          "Overriding path for game {} from {} to {} when creating game object",
+          gameSettings.getFolderName(),
+          gameSettings.getGamePath().u8string(),
+          newGamePath.u8string());
+    }
+
+    gameSettings.setGamePath(newGamePath);
+  }
+
+  gui::Game game(std::move(gameSettings), paths_.getLootDataPath());
   initLootGameFolder(paths_.getLootDataPath(), game.getSettings());
 
   return game;

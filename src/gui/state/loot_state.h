@@ -60,14 +60,14 @@ public:
 
 private:
   std::vector<std::function<SourcedMessage(void)>> loadSettings();
-  void overrideGamePath(const std::string& gameFolderName,
-                        const std::filesystem::path& gamePath);
+  void applyCliOptions(std::string_view gameFolderName,
+                       const std::filesystem::path& gamePath,
+                       bool autoSort);
   void setInitialGame(const std::string& cliGameValue);
-  void setAutoSort(bool autoSort, std::string_view cmdLineGame);
 
   bool isInstalled(const GameSettings& gameSettings) const override;
 
-  gui::Game createGameObject(const GameSettings& gameSettings) override;
+  gui::Game createGameObject(GameSettings&& gameSettings) override;
 
   std::optional<std::string> getPreferredGameFolderName(
       const std::string& cliGameValue) const;
@@ -79,6 +79,8 @@ private:
   LootSettings settings_;
   ChangeCount unappliedChangeCount_;
   bool autoSort_{false};
+  std::optional<std::pair<std::string, std::filesystem::path>>
+      gamePathOverride_;
 };
 }
 

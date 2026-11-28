@@ -136,8 +136,8 @@ void sortPathsByPreferredLanguage(
 }
 
 namespace loot {
-bool isValidGamePath(const GameId gameId,
-                     const std::string& masterFilename,
+bool isValidGamePath(GameId gameId,
+                     std::string_view masterFilename,
                      const std::filesystem::path& pathToCheck) {
   return !pathToCheck.empty() &&
          std::filesystem::exists(getDataPath(gameId, pathToCheck) /

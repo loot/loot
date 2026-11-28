@@ -56,7 +56,7 @@ void GamesManager::updateCurrentGameSettings(
         currentGameSeen = true;
 
         if (gameNeedsRecreating(getCurrentGame().getSettings(), gameSettings)) {
-          setCurrentGame(gameSettings);
+          setCurrentGame(GameSettings(gameSettings));
         } else {
           if (logger) {
             logger->trace("Updating settings for game with folder name: {}",
@@ -117,7 +117,7 @@ const gui::Game& GamesManager::getCurrentGame() const {
   return currentGame_.value();
 }
 
-void GamesManager::setCurrentGame(const GameSettings& gameSettings) {
+void GamesManager::setCurrentGame(GameSettings&& gameSettings) {
   std::lock_guard<std::recursive_mutex> guard(mutex_);
 
   auto logger = getLogger();
@@ -136,7 +136,7 @@ void GamesManager::setCurrentGame(const GameSettings& gameSettings) {
                     gameSettings.getFolderName()));
   }
 
-  currentGame_ = createGameObject(gameSettings);
+  currentGame_ = createGameObject(std::move(gameSettings));
 
   if (logger) {
     logger->debug("The current game is now: {}",

@@ -53,12 +53,12 @@ public:
 
   const gui::Game& getCurrentGame() const;
 
-  void setCurrentGame(const GameSettings& gameSettings);
+  void setCurrentGame(GameSettings&& gameSettings);
 
 private:
   virtual bool isInstalled(const GameSettings& gameSettings) const = 0;
 
-  virtual gui::Game createGameObject(const GameSettings& gameSettings) = 0;
+  virtual gui::Game createGameObject(GameSettings&& gameSettings) = 0;
 
   std::optional<gui::Game> currentGame_;
 

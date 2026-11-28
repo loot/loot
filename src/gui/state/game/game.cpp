@@ -661,7 +661,7 @@ void initLootGameFolder(const std::filesystem::path& lootDataPath,
     }
 
     if (lootGamePath.has_parent_path()) {
-        fs::create_directories(lootGamePath.parent_path());
+      fs::create_directories(lootGamePath.parent_path());
     }
 
     std::vector<fs::path> legacyGamePaths{lootDataPath /
@@ -832,7 +832,7 @@ bool CreationClubPlugins::isCreationClubPlugin(std::string_view name) const {
 }
 
 namespace gui {
-Game::Game(const GameSettings& gameSettings,
+Game::Game(GameSettings&& gameSettings,
            const std::filesystem::path& lootDataPath) :
     settings_(gameSettings),
     gameHandle_(CreateGameHandle(getGameType(settings_.getId()),
