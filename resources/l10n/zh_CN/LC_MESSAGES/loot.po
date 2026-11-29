@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-11-29 13:03+0000\n"
+"POT-Creation-Date: 2026-11-29 16:56+0000\n"
 "PO-Revision-Date: 2026-09-28 03:51+0000\n"
 "Last-Translator: reducedradius "
 "<137701630+flytothehighest@users.noreply.github.com>\n"
@@ -736,34 +736,34 @@ msgstr ""
 msgid "Identifying overlapping plugins…"
 msgstr "正在识别重叠的插件…"
 
-#: src/gui/qt/main_window.cpp:2768
+#: src/gui/qt/main_window.cpp:2770
 msgid "A backup of the current load order has been created."
 msgstr "当前加载顺序的备份已创建。"
 
-#: src/gui/qt/main_window.cpp:2806
+#: src/gui/qt/main_window.cpp:2808
 msgid "Restored load order from backup."
 msgstr "已从备份恢复加载顺序。"
 
-#: src/gui/qt/main_window.cpp:2854
+#: src/gui/qt/main_window.cpp:2856
 msgid ""
 "Auto-sort has been cancelled as there is at least one error message "
 "displayed."
 msgstr "自动排序已取消，因至少显示有一个错误讯息。"
 
-#: src/gui/qt/main_window.cpp:2913
+#: src/gui/qt/main_window.cpp:2915
 msgid "No masterlist update was necessary."
 msgstr "Masterlist（主列表） 无需更新。"
 
-#: src/gui/qt/main_window.cpp:2936
+#: src/gui/qt/main_window.cpp:2938
 #, c++-format
 msgid "Masterlist updated to revision {0}."
 msgstr "Masterlist（主列表）已更新到修订版本 {0}。"
 
-#: src/gui/qt/main_window.cpp:2999
+#: src/gui/qt/main_window.cpp:3001
 msgid "No masterlist updates were necessary."
 msgstr "主列表无需更新。"
 
-#: src/gui/qt/main_window.cpp:3025
+#: src/gui/qt/main_window.cpp:3027
 msgid ""
 "Masterlists updated for the following games:\n"
 "\n"
@@ -771,12 +771,12 @@ msgstr ""
 "以下游戏的 Masterlist 已更新：\n"
 "\n"
 
-#: src/gui/qt/main_window.cpp:3087
+#: src/gui/qt/main_window.cpp:3089
 #, c++-format
 msgid "A [new release]({0}) of LOOT is available."
 msgstr "LOOT 有 [新版本]({0})可用。"
 
-#: src/gui/qt/main_window.cpp:3102
+#: src/gui/qt/main_window.cpp:3104
 msgid ""
 "Failed to check for LOOT updates! You can check your LOOTDebugLog.txt (you "
 "can get to it through the main menu) for more information."

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-11-29 13:03+0000\n"
+"POT-Creation-Date: 2026-11-29 16:56+0000\n"
 "PO-Revision-Date: 2026-03-14 18:09+0000\n"
 "Last-Translator: Carlos Gabriel <carlos2324feitosa@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/loot/"
@@ -766,15 +766,15 @@ msgstr ""
 msgid "Identifying overlapping plugins…"
 msgstr "Identificação de plugins sobrepostos…"
 
-#: src/gui/qt/main_window.cpp:2768
+#: src/gui/qt/main_window.cpp:2770
 msgid "A backup of the current load order has been created."
 msgstr "Foi criado um backup da ordem de carregamento atual."
 
-#: src/gui/qt/main_window.cpp:2806
+#: src/gui/qt/main_window.cpp:2808
 msgid "Restored load order from backup."
 msgstr "Ordem de carregamento restaurada a partir do backup."
 
-#: src/gui/qt/main_window.cpp:2854
+#: src/gui/qt/main_window.cpp:2856
 msgid ""
 "Auto-sort has been cancelled as there is at least one error message "
 "displayed."
@@ -782,20 +782,20 @@ msgstr ""
 "Auto-organizamento foi cancelado pois há pelo menos uma mensagem de erro "
 "sendo mostrada."
 
-#: src/gui/qt/main_window.cpp:2913
+#: src/gui/qt/main_window.cpp:2915
 msgid "No masterlist update was necessary."
 msgstr "Uma atualização de lista mestre não foi necessária."
 
-#: src/gui/qt/main_window.cpp:2936
+#: src/gui/qt/main_window.cpp:2938
 #, c++-format
 msgid "Masterlist updated to revision {0}."
 msgstr "Lista mestre atualizada para a revisão {0}."
 
-#: src/gui/qt/main_window.cpp:2999
+#: src/gui/qt/main_window.cpp:3001
 msgid "No masterlist updates were necessary."
 msgstr "Nenhuma atualização de lista mestra foi necessária."
 
-#: src/gui/qt/main_window.cpp:3025
+#: src/gui/qt/main_window.cpp:3027
 msgid ""
 "Masterlists updated for the following games:\n"
 "\n"
@@ -803,12 +803,12 @@ msgstr ""
 "Listas mestras atualizadas para os seguintes jogos:\n"
 "\n"
 
-#: src/gui/qt/main_window.cpp:3087
+#: src/gui/qt/main_window.cpp:3089
 #, c++-format
 msgid "A [new release]({0}) of LOOT is available."
 msgstr "Uma [nova versão]({0}) do LOOT está disponível."
 
-#: src/gui/qt/main_window.cpp:3102
+#: src/gui/qt/main_window.cpp:3104
 msgid ""
 "Failed to check for LOOT updates! You can check your LOOTDebugLog.txt (you "
 "can get to it through the main menu) for more information."
