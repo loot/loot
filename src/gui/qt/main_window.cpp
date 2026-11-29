@@ -2664,6 +2664,8 @@ void MainWindow::on_settingsDialog_accepted() {
     state->getSettings().storeGeneralSettings(generalSettings);
     state->enrichAndStoreGameSettings(gameSettings);
 
+    enableDebugLogging(generalSettings.enableDebugLogging);
+
     pluginEditorWidget->setLanguage(state->getSettings().getLanguage());
     if (state->hasCurrentGame()) {
       recordCurrentGameHiddenMessages(state->getSettings(),
