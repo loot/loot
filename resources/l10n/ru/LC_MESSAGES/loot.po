@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-11-29 13:03+0000\n"
+"POT-Creation-Date: 2026-11-29 16:56+0000\n"
 "PO-Revision-Date: 2026-08-16 01:35+0000\n"
 "Last-Translator: xsSplater <xssplater@gmail.com>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/loot/loot/ru/>\n"
@@ -767,15 +767,15 @@ msgstr ""
 msgid "Identifying overlapping plugins…"
 msgstr "Выявление пересекающихся плагинов…"
 
-#: src/gui/qt/main_window.cpp:2768
+#: src/gui/qt/main_window.cpp:2770
 msgid "A backup of the current load order has been created."
 msgstr "Резервная копия текущего порядка загрузки создана."
 
-#: src/gui/qt/main_window.cpp:2806
+#: src/gui/qt/main_window.cpp:2808
 msgid "Restored load order from backup."
 msgstr "Восстановлен порядок загрузки из резервной копии."
 
-#: src/gui/qt/main_window.cpp:2854
+#: src/gui/qt/main_window.cpp:2856
 msgid ""
 "Auto-sort has been cancelled as there is at least one error message "
 "displayed."
@@ -783,20 +783,20 @@ msgstr ""
 "Автосортировка отменена, поскольку отображается хотя бы одно сообщение об "
 "ошибке."
 
-#: src/gui/qt/main_window.cpp:2913
+#: src/gui/qt/main_window.cpp:2915
 msgid "No masterlist update was necessary."
 msgstr "Обновление мастерлиста не потребовалось."
 
-#: src/gui/qt/main_window.cpp:2936
+#: src/gui/qt/main_window.cpp:2938
 #, c++-format
 msgid "Masterlist updated to revision {0}."
 msgstr "Мастерлист обновлён до ревизии {0}."
 
-#: src/gui/qt/main_window.cpp:2999
+#: src/gui/qt/main_window.cpp:3001
 msgid "No masterlist updates were necessary."
 msgstr "Обновление мастерлиста не требуется."
 
-#: src/gui/qt/main_window.cpp:3025
+#: src/gui/qt/main_window.cpp:3027
 msgid ""
 "Masterlists updated for the following games:\n"
 "\n"
@@ -804,12 +804,12 @@ msgstr ""
 "Обновлены мастерлисты для следующих игр:\n"
 "\n"
 
-#: src/gui/qt/main_window.cpp:3087
+#: src/gui/qt/main_window.cpp:3089
 #, c++-format
 msgid "A [new release]({0}) of LOOT is available."
 msgstr "Доступна [новая версия]({0}) LOOT."
 
-#: src/gui/qt/main_window.cpp:3102
+#: src/gui/qt/main_window.cpp:3104
 msgid ""
 "Failed to check for LOOT updates! You can check your LOOTDebugLog.txt (you "
 "can get to it through the main menu) for more information."
