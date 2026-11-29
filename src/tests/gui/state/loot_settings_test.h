@@ -1715,11 +1715,16 @@ TEST_F(LootSettingsTest, loadingTomlShouldSkipUnrecognisedGames) {
 }
 
 TEST_F(LootSettingsTest, saveShouldWriteSettingsToPassedTomlFile) {
-  const std::string game = "Oblivion";
-  const std::string language = "fr";
   const std::string lastGame = "Skyrim";
-  const std::string theme = "dark";
-  const std::string preludeSource = "../prelude";
+
+  GeneralSettings generalSettings;
+  generalSettings.enableDebugLogging = true;
+  generalSettings.updateMasterlistBeforeSort = true;
+  generalSettings.enableLootUpdateCheck = false;
+  generalSettings.defaultGame = "Oblivion";
+  generalSettings.language = "fr";
+  generalSettings.theme = "dark";
+  generalSettings.preludeSource = "../prelude";
 
   WindowPosition windowPosition;
   windowPosition.top = 1;
@@ -1756,14 +1761,8 @@ TEST_F(LootSettingsTest, saveShouldWriteSettingsToPassedTomlFile) {
   filters.hideBashTags = false;
   filters.hideCRCs = true;
 
-  settings_.enableDebugLogging(true);
-  settings_.enableMasterlistUpdateBeforeSort(true);
-  settings_.enableLootUpdateCheck(false);
-  settings_.setDefaultGame(game);
   settings_.storeLastGame(lastGame);
-  settings_.setLanguage(language);
-  settings_.setTheme(theme);
-  settings_.setPreludeSource(preludeSource);
+  settings_.storeGeneralSettings(generalSettings);
 
   settings_.storeMainWindowPosition(windowPosition);
   settings_.storeGroupsEditorWindowPosition(groupsEditorWindowPosition);
@@ -1780,11 +1779,11 @@ TEST_F(LootSettingsTest, saveShouldWriteSettingsToPassedTomlFile) {
   EXPECT_TRUE(settings.isDebugLoggingEnabled());
   EXPECT_TRUE(settings.isMasterlistUpdateBeforeSortEnabled());
   EXPECT_FALSE(settings.isLootUpdateCheckEnabled());
-  EXPECT_EQ(game, settings.getDefaultGame());
+  EXPECT_EQ(generalSettings.defaultGame, settings.getDefaultGame());
   EXPECT_EQ(lastGame, settings.getLastGame());
-  EXPECT_EQ(language, settings.getLanguage());
-  EXPECT_EQ(theme, settings.getTheme());
-  EXPECT_EQ(preludeSource, settings.getPreludeSource());
+  EXPECT_EQ(generalSettings.language, settings.getLanguage());
+  EXPECT_EQ(generalSettings.theme, settings.getTheme());
+  EXPECT_EQ(generalSettings.preludeSource, settings.getPreludeSource());
 
   ASSERT_TRUE(settings_.getMainWindowPosition().has_value());
   EXPECT_EQ(1, settings_.getMainWindowPosition().value().top);

@@ -111,15 +111,7 @@ public:
   const FilterSettings& getFilters() const;
   const std::vector<Language>& getLanguages() const;
 
-  void setDefaultGame(const std::string& gameFolderName);
   void setLanguage(const std::string& languageLocaleCode);
-  void setTheme(const std::string& theme);
-  void setPreludeSource(const std::string& source);
-  void enableDebugLogging(bool enable);
-  void enableMasterlistUpdateBeforeSort(bool enable);
-  void enableLootUpdateCheck(bool enable);
-  void enableNoSortingChangesDialog(bool enable);
-  void enableWarnOnCaseSensitiveGamePaths(bool enable);
 
   void storeGeneralSettings(const GeneralSettings& generalSettings);
   void storeLastGame(const std::string& lastGame);

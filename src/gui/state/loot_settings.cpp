@@ -1137,59 +1137,10 @@ const std::vector<Language>& LootSettings::getLanguages() const {
   return languages_;
 }
 
-void LootSettings::setDefaultGame(const std::string& game) {
-  lock_guard<recursive_mutex> guard(mutex_);
-
-  generalSettings_.defaultGame = game;
-}
-
 void LootSettings::setLanguage(const std::string& language) {
   lock_guard<recursive_mutex> guard(mutex_);
 
   generalSettings_.language = language;
-}
-
-void LootSettings::setTheme(const std::string& theme) {
-  lock_guard<recursive_mutex> guard(mutex_);
-
-  generalSettings_.theme = theme;
-}
-
-void LootSettings::setPreludeSource(const std::string& source) {
-  lock_guard<recursive_mutex> guard(mutex_);
-
-  generalSettings_.preludeSource = source;
-}
-
-void LootSettings::enableDebugLogging(bool enable) {
-  lock_guard<recursive_mutex> guard(mutex_);
-
-  generalSettings_.enableDebugLogging = enable;
-  loot::enableDebugLogging(enable);
-}
-
-void LootSettings::enableMasterlistUpdateBeforeSort(bool update) {
-  lock_guard<recursive_mutex> guard(mutex_);
-
-  generalSettings_.updateMasterlistBeforeSort = update;
-}
-
-void LootSettings::enableLootUpdateCheck(bool enable) {
-  lock_guard<recursive_mutex> guard(mutex_);
-
-  generalSettings_.enableLootUpdateCheck = enable;
-}
-
-void LootSettings::enableNoSortingChangesDialog(bool enable) {
-  lock_guard<recursive_mutex> guard(mutex_);
-
-  generalSettings_.useNoSortingChangesDialog = enable;
-}
-
-void LootSettings::enableWarnOnCaseSensitiveGamePaths(bool enable) {
-  lock_guard<recursive_mutex> guard(mutex_);
-
-  generalSettings_.warnOnCaseSensitiveGamePaths = enable;
 }
 
 void LootSettings::storeGeneralSettings(
