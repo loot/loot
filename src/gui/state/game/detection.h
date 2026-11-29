@@ -41,7 +41,7 @@ public:
 };
 
 bool isInstalled(GameId gameId,
-                 std::string_view gameName,
+                 std::string_view gameFolderName,
                  std::string_view masterFilename,
                  const std::filesystem::path& gamePath);
 

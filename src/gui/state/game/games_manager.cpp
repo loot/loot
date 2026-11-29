@@ -141,7 +141,7 @@ void GamesManager::setCurrentGame(GameSettings&& gameSettings) {
 
   if (logger) {
     logger->debug("The current game is now: {}",
-                  currentGame_->getSettings().getName());
+                  currentGame_->getSettings().getFolderName());
   }
 }
 }

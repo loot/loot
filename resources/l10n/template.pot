@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.2\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-11-28 23:29+0000\n"
+"POT-Creation-Date: 2026-11-29 13:03+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1288,17 +1288,17 @@ msgstr ""
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr ""
 
-#: src/gui/state/game/game.cpp:1056
+#: src/gui/state/game/game.cpp:1058
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
 "on at least one plugin that is not installed."
 msgstr ""
 
-#: src/gui/state/game/game.cpp:1084
+#: src/gui/state/game/game.cpp:1086
 msgid "You have not sorted your load order this session."
 msgstr ""
 
-#: src/gui/state/game/game.cpp:1149
+#: src/gui/state/game/game.cpp:1151
 #, c++-format
 msgid ""
 "An error occurred while parsing the metadata list(s): {0}.\n"
@@ -1306,7 +1306,7 @@ msgid ""
 "Try updating your masterlist to resolve the error."
 msgstr ""
 
-#: src/gui/state/game/game.cpp:1182
+#: src/gui/state/game/game.cpp:1184
 #, c++-format
 msgid ""
 "An error occurred while parsing your userlist: {0}.\n"
@@ -1320,7 +1320,7 @@ msgid ""
 "({1})."
 msgstr ""
 
-#: src/gui/state/game/game.cpp:1223
+#: src/gui/state/game/game.cpp:1225
 #, c++-format
 msgid ""
 "The group \"{0}\" has been removed from the masterlist but was referenced by "
@@ -1328,7 +1328,7 @@ msgid ""
 "group."
 msgstr ""
 
-#: src/gui/state/game/game.cpp:1265
+#: src/gui/state/game/game.cpp:1267
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -1336,7 +1336,7 @@ msgid ""
 "include the \"(Recovered)\" suffix in their names."
 msgstr ""
 
-#: src/gui/state/game/game.cpp:1455
+#: src/gui/state/game/game.cpp:1457
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."

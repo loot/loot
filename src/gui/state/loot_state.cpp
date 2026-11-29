@@ -344,13 +344,13 @@ bool LootState::isInstalled(const GameSettings& gameSettings) const {
     }
 
     return loot::isInstalled(gameSettings.getId(),
-                             gameSettings.getName(),
+                             gameSettings.getFolderName(),
                              gameSettings.getMasterFilename(),
                              newGamePath);
   }
 
   return loot::isInstalled(gameSettings.getId(),
-                           gameSettings.getName(),
+                           gameSettings.getFolderName(),
                            gameSettings.getMasterFilename(),
                            gameSettings.getGamePath());
 }

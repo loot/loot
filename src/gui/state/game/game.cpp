@@ -642,8 +642,9 @@ void initLootGameFolder(const std::filesystem::path& lootDataPath,
                         const GameSettings& settings) {
   const auto logger = getLogger();
   if (logger) {
-    logger->info("Initialising filesystem-related data for game: {}",
-                 settings.getName());
+    logger->info(
+        "Initialising filesystem-related data for game with folder name: {}",
+        settings.getFolderName());
   }
 
   if (lootDataPath.empty()) {
@@ -842,7 +843,8 @@ void Game::redatePlugins() {
 
   if (!shouldAllowRedating(settings_.getId())) {
     if (logger) {
-      logger->warn("Cannot redate plugins for game {}.", settings_.getName());
+      logger->warn("Cannot redate plugins for game with folder name {}.",
+                   settings_.getFolderName());
     }
     return;
   }
