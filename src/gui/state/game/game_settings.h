@@ -78,7 +78,7 @@ public:
   void hideMessage(const std::string& pluginName,
                    const std::string& messageText);
 
-  bool hasHiddenGeneralMessages();
+  bool hasHiddenGeneralMessages() const;
 
 private:
   GameId id_{GameId::tes4};

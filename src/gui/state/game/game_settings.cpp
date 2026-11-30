@@ -204,7 +204,7 @@ void GameSettings::hideMessage(const std::string& pluginName,
   }
 }
 
-bool GameSettings::hasHiddenGeneralMessages() {
+bool GameSettings::hasHiddenGeneralMessages() const {
   for (const auto& hiddenMessage : hiddenMessages_) {
     if (!hiddenMessage.pluginName.has_value()) {
       return true;
