@@ -107,6 +107,7 @@ public:
   std::optional<WindowPosition> getMainWindowPosition() const;
   std::optional<WindowPosition> getGroupsEditorWindowPosition() const;
   std::optional<WindowPosition> getCompareLoadOrdersWindowPosition() const;
+  const GeneralSettings& getGeneralSettings() const;
   const std::vector<GameSettings>& getGameSettings() const;
   const FilterSettings& getFilters() const;
   const std::vector<Language>& getLanguages() const;

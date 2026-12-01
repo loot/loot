@@ -60,34 +60,36 @@ GeneralTab::GeneralTab(QWidget* parent) : QFrame(parent, Qt::Dialog) {
   setupUi();
 }
 
-void GeneralTab::initialiseInputs(const LootSettings& settings,
+void GeneralTab::initialiseInputs(const GeneralSettings& settings,
+                                  const std::vector<GameSettings>& gameSettings,
+                                  const std::vector<Language>& languages,
                                   const std::vector<std::string>& themes) {
   while (defaultGameComboBox->count() > 1) {
     defaultGameComboBox->removeItem(1);
   }
 
-  for (const auto& game : settings.getGameSettings()) {
+  for (const auto& game : gameSettings) {
     defaultGameComboBox->addItem(
         QString::fromStdString(game.getName()),
         QVariant(QString::fromStdString(game.getFolderName())));
   }
 
   auto gameIndex = defaultGameComboBox->findData(
-      QVariant(QString::fromStdString(settings.getDefaultGame())));
+      QVariant(QString::fromStdString(settings.defaultGame)));
   defaultGameComboBox->setCurrentIndex(gameIndex);
 
   while (languageComboBox->count() > 0) {
     languageComboBox->removeItem(0);
   }
 
-  for (const auto& language : settings.getLanguages()) {
+  for (const auto& language : languages) {
     languageComboBox->addItem(
         QString::fromStdString(language.name),
         QVariant(QString::fromStdString(language.locale)));
   }
 
   auto languageIndex = languageComboBox->findData(
-      QVariant(QString::fromStdString(settings.getLanguage())));
+      QVariant(QString::fromStdString(settings.language)));
   languageComboBox->setCurrentIndex(languageIndex);
 
   while (themeComboBox->count() > 0) {
@@ -101,21 +103,19 @@ void GeneralTab::initialiseInputs(const LootSettings& settings,
     themeComboBox->addItem(QString::fromStdString(label), QVariant(qtTheme));
   }
 
-  auto themeIndex = themeComboBox->findData(
-      QVariant(QString::fromStdString(settings.getTheme())));
+  auto themeIndex =
+      themeComboBox->findData(QVariant(QString::fromStdString(settings.theme)));
   themeComboBox->setCurrentIndex(themeIndex);
 
-  updateMasterlistCheckbox->setChecked(
-      settings.isMasterlistUpdateBeforeSortEnabled());
-  checkUpdatesCheckbox->setChecked(settings.isLootUpdateCheckEnabled());
-  loggingCheckbox->setChecked(settings.isDebugLoggingEnabled());
+  updateMasterlistCheckbox->setChecked(settings.updateMasterlistBeforeSort);
+  checkUpdatesCheckbox->setChecked(settings.enableLootUpdateCheck);
+  loggingCheckbox->setChecked(settings.enableDebugLogging);
   useNoSortingChangesDialogCheckbox->setChecked(
-      settings.isNoSortingChangesDialogEnabled());
+      settings.useNoSortingChangesDialog);
   warnOnCaseSensitiveGamePathsCheckbox->setChecked(
-      settings.isWarnOnCaseSensitiveGamePathsEnabled());
+      settings.warnOnCaseSensitiveGamePaths);
 
-  preludeSourceInput->setText(
-      QString::fromStdString(settings.getPreludeSource()));
+  preludeSourceInput->setText(QString::fromStdString(settings.preludeSource));
 }
 
 GeneralSettings GeneralTab::getInputValues() const {

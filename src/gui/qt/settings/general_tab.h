@@ -39,7 +39,9 @@ class GeneralTab : public QFrame {
 public:
   explicit GeneralTab(QWidget* parent = nullptr);
 
-  void initialiseInputs(const LootSettings& settings,
+  void initialiseInputs(const GeneralSettings& settings,
+                        const std::vector<GameSettings>& gameSettings,
+                        const std::vector<Language>& languages,
                         const std::vector<std::string>& themes);
   GeneralSettings getInputValues() const;
   bool areInputValuesValid() const;

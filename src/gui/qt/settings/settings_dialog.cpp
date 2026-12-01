@@ -89,16 +89,19 @@ SettingsDialog::SettingsDialog(QWidget* parent,
 }
 
 void SettingsDialog::initialiseInputs(
-    const LootSettings& settings,
+    const GeneralSettings& generalSettings,
+    const std::vector<GameSettings>& gameSettings,
+    const std::vector<Language>& languages,
     const std::vector<std::string>& themes,
     const std::optional<std::string>& currentGameFolder) {
-  generalTab->initialiseInputs(settings, themes);
+  generalTab->initialiseInputs(
+      generalSettings, gameSettings, languages, themes);
 
   while (stackedWidget->count() > 1) {
     removeTab(1);
   }
 
-  for (const auto& game : settings.getGameSettings()) {
+  for (const auto& game : gameSettings) {
     auto isCurrentGame = game.getFolderName() == currentGameFolder;
 
     addGameTab(game, isCurrentGame);

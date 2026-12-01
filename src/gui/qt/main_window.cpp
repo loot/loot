@@ -1705,8 +1705,11 @@ void MainWindow::on_actionSettings_triggered() {
                   state->getCurrentGame().getSettings().getFolderName())
             : std::nullopt;
 
-    settingsDialog->initialiseInputs(
-        state->getSettings(), themes, currentGameFolder);
+    settingsDialog->initialiseInputs(state->getSettings().getGeneralSettings(),
+                                     state->getSettings().getGameSettings(),
+                                     state->getSettings().getLanguages(),
+                                     themes,
+                                     currentGameFolder);
     settingsDialog->show();
 
     // Adjust size because otherwise the size is slightly too small the first

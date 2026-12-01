@@ -1119,6 +1119,11 @@ std::optional<WindowPosition> LootSettings::getCompareLoadOrdersWindowPosition()
 
   return compareLoadOrdersWindowPosition_;
 }
+const GeneralSettings& LootSettings::getGeneralSettings() const {
+  lock_guard<recursive_mutex> guard(mutex_);
+
+  return generalSettings_;
+}
 
 const std::vector<GameSettings>& LootSettings::getGameSettings() const {
   lock_guard<recursive_mutex> guard(mutex_);

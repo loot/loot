@@ -40,7 +40,9 @@ class SettingsDialog : public QDialog {
 public:
   SettingsDialog(QWidget* parent, const std::filesystem::path& lootDataPath);
 
-  void initialiseInputs(const LootSettings& settings,
+  void initialiseInputs(const GeneralSettings& generalSettings,
+                        const std::vector<GameSettings>& gameSettings,
+                        const std::vector<Language>& languages,
                         const std::vector<std::string>& themes,
                         const std::optional<std::string>& currentGameFolder);
 
