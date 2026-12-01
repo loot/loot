@@ -73,6 +73,7 @@ set(LOOT_GUI_TESTS_ALL_SOURCES
     "${CMAKE_SOURCE_DIR}/src/gui/sourced_message.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/qt/helpers.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/qt/tasks/tasks.cpp"
+    "${CMAKE_SOURCE_DIR}/src/gui/query/queries.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/state/game/detection/common.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/state/game/detection/detail.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/state/game/detection/epic_games_store.cpp"
@@ -126,6 +127,7 @@ set(LOOT_GUI_TESTS_ALL_SOURCES
     "${CMAKE_SOURCE_DIR}/src/gui/state/loot_paths.h"
     "${CMAKE_SOURCE_DIR}/src/gui/state/loot_settings.h"
     "${CMAKE_SOURCE_DIR}/src/gui/state/loot_state.h"
+    "${CMAKE_SOURCE_DIR}/src/gui/state/state_interface.h"
     "${CMAKE_SOURCE_DIR}/src/gui/string_algorithms.h"
     "${CMAKE_SOURCE_DIR}/src/gui/translate.h")
 

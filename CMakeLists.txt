@@ -448,6 +448,7 @@ set(LOOT_SRC_GUI_H_FILES
     "${CMAKE_SOURCE_DIR}/src/gui/state/loot_paths.h"
     "${CMAKE_SOURCE_DIR}/src/gui/state/loot_settings.h"
     "${CMAKE_SOURCE_DIR}/src/gui/state/loot_state.h"
+    "${CMAKE_SOURCE_DIR}/src/gui/state/state_interface.h"
     "${CMAKE_SOURCE_DIR}/src/gui/string_algorithms.h"
     "${CMAKE_SOURCE_DIR}/src/gui/translate.h"
     "${CMAKE_SOURCE_DIR}/src/gui/version.h")

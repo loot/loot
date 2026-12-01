@@ -25,13 +25,19 @@
 
 #include <fmt/format.h>
 
+#include <QtCore/QDateTime>
 #include <boost/locale/generator.hpp>
 
+#include "gui/backup.h"
 #include "gui/helpers.h"
+#include "gui/qt/helpers.h"
+#include "gui/query/queries.h"
 #include "gui/state/game/detection.h"
+#include "gui/state/game/group_node_positions.h"
 #include "gui/state/logging.h"
 #include "gui/state/loot_paths.h"
 #include "gui/translate.h"
+#include "gui/version.h"
 
 using fmt::format;
 using std::exception;
@@ -132,51 +138,12 @@ void LootState::init(std::string_view cmdLineGame,
   setInitialGame(cmdLineGame);
 }
 
-void LootState::enrichAndStoreGameSettings(
-    const std::vector<GameSettings>& gamesSettings) {
-  auto allGamesSettings = findInstalledGames(
-      gamesSettings, xboxGamingRootPaths_, preferredUILanguages_);
-
-  updateCurrentGameSettings(allGamesSettings);
-
-  settings_.storeGameSettings(allGamesSettings);
+bool LootState::isFirstRun() const {
+  return settings_.getLastVersion() != getLootVersion();
 }
 
 const std::vector<SourcedMessage>& LootState::getInitMessages() const {
   return initMessages_;
-}
-
-const LootSettings& LootState::getSettings() const { return settings_; }
-
-LootSettings& LootState::getSettings() { return settings_; }
-
-ChangeCount& LootState::getUnappliedChangeCount() {
-  return unappliedChangeCount_;
-}
-
-const LootPaths& LootState::getPaths() const { return paths_; }
-
-bool LootState::isAutoSortEnabled() const { return autoSort_; }
-
-GameSettings LootState::getGameSettings(std::string_view folderName) const {
-  const auto& gamesSettings = settings_.getGameSettings();
-  auto it = std::find_if(gamesSettings.begin(),
-                         gamesSettings.end(),
-                         [&](const GameSettings& settings) {
-                           return settings.getFolderName() == folderName;
-                         });
-
-  if (it == gamesSettings.end()) {
-    const auto logger = getLogger();
-    if (logger) {
-      logger->error("Could not find settings for game with folder name {}",
-                    folderName);
-    }
-    throw std::runtime_error(fmt::format(
-        "Could not find settings for game with folder name {}", folderName));
-  }
-
-  return *it;
 }
 
 std::vector<InstalledGame> LootState::getInstalledGames() const {
@@ -198,6 +165,474 @@ std::vector<InstalledGame> LootState::getInstalledGames() const {
   }
 
   return installedGames;
+}
+
+bool LootState::hasUnappliedChanges() const {
+  return unappliedChangeCount_.isNonZero();
+}
+
+void LootState::incrementUnappliedChangeCount() {
+  unappliedChangeCount_.increment();
+}
+
+void LootState::decrementUnappliedChangeCount() {
+  unappliedChangeCount_.decrement();
+}
+
+std::optional<std::filesystem::path> LootState::createLOOTDataBackup() const {
+  auto backupBasename =
+      "LOOT-backup-" +
+      QDateTime::currentDateTime().toString("yyyyMMddThhmmss").toStdString();
+
+  auto sourceDir = paths_.getLootDataPath();
+  auto destDir = sourceDir / "backups" / backupBasename;
+
+  loot::createBackup(sourceDir, destDir);
+
+  if (!std::filesystem::exists(destDir)) {
+    return std::nullopt;
+  }
+
+  auto zipPath = compressDirectory(destDir);
+
+  std::filesystem::remove_all(destDir);
+
+  return zipPath;
+}
+
+std::string LootState::getCurrentLanguageLocale() const {
+  return settings_.getLanguage();
+}
+
+std::string LootState::getTheme() const { return settings_.getTheme(); }
+
+std::string LootState::getPreludeSource() const {
+  return settings_.getPreludeSource();
+}
+
+bool LootState::isAutoSortEnabled() const { return autoSort_; }
+
+bool LootState::isMasterlistUpdateBeforeSortEnabled() const {
+  return settings_.isMasterlistUpdateBeforeSortEnabled();
+}
+
+bool LootState::isLootUpdateCheckEnabled() const {
+  return settings_.isLootUpdateCheckEnabled();
+}
+
+bool LootState::isNoSortingChangesDialogEnabled() const {
+  return settings_.isNoSortingChangesDialogEnabled();
+}
+
+const FilterSettings& LootState::getFilters() const {
+  return settings_.getFilters();
+}
+
+std::optional<WindowPosition> LootState::getMainWindowPosition() const {
+  return settings_.getMainWindowPosition();
+}
+
+std::optional<WindowPosition> LootState::getGroupsEditorWindowPosition() const {
+  return settings_.getGroupsEditorWindowPosition();
+}
+
+std::optional<WindowPosition> LootState::getCompareLoadOrdersWindowPosition()
+    const {
+  return settings_.getCompareLoadOrdersWindowPosition();
+}
+
+const GeneralSettings& LootState::getGeneralSettings() const {
+  return settings_.getGeneralSettings();
+}
+
+const std::vector<GameSettings>& LootState::getGameSettings() const {
+  return settings_.getGameSettings();
+}
+
+const std::vector<Language>& LootState::getLanguages() const {
+  return settings_.getLanguages();
+}
+
+void LootState::storeMainWindowPosition(const WindowPosition& position) {
+  settings_.storeMainWindowPosition(position);
+}
+
+void LootState::storeGroupsEditorWindowPosition(
+    const WindowPosition& position) {
+  settings_.storeGroupsEditorWindowPosition(position);
+}
+
+void LootState::storeCompareLoadOrdersWindowPosition(
+    const WindowPosition& position) {
+  settings_.storeCompareLoadOrdersWindowPosition(position);
+}
+
+void LootState::storeFilters(const FilterSettings& filters) {
+  settings_.storeFilters(filters);
+}
+
+void LootState::recordCurrentGameHiddenMessages() {
+  const auto& gameSettings = this->getCurrentGame().getSettings();
+  auto folderName = gameSettings.getFolderName();
+  auto gameSettingsList = settings_.getGameSettings();
+  for (auto& settings : gameSettingsList) {
+    if (settings.getFolderName() == folderName) {
+      settings.setHiddenMessages(gameSettings.getHiddenMessages());
+      break;
+    }
+  }
+  settings_.storeGameSettings(gameSettingsList);
+}
+
+void LootState::recordSettings(const GeneralSettings& generalSettings,
+                               const std::vector<GameSettings>& gameSettings) {
+  auto& settings = settings_;
+
+  settings.storeGeneralSettings(generalSettings);
+
+  this->enrichAndStoreGameSettings(gameSettings);
+}
+
+void LootState::updateLastGame() {
+  settings_.storeLastGame(this->getCurrentGame().getSettings().getFolderName());
+}
+
+void LootState::updateLastVersion() { settings_.updateLastVersion(); }
+
+void LootState::saveSettings() { settings_.save(paths_.getSettingsPath()); }
+
+std::filesystem::path LootState::getLootDataPath() const {
+  return paths_.getLootDataPath();
+}
+
+std::filesystem::path LootState::getThemesPath() const {
+  return paths_.getThemesPath();
+}
+
+std::filesystem::path LootState::getPreludePath() const {
+  return paths_.getPreludePath();
+}
+
+std::filesystem::path LootState::getReadmePath() const {
+  return paths_.getReadmePath();
+}
+
+bool LootState::hasCurrentGame() const {
+  return GamesManager::hasCurrentGame();
+}
+
+GameId LootState::getCurrentGameId() const {
+  return this->getCurrentGame().getSettings().getId();
+}
+
+std::string LootState::getCurrentGameName() const {
+  return this->getCurrentGame().getSettings().getName();
+}
+
+std::string LootState::getCurrentGameFolderName() const {
+  return this->getCurrentGame().getSettings().getFolderName();
+}
+
+bool LootState::doesCurrentGameSupportLightPlugins() const {
+  return this->getCurrentGame().supportsLightPlugins();
+}
+
+bool LootState::doesCurrentGameSupportMediumPlugins() const {
+  return this->getCurrentGame().supportsMediumPlugins();
+}
+
+const std::vector<HiddenMessage>& LootState::getCurrentGameHiddenMessages()
+    const {
+  return this->getCurrentGame().getSettings().getHiddenMessages();
+}
+
+bool LootState::pluginHasHiddenMessages(std::string_view pluginName) const {
+  return this->getCurrentGame().getSettings().pluginHasHiddenMessages(
+      pluginName);
+}
+
+bool LootState::hasHiddenGeneralMessages() const {
+  return this->getCurrentGame().getSettings().hasHiddenGeneralMessages();
+}
+
+void LootState::setCurrentGameHiddenMessages(
+    const std::vector<HiddenMessage>& hiddenMessages) {
+  this->getCurrentGame().getSettings().setHiddenMessages(hiddenMessages);
+}
+
+void LootState::hideCurrentGameMessage(std::string_view pluginName,
+                                       std::string_view messageText) {
+  this->getCurrentGame().getSettings().hideMessage(pluginName, messageText);
+}
+
+bool LootState::isCurrentGameLoadOrderAmbiguous() const {
+  return this->getCurrentGame().isLoadOrderAmbiguous();
+}
+
+std::vector<std::string> LootState::getCurrentGameLoadOrder() const {
+  return this->getCurrentGame().getLoadOrder();
+}
+
+std::string LootState::getCurrentGameLoadOrderAsTextTable() const {
+  return this->getCurrentGame().getLoadOrderAsTextTable();
+}
+
+std::string LootState::getCurrentGameLoadOrderAsTextTable(
+    const std::vector<std::string>& pluginNames) const {
+  return this->getCurrentGame().getLoadOrderAsTextTable(pluginNames);
+}
+
+std::vector<LoadOrderBackup> LootState::findCurrentGameLoadOrderBackups()
+    const {
+  return this->getCurrentGame().findLoadOrderBackups();
+}
+
+void LootState::setCurrentGameLoadOrder(
+    const std::vector<std::string>& loadOrder) {
+  this->getCurrentGame().setLoadOrder(loadOrder);
+}
+
+void LootState::backUpCurrentLoadOrder(std::string_view name) {
+  this->getCurrentGame().backUpCurrentLoadOrder(name);
+}
+
+void LootState::redateCurrentGamePlugins() {
+  this->getCurrentGame().redatePlugins();
+}
+
+std::string LootState::getCurrentGameMasterlistSource() const {
+  return this->getCurrentGame().getSettings().getMasterlistSource();
+}
+
+std::filesystem::path LootState::getCurrentGameMasterlistPath() const {
+  return this->getCurrentGame().getMasterlistPath();
+}
+
+std::filesystem::path LootState::getCurrentGameOldMessagesPath() const {
+  return this->getCurrentGame().getOldMessagesPath();
+}
+
+FileRevisionSummary LootState::createMasterlistRevisionSummary() const {
+  return getFileRevisionSummary(this->getCurrentGame().getMasterlistPath(),
+                                FileType::Masterlist);
+}
+
+size_t LootState::getCurrentGamePluginCount() const {
+  return this->getCurrentGame().getPlugins().size();
+}
+
+bool LootState::currentGameFileExists(std::string_view file) const {
+  return this->getCurrentGame().fileExists(file);
+}
+
+std::vector<SourcedMessage> LootState::getCurrentGameGeneralMessages() const {
+  return this->getCurrentGame().getMessages(
+      settings_.getLanguage(),
+      settings_.isWarnOnCaseSensitiveGamePathsEnabled());
+}
+
+std::vector<std::string> LootState::getCurrentGameKnownBashTags() const {
+  return this->getCurrentGame().getKnownBashTags();
+}
+
+std::vector<Group> LootState::getCurrentGameMasterlistGroups() const {
+  return this->getCurrentGame().getMasterlistGroups();
+}
+
+std::vector<Group> LootState::getCurrentGameUserGroups() const {
+  return this->getCurrentGame().getUserGroups();
+}
+
+std::vector<std::string> LootState::getCurrentGameGroupNames() const {
+  std::vector<std::string> groupNames;
+  for (const auto& group : this->getCurrentGame().getGroups()) {
+    groupNames.push_back(group.GetName());
+  }
+
+  return groupNames;
+}
+
+std::optional<PluginMetadata> LootState::getCurrentGameUserMetadata(
+    std::string_view pluginName) const {
+  return this->getCurrentGame().getUserMetadata(pluginName);
+}
+
+std::optional<PluginMetadata> LootState::getCurrentGameNonUserMetadata(
+    std::string_view pluginName) const {
+  const auto plugin = this->getCurrentGame().getPlugin(pluginName);
+  if (!plugin) {
+    return std::nullopt;
+  }
+  return this->getCurrentGame().getNonUserMetadata(*plugin);
+}
+
+std::string LootState::getMetadataAsBBCodeYaml(
+    std::string_view pluginName) const {
+  return loot::getMetadataAsBBCodeYaml(this->getCurrentGame(), pluginName);
+}
+
+void LootState::loadCurrentGameMetadata() {
+  this->getCurrentGame().loadMetadata(paths_.getPreludePath());
+}
+
+void LootState::checkForCurrentGameRecoveredGroups() {
+  this->getCurrentGame().checkForRecoveredGroups();
+}
+
+void LootState::appendCurrentGameMessage(const SourcedMessage& message) {
+  this->getCurrentGame().appendMessage(message);
+}
+
+void LootState::setCurrentGameUserGroups(const std::vector<Group>& groups) {
+  this->getCurrentGame().setUserGroups(groups);
+}
+
+void LootState::addCurrentGameUserMetadata(const PluginMetadata& metadata) {
+  this->getCurrentGame().addUserMetadata(metadata);
+}
+
+void LootState::applyCurrentGameUserMetadata(
+    const PluginMetadata& userMetadata) {
+  const auto logger = getLogger();
+
+  if (userMetadata.HasNameOnly()) {
+    if (logger) {
+      logger->trace("Erasing the existing userlist entry.");
+    }
+    this->getCurrentGame().clearUserMetadata(userMetadata.GetName());
+
+  } else {
+    if (logger) {
+      logger->trace("Adding new metadata to new userlist entry.");
+    }
+    this->getCurrentGame().addUserMetadata(userMetadata);
+  }
+
+  this->getCurrentGame().saveUserMetadata();
+}
+
+std::optional<PluginItem> LootState::clearPluginMetadata(
+    std::string_view pluginName) {
+  return loot::clearPluginUserMetadata(
+      this->getCurrentGame(), settings_.getLanguage(), pluginName);
+}
+
+std::vector<PluginItem> LootState::clearAllCurrentGameMetadata() {
+  return loot::clearAllUserMetadata(this->getCurrentGame(),
+                                    settings_.getLanguage());
+}
+
+void LootState::saveCurrentGameUserMetadata() {
+  this->getCurrentGame().saveUserMetadata();
+}
+
+std::vector<GroupNodePosition> LootState::loadGroupNodePositions() const {
+  const auto path = this->getCurrentGame().getGroupNodePositionsPath();
+  return loot::loadGroupNodePositions(path);
+}
+
+void LootState::saveGroupNodePositions(
+    const std::vector<GroupNodePosition>& positions) const {
+  const auto path = this->getCurrentGame().getGroupNodePositionsPath();
+  loot::saveGroupNodePositions(path, positions);
+}
+
+std::vector<std::pair<std::string, std::optional<short>>>
+LootState::cancelSort() {
+  return loot::cancelSort(this->getCurrentGame(), unappliedChangeCount_);
+}
+
+void LootState::applySortedLoadOrder(
+    const std::vector<std::string>& pluginNames) {
+  loot::applySortedLoadOrder(
+      this->getCurrentGame(), unappliedChangeCount_, pluginNames);
+}
+
+std::optional<PluginItem> LootState::createPluginItem(
+    std::string_view pluginName,
+    const std::vector<std::string>& loadOrder) const {
+  const auto& game = this->getCurrentGame();
+
+  auto plugin = game.getPlugin(pluginName);
+  if (plugin) {
+    return PluginItem(game.getSettings().getId(),
+                      *plugin,
+                      game,
+                      game.getActiveLoadOrderIndex(*plugin, loadOrder),
+                      game.isPluginActive(plugin->GetName()),
+                      settings_.getLanguage());
+  }
+
+  return std::nullopt;
+}
+
+std::vector<PluginItem> LootState::createPluginItems() const {
+  return loot::getPluginItems(this->getCurrentGame().getLoadOrder(),
+                              this->getCurrentGame(),
+                              settings_.getLanguage());
+}
+
+std::unique_ptr<Query> LootState::createChangeGameQuery(
+    std::string_view folderName,
+    std::function<void(std::string)>&& sendProgressUpdate) {
+  return std::make_unique<ChangeGameQuery>(*this,
+                                           this->findGameSettings(folderName),
+                                           paths_.getPreludePath(),
+                                           settings_.getLanguage(),
+                                           std::move(sendProgressUpdate));
+}
+
+std::unique_ptr<Query> LootState::createGetGameDataQuery(
+    std::function<void(std::string)>&& sendProgressUpdate) {
+  return std::make_unique<GetGameDataQuery>(this->getCurrentGame(),
+                                            paths_.getPreludePath(),
+                                            settings_.getLanguage(),
+                                            std::move(sendProgressUpdate));
+}
+
+std::unique_ptr<Query> LootState::createGetOverlappingPluginsQuery(
+    std::string_view pluginName) {
+  return std::make_unique<GetOverlappingPluginsQuery>(
+      this->getCurrentGame(), settings_.getLanguage(), pluginName);
+}
+
+std::unique_ptr<Query> LootState::createSortPluginsQuery(
+    std::function<void(std::string)>&& sendProgressUpdate) {
+  return std::make_unique<SortPluginsQuery>(this->getCurrentGame(),
+                                            unappliedChangeCount_,
+                                            settings_.getLanguage(),
+                                            std::move(sendProgressUpdate));
+}
+
+GameSettings LootState::findGameSettings(std::string_view folderName) const {
+  const auto& gamesSettings = settings_.getGameSettings();
+  auto it = std::find_if(gamesSettings.begin(),
+                         gamesSettings.end(),
+                         [&](const GameSettings& settings) {
+                           return settings.getFolderName() == folderName;
+                         });
+
+  if (it == gamesSettings.end()) {
+    const auto logger = getLogger();
+    if (logger) {
+      logger->error("Could not find settings for game with folder name {}",
+                    folderName);
+    }
+    throw std::runtime_error(fmt::format(
+        "Could not find settings for game with folder name {}", folderName));
+  }
+
+  return *it;
+}
+
+void LootState::enrichAndStoreGameSettings(
+    const std::vector<GameSettings>& gamesSettings) {
+  auto allGamesSettings = findInstalledGames(
+      gamesSettings, xboxGamingRootPaths_, preferredUILanguages_);
+
+  updateCurrentGameSettings(allGamesSettings);
+
+  settings_.storeGameSettings(allGamesSettings);
 }
 
 std::vector<std::function<SourcedMessage(void)>> LootState::loadSettings() {
@@ -315,7 +750,7 @@ void LootState::setInitialGame(std::string_view cliGameValue) {
 
     if (logger) {
       logger->debug("Game with folder name {} has been initialised",
-                    getCurrentGame().getSettings().getFolderName());
+                    this->getCurrentGame().getSettings().getFolderName());
     }
   } catch (const exception& e) {
     if (logger) {
@@ -418,4 +853,5 @@ std::optional<GameSettings> LootState::getInitialGameSettings(
 
   return gameSettings;
 }
+
 }

@@ -28,14 +28,10 @@
 #include "gui/state/game/games_manager.h"
 #include "gui/state/loot_paths.h"
 #include "gui/state/loot_settings.h"
+#include "gui/state/state_interface.h"
 
 namespace loot {
-struct InstalledGame {
-  std::string name;
-  std::string folderName;
-};
-
-class LootState : public GamesManager {
+class LootState : public GamesManager, public StateInterface {
 public:
   LootState(LootPaths&& paths);
 
@@ -43,25 +39,160 @@ public:
             const std::filesystem::path& cmdLineGamePath,
             bool autoSort);
 
+  bool isFirstRun() const override;
+
+  const std::vector<SourcedMessage>& getInitMessages() const override;
+
+  std::vector<InstalledGame> getInstalledGames() const override;
+
+  bool hasUnappliedChanges() const override;
+  void incrementUnappliedChangeCount() override;
+  void decrementUnappliedChangeCount() override;
+
+  std::optional<std::filesystem::path> createLOOTDataBackup() const;
+
+  // Settings
+  /////////////
+
+  std::string getCurrentLanguageLocale() const override;
+  std::string getTheme() const override;
+  std::string getPreludeSource() const override;
+  bool isAutoSortEnabled() const override;
+  bool isMasterlistUpdateBeforeSortEnabled() const override;
+  bool isLootUpdateCheckEnabled() const override;
+  bool isNoSortingChangesDialogEnabled() const override;
+
+  const FilterSettings& getFilters() const override;
+  std::optional<WindowPosition> getMainWindowPosition() const override;
+  std::optional<WindowPosition> getGroupsEditorWindowPosition() const override;
+  std::optional<WindowPosition> getCompareLoadOrdersWindowPosition()
+      const override;
+  const GeneralSettings& getGeneralSettings() const override;
+  const std::vector<GameSettings>& getGameSettings() const override;
+  const std::vector<Language>& getLanguages() const override;
+
+  void storeMainWindowPosition(const WindowPosition& position) override;
+  void storeGroupsEditorWindowPosition(const WindowPosition& position) override;
+  void storeCompareLoadOrdersWindowPosition(
+      const WindowPosition& position) override;
+  void storeFilters(const FilterSettings& filters) override;
+  void recordCurrentGameHiddenMessages() override;
+  void recordSettings(const GeneralSettings& generalSettings,
+                      const std::vector<GameSettings>& gameSettings) override;
+  void updateLastGame() override;
+  void updateLastVersion() override;
+  void saveSettings() override;
+
+  // Paths
+  //////////
+
+  std::filesystem::path getLootDataPath() const override;
+  std::filesystem::path getThemesPath() const override;
+  std::filesystem::path getPreludePath() const override;
+  std::filesystem::path getReadmePath() const override;
+
+  // Current Game
+  /////////////////
+
+  bool hasCurrentGame() const override;
+
+  GameId getCurrentGameId() const override;
+  std::string getCurrentGameName() const override;
+  std::string getCurrentGameFolderName() const override;
+  bool doesCurrentGameSupportLightPlugins() const override;
+  bool doesCurrentGameSupportMediumPlugins() const override;
+
+  const std::vector<HiddenMessage>& getCurrentGameHiddenMessages()
+      const override;
+  bool pluginHasHiddenMessages(std::string_view pluginName) const override;
+  bool hasHiddenGeneralMessages() const override;
+
+  void setCurrentGameHiddenMessages(
+      const std::vector<HiddenMessage>& hiddenMessages) override;
+  void hideCurrentGameMessage(std::string_view pluginName,
+                              std::string_view messageText) override;
+
+  bool isCurrentGameLoadOrderAmbiguous() const override;
+  std::vector<std::string> getCurrentGameLoadOrder() const override;
+  std::string getCurrentGameLoadOrderAsTextTable() const override;
+  std::string getCurrentGameLoadOrderAsTextTable(
+      const std::vector<std::string>& pluginNames) const override;
+  std::vector<LoadOrderBackup> findCurrentGameLoadOrderBackups() const override;
+
+  void setCurrentGameLoadOrder(
+      const std::vector<std::string>& loadOrder) override;
+  void backUpCurrentLoadOrder(std::string_view name) override;
+  void redateCurrentGamePlugins() override;
+
+  std::string getCurrentGameMasterlistSource() const override;
+  std::filesystem::path getCurrentGameMasterlistPath() const override;
+  std::filesystem::path getCurrentGameOldMessagesPath() const override;
+  FileRevisionSummary createMasterlistRevisionSummary() const override;
+
+  size_t getCurrentGamePluginCount() const override;
+  bool currentGameFileExists(std::string_view file) const override;
+
+  std::vector<SourcedMessage> getCurrentGameGeneralMessages() const override;
+  std::vector<std::string> getCurrentGameKnownBashTags() const override;
+  std::vector<Group> getCurrentGameMasterlistGroups() const override;
+  std::vector<Group> getCurrentGameUserGroups() const override;
+  std::vector<std::string> getCurrentGameGroupNames() const override;
+  std::optional<PluginMetadata> getCurrentGameUserMetadata(
+      std::string_view pluginName) const override;
+  std::optional<PluginMetadata> getCurrentGameNonUserMetadata(
+      std::string_view pluginName) const override;
+  std::string getMetadataAsBBCodeYaml(
+      std::string_view pluginName) const override;
+
+  void loadCurrentGameMetadata() override;
+  void checkForCurrentGameRecoveredGroups() override;
+  void appendCurrentGameMessage(const SourcedMessage& message) override;
+  void setCurrentGameUserGroups(const std::vector<Group>& groups) override;
+  void addCurrentGameUserMetadata(const PluginMetadata& metadata) override;
+  void applyCurrentGameUserMetadata(
+      const PluginMetadata& userMetadata) override;
+  std::optional<PluginItem> clearPluginMetadata(
+      std::string_view pluginName) override;
+  std::vector<PluginItem> clearAllCurrentGameMetadata() override;
+  void saveCurrentGameUserMetadata() override;
+
+  std::vector<GroupNodePosition> loadGroupNodePositions() const override;
+  void saveGroupNodePositions(
+      const std::vector<GroupNodePosition>& positions) const override;
+
+  std::vector<std::pair<std::string, std::optional<short>>> cancelSort()
+      override;
+  void applySortedLoadOrder(
+      const std::vector<std::string>& pluginNames) override;
+
+  std::optional<PluginItem> createPluginItem(
+      std::string_view pluginName,
+      const std::vector<std::string>& loadOrder) const override;
+
+  std::vector<PluginItem> createPluginItems() const override;
+
+  // Queries
+  ////////////
+
+  std::unique_ptr<Query> createChangeGameQuery(
+      std::string_view folderName,
+      std::function<void(std::string)>&& sendProgressUpdate) override;
+
+  std::unique_ptr<Query> createGetGameDataQuery(
+      std::function<void(std::string)>&& sendProgressUpdate) override;
+
+  std::unique_ptr<Query> createGetOverlappingPluginsQuery(
+      std::string_view pluginName) override;
+
+  std::unique_ptr<Query> createSortPluginsQuery(
+      std::function<void(std::string)>&& sendProgressUpdate) override;
+
+private:
+  GameSettings findGameSettings(std::string_view folderName) const;
+
   void enrichAndStoreGameSettings(
       const std::vector<GameSettings>& gamesSettings);
 
-  const std::vector<SourcedMessage>& getInitMessages() const;
-
-  const LootSettings& getSettings() const;
-  LootSettings& getSettings();
-
-  ChangeCount& getUnappliedChangeCount();
-
-  const LootPaths& getPaths() const;
-
-  bool isAutoSortEnabled() const;
-
-  GameSettings getGameSettings(std::string_view folderName) const;
-
-  std::vector<InstalledGame> getInstalledGames() const;
-
-private:
   std::vector<std::function<SourcedMessage(void)>> loadSettings();
   void applyCliOptions(std::string_view gameFolderName,
                        const std::filesystem::path& gamePath,

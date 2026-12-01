@@ -64,7 +64,7 @@
 #include "gui/qt/settings/settings_dialog.h"
 #include "gui/qt/tasks/tasks.h"
 #include "gui/query/query.h"
-#include "gui/state/loot_state.h"
+#include "gui/state/state_interface.h"
 
 namespace loot {
 class MainWindow : public QMainWindow {
@@ -84,7 +84,7 @@ class MainWindow : public QMainWindow {
   Q_PROPERTY(QColor linkColor MEMBER linkColor NOTIFY linkColorChanged)
 
 public:
-  explicit MainWindow(LootState& state, QWidget* parent = nullptr);
+  explicit MainWindow(StateInterface& state, QWidget* parent = nullptr);
 
   void initialise();
   void applyTheme();
@@ -100,7 +100,7 @@ signals:
   void linkColorChanged();
 
 private:
-  LootState* state;
+  StateInterface* state;
 
   QAction* actionSort{new QAction(this)};
   QAction* actionApplySort{new QAction(this)};
@@ -157,11 +157,11 @@ private:
   QListView* pluginCardsView{new QListView(editorSplitter)};
   PluginEditorWidget* pluginEditorWidget{
       new PluginEditorWidget(editorSplitter,
-                             state->getSettings().getLanguages(),
-                             state->getSettings().getLanguage())};
+                             state->getLanguages(),
+                             state->getCurrentLanguageLocale())};
 
   SettingsDialog* settingsDialog{
-      new SettingsDialog(this, state->getPaths().getLootDataPath())};
+      new SettingsDialog(this, state->getLootDataPath())};
   BackUpLoadOrderDialog* backupDialog{new BackUpLoadOrderDialog(this)};
   RestoreLoadOrderDialog* restoreBackupDialog{new RestoreLoadOrderDialog(this)};
 

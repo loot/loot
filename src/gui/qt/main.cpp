@@ -155,7 +155,7 @@ int main(int argc, char* argv[]) {
   auto translationsPath = QLibraryInfo::path(QLibraryInfo::TranslationsPath);
 
   auto loaded = translator.load(
-      QLocale(QString::fromStdString(state.getSettings().getLanguage())),
+      QLocale(QString::fromStdString(state.getCurrentLanguageLocale())),
       QString("qt"),
       QString("_"),
       translationsPath);
@@ -167,8 +167,7 @@ int main(int argc, char* argv[]) {
   loot::MainWindow mainWindow(state);
   mainWindow.applyTheme();
 
-  const auto wasMaximised = state.getSettings()
-                                .getMainWindowPosition()
+  const auto wasMaximised = state.getMainWindowPosition()
                                 .value_or(loot::WindowPosition())
                                 .maximised;
 

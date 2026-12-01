@@ -100,10 +100,10 @@ void UpdatePreludeTask::onReplyFinished() {
   }
 }
 
-UpdateMasterlistTask::UpdateMasterlistTask(const gui::Game& game) :
-    UpdateMasterlistTask(game.getSettings().getFolderName(),
-                         game.getSettings().getMasterlistSource(),
-                         game.getMasterlistPath()) {}
+UpdateMasterlistTask::UpdateMasterlistTask(const StateInterface& state) :
+    UpdateMasterlistTask(state.getCurrentGameFolderName(),
+                         state.getCurrentGameMasterlistSource(),
+                         state.getCurrentGameMasterlistPath()) {}
 
 UpdateMasterlistTask::UpdateMasterlistTask(
     std::string_view gameFolderName,

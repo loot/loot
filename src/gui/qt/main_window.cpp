@@ -40,10 +40,8 @@
 #include <QtWidgets/QProgressDialog>
 #include <QtWidgets/QScrollBar>
 
-#include "gui/backup.h"
 #include "gui/qt/helpers.h"
 #include "gui/qt/icon_factory.h"
-#include "gui/qt/plugin_item_filter_model.h"
 #include "gui/qt/sidebar_plugin_name_delegate.h"
 #include "gui/qt/style.h"
 #include "gui/qt/tasks/check_for_update_task.h"
@@ -56,8 +54,6 @@
 
 namespace {
 using loot::GameId;
-using loot::LootSettings;
-using loot::LootState;
 using loot::qTranslate;
 using loot::WindowPosition;
 using loot::str::endsWith;
@@ -89,31 +85,6 @@ bool isColorSchemeDark() {
   const auto windowText = palette.windowText().color().lightness();
 
   return window < windowText;
-}
-
-void recordCurrentGameHiddenMessages(
-    loot::LootSettings& lootSettings,
-    const loot::GameSettings& currentGameSettings) {
-  auto currentFolderName = currentGameSettings.getFolderName();
-  std::vector<loot::GameSettings> gamesSettings =
-      lootSettings.getGameSettings();
-  for (auto& gameSettings : gamesSettings) {
-    if (gameSettings.getFolderName() == currentFolderName) {
-      gameSettings.setHiddenMessages(currentGameSettings.getHiddenMessages());
-      break;
-    }
-  }
-
-  lootSettings.storeGameSettings(gamesSettings);
-}
-
-std::vector<std::string> GetGroupNames(const loot::gui::Game& game) {
-  std::vector<std::string> groupNames;
-  for (const auto& group : game.getGroups()) {
-    groupNames.push_back(group.GetName());
-  }
-
-  return groupNames;
 }
 
 bool hasLoadOrderChanged(const std::vector<std::string>& oldLoadOrder,
@@ -363,31 +334,10 @@ void addActionButton(QToolBar* toolbar, QAction* action) {
     toolbarAction->setVisible(action->isVisible());
   });
 }
-
-std::optional<std::filesystem::path> createBackup(
-    const std::filesystem::path& lootDataPath) {
-  auto backupBasename =
-      "LOOT-backup-" +
-      QDateTime::currentDateTime().toString("yyyyMMddThhmmss").toStdString();
-
-  auto destDir = lootDataPath / "backups" / backupBasename;
-
-  loot::createBackup(lootDataPath, destDir);
-
-  if (!std::filesystem::exists(destDir)) {
-    return std::nullopt;
-  }
-
-  auto zipPath = loot::compressDirectory(destDir);
-
-  std::filesystem::remove_all(destDir);
-
-  return zipPath;
-}
 }
 
 namespace loot {
-MainWindow::MainWindow(LootState& state, QWidget* parent) :
+MainWindow::MainWindow(StateInterface& state, QWidget* parent) :
     QMainWindow(parent),
     state(&state),
     initialQtStyleName(QApplication::style()->name().toStdString()) {
@@ -400,9 +350,9 @@ MainWindow::MainWindow(LootState& state, QWidget* parent) :
 
 void MainWindow::initialise() {
   try {
-    themes = findThemes(state->getPaths().getThemesPath());
+    themes = findThemes(state->getThemesPath());
 
-    if (state->getSettings().getLastVersion() != getLootVersion()) {
+    if (state->isFirstRun()) {
       showFirstRunDialog();
     }
 
@@ -419,25 +369,24 @@ void MainWindow::initialise() {
       return;
     }
 
-    const auto& filters = state->getSettings().getFilters();
-    filtersWidget->setGameId(state->getCurrentGame().getSettings().getId());
+    const auto filters = state->getFilters();
+    filtersWidget->setGameId(state->getCurrentGameId());
     filtersWidget->setFilterStates(filters);
 
     // Apply the filters before loading the game because that avoids having
     // to re-filter the full plugin list.
     pluginItemModel->setCardContentFiltersState(
         filtersWidget->getCardContentFiltersState());
-    pluginItemModel->setHiddenMessages(
-        state->getCurrentGame().getSettings().getHiddenMessages());
+    pluginItemModel->setHiddenMessages(state->getCurrentGameHiddenMessages());
     proxyModel->setFiltersState(filtersWidget->getPluginFiltersState(), {});
 
-    gameComboBox->setCurrentText(QString::fromStdString(
-        state->getCurrentGame().getSettings().getName()));
+    gameComboBox->setCurrentText(
+        QString::fromStdString(state->getCurrentGameName()));
 
     loadGame(true);
 
     // Check for updates.
-    if (state->getSettings().isLootUpdateCheckEnabled()) {
+    if (state->isLootUpdateCheckEnabled()) {
       // This task can be run in the main thread because it's non-blocking.
       const auto task = new CheckForUpdateTask();
 
@@ -455,8 +404,8 @@ void MainWindow::initialise() {
 }
 
 void MainWindow::applyTheme() {
-  const auto themesPath = state->getPaths().getThemesPath();
-  const auto theme = state->getSettings().getTheme();
+  const auto themesPath = state->getThemesPath();
+  const auto theme = state->getTheme();
 
   const auto logger = getLogger();
   if (logger) {
@@ -526,7 +475,7 @@ void MainWindow::applyTheme() {
 void MainWindow::setupUi() {
   setWindowIcon(QIcon(":/icons/loot.ico"));
 
-  auto lastWindowPosition = state->getSettings().getMainWindowPosition();
+  auto lastWindowPosition = state->getMainWindowPosition();
   if (lastWindowPosition.has_value()) {
     setWindowPosition(*this, lastWindowPosition.value());
   } else {
@@ -535,10 +484,9 @@ void MainWindow::setupUi() {
     resize(DEFAULT_WIDTH, DEFAULT_HEIGHT);
   }
 
-  setDialogPosition(*groupsEditor,
-                    state->getSettings().getGroupsEditorWindowPosition());
+  setDialogPosition(*groupsEditor, state->getGroupsEditorWindowPosition());
   setDialogPosition(*compareLoadOrdersDialog,
-                    state->getSettings().getCompareLoadOrdersWindowPosition());
+                    state->getCompareLoadOrdersWindowPosition());
 
   // Set up status bar.
   setStatusBar(statusbar);
@@ -1011,14 +959,13 @@ void MainWindow::enableGameActions() {
   searchToolBar->setEnabled(true);
 
   const auto enableRedatePlugins =
-      shouldAllowRedating(state->getCurrentGame().getSettings().getId());
+      shouldAllowRedating(state->getCurrentGameId());
   actionRedatePlugins->setEnabled(enableRedatePlugins);
 
   const auto enableUnhideMessages =
-      !state->getCurrentGame().getSettings().getHiddenMessages().empty();
+      !state->getCurrentGameHiddenMessages().empty();
   actionUnhideMessages->setEnabled(enableUnhideMessages);
-  actionUnhideGeneralMessages->setEnabled(
-      state->getCurrentGame().getSettings().hasHiddenGeneralMessages());
+  actionUnhideGeneralMessages->setEnabled(state->hasHiddenGeneralMessages());
 
   actionFixAmbiguousLoadOrder->setEnabled(false);
 }
@@ -1106,11 +1053,7 @@ void MainWindow::loadGame(bool isOnLOOTStartup) {
     emit progressUpdater->progressUpdate(QString::fromStdString(message));
   };
 
-  std::unique_ptr<Query> query =
-      std::make_unique<GetGameDataQuery>(state->getCurrentGame(),
-                                         state->getPaths().getPreludePath(),
-                                         state->getSettings().getLanguage(),
-                                         sendProgressUpdate);
+  auto query = state->createGetGameDataQuery(sendProgressUpdate);
 
   const auto handler = isOnLOOTStartup
                            ? &MainWindow::handleStartupGameDataLoaded
@@ -1132,8 +1075,8 @@ void MainWindow::updateCounts(
 }
 
 void MainWindow::updateGeneralInformation() {
-  const auto preludeInfo = getFileRevisionSummary(
-      state->getPaths().getPreludePath(), FileType::MasterlistPrelude);
+  const auto preludeInfo = getFileRevisionSummary(state->getPreludePath(),
+                                                  FileType::MasterlistPrelude);
   std::vector<SourcedMessage> initMessages = state->getInitMessages();
 
   if (!state->hasCurrentGame()) {
@@ -1142,18 +1085,15 @@ void MainWindow::updateGeneralInformation() {
     return;
   }
 
-  const auto masterlistInfo = getFileRevisionSummary(
-      state->getCurrentGame().getMasterlistPath(), FileType::Masterlist);
+  const auto masterlistInfo = state->createMasterlistRevisionSummary();
 
-  const auto gameMessages = state->getCurrentGame().getMessages(
-      state->getSettings().getLanguage(),
-      state->getSettings().isWarnOnCaseSensitiveGamePathsEnabled());
+  const auto gameMessages = state->getCurrentGameGeneralMessages();
   initMessages.insert(
       initMessages.end(), gameMessages.begin(), gameMessages.end());
 
   pluginItemModel->setGeneralInformation(
-      state->getCurrentGame().supportsLightPlugins(),
-      state->getCurrentGame().supportsMediumPlugins(),
+      state->doesCurrentGameSupportLightPlugins(),
+      state->doesCurrentGameSupportMediumPlugins(),
       masterlistInfo,
       preludeInfo,
       initMessages);
@@ -1161,9 +1101,7 @@ void MainWindow::updateGeneralInformation() {
 
 void MainWindow::updateGeneralMessages() {
   std::vector<SourcedMessage> initMessages = state->getInitMessages();
-  auto gameMessages = state->getCurrentGame().getMessages(
-      state->getSettings().getLanguage(),
-      state->getSettings().isWarnOnCaseSensitiveGamePathsEnabled());
+  auto gameMessages = state->getCurrentGameGeneralMessages();
   initMessages.insert(
       initMessages.end(), gameMessages.begin(), gameMessages.end());
 
@@ -1183,7 +1121,7 @@ void MainWindow::updateSidebarColumnWidths() {
 
   const auto positionSectionWidth =
       state->hasCurrentGame() ? calculateSidebarPositionSectionWidth(
-                                    state->getCurrentGame().getPlugins().size())
+                                    state->getCurrentGamePluginCount())
                               : calculateSidebarPositionSectionWidth(
                                     DEFAULT_LOAD_ORDER_SIZE_ESTIMATE);
 
@@ -1194,7 +1132,7 @@ void MainWindow::updateSidebarColumnWidths() {
   // to calculate the load order section width because that's one of the games
   // that uses the wider width.
   const auto gameSupportsLightPlugins =
-      state->hasCurrentGame() ? state->getCurrentGame().supportsLightPlugins()
+      state->hasCurrentGame() ? state->doesCurrentGameSupportLightPlugins()
                               : false;
   const auto indexSectionWidth =
       calculateSidebarIndexSectionWidth(gameSupportsLightPlugins);
@@ -1244,23 +1182,16 @@ void MainWindow::refreshSearch() {
 }
 
 void MainWindow::refreshPluginRawData(std::string_view pluginName) {
-  const auto loadOrder = state->getCurrentGame().getLoadOrder();
+  const auto loadOrder = state->getCurrentGameLoadOrder();
 
   for (int i = 1; i < pluginItemModel->rowCount(); i += 1) {
     const auto index = pluginItemModel->index(i, 0);
     const auto pluginItem = index.data(RawDataRole).value<PluginItem>();
 
     if (pluginItem.name == pluginName) {
-      const auto plugin = state->getCurrentGame().getPlugin(pluginName);
-      const auto newPluginItem = PluginItem(
-          state->getCurrentGame().getSettings().getId(),
-          *plugin,
-          state->getCurrentGame(),
-          state->getCurrentGame().getActiveLoadOrderIndex(*plugin, loadOrder),
-          state->getCurrentGame().isPluginActive(plugin->GetName()),
-          state->getSettings().getLanguage());
+      const auto indexData = QVariant::fromValue(
+          state->createPluginItem(pluginName, loadOrder).value());
 
-      const auto indexData = QVariant::fromValue(newPluginItem);
       pluginItemModel->setData(index, indexData, RawDataRole);
       break;
     }
@@ -1277,17 +1208,15 @@ bool MainWindow::hasErrorMessages() const {
 void MainWindow::sortPlugins(bool isAutoSort) {
   std::vector<Task*> updateTasks;
 
-  if (state->getSettings().isMasterlistUpdateBeforeSortEnabled()) {
+  if (state->isMasterlistUpdateBeforeSortEnabled()) {
     handleProgressUpdate(qTranslate("Updating and parsing masterlist…"));
 
-    const auto preludeTask =
-        new UpdatePreludeTask(state->getSettings().getPreludeSource(),
-                              state->getPaths().getPreludePath());
+    const auto preludeTask = new UpdatePreludeTask(state->getPreludeSource(),
+                                                   state->getPreludePath());
 
     updateTasks.push_back(preludeTask);
 
-    const auto masterlistTask =
-        new UpdateMasterlistTask(state->getCurrentGame());
+    const auto masterlistTask = new UpdateMasterlistTask(*state);
 
     updateTasks.push_back(masterlistTask);
   }
@@ -1303,11 +1232,7 @@ void MainWindow::sortPlugins(bool isAutoSort) {
     emit progressUpdater->progressUpdate(QString::fromStdString(message));
   };
 
-  std::unique_ptr<Query> sortPluginsQuery =
-      std::make_unique<SortPluginsQuery>(state->getCurrentGame(),
-                                         state->getUnappliedChangeCount(),
-                                         state->getSettings().getLanguage(),
-                                         sendProgressUpdate);
+  auto sortPluginsQuery = state->createSortPluginsQuery(sendProgressUpdate);
 
   auto sortTask = new QueryTask(std::move(sortPluginsQuery));
 
@@ -1346,7 +1271,7 @@ void MainWindow::sortPlugins(bool isAutoSort) {
 }
 
 void MainWindow::showFirstRunDialog() {
-  auto zipPath = ::createBackup(state->getPaths().getLootDataPath());
+  auto zipPath = state->createLOOTDataBackup();
 
   std::string textTemplate = R"(
 <p>{}</p>
@@ -1444,7 +1369,7 @@ PluginItem MainWindow::getSelectedPlugin() const {
 }
 
 void MainWindow::closeEvent(QCloseEvent* event) {
-  if (state->getUnappliedChangeCount().isNonZero()) {
+  if (state->hasUnappliedChanges()) {
     auto changeType = pluginEditorWidget->isVisible()
                           ? translate("metadata edits")
                           : translate("sorted load order");
@@ -1469,13 +1394,13 @@ void MainWindow::closeEvent(QCloseEvent* event) {
   try {
     const auto position = getWindowPosition(*this);
 
-    state->getSettings().storeMainWindowPosition(position);
+    state->storeMainWindowPosition(position);
 
     const auto groupsEditorPosition = getWindowPosition(*groupsEditor);
 
-    state->getSettings().storeGroupsEditorWindowPosition(groupsEditorPosition);
+    state->storeGroupsEditorWindowPosition(groupsEditorPosition);
 
-    state->getSettings().storeCompareLoadOrdersWindowPosition(
+    state->storeCompareLoadOrdersWindowPosition(
         getWindowPosition(*compareLoadOrdersDialog));
   } catch (const std::exception& e) {
     auto logger = getLogger();
@@ -1485,7 +1410,7 @@ void MainWindow::closeEvent(QCloseEvent* event) {
   }
 
   try {
-    state->getSettings().storeFilters(filtersWidget->getFilterSettings());
+    state->storeFilters(filtersWidget->getFilterSettings());
   } catch (const std::exception& e) {
     auto logger = getLogger();
     if (logger) {
@@ -1494,8 +1419,7 @@ void MainWindow::closeEvent(QCloseEvent* event) {
   }
 
   try {
-    state->getSettings().storeLastGame(
-        state->getCurrentGame().getSettings().getFolderName());
+    state->updateLastGame();
   } catch (const std::exception& e) {
     auto logger = getLogger();
     if (logger) {
@@ -1504,8 +1428,7 @@ void MainWindow::closeEvent(QCloseEvent* event) {
   }
 
   try {
-    recordCurrentGameHiddenMessages(state->getSettings(),
-                                    state->getCurrentGame().getSettings());
+    state->recordCurrentGameHiddenMessages();
   } catch (const std::exception& e) {
     auto logger = getLogger();
     if (logger) {
@@ -1515,7 +1438,7 @@ void MainWindow::closeEvent(QCloseEvent* event) {
   }
 
   try {
-    writeOldMessages(state->getCurrentGame().getOldMessagesPath(),
+    writeOldMessages(state->getCurrentGameOldMessagesPath(),
                      pluginItemModel->getCurrentMessages());
   } catch (const std::exception& e) {
     auto logger = getLogger();
@@ -1526,8 +1449,8 @@ void MainWindow::closeEvent(QCloseEvent* event) {
   }
 
   try {
-    state->getSettings().updateLastVersion();
-    state->getSettings().save(state->getPaths().getSettingsPath());
+    state->updateLastVersion();
+    state->saveSettings();
   } catch (const std::exception& e) {
     auto logger = getLogger();
     if (logger) {
@@ -1588,16 +1511,16 @@ void MainWindow::handleGameDataLoaded(QueryResult result) {
 
   pluginItemModel->setPluginItems(std::move(std::get<PluginItems>(result)));
   pluginItemModel->setOldMessages(
-      readOldMessages(state->getCurrentGame().getOldMessagesPath()));
+      readOldMessages(state->getCurrentGameOldMessagesPath()));
 
   updateGeneralInformation();
 
-  filtersWidget->setGroups(GetGroupNames(state->getCurrentGame()));
+  filtersWidget->setGroups(state->getCurrentGameGroupNames());
   filtersWidget->showCreationClubPluginsFilter(
-      hadCreationClub(state->getCurrentGame().getSettings().getId()));
+      hadCreationClub(state->getCurrentGameId()));
 
   pluginEditorWidget->setBashTagCompletions(
-      state->getCurrentGame().getKnownBashTags());
+      state->getCurrentGameKnownBashTags());
 
   enableGameActions();
 }
@@ -1622,19 +1545,19 @@ bool MainWindow::handlePluginsSorted(QueryResult result) {
     return false;
   }
 
-  auto currentLoadOrder = state->getCurrentGame().getLoadOrder();
+  auto currentLoadOrder = state->getCurrentGameLoadOrder();
   const auto loadOrderHasChanged =
       hasLoadOrderChanged(currentLoadOrder, sortedPlugins);
 
   if (loadOrderHasChanged) {
     enterSortingState();
   } else {
-    state->getUnappliedChangeCount().decrement();
+    state->decrementUnappliedChangeCount();
 
     const auto message =
         qTranslate("Sorting made no changes to the load order.");
 
-    if (state->getSettings().isNoSortingChangesDialogEnabled()) {
+    if (state->isNoSortingChangesDialogEnabled()) {
       QMessageBox::information(this, "LOOT", message);
     } else {
       showNotification(message);
@@ -1654,7 +1577,7 @@ QMenu* MainWindow::createPopupMenu() {
 }
 
 void MainWindow::checkForAmbiguousLoadOrder() {
-  if (!state->getCurrentGame().isLoadOrderAmbiguous()) {
+  if (!state->isCurrentGameLoadOrderAmbiguous()) {
     actionFixAmbiguousLoadOrder->setEnabled(false);
     return;
   }
@@ -1681,16 +1604,15 @@ void MainWindow::refreshGamesDropdown() {
   }
 
   if (state->hasCurrentGame()) {
-    gameComboBox->setCurrentText(QString::fromStdString(
-        state->getCurrentGame().getSettings().getName()));
+    gameComboBox->setCurrentText(
+        QString::fromStdString(state->getCurrentGameName()));
   }
 }
 
 void MainWindow::setHiddenMessages(
     const std::vector<HiddenMessage>& hiddenMessages) {
-  state->getCurrentGame().getSettings().setHiddenMessages(hiddenMessages);
-  recordCurrentGameHiddenMessages(state->getSettings(),
-                                  state->getCurrentGame().getSettings());
+  state->setCurrentGameHiddenMessages(hiddenMessages);
+  state->recordCurrentGameHiddenMessages();
 
   pluginItemModel->setHiddenMessages(hiddenMessages);
   actionUnhideMessages->setEnabled(!hiddenMessages.empty());
@@ -1700,13 +1622,12 @@ void MainWindow::on_actionSettings_triggered() {
   try {
     auto currentGameFolder =
         state->hasCurrentGame()
-            ? std::optional(
-                  state->getCurrentGame().getSettings().getFolderName())
+            ? std::optional(state->getCurrentGameFolderName())
             : std::nullopt;
 
-    settingsDialog->initialiseInputs(state->getSettings().getGeneralSettings(),
-                                     state->getSettings().getGameSettings(),
-                                     state->getSettings().getLanguages(),
+    settingsDialog->initialiseInputs(state->getGeneralSettings(),
+                                     state->getGameSettings(),
+                                     state->getLanguages(),
                                      themes,
                                      currentGameFolder);
     settingsDialog->show();
@@ -1725,20 +1646,19 @@ void MainWindow::on_actionUpdateMasterlists_triggered() {
 
     std::vector<Task*> tasks;
 
-    const auto preludeTask =
-        new UpdatePreludeTask(state->getSettings().getPreludeSource(),
-                              state->getPaths().getPreludePath());
+    const auto preludeTask = new UpdatePreludeTask(state->getPreludeSource(),
+                                                   state->getPreludePath());
 
     tasks.push_back(preludeTask);
 
-    for (const auto& settings : state->getSettings().getGameSettings()) {
+    for (const auto& settings : state->getGameSettings()) {
       // Masterlist update assumes that the game folder exists, so ensure that.
-      initLootGameFolder(state->getPaths().getLootDataPath(), settings);
+      initLootGameFolder(state->getLootDataPath(), settings);
 
       const auto task = new UpdateMasterlistTask(
           settings.getFolderName(),
           settings.getMasterlistSource(),
-          getMasterlistPath(state->getPaths().getLootDataPath(), settings));
+          getMasterlistPath(state->getLootDataPath(), settings));
 
       tasks.push_back(task);
     }
@@ -1767,7 +1687,7 @@ void MainWindow::on_actionUpdateMasterlists_triggered() {
 
 void MainWindow::on_actionBackupData_triggered() {
   try {
-    auto zipPath = ::createBackup(state->getPaths().getLootDataPath());
+    auto zipPath = state->createLOOTDataBackup();
 
     if (zipPath.has_value()) {
       auto zipPathString = zipPath.value().u8string();
@@ -1800,11 +1720,10 @@ void MainWindow::on_actionOpenGroupsEditor_triggered() {
       }
     }
 
-    const auto groupNodePositions = loadGroupNodePositions(
-        state->getCurrentGame().getGroupNodePositionsPath());
+    const auto groupNodePositions = state->loadGroupNodePositions();
 
-    groupsEditor->setGroups(state->getCurrentGame().getMasterlistGroups(),
-                            state->getCurrentGame().getUserGroups(),
+    groupsEditor->setGroups(state->getCurrentGameMasterlistGroups(),
+                            state->getCurrentGameUserGroups(),
                             installedPluginGroups,
                             groupNodePositions);
 
@@ -1817,9 +1736,9 @@ void MainWindow::on_actionOpenGroupsEditor_triggered() {
 void MainWindow::on_actionCopyLoadOrder_triggered() {
   try {
     const auto text = actionApplySort->isVisible()
-                          ? state->getCurrentGame().getLoadOrderAsTextTable(
+                          ? state->getCurrentGameLoadOrderAsTextTable(
                                 pluginItemModel->getPluginNames())
-                          : state->getCurrentGame().getLoadOrderAsTextTable();
+                          : state->getCurrentGameLoadOrderAsTextTable();
 
     copyToClipboard(text);
 
@@ -1860,9 +1779,8 @@ void MainWindow::on_actionBackUpLoadOrder_triggered() {
 
 void MainWindow::on_actionRestoreLoadOrder_triggered() {
   try {
-    const auto backups = state->getCurrentGame().findLoadOrderBackups();
-    restoreBackupDialog->setCurrentLoadOrder(
-        state->getCurrentGame().getLoadOrder());
+    const auto backups = state->findCurrentGameLoadOrderBackups();
+    restoreBackupDialog->setCurrentLoadOrder(state->getCurrentGameLoadOrder());
     restoreBackupDialog->setLoadOrderBackups(backups);
     restoreBackupDialog->open();
 
@@ -1873,15 +1791,14 @@ void MainWindow::on_actionRestoreLoadOrder_triggered() {
 
 void MainWindow::on_actionFixAmbiguousLoadOrder_triggered() {
   try {
-    auto loadOrder = state->getCurrentGame().getLoadOrder();
-    state->getCurrentGame().setLoadOrder(loadOrder);
+    auto loadOrder = state->getCurrentGameLoadOrder();
+    state->setCurrentGameLoadOrder(loadOrder);
 
     showNotification(
         qTranslate("The load order displayed by LOOT has been set."));
 
-    if (state->getCurrentGame().isLoadOrderAmbiguous()) {
-      showAmbiguousLoadOrderSetWarning(
-          this, state->getCurrentGame().getSettings().getId());
+    if (state->isCurrentGameLoadOrderAmbiguous()) {
+      showAmbiguousLoadOrderSetWarning(this, state->getCurrentGameId());
     } else {
       actionFixAmbiguousLoadOrder->setEnabled(false);
     }
@@ -1892,7 +1809,7 @@ void MainWindow::on_actionFixAmbiguousLoadOrder_triggered() {
 
 void MainWindow::on_actionRefreshContent_triggered() {
   try {
-    writeOldMessages(state->getCurrentGame().getOldMessagesPath(),
+    writeOldMessages(state->getCurrentGameOldMessagesPath(),
                      pluginItemModel->getCurrentMessages());
 
     loadGame(false);
@@ -1913,8 +1830,7 @@ void MainWindow::on_actionUnhideMessages_triggered() {
 void MainWindow::on_actionUnhideGeneralMessages_triggered() {
   try {
     std::vector<HiddenMessage> hiddenMessages;
-    for (const auto& hiddenMessage :
-         state->getCurrentGame().getSettings().getHiddenMessages()) {
+    for (const auto& hiddenMessage : state->getCurrentGameHiddenMessages()) {
       if (hiddenMessage.pluginName.has_value()) {
         hiddenMessages.push_back(hiddenMessage);
       }
@@ -1943,7 +1859,7 @@ void MainWindow::on_actionRedatePlugins_triggered() {
         QMessageBox::StandardButton::No);
 
     if (button == QMessageBox::StandardButton::Yes) {
-      state->getCurrentGame().redatePlugins();
+      state->redateCurrentGamePlugins();
       showNotification(
           /* translators: Notification text. */
           qTranslate("Plugins were successfully redated."));
@@ -1968,8 +1884,7 @@ void MainWindow::on_actionClearAllUserMetadata_triggered() {
     }
 
     // These plugin items are only those that had their user metadata removed.
-    const auto pluginItems = clearAllUserMetadata(
-        state->getCurrentGame(), state->getSettings().getLanguage());
+    const auto pluginItems = state->clearAllCurrentGameMetadata();
 
     // Clearing all user metadata can clear general messages (though
     // user-defined general messages aren't editable through the LOOT GUI),
@@ -1979,10 +1894,10 @@ void MainWindow::on_actionClearAllUserMetadata_triggered() {
     // is probably a small fraction of the total number, so doing a full refresh
     // of the game-related UI would be overkill.
 
-    filtersWidget->setGroups(GetGroupNames(state->getCurrentGame()));
+    filtersWidget->setGroups(state->getCurrentGameGroupNames());
 
     pluginEditorWidget->setBashTagCompletions(
-        state->getCurrentGame().getKnownBashTags());
+        state->getCurrentGameKnownBashTags());
 
     updateGeneralMessages();
 
@@ -2021,18 +1936,17 @@ void MainWindow::on_actionEditMetadata_triggered() {
     }
 
     const std::string selectedPluginName = getSelectedPlugin().name;
-    const auto groups = GetGroupNames(state->getCurrentGame());
+    const auto groups = state->getCurrentGameGroupNames();
 
     pluginEditorWidget->initialiseInputs(
         groups,
         selectedPluginName,
-        state->getCurrentGame().getNonUserMetadata(
-            *state->getCurrentGame().getPlugin(selectedPluginName)),
-        state->getCurrentGame().getUserMetadata(selectedPluginName));
+        state->getCurrentGameNonUserMetadata(selectedPluginName),
+        state->getCurrentGameUserMetadata(selectedPluginName));
 
     pluginEditorWidget->show();
 
-    state->getUnappliedChangeCount().increment();
+    state->incrementUnappliedChangeCount();
 
     // Refresh the sidebar items so that all their groups are displayed.
     pluginItemModel->setEditorPluginName(selectedPluginName);
@@ -2065,8 +1979,7 @@ void MainWindow::on_actionCopyMetadata_triggered() {
   try {
     const std::string selectedPluginName = getSelectedPlugin().name;
 
-    const auto text =
-        getMetadataAsBBCodeYaml(state->getCurrentGame(), selectedPluginName);
+    const auto text = state->getMetadataAsBBCodeYaml(selectedPluginName);
 
     copyToClipboard(text);
 
@@ -2125,8 +2038,7 @@ void MainWindow::on_actionUnhidePluginMessages_triggered() {
   try {
     const std::string selectedPluginName = getSelectedPlugin().name;
     std::vector<HiddenMessage> hiddenMessages;
-    for (const auto& hiddenMessage :
-         state->getCurrentGame().getSettings().getHiddenMessages()) {
+    for (const auto& hiddenMessage : state->getCurrentGameHiddenMessages()) {
       if (hiddenMessage.pluginName != selectedPluginName) {
         hiddenMessages.push_back(hiddenMessage);
       }
@@ -2158,21 +2070,20 @@ void MainWindow::on_actionClearMetadata_triggered() {
       return;
     }
 
-    // The result is the changed plugin's derived metadata. Update the
-    // model's data and also the message counts.
-    const auto newPluginItem =
-        clearPluginUserMetadata(state->getCurrentGame(),
-                                state->getSettings().getLanguage(),
-                                selectedPluginName);
+    const auto newPluginItem = state->clearPluginMetadata(selectedPluginName);
+    if (newPluginItem.has_value()) {
+      // The result is the changed plugin's derived metadata. Update the
+      // model's data and also the message counts.
 
-    for (int i = 1; i < pluginItemModel->rowCount(); i += 1) {
-      const auto index = pluginItemModel->index(i, 0);
-      auto pluginItem = index.data(RawDataRole).value<PluginItem>();
+      for (int i = 1; i < pluginItemModel->rowCount(); i += 1) {
+        const auto index = pluginItemModel->index(i, 0);
+        auto pluginItem = index.data(RawDataRole).value<PluginItem>();
 
-      if (pluginItem.name == selectedPluginName) {
-        pluginItemModel->setData(
-            index, QVariant::fromValue(newPluginItem), RawDataRole);
-        break;
+        if (pluginItem.name == selectedPluginName) {
+          pluginItemModel->setData(
+              index, QVariant::fromValue(newPluginItem), RawDataRole);
+          break;
+        }
       }
     }
 
@@ -2193,7 +2104,7 @@ void MainWindow::on_actionViewDocs_triggered() {
       logger->trace("Opening LOOT's readme.");
     }
 
-    const auto readmePath = state->getPaths().getReadmePath();
+    const auto readmePath = state->getReadmePath();
     const auto canonicalPath =
         std::filesystem::canonical(readmePath / "index.html");
     const auto canonicalReadmePath = std::filesystem::canonical(readmePath);
@@ -2232,7 +2143,7 @@ void MainWindow::on_actionOpenLOOTDataFolder_triggered() {
       logger->trace("Opening LOOT's local appdata folder.");
     }
 
-    openInDefaultApplication(state->getPaths().getLogPath().parent_path());
+    openInDefaultApplication(state->getLootDataPath());
   } catch (const std::exception& e) {
     handleException(e);
   }
@@ -2294,11 +2205,11 @@ void MainWindow::on_gameComboBox_activated(int index) {
     auto folderName = gameComboBox->currentData().toString().toStdString();
     if (folderName.empty() ||
         (state->hasCurrentGame() &&
-         folderName == state->getCurrentGame().getSettings().getFolderName())) {
+         folderName == state->getCurrentGameFolderName())) {
       return;
     }
 
-    writeOldMessages(state->getCurrentGame().getOldMessagesPath(),
+    writeOldMessages(state->getCurrentGameOldMessagesPath(),
                      pluginItemModel->getCurrentMessages());
 
     auto progressUpdater = new ProgressUpdater();
@@ -2309,11 +2220,7 @@ void MainWindow::on_gameComboBox_activated(int index) {
     };
 
     std::unique_ptr<Query> query =
-        std::make_unique<ChangeGameQuery>(*state,
-                                          state->getGameSettings(folderName),
-                                          state->getPaths().getPreludePath(),
-                                          state->getSettings().getLanguage(),
-                                          sendProgressUpdate);
+        state->createChangeGameQuery(folderName, sendProgressUpdate);
 
     executeBackgroundQuery(
         std::move(query), &MainWindow::handleGameChanged, progressUpdater);
@@ -2332,21 +2239,15 @@ void MainWindow::on_actionSort_triggered() {
 
 void MainWindow::on_actionApplySort_triggered() {
   try {
-    auto sortedPluginNames = pluginItemModel->getPluginNames();
-
-    applySortedLoadOrder(state->getCurrentGame(),
-                         state->getUnappliedChangeCount(),
-                         sortedPluginNames);
+    state->applySortedLoadOrder(pluginItemModel->getPluginNames());
 
     exitSortingState();
 
-    if (state->getCurrentGame().isLoadOrderAmbiguous()) {
+    if (state->isCurrentGameLoadOrderAmbiguous()) {
       actionFixAmbiguousLoadOrder->setEnabled(true);
 
-      showAmbiguousLoadOrderSetWarning(
-          this, state->getCurrentGame().getSettings().getId());
+      showAmbiguousLoadOrderSetWarning(this, state->getCurrentGameId());
     }
-
   } catch (const SetLoadOrderException& e) {
     const auto logger = getLogger();
     if (logger) {
@@ -2359,8 +2260,8 @@ void MainWindow::on_actionApplySort_triggered() {
             "it isn't, you can check your LOOTDebugLog.txt (you can get to "
             "it through the main menu) for more information."),
         e.getActivePluginsFilePath().u8string());
-    handleError(errorMessage);
 
+    handleError(errorMessage);
   } catch (const std::exception& e) {
     handleException(e);
   }
@@ -2368,8 +2269,7 @@ void MainWindow::on_actionApplySort_triggered() {
 
 void MainWindow::on_actionDiscardSort_triggered() {
   try {
-    auto pluginPairs =
-        cancelSort(state->getCurrentGame(), state->getUnappliedChangeCount());
+    const auto pluginPairs = state->cancelSort();
 
     const auto& pluginItems = pluginItemModel->getPluginItems();
 
@@ -2407,9 +2307,8 @@ void MainWindow::on_actionDiscardSort_triggered() {
 
 void MainWindow::on_actionCompareLoadOrders_triggered() {
   try {
-    compareLoadOrdersDialog->setLoadOrders(
-        state->getCurrentGame().getLoadOrder(),
-        pluginItemModel->getPluginNames());
+    compareLoadOrdersDialog->setLoadOrders(state->getCurrentGameLoadOrder(),
+                                           pluginItemModel->getPluginNames());
     compareLoadOrdersDialog->open();
 
   } catch (const std::exception& e) {
@@ -2421,11 +2320,9 @@ void MainWindow::on_actionUpdateMasterlist_triggered() {
   try {
     handleProgressUpdate(qTranslate("Updating and parsing masterlist…"));
 
-    const auto preludeTask =
-        new UpdatePreludeTask(state->getSettings().getPreludeSource(),
-                              state->getPaths().getPreludePath());
-    const auto masterlistTask =
-        new UpdateMasterlistTask(state->getCurrentGame());
+    const auto preludeTask = new UpdatePreludeTask(state->getPreludeSource(),
+                                                   state->getPreludePath());
+    const auto masterlistTask = new UpdateMasterlistTask(*state);
 
     const std::vector<Task*> tasks{preludeTask, masterlistTask};
 
@@ -2495,8 +2392,7 @@ void MainWindow::handleSidebarPluginsSelectionChanged(
     enablePluginActions();
 
     const auto enableUnhidePluginMessages =
-        state->getCurrentGame().getSettings().pluginHasHiddenMessages(
-            getSelectedPlugin().name);
+        state->pluginHasHiddenMessages(getSelectedPlugin().name);
     actionUnhidePluginMessages->setEnabled(enableUnhidePluginMessages);
   } else {
     disablePluginActions();
@@ -2584,30 +2480,14 @@ void MainWindow::on_pluginItemModel_rowsInserted(const QModelIndex&,
 void MainWindow::on_pluginEditorWidget_accepted(PluginMetadata userMetadata) {
   try {
     auto logger = getLogger();
-    auto pluginName = userMetadata.GetName();
 
-    // Erase any existing userlist entry.
-    if (logger) {
-      logger->trace("Erasing the existing userlist entry.");
-    }
-    state->getCurrentGame().clearUserMetadata(pluginName);
-
-    // Add a new userlist entry if necessary.
-    if (!userMetadata.HasNameOnly()) {
-      if (logger) {
-        logger->trace("Adding new metadata to new userlist entry.");
-      }
-      state->getCurrentGame().addUserMetadata(userMetadata);
-    }
-
-    // Save edited userlist.
-    state->getCurrentGame().saveUserMetadata();
+    state->applyCurrentGameUserMetadata(userMetadata);
 
     pluginItemModel->setEditorPluginName(std::nullopt);
 
-    refreshPluginRawData(pluginName);
+    refreshPluginRawData(userMetadata.GetName());
 
-    state->getUnappliedChangeCount().decrement();
+    state->decrementUnappliedChangeCount();
 
     exitEditingState();
   } catch (const std::exception& e) {
@@ -2616,7 +2496,7 @@ void MainWindow::on_pluginEditorWidget_accepted(PluginMetadata userMetadata) {
 }
 
 void MainWindow::on_pluginEditorWidget_rejected() {
-  state->getUnappliedChangeCount().decrement();
+  state->decrementUnappliedChangeCount();
 
   pluginItemModel->setEditorPluginName(std::nullopt);
 
@@ -2642,10 +2522,8 @@ void MainWindow::on_filtersWidget_overlapFilterChanged(
 
     handleProgressUpdate(qTranslate("Identifying overlapping plugins…"));
 
-    std::unique_ptr<Query> query = std::make_unique<GetOverlappingPluginsQuery>(
-        state->getCurrentGame(),
-        state->getSettings().getLanguage(),
-        targetPluginName.value());
+    auto query =
+        state->createGetOverlappingPluginsQuery(targetPluginName.value());
 
     executeBackgroundQuery(
         std::move(query), &MainWindow::handleOverlapFilterChecked, nullptr);
@@ -2661,26 +2539,22 @@ void MainWindow::on_filtersWidget_cardContentFilterChanged(
 
 void MainWindow::on_settingsDialog_accepted() {
   try {
-    const auto currentTheme = state->getSettings().getTheme();
+    const auto currentTheme = state->getTheme();
     auto [generalSettings, gameSettings] = settingsDialog->getSettings();
+    state->recordSettings(generalSettings, gameSettings);
 
-    state->getSettings().storeGeneralSettings(generalSettings);
-    state->enrichAndStoreGameSettings(gameSettings);
+    pluginEditorWidget->setLanguage(state->getCurrentLanguageLocale());
 
-    enableDebugLogging(generalSettings.enableDebugLogging);
-
-    pluginEditorWidget->setLanguage(state->getSettings().getLanguage());
     if (state->hasCurrentGame()) {
-      recordCurrentGameHiddenMessages(state->getSettings(),
-                                      state->getCurrentGame().getSettings());
+      state->recordCurrentGameHiddenMessages();
     }
 
-    state->getSettings().save(state->getPaths().getSettingsPath());
+    state->saveSettings();
 
     // Update the games dropdown in case names have changed.
     refreshGamesDropdown();
 
-    if (state->getSettings().getTheme() != currentTheme) {
+    if (state->getTheme() != currentTheme) {
       applyTheme();
     }
   } catch (const std::exception& e) {
@@ -2690,32 +2564,31 @@ void MainWindow::on_settingsDialog_accepted() {
 
 void MainWindow::on_groupsEditor_accepted() {
   try {
-    state->getCurrentGame().setUserGroups(groupsEditor->getUserGroups());
+    state->setCurrentGameUserGroups(groupsEditor->getUserGroups());
 
     for (const auto& [pluginName, groupName] :
          groupsEditor->getNewPluginGroups()) {
       // Update the plugin's group in user metadata.
-      auto userMetadata = state->getCurrentGame().getUserMetadata(pluginName);
+      auto userMetadata = state->getCurrentGameUserMetadata(pluginName);
 
       if (userMetadata.has_value()) {
         userMetadata.value().SetGroup(groupName);
-        state->getCurrentGame().addUserMetadata(userMetadata.value());
+        state->addCurrentGameUserMetadata(userMetadata.value());
       } else {
         PluginMetadata metadata(pluginName);
         metadata.SetGroup(groupName);
-        state->getCurrentGame().addUserMetadata(metadata);
+        state->addCurrentGameUserMetadata(metadata);
       }
 
       // Now update the plugin in the UI's plugin item model.
       refreshPluginRawData(pluginName);
     }
 
-    state->getCurrentGame().saveUserMetadata();
+    state->saveCurrentGameUserMetadata();
 
-    saveGroupNodePositions(state->getCurrentGame().getGroupNodePositionsPath(),
-                           groupsEditor->getNodePositions());
+    state->saveGroupNodePositions(groupsEditor->getNodePositions());
 
-    state->getCurrentGame().checkForRecoveredGroups();
+    state->checkForCurrentGameRecoveredGroups();
     updateGeneralMessages();
   } catch (const std::exception& e) {
     handleException(e);
@@ -2767,7 +2640,7 @@ void MainWindow::on_backupDialog_accepted() {
       name = QString::fromUtf8("Manual Backup");
     }
 
-    state->getCurrentGame().backUpCurrentLoadOrder(name.toStdString());
+    state->backUpCurrentLoadOrder(name.toStdString());
 
     showNotification(
         qTranslate("A backup of the current load order has been created."));
@@ -2798,14 +2671,14 @@ void MainWindow::on_restoreBackupDialog_accepted() {
       // installed.
       std::vector<std::string> loadOrder = backup.value().loadOrder;
       for (auto it = loadOrder.begin(); it != loadOrder.end();) {
-        if (!state->getCurrentGame().fileExists(*it)) {
+        if (!state->currentGameFileExists(*it)) {
           it = loadOrder.erase(it);
         } else {
           ++it;
         }
       }
 
-      state->getCurrentGame().setLoadOrder(loadOrder);
+      state->setCurrentGameLoadOrder(loadOrder);
       loadGame(false);
 
       showNotification(qTranslate("Restored load order from backup."));
@@ -2819,7 +2692,7 @@ void MainWindow::on_restoreBackupDialog_accepted() {
 
 void MainWindow::handleGameChanged(QueryResult result) {
   try {
-    filtersWidget->setGameId(state->getCurrentGame().getSettings().getId());
+    filtersWidget->setGameId(state->getCurrentGameId());
     filtersWidget->resetOverlapAndGroupsFilters();
     disablePluginActions();
 
@@ -2853,7 +2726,7 @@ void MainWindow::handleStartupGameDataLoaded(QueryResult result) {
 
     if (state->isAutoSortEnabled()) {
       if (hasErrorMessages()) {
-        state->getCurrentGame().appendMessage(createPlainTextSourcedMessage(
+        state->appendCurrentGameMessage(createPlainTextSourcedMessage(
             MessageType::error,
             MessageSource::autoSortCancellation,
             translate("Auto-sort has been cancelled as there is at "
@@ -2923,20 +2796,16 @@ void MainWindow::handleMasterlistUpdated(std::vector<QueryResult> results) {
       return;
     }
 
-    writeOldMessages(state->getCurrentGame().getOldMessagesPath(),
+    writeOldMessages(state->getCurrentGameOldMessagesPath(),
                      pluginItemModel->getCurrentMessages());
 
-    state->getCurrentGame().loadMetadata(state->getPaths().getPreludePath());
+    state->loadCurrentGameMetadata();
 
-    const auto pluginItems =
-        getPluginItems(state->getCurrentGame().getLoadOrder(),
-                       state->getCurrentGame(),
-                       state->getSettings().getLanguage());
+    const auto pluginItems = state->createPluginItems();
 
     handleGameDataLoaded(pluginItems);
 
-    auto masterlistInfo = getFileRevisionSummary(
-        state->getCurrentGame().getMasterlistPath(), FileType::Masterlist);
+    auto masterlistInfo = state->createMasterlistRevisionSummary();
     auto infoText = fmt::format(
         translate("Masterlist updated to revision {0}."), masterlistInfo.id);
 
@@ -2963,7 +2832,7 @@ void MainWindow::handleMasterlistsUpdated(std::vector<QueryResult> results) {
     }
 
     const auto logger = getLogger();
-    const auto& gamesSettings = state->getSettings().getGameSettings();
+    const auto gamesSettings = state->getGameSettings();
 
     std::vector<std::string> updatedGameNames;
     bool wasCurrentGameMasterlistUpdated{false};
@@ -2992,8 +2861,7 @@ void MainWindow::handleMasterlistsUpdated(std::vector<QueryResult> results) {
         }
 
         if (state->hasCurrentGame() &&
-            updateResult.first ==
-                state->getCurrentGame().getSettings().getFolderName()) {
+            updateResult.first == state->getCurrentGameFolderName()) {
           wasCurrentGameMasterlistUpdated = true;
         }
       }
@@ -3010,16 +2878,13 @@ void MainWindow::handleMasterlistsUpdated(std::vector<QueryResult> results) {
     }
 
     if (wasCurrentGameMasterlistUpdated) {
-      writeOldMessages(state->getCurrentGame().getOldMessagesPath(),
+      writeOldMessages(state->getCurrentGameOldMessagesPath(),
                        pluginItemModel->getCurrentMessages());
 
       // Need to reload the current game data.
-      state->getCurrentGame().loadMetadata(state->getPaths().getPreludePath());
+      state->loadCurrentGameMetadata();
 
-      const auto pluginItems =
-          getPluginItems(state->getCurrentGame().getLoadOrder(),
-                         state->getCurrentGame(),
-                         state->getSettings().getLanguage());
+      const auto pluginItems = state->createPluginItems();
 
       handleGameDataLoaded(pluginItems);
     } else {
@@ -3092,7 +2957,7 @@ void MainWindow::handleUpdateCheckFinished(QueryResult result) {
           fmt::format(translate("A [new release]({0}) of LOOT is available."),
                       "https://github.com/loot/loot/releases/latest");
 
-      state->getCurrentGame().appendMessage(
+      state->appendCurrentGameMessage(
           SourcedMessage{MessageType::error, MessageSource::updateCheck, text});
       updateGeneralMessages();
     }
@@ -3115,7 +2980,7 @@ void MainWindow::handleUpdateCheckError(std::string_view) {
       }
     }
 
-    state->getCurrentGame().appendMessage(
+    state->appendCurrentGameMessage(
         SourcedMessage{MessageType::error, MessageSource::updateCheck, text});
     updateGeneralMessages();
   } catch (const std::exception& e) {
@@ -3161,9 +3026,8 @@ void MainWindow::handleColorSchemeChanged() { applyTheme(); }
 void MainWindow::handleHideMessage(const std::string& pluginName,
                                    const std::string& messageText) {
   try {
-    state->getCurrentGame().getSettings().hideMessage(pluginName, messageText);
-    recordCurrentGameHiddenMessages(state->getSettings(),
-                                    state->getCurrentGame().getSettings());
+    state->hideCurrentGameMessage(pluginName, messageText);
+    state->recordCurrentGameHiddenMessages();
 
     pluginItemModel->handleHideMessage(pluginName, messageText);
 

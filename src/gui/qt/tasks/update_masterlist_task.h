@@ -27,6 +27,7 @@
 #include <QtNetwork/QNetworkAccessManager>
 
 #include "gui/qt/tasks/network_task.h"
+#include "gui/state/state_interface.h"
 
 namespace loot {
 class UpdatePreludeTask : public NetworkTask {
@@ -51,7 +52,7 @@ private slots:
 class UpdateMasterlistTask : public NetworkTask {
   Q_OBJECT
 public:
-  explicit UpdateMasterlistTask(const gui::Game& game);
+  explicit UpdateMasterlistTask(const StateInterface& state);
   UpdateMasterlistTask(std::string_view gameFolderName,
                        std::string_view masterlistSource,
                        const std::filesystem::path& masterlistPath);
