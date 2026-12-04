@@ -187,18 +187,20 @@ set(ZLIB_COMPAT ON)
 set(MZ_ZLIB ON)
 set(MZ_BZIP2 OFF)
 set(MZ_LZMA OFF)
+set(MZ_PPMD OFF)
 set(MZ_ZSTD OFF)
 set(MZ_FETCH_LIBS ON)
 set(MZ_PKCRYPT OFF)
 set(MZ_WZAES OFF)
 set(MZ_OPENSSL OFF)
 set(MZ_LIBBSD OFF)
+set(MZ_SANITIZER OFF)
 set(MZ_SIGNING OFF)
 set(MZ_COMPRESS_ONLY ON)
 FetchContent_Declare(
     MINIZIP
-    URL "https://github.com/zlib-ng/minizip-ng/archive/refs/tags/4.1.0.tar.gz"
-    URL_HASH "SHA256=85417229bb0cd56403e811c316150eea1a3643346d9cec7512ddb7ea291b06f2"
+    URL "https://github.com/zlib-ng/minizip-ng/archive/refs/tags/4.2.2.tar.gz"
+    URL_HASH "SHA256=71af7b9799856d8b03619df3949e9c1be9703f8de0795af71399ba283cb27aac"
     FIND_PACKAGE_ARGS NAMES MINIZIP minizip-ng)
 
 FetchContent_Declare(
