@@ -29,10 +29,10 @@
 #include <QtWidgets/QFormLayout>
 #include <QtWidgets/QToolTip>
 #include <QtWidgets/QVBoxLayout>
-#include <boost/algorithm/string/predicate.hpp>
 
 #include "gui/qt/helpers.h"
 #include "gui/qt/style.h"
+#include "gui/string_algorithms.h"
 #include "gui/translate.h"
 
 namespace {
@@ -41,12 +41,12 @@ using loot::LIGHT_THEME_SUFFIX;
 using loot::translate;
 
 std::string getThemeLabel(const std::string& theme) {
-  if (boost::ends_with(theme, DARK_THEME_SUFFIX)) {
+  if (loot::str::endsWith(theme, DARK_THEME_SUFFIX)) {
     const auto name = theme.substr(0, theme.size() - DARK_THEME_SUFFIX.size());
     return fmt::format(translate("{0} (Dark)"), name);
   }
 
-  if (boost::ends_with(theme, LIGHT_THEME_SUFFIX)) {
+  if (loot::str::endsWith(theme, LIGHT_THEME_SUFFIX)) {
     const auto name = theme.substr(0, theme.size() - LIGHT_THEME_SUFFIX.size());
     return fmt::format(translate("{0} (Light)"), name);
   }

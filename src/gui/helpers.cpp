@@ -39,17 +39,16 @@
 #include <mntent.h>
 #include <unicode/uchar.h>
 #include <unicode/unistr.h>
+#include <unistd.h>
 
 #include <QtCore/QLocale>
-#include <boost/algorithm/string/classification.hpp>
-#include <boost/algorithm/string/split.hpp>
-#include <boost/locale/info.hpp>
 #include <cstdio>
+
+#include "gui/string_algorithms.h"
 #endif
 
 #include <fmt/ranges.h>
 
-#include <boost/algorithm/string/join.hpp>
 #include <fstream>
 
 #include "gui/state/logging.h"
@@ -185,14 +184,14 @@ std::vector<std::string> getPreferredUILanguages() {
       ::getPreferredUILanguages(GetSystemPreferredUILanguages, true);
   if (logger) {
     logger->debug("System preferred UI languages are: {}",
-                  boost::join(systemPreferredLanguages, ", "));
+                  fmt::join(systemPreferredLanguages, ", "));
   }
 
   const auto userPreferredLanguages =
       ::getPreferredUILanguages(GetUserPreferredUILanguages, false);
   if (logger) {
     logger->debug("User preferred UI languages are: {}",
-                  boost::join(userPreferredLanguages, ", "));
+                  fmt::join(userPreferredLanguages, ", "));
   }
 
   std::vector<std::string> preferredLanguages = userPreferredLanguages;
@@ -229,7 +228,7 @@ std::vector<std::string> getPreferredUILanguages() {
       const auto lang = getenv("LANG");
 
       if (language != nullptr) {
-        boost::split(languages, language, boost::is_any_of(":"));
+        languages = str::split(language, ':');
       } else if (lcAll != nullptr) {
         languages = {lcAll};
       } else if (lcMessages != nullptr) {
@@ -246,8 +245,7 @@ std::vector<std::string> getPreferredUILanguages() {
   }
 
   if (logger) {
-    logger->debug("Preferred UI languages are: {}",
-                  boost::join(languages, ", "));
+    logger->debug("Preferred UI languages are: {}", fmt::join(languages, ", "));
   }
 
   return languages;

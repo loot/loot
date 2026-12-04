@@ -26,7 +26,7 @@
 #include <stdexcept>
 
 #ifndef _WIN32
-#include <boost/algorithm/string/predicate.hpp>
+#include "gui/string_algorithms.h"
 #endif
 
 namespace {
@@ -56,7 +56,7 @@ std::filesystem::path getOpenMWDataPath(const std::filesystem::path& gamePath) {
 
     // OpenSUSE from inside a Flatpak sandbox
     return "/run/host/usr/share/openmw/resources/vfs";
-  } else if (boost::ends_with(
+  } else if (loot::str::endsWith(
                  gamePath.u8string(),
                  "/app/org.openmw.OpenMW/current/active/files/bin")) {
     // Flatpak

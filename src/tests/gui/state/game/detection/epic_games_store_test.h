@@ -26,6 +26,7 @@
 #define LOOT_TESTS_GUI_STATE_GAME_DETECTION_EPIC_GAMES_STORE_TEST
 
 #include "gui/state/game/detection/epic_games_store.h"
+#include "gui/string_algorithms.h"
 #include "tests/common_game_test_fixture.h"
 #include "tests/gui/state/game/detection/test_registry.h"
 
@@ -68,8 +69,7 @@ protected:
     std::filesystem::create_directory(epicManifestsPath);
     std::ofstream out(epicManifestsPath / "manifest.item");
     out << "{\"AppName\": \"" + appName + "\", \"InstallLocation\": \"" +
-               boost::replace_all_copy(gamePath.u8string(), "\\", "\\\\") +
-               "\"}";
+               str::replaceAll(gamePath.u8string(), "\\", "\\\\") + "\"}";
     out.close();
 
     registry.SetStringValue("Software\\Epic Games\\EpicGamesLauncher",

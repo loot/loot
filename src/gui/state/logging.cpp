@@ -27,9 +27,8 @@
 #include <spdlog/sinks/basic_file_sink.h>
 #include <spdlog/sinks/stdout_sinks.h>
 
-#include <boost/algorithm/string/replace.hpp>
-
 #include "gui/helpers.h"
+#include "gui/string_algorithms.h"
 
 namespace {
 using loot::LogLevel;
@@ -71,7 +70,7 @@ protected:
     std::string payload(msg.payload.data(), msg.payload.size());
 
     for (const auto& [search, replacement] : stringsToCensor_) {
-      boost::replace_all(payload, search, replacement);
+      payload = loot::str::replaceAll(payload, search, replacement);
     }
 
     msgCopy.payload = payload;

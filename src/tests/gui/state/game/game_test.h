@@ -34,6 +34,7 @@
 
 #include "gui/state/game/game.h"
 #include "gui/state/game/helpers.h"
+#include "gui/string_algorithms.h"
 #include "gui/translate.h"
 #include "tests/common_game_test_fixture.h"
 #include "tests/gui/test_helpers.h"
@@ -129,8 +130,7 @@ protected:
                               .setGamePath(gamePath)
                               .setGameLocalPath(localPath)) {
 #ifndef _WIN32
-    // Do some preliminary locale / UTF-8 support setup, as GetMessages()
-    // indirectly calls boost::locale::to_lower().
+    // Do some preliminary locale / UTF-8 support setup.
     boost::locale::generator gen;
     std::locale::global(gen("en.UTF-8"));
 #endif
@@ -178,8 +178,8 @@ protected:
 
     for (const auto& entry : std::filesystem::directory_iterator(parentPath)) {
       const auto filename = entry.path().filename().u8string();
-      if (boost::starts_with(filename, "loadorder.") &&
-          boost::ends_with(filename, ".json")) {
+      if (str::startsWith(filename, "loadorder.") &&
+          str::endsWith(filename, ".json")) {
         paths.push_back(entry.path());
       }
     }
@@ -1642,9 +1642,9 @@ TEST_P(GameTest,
   EXPECT_EQ(3, messages.size());
   EXPECT_EQ("You have not sorted your load order this session\\.",
             messages[0].text);
-  EXPECT_TRUE(boost::contains(
-      messages[1].text, "is installed in a case\\-sensitive location\\."));
-  EXPECT_TRUE(boost::contains(
+  EXPECT_TRUE(str::contains(messages[1].text,
+                            "is installed in a case\\-sensitive location\\."));
+  EXPECT_TRUE(str::contains(
       messages[2].text,
       "local application data is stored in a case\\-sensitive location\\."));
 }

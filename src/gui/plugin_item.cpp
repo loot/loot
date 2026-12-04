@@ -25,12 +25,12 @@
 
 #include <fmt/format.h>
 
-#include <boost/algorithm/string/join.hpp>
 #include <variant>
 
 #include "gui/helpers.h"
 #include "gui/state/game/mapping.h"
 #include "gui/state/logging.h"
+#include "gui/string_algorithms.h"
 #include "gui/translate.h"
 
 namespace {
@@ -366,15 +366,15 @@ std::string PluginItem::getMarkdownContent() const {
   }
 
   if (!currentTags.empty()) {
-    content += "- Current Bash Tags: " + boost::join(currentTags, ", ") + "\n";
+    content += "- Current Bash Tags: " + str::join(currentTags, ", ") + "\n";
   }
 
   if (!addTags.empty()) {
-    content += "- Add Bash Tags: " + boost::join(addTags, ", ") + "\n";
+    content += "- Add Bash Tags: " + str::join(addTags, ", ") + "\n";
   }
 
   if (!removeTags.empty()) {
-    content += "- Remove Bash Tags: " + boost::join(removeTags, ", ") + "\n";
+    content += "- Remove Bash Tags: " + str::join(removeTags, ", ") + "\n";
   }
 
   if (!messages.empty()) {

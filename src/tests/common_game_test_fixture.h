@@ -27,13 +27,13 @@
 #include <gtest/gtest.h>
 
 #include <array>
-#include <boost/algorithm/string/predicate.hpp>
 #include <boost/locale/encoding.hpp>
 #include <filesystem>
 #include <fstream>
 #include <map>
 
 #include "gui/state/game/game_id.h"
+#include "gui/string_algorithms.h"
 #include "loot/enum/game_type.h"
 #include "tests/gui/test_helpers.h"
 
@@ -241,11 +241,11 @@ protected:
       for (const auto& entry : std::filesystem::directory_iterator(dataPath)) {
         if (entry.is_regular_file()) {
           std::string filename = entry.path().filename().u8string();
-          if (boost::ends_with(filename, ".ghost")) {
+          if (str::endsWith(filename, ".ghost")) {
             filename = entry.path().stem().u8string();
           }
-          if (boost::ends_with(filename, ".esp") ||
-              boost::ends_with(filename, ".esm")) {
+          if (str::endsWith(filename, ".esp") ||
+              str::endsWith(filename, ".esm")) {
             loadOrder.emplace(std::filesystem::last_write_time(entry.path()),
                               filename);
           }

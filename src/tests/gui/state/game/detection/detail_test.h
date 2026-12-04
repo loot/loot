@@ -24,9 +24,8 @@
 #ifndef LOOT_TESTS_GUI_STATE_GAME_DETECTION_DETAIL_TEST
 #define LOOT_TESTS_GUI_STATE_GAME_DETECTION_DETAIL_TEST
 
-#include <boost/algorithm/string/replace.hpp>
-
 #include "gui/state/game/detection/detail.h"
+#include "gui/string_algorithms.h"
 #include "tests/common_game_test_fixture.h"
 #include "tests/gui/state/game/detection/test_registry.h"
 
@@ -128,8 +127,7 @@ private:
     std::ofstream out(epicManifestsPath / "manifest.item");
     out << "{\"AppName\": \"ac82db5035584c7f8a2c548d98c86b2c\", "
            "\"InstallLocation\": \"" +
-               boost::replace_all_copy(
-                   epicInstallPath.u8string(), "\\", "\\\\") +
+               str::replaceAll(epicInstallPath.u8string(), "\\", "\\\\") +
                "\"}";
     out.close();
   }

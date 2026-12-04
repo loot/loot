@@ -27,13 +27,11 @@
 
 #include <fmt/format.h>
 
-#include <boost/algorithm/string/join.hpp>
-#include <boost/algorithm/string/predicate.hpp>
-#include <boost/locale/conversion.hpp>
 #include <unordered_set>
 
 #include "gui/state/game/helpers.h"
 #include "gui/state/logging.h"
+#include "gui/string_algorithms.h"
 #include "gui/translate.h"
 
 namespace {
@@ -250,7 +248,7 @@ SourcedMessage createUnsupportedLightPluginMessage(
         pluginName);
   }
 
-  const auto pluginType = boost::iends_with(pluginName, ".esp")
+  const auto pluginType = loot::str::aciEndsWith(pluginName, ".esp")
                               ? translate("plugin")
                               /* translators: master as in a plugin that is
                                  loaded as if its master flag is set. */
@@ -274,7 +272,7 @@ SourcedMessage createUnsupportedLightPluginMessage(
             "mods/106712/)")};
   }
 
-  if (boost::iends_with(pluginName, ".esl")) {
+  if (loot::str::aciEndsWith(pluginName, ".esl")) {
     return createPlainTextSourcedMessage(
         MessageType::error,
         MessageSource::lightPluginNotSupported,
@@ -432,7 +430,7 @@ SourcedMessage createUndefinedGroupMessage(std::string_view groupName) {
 SourcedMessage createOverriddenBashTagsMessage(
     const PluginInterface& plugin,
     const std::vector<std::string>& conflictingTags) {
-  const auto commaSeparatedTags = boost::join(conflictingTags, ", ");
+  const auto commaSeparatedTags = loot::str::join(conflictingTags, ", ");
 
   const auto logger = getLogger();
   if (logger) {
@@ -523,8 +521,8 @@ void validateMasters(
       game.getSettings().getId() == GameId::openmw ||
       game.getSettings().getId() == GameId::starfield;
 
-  const auto isLightMaster =
-      plugin.IsLightPlugin() && !boost::iends_with(plugin.GetName(), ".esp");
+  const auto isLightMaster = plugin.IsLightPlugin() &&
+                             !loot::str::aciEndsWith(plugin.GetName(), ".esp");
 
   const auto checkForNonBlueprintMasters =
       game.getSettings().getId() == GameId::starfield &&
@@ -753,12 +751,13 @@ SourcedMessage createCaseSensitiveGameLocalPathWarning(
 }
 
 bool isPathCaseSensitive(const std::filesystem::path& path) {
+  using std::filesystem::u8path;
   const auto lowercased =
-      path.parent_path() / std::filesystem::u8path(boost::locale::to_lower(
-                               path.filename().u8string()));
+      path.parent_path() /
+      u8path(loot::str::toLowercase(path.filename().u8string()));
   const auto uppercased =
-      path.parent_path() / std::filesystem::u8path(boost::locale::to_upper(
-                               path.filename().u8string()));
+      path.parent_path() /
+      u8path(loot::str::toUppercase(path.filename().u8string()));
 
   // It doesn't matter if there are errors, but the function overload that takes
   // an error code object doesn't throw exceptions, which is useful.
@@ -837,8 +836,8 @@ std::vector<SourcedMessage> checkInstallValidity(const gui::Game& game,
   }
 
   if (game.getSettings().getId() == GameId::starfield &&
-      boost::istarts_with(plugin.GetName(), "BlueprintShips-")) {
-    if (!boost::iends_with(plugin.GetName(), ".esm")) {
+      loot::str::aciStartsWith(plugin.GetName(), "BlueprintShips-")) {
+    if (!loot::str::aciEndsWith(plugin.GetName(), ".esm")) {
       messages.push_back(
           createBlueprintShipsWrongFileExtensionMessage(plugin.GetName()));
     }

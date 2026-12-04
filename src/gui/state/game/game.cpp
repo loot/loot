@@ -27,7 +27,6 @@
 #include <fmt/ranges.h>
 
 #include <algorithm>
-#include <boost/algorithm/string/predicate.hpp>
 #include <execution>
 #include <fstream>
 #include <sstream>
@@ -37,6 +36,7 @@
 #include "gui/state/game/helpers.h"
 #include "gui/state/game/validation.h"
 #include "gui/state/logging.h"
+#include "gui/string_algorithms.h"
 #include "gui/translate.h"
 #include "loot/exception/undefined_group_error.h"
 
@@ -1237,7 +1237,7 @@ void Game::checkForRecoveredGroups() {
   bool hasRecoveredGroup = false;
   std::vector<std::string> recoveredGroupNames;
   for (const auto& group : getUserGroups()) {
-    if (boost::ends_with(group.GetName(), " (Recovered)")) {
+    if (str::endsWith(group.GetName(), " (Recovered)")) {
       hasRecoveredGroup = true;
       recoveredGroupNames.push_back(group.GetName());
     }
@@ -1250,8 +1250,8 @@ void Game::checkForRecoveredGroups() {
                std::none_of(recoveredGroupNames.begin(),
                             recoveredGroupNames.end(),
                             [&](const std::string& groupName) {
-                              return boost::contains(message.text,
-                                                     "\"" + groupName + "\"");
+                              return str::contains(message.text,
+                                                   "\"" + groupName + "\"");
                             });
       });
 

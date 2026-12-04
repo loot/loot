@@ -23,11 +23,11 @@
 
 #include "gui/qt/plugin_item_filter_model.h"
 
-#include <boost/algorithm/string/predicate.hpp>
 #include <string_view>
 
 #include "gui/plugin_item.h"
 #include "gui/qt/plugin_item_model.h"
+#include "gui/string_algorithms.h"
 
 namespace loot {
 PluginItemFilterModel::PluginItemFilterModel(QObject* parent) :
@@ -134,7 +134,7 @@ bool PluginItemFilterModel::filterAcceptsRow(
 
   if (std::holds_alternative<std::string>(filterState.content) &&
       !item.containsMatchingText([&](std::string_view haystack) {
-        return boost::icontains(haystack,
+        return str::aciContains(haystack,
                                 std::get<std::string>(filterState.content));
       })) {
     return false;

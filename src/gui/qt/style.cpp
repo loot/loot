@@ -25,10 +25,10 @@
 
 #include <QtCore/QFile>
 #include <QtCore/QTextStream>
-#include <boost/algorithm/string/predicate.hpp>
 #include <set>
 
 #include "gui/state/logging.h"
+#include "gui/string_algorithms.h"
 
 namespace {
 static constexpr std::string_view QSS_SUFFIX = ".theme.qss";
@@ -113,7 +113,7 @@ std::vector<std::string> findThemes(const std::filesystem::path& themesPath) {
     }
 
     const auto filename = entry.path().filename().u8string();
-    if (!boost::iends_with(filename, QSS_SUFFIX)) {
+    if (!str::aciEndsWith(filename, QSS_SUFFIX)) {
       continue;
     }
 
@@ -125,10 +125,10 @@ std::vector<std::string> findThemes(const std::filesystem::path& themesPath) {
         filename.substr(0, filename.size() - QSS_SUFFIX.size());
 
     std::string themeName;
-    if (boost::ends_with(themeFullName, LIGHT_THEME_SUFFIX)) {
+    if (str::endsWith(themeFullName, LIGHT_THEME_SUFFIX)) {
       themeName = themeFullName.substr(
           0, themeFullName.size() - LIGHT_THEME_SUFFIX.size());
-    } else if (boost::ends_with(themeFullName, DARK_THEME_SUFFIX)) {
+    } else if (str::endsWith(themeFullName, DARK_THEME_SUFFIX)) {
       themeName = themeFullName.substr(
           0, themeFullName.size() - DARK_THEME_SUFFIX.size());
     } else {

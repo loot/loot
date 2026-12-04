@@ -23,17 +23,15 @@
 
 #include "gui/qt/plugin_card.h"
 
-#include <fmt/base.h>
-
 #include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QStyle>
 #include <QtWidgets/QVBoxLayout>
-#include <boost/algorithm/string/join.hpp>
 
 #include "gui/helpers.h"
 #include "gui/qt/helpers.h"
 #include "gui/qt/icon_factory.h"
 #include "gui/state/logging.h"
+#include "gui/string_algorithms.h"
 #include "gui/translate.h"
 
 namespace loot {
@@ -131,7 +129,7 @@ void PluginCard::setContent(const PluginItem& plugin, bool hasHiddenMessages) {
     std::string locationsText = plugin.locations.size() == 1
                                     ? translate("Source:")
                                     : translate("Sources:");
-    locationsText += "  " + boost::join(locationLinks, u8" \uFF5C ");
+    locationsText += "  " + str::join(locationLinks, u8" \uFF5C ");
 
     locationsLabel->setText(QString::fromStdString(locationsText));
   }

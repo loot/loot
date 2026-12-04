@@ -33,6 +33,7 @@
 #include <fstream>
 
 #include "gui/state/loot_settings.h"
+#include "gui/string_algorithms.h"
 #include "gui/version.h"
 #include "tests/gui/test_helpers.h"
 
@@ -71,7 +72,7 @@ protected:
   }
 
   static std::string escapePath(const std::filesystem::path& path) {
-    return boost::replace_all_copy(path.u8string(), "\\", "\\\\");
+    return str::replaceAll(path.u8string(), "\\", "\\\\");
   }
 
   std::filesystem::path settingsFile_;

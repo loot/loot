@@ -25,12 +25,10 @@
 
 #include <QtCore/QJsonDocument>
 #include <QtCore/QJsonValue>
-#include <boost/algorithm/string/classification.hpp>
-#include <boost/algorithm/string/predicate.hpp>
-#include <boost/algorithm/string/split.hpp>
 
 #include "gui/qt/helpers.h"
 #include "gui/state/logging.h"
+#include "gui/string_algorithms.h"
 #include "gui/version.h"
 
 namespace {
@@ -39,8 +37,7 @@ using loot::LOOT_VERSION_MINOR;
 using loot::LOOT_VERSION_PATCH;
 
 int compareLOOTVersion(const std::string& version) {
-  std::vector<std::string> parts;
-  boost::split(parts, version, boost::is_any_of("."));
+  const auto parts = loot::str::split(version, '.');
 
   if (parts.size() != 3) {
     throw std::runtime_error("Unexpected number of version parts in " +
@@ -196,7 +193,7 @@ void CheckForUpdateTask::onGetTagCommitReplyFinished() {
     const auto json = QJsonDocument::fromJson(responseData.value());
     const auto commitHash = json["sha"].toString().toStdString();
 
-    if (boost::istarts_with(commitHash, getLootRevision())) {
+    if (str::aciStartsWith(commitHash, getLootRevision())) {
       emit finished(false);
       return;
     }

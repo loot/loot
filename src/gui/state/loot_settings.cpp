@@ -27,13 +27,13 @@
 
 #include <algorithm>
 #include <array>
-#include <boost/algorithm/string/predicate.hpp>
 #include <fstream>
 #include <regex>
 #include <set>
 
 #include "gui/helpers.h"
 #include "gui/state/logging.h"
+#include "gui/string_algorithms.h"
 #include "gui/version.h"
 
 using std::lock_guard;
@@ -49,6 +49,8 @@ using loot::Language;
 using loot::LootSettings;
 using loot::MASTERLIST_FILENAME;
 using loot::WindowPosition;
+using loot::str::aciContains;
+using loot::str::startsWith;
 
 static const std::set<std::string> OLD_DEFAULT_BRANCHES({"master",
                                                          "v0.7",
@@ -104,9 +106,9 @@ bool isNehrim(const toml::table& table) {
        masterFilename.value() ==
            loot::getMasterFilename(loot::GameId::nehrim)) ||
       // Game name probably includes "nehrim".
-      (gameName.has_value() && boost::icontains(gameName.value(), "nehrim")) ||
+      (gameName.has_value() && aciContains(gameName.value(), "nehrim")) ||
       // LOOT folder name probably includes "nehrim".
-      (folder.has_value() && boost::icontains(folder.value(), "nehrim")) ||
+      (folder.has_value() && aciContains(folder.value(), "nehrim")) ||
       // Between 0.18.1 and 0.19.0 inclusive, LOOT had an isBaseGameInstance
       // game setting that was false for Nehrim, Enderal and Enderal SE.
       (isBaseGameInstance.has_value() && !isBaseGameInstance.value());
@@ -135,9 +137,9 @@ bool isEnderal(const toml::table& table,
       // games.
       (localFolder.has_value() && localFolder.value() == expectedLocalFolder) ||
       // Game name probably includes "enderal".
-      (gameName.has_value() && boost::icontains(gameName.value(), "enderal")) ||
+      (gameName.has_value() && aciContains(gameName.value(), "enderal")) ||
       // LOOT folder name probably includes "enderal".
-      (folder.has_value() && boost::icontains(folder.value(), "enderal")) ||
+      (folder.has_value() && aciContains(folder.value(), "enderal")) ||
       // Between 0.18.1 and 0.19.0 inclusive, LOOT had an isBaseGameInstance
       // game setting that was false for Nehrim, Enderal and Enderal SE.
       (isBaseGameInstance.has_value() && !isBaseGameInstance.value());
@@ -182,8 +184,7 @@ std::optional<std::string> getOldDefaultRepoUrl(GameId gameId) {
 }
 
 bool isLocalPath(const std::string& location, const std::string& filename) {
-  if (boost::starts_with(location, "http://") ||
-      boost::starts_with(location, "https://")) {
+  if (startsWith(location, "http://") || startsWith(location, "https://")) {
     return false;
   }
 
@@ -1237,7 +1238,7 @@ std::optional<std::string> findPreferredLanguage(
         std::find_if(supportedLanguages.begin(),
                      supportedLanguages.end(),
                      [&](const Language& l) {
-                       return boost::starts_with(l.locale, language + "_");
+                       return str::startsWith(l.locale, language + "_");
                      });
     if (it != supportedLanguages.end()) {
       return it->locale;

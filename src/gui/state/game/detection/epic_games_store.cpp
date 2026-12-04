@@ -27,9 +27,9 @@
 #include <QtCore/QJsonDocument>
 #include <QtCore/QJsonObject>
 #include <QtCore/QString>
-#include <boost/algorithm/string/predicate.hpp>
 
 #include "gui/state/game/detection/common.h"
+#include "gui/string_algorithms.h"
 
 #ifdef _WIN32
 #ifndef UNICODE
@@ -254,7 +254,7 @@ std::optional<std::filesystem::path> getEgsGameInstallPath(
   for (const auto& entry :
        std::filesystem::directory_iterator(egsManifestsPath.value())) {
     if (entry.is_regular_file() &&
-        boost::iends_with(entry.path().filename().u8string(), ".item")) {
+        loot::str::aciEndsWith(entry.path().filename().u8string(), ".item")) {
       const auto manifestData = getEgsManifestData(entry.path());
 
       if (manifestData.appName == expectedAppName) {

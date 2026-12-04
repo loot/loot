@@ -39,7 +39,6 @@
 #include <QtWidgets/QProgressBar>
 #include <QtWidgets/QProgressDialog>
 #include <QtWidgets/QScrollBar>
-#include <boost/algorithm/string/predicate.hpp>
 
 #include "gui/backup.h"
 #include "gui/qt/helpers.h"
@@ -51,6 +50,7 @@
 #include "gui/qt/tasks/update_masterlist_task.h"
 #include "gui/query/queries.h"
 #include "gui/state/logging.h"
+#include "gui/string_algorithms.h"
 #include "gui/translate.h"
 #include "gui/version.h"
 
@@ -60,6 +60,7 @@ using loot::LootSettings;
 using loot::LootState;
 using loot::qTranslate;
 using loot::WindowPosition;
+using loot::str::endsWith;
 
 void showAmbiguousLoadOrderSetWarning(QWidget* parent, GameId gameId) {
   const auto maybeSTestFile = gameId == GameId::fo4 ||
@@ -290,10 +291,10 @@ std::optional<std::string> getStyleSuffixForTheme(
     std::string_view initialQtStyleName) {
 #ifdef _WIN32
   if (initialQtStyleName == "fusion" &&
-      !boost::ends_with(themeName, "-fusion-windows")) {
+      !endsWith(themeName, "-fusion-windows")) {
     return "-fusion-windows";
   } else if (initialQtStyleName == "windows11" &&
-             !boost::ends_with(themeName, "-windows11")) {
+             !endsWith(themeName, "-windows11")) {
     return "-windows11";
   }
 #endif
@@ -319,7 +320,7 @@ std::vector<std::string> selectThemesToTry(
     logger->debug("The detected color scheme is {}", colorScheme);
   }
 
-  if (!boost::ends_with(themeName, colorSchemeSuffix)) {
+  if (!endsWith(themeName, colorSchemeSuffix)) {
     if (styleSuffix.has_value()) {
       variants.push_back(themeName + colorSchemeSuffix + styleSuffix.value());
     }
@@ -465,13 +466,13 @@ void MainWindow::applyTheme() {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
   logColorScheme();
 
-  if (boost::ends_with(theme, "-dark")) {
+  if (str::endsWith(theme, "-dark")) {
     if (logger) {
       logger->debug("Setting color scheme to dark");
     }
 
     QGuiApplication::styleHints()->setColorScheme(Qt::ColorScheme::Dark);
-  } else if (boost::ends_with(theme, "-light")) {
+  } else if (str::endsWith(theme, "-light")) {
     if (logger) {
       logger->debug("Setting color scheme to light");
     }
@@ -2195,8 +2196,8 @@ void MainWindow::on_actionViewDocs_triggered() {
         std::filesystem::canonical(readmePath / "index.html");
     const auto canonicalReadmePath = std::filesystem::canonical(readmePath);
 
-    if (!boost::starts_with(canonicalPath.u8string(),
-                            canonicalReadmePath.u8string())) {
+    if (!loot::str::startsWith(canonicalPath.u8string(),
+                               canonicalReadmePath.u8string())) {
       throw std::runtime_error(
           "Attempted to open readme file outside of recognised readme "
           "directory.");

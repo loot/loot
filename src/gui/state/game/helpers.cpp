@@ -32,14 +32,11 @@
 #include <QtCore/QJsonDocument>
 #include <QtCore/QJsonObject>
 #include <QtCore/QString>
-#include <boost/algorithm/string/predicate.hpp>
-#include <boost/algorithm/string/split.hpp>
-#include <boost/algorithm/string/trim.hpp>
-#include <boost/locale/conversion.hpp>
 #include <fstream>
 #include <regex>
 
 #include "gui/state/logging.h"
+#include "gui/string_algorithms.h"
 #include "gui/translate.h"
 
 namespace {
@@ -435,8 +432,8 @@ std::optional<LoadOrderBackup> readLoadOrder(const std::filesystem::path& path,
                                              bool includePlugins) {
   const auto filename = path.filename().u8string();
 
-  if (!boost::starts_with(filename, "loadorder.") ||
-      !boost::ends_with(filename, ".json")) {
+  if (!loot::str::startsWith(filename, "loadorder.") ||
+      !loot::str::endsWith(filename, ".json")) {
     return std::nullopt;
   }
   auto file = QFile(QString::fromStdString(path.u8string()));
@@ -638,7 +635,7 @@ std::vector<std::string> checkForRemovedPlugins(
 
   std::vector<std::string> removedPlugins;
   for (std::string pluginName : pluginNamesBefore) {
-    if (boost::iends_with(pluginName, GHOST_EXTENSION)) {
+    if (str::aciEndsWith(pluginName, GHOST_EXTENSION)) {
       pluginName =
           pluginName.substr(0, pluginName.size() - GHOST_EXTENSION.size());
     }
@@ -660,20 +657,19 @@ std::vector<Tag> readBashTagsFile(std::istream& in) {
 
     line = line.substr(0, line.find('#'));
 
-    std::vector<std::string> entries;
-    boost::split(entries, line, boost::is_any_of(","));
+    const auto entries = str::split(line, ',');
 
-    for (auto& entry : entries) {
-      boost::trim(entry);
+    for (const auto& entry : entries) {
+      const auto trimmed = str::trimAsciiWhitespace(entry);
 
-      if (entry.empty()) {
+      if (trimmed.empty()) {
         continue;
       }
 
-      if (entry[0] == '-') {
-        tags.push_back(Tag(entry.substr(1), false));
+      if (trimmed[0] == '-') {
+        tags.push_back(Tag(trimmed.substr(1), false));
       } else {
-        tags.push_back(Tag(entry));
+        tags.push_back(Tag(trimmed));
       }
     }
   }
@@ -741,12 +737,12 @@ std::vector<std::string> getTagConflicts(const std::vector<Tag>& tags1,
 }
 
 bool hasPluginFileExtension(const std::string& filename) {
-  return boost::iends_with(filename, ".esp") ||
-         boost::iends_with(filename, ".esm") ||
-         boost::iends_with(filename, ".esl") ||
-         boost::iends_with(filename, ".omwaddon") ||
-         boost::iends_with(filename, ".omwgame") ||
-         boost::iends_with(filename, ".omwscripts");
+  return str::aciEndsWith(filename, ".esp") ||
+         str::aciEndsWith(filename, ".esm") ||
+         str::aciEndsWith(filename, ".esl") ||
+         str::aciEndsWith(filename, ".omwaddon") ||
+         str::aciEndsWith(filename, ".omwgame") ||
+         str::aciEndsWith(filename, ".omwscripts");
 }
 
 std::optional<std::filesystem::path> resolveGameFilePath(
@@ -776,38 +772,38 @@ std::optional<std::filesystem::path> resolveGameFilePath(
 
 bool isOfficialPlugin(const GameId gameId, const std::string& pluginName) {
   try {
-    const auto lowercased = boost::locale::to_lower(pluginName);
+    const auto lowercased = str::toLowercase(pluginName);
 
     switch (gameId) {
       case GameId::tes3:
       case GameId::openmw:
-        return contains(TES3_OFFICIAL_PLUGINS, lowercased);
+        return ::contains(TES3_OFFICIAL_PLUGINS, lowercased);
       case GameId::tes4:
-        return contains(TES4_OFFICIAL_PLUGINS, lowercased);
+        return ::contains(TES4_OFFICIAL_PLUGINS, lowercased);
       case GameId::nehrim:
-        return contains(NEHRIM_OFFICIAL_PLUGINS, lowercased);
+        return ::contains(NEHRIM_OFFICIAL_PLUGINS, lowercased);
       case GameId::tes5:
-        return contains(TES5_OFFICIAL_PLUGINS, lowercased);
+        return ::contains(TES5_OFFICIAL_PLUGINS, lowercased);
       case GameId::enderal:
-        return contains(ENDERAL_OFFICIAL_PLUGINS, lowercased);
+        return ::contains(ENDERAL_OFFICIAL_PLUGINS, lowercased);
       case GameId::tes5se:
-        return contains(TES5SE_OFFICIAL_PLUGINS, lowercased);
+        return ::contains(TES5SE_OFFICIAL_PLUGINS, lowercased);
       case GameId::enderalse:
-        return contains(ENDERALSE_OFFICIAL_PLUGINS, lowercased);
+        return ::contains(ENDERALSE_OFFICIAL_PLUGINS, lowercased);
       case GameId::tes5vr:
-        return contains(TES5VR_OFFICIAL_PLUGINS, lowercased);
+        return ::contains(TES5VR_OFFICIAL_PLUGINS, lowercased);
       case GameId::fo3:
-        return contains(FO3_OFFICIAL_PLUGINS, lowercased);
+        return ::contains(FO3_OFFICIAL_PLUGINS, lowercased);
       case GameId::fonv:
-        return contains(FONV_OFFICIAL_PLUGINS, lowercased);
+        return ::contains(FONV_OFFICIAL_PLUGINS, lowercased);
       case GameId::fo4:
-        return contains(FO4_OFFICIAL_PLUGINS, lowercased);
+        return ::contains(FO4_OFFICIAL_PLUGINS, lowercased);
       case GameId::fo4vr:
-        return contains(FO4VR_OFFICIAL_PLUGINS, lowercased);
+        return ::contains(FO4VR_OFFICIAL_PLUGINS, lowercased);
       case GameId::starfield:
-        return contains(STARFIELD_OFFICIAL_PLUGINS, lowercased);
+        return ::contains(STARFIELD_OFFICIAL_PLUGINS, lowercased);
       case GameId::oblivionRemastered:
-        return contains(OBLIVION_REMASTERED_OFFICIAL_PLUGINS, lowercased);
+        return ::contains(OBLIVION_REMASTERED_OFFICIAL_PLUGINS, lowercased);
       default:
         throw std::logic_error("Unrecognised game type");
     }
