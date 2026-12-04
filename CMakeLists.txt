@@ -205,8 +205,8 @@ FetchContent_Declare(
 
 FetchContent_Declare(
     tomlplusplus
-    URL "https://github.com/marzer/tomlplusplus/archive/v3.4.0.tar.gz"
-    URL_HASH "SHA256=8517f65938a4faae9ccf8ebb36631a38c1cadfb5efa85d9a72e15b9e97d25155"
+    URL "https://github.com/marzer/tomlplusplus/archive/v3.5.1.tar.gz"
+    URL_HASH "SHA256=4821c769370a6489b6a37814f16f3769eee0f2e733a5c129d5d99e2515a95c2b"
     FIND_PACKAGE_ARGS)
 
 FetchContent_Declare(
