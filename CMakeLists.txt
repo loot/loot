@@ -211,8 +211,8 @@ FetchContent_Declare(
 
 FetchContent_Declare(
     fmt
-    URL "https://github.com/fmtlib/fmt/releases/download/12.2.0/fmt-12.2.0.zip"
-    URL_HASH "SHA256=a2f4a8d51178f954e4c339007f77edd76ba0cb2e36f87a48e5a5403d9be5878f"
+    URL "https://github.com/fmtlib/fmt/releases/download/12.2.1/fmt-12.2.1.zip"
+    URL_HASH "SHA256=870a49acec5bcdab236aeea834ebd7f0b8548a7d8cea33c996b6873a37f2d50c"
     FIND_PACKAGE_ARGS)
 
 set(SPDLOG_FMT_EXTERNAL ON)
