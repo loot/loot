@@ -4,12 +4,12 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-11-29 16:56+0000\n"
+"POT-Creation-Date: 2026-12-05 03:31+0000\n"
 "PO-Revision-Date: 2026-12-01 14:51+0000\n"
 "Last-Translator: IllusiveMan196 "
 "<illusiveman196@users.noreply.hosted.weblate.org>\n"
-"Language-Team: Ukrainian <https://hosted.weblate.org/projects/loot/loot/uk/>"
-"\n"
+"Language-Team: Ukrainian <https://hosted.weblate.org/projects/loot/loot/uk/"
+">\n"
 "Language: uk_UA\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -226,7 +226,7 @@ msgstr "Активних легких плагінів"
 msgid "General Information"
 msgstr "Загальна інформація"
 
-#: src/gui/qt/general_info_card.cpp:240 src/gui/qt/plugin_card.cpp:283
+#: src/gui/qt/general_info_card.cpp:240 src/gui/qt/plugin_card.cpp:281
 msgid "Has Hidden Messages"
 msgstr "Має приховані повідомлення"
 
@@ -286,27 +286,27 @@ msgstr "Всього плагінів"
 msgid "(edited)"
 msgstr "(змінено)"
 
-#: src/gui/qt/helpers.cpp:245
+#: src/gui/qt/helpers.cpp:249
 msgid "N/A: No masterlist present"
 msgstr "N/A: Правила сортування відсутні"
 
 #. translators: N/A is an abbreviation for Not Applicable.
 #. A masterlist is a database that contains information
 #. for various mods.
-#: src/gui/qt/helpers.cpp:250
+#: src/gui/qt/helpers.cpp:254
 msgid "N/A: No masterlist prelude present"
 msgstr "N/A: Prelude-файл відсутній"
 
-#: src/gui/qt/helpers.cpp:258
+#: src/gui/qt/helpers.cpp:262
 msgid "Unknown: No revision metadata found"
 msgstr "Невідомо: Дані ревізії не знайдені"
 
-#: src/gui/qt/helpers.cpp:380
+#: src/gui/qt/helpers.cpp:384
 #, c++-format
 msgid "Invalid regular expression: {0}"
 msgstr "Невірний regex вираз: {0}"
 
-#: src/gui/qt/main_window.cpp:72
+#: src/gui/qt/main_window.cpp:73
 msgid ""
 "LOOT could not unambiguously set the load order. This may be due to the "
 "presence of one or more sTestFile properties in the game's ini files. Remove "
@@ -316,211 +316,211 @@ msgstr ""
 "пов'язано з наявністю одного чи кількох налаштувань sTestFile у ini-файлах "
 "гри. Видаліть усі такі рядки та перезапустіть LOOT."
 
-#: src/gui/qt/main_window.cpp:76
+#: src/gui/qt/main_window.cpp:77
 msgid "LOOT could not unambiguously set the load order."
 msgstr "LOOT не зміг встановити однозначний порядок завантаження."
 
-#: src/gui/qt/main_window.cpp:79 src/gui/qt/main_window.cpp:1664
+#: src/gui/qt/main_window.cpp:80 src/gui/qt/main_window.cpp:1664
 msgid "Ambiguous load order detected"
 msgstr "Виявлено неоднозначний порядок завантаження"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:881
+#: src/gui/qt/main_window.cpp:882
 msgid "&Sort Plugins"
 msgstr "Сортув&ати плагіни"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:883
+#: src/gui/qt/main_window.cpp:884
 msgid "Update &Masterlist"
 msgstr "Онови&ти правила сортування"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:885
+#: src/gui/qt/main_window.cpp:886
 msgid "&Apply Sorted Load Order"
 msgstr "Застос&увати відсортований порядок завантаження"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:887
+#: src/gui/qt/main_window.cpp:888
 msgid "&Discard Sorted Load Order"
 msgstr "С&касувати відсортований порядок завантаження"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:889
+#: src/gui/qt/main_window.cpp:890
 msgid "&View Load Order Changes..."
 msgstr ""
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:894
+#: src/gui/qt/main_window.cpp:895
 msgid "&File"
 msgstr "&Файл"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:896
+#: src/gui/qt/main_window.cpp:897
 msgid "&Settings…"
 msgstr "Н&алаштування…"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:898
+#: src/gui/qt/main_window.cpp:899
 msgid "&Update All Masterlists"
 msgstr "Оновити вс&і правила сортування"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:900
+#: src/gui/qt/main_window.cpp:901
 msgid "&Backup LOOT Data"
 msgstr "Резервне копіювання дан&их LOOT"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:902
+#: src/gui/qt/main_window.cpp:903
 msgid "&Open LOOT Data Folder"
 msgstr "Відкрити &папку LOOT"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:904
+#: src/gui/qt/main_window.cpp:905
 msgid "&Quit"
 msgstr "&Вихід"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:908
+#: src/gui/qt/main_window.cpp:909
 msgid "&Game"
 msgstr "Гр&а"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:910
+#: src/gui/qt/main_window.cpp:911
 msgid "&Edit Groups…"
 msgstr "&Редагувати групи…"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:912
+#: src/gui/qt/main_window.cpp:913
 msgid "Copy &Load Order"
 msgstr "Скоп&іювати порядок завантаження"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:914
+#: src/gui/qt/main_window.cpp:915
 msgid "&Copy Content"
 msgstr "&Скопіювати зміст"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:916
+#: src/gui/qt/main_window.cpp:917
 msgid "&Refresh Content"
 msgstr "Оновити з&міст"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:919
+#: src/gui/qt/main_window.cpp:920
 msgid "U&nhide all individually-hidden messages"
 msgstr "Показати всі &окремо приховані повідомлення"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:922
+#: src/gui/qt/main_window.cpp:923
 msgid "Unhide all individually-hidden &general messages"
 msgstr "Показати всі окремо приховані та загаль&ні повідомлення"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:924
+#: src/gui/qt/main_window.cpp:925
 msgid "Redate &Plugins…"
 msgstr "П&ередатувати плагіни…"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:926
+#: src/gui/qt/main_window.cpp:927
 msgid "Back Up Load &Order…"
 msgstr "Резервне копіювання порядку &завантаження…"
 
-#: src/gui/qt/main_window.cpp:927
+#: src/gui/qt/main_window.cpp:928
 msgid "Res&tore Load Order…"
 msgstr "Відновити поря&док завантаження…"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:929
+#: src/gui/qt/main_window.cpp:930
 msgid "&Fix Ambiguous Load Order"
 msgstr "В&иправити неоднозначний порядок завантаження"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:931
+#: src/gui/qt/main_window.cpp:932
 msgid "Clear All &User Metadata…"
 msgstr "О&чистити всі користувацькі метадані…"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:935
+#: src/gui/qt/main_window.cpp:936
 msgid "&Plugin"
 msgstr "&Плагін"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:937
+#: src/gui/qt/main_window.cpp:938
 msgid "Copy &Plugin Name"
 msgstr "&Копіювати назву плагіну"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:939
+#: src/gui/qt/main_window.cpp:940
 msgid "Copy &Card Content"
 msgstr "Скопіювати зм&іст картки"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:941
+#: src/gui/qt/main_window.cpp:942
 msgid "Copy &Metadata"
 msgstr "Копію&вати метадані"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:943
+#: src/gui/qt/main_window.cpp:944
 msgid "&Edit Metadata…"
 msgstr "&Редагувати метадані…"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:946
+#: src/gui/qt/main_window.cpp:947
 msgid "Un&hide individually-hidden messages"
 msgstr "Відобразити та &приховати окремо приховані повідомлення"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:948
+#: src/gui/qt/main_window.cpp:949
 msgid "Clear &User Metadata…"
 msgstr "Очис&тити користувацькі метадані…"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:952
+#: src/gui/qt/main_window.cpp:953
 msgid "&Help"
 msgstr "До&відка"
 
 #. translators: This string is an action in the Help menu.
-#: src/gui/qt/main_window.cpp:954
+#: src/gui/qt/main_window.cpp:955
 msgid "&View Documentation"
 msgstr "&Відкрити документацію"
 
 #. translators: This string is an action in the Help menu.
-#: src/gui/qt/main_window.cpp:956
+#: src/gui/qt/main_window.cpp:957
 msgid "&Open FAQs"
 msgstr "Від&крити FAQ"
 
 #. translators: This string is an action in the Help menu.
-#: src/gui/qt/main_window.cpp:958
+#: src/gui/qt/main_window.cpp:959
 msgid "&Join Discord Server"
 msgstr "Долучи&тися до серверу Discord"
 
 #. translators: This string is an action in the Help menu.
-#: src/gui/qt/main_window.cpp:960
+#: src/gui/qt/main_window.cpp:961
 msgid "&About"
 msgstr "П&ро програму"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:965
+#: src/gui/qt/main_window.cpp:966
 msgid "P&lugins"
 msgstr "Плаг&іни"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:968
+#: src/gui/qt/main_window.cpp:969
 msgid "F&ilters"
 msgstr "Фільтр&и"
 
 # Suggest using ellipsis instead of triple-dot. Windows code is Alt + 0133 (use numpad)
-#: src/gui/qt/main_window.cpp:1280 src/gui/qt/main_window.cpp:1721
-#: src/gui/qt/main_window.cpp:2419
+#: src/gui/qt/main_window.cpp:1281 src/gui/qt/main_window.cpp:1724
+#: src/gui/qt/main_window.cpp:2422
 msgid "Updating and parsing masterlist…"
 msgstr "Оновлення та обробка правил сортування…"
 
-#: src/gui/qt/main_window.cpp:1370
+#: src/gui/qt/main_window.cpp:1371
 #, c++-format
 msgid ""
 "This appears to be the first time you have run LOOT v{0}. Your current LOOT "
@@ -529,16 +529,16 @@ msgstr ""
 "Схоже, що це перший раз, коли ви запустили LOOT v{0}. Поточні дані програми "
 "скопійовано до: {1}"
 
-#: src/gui/qt/main_window.cpp:1376
+#: src/gui/qt/main_window.cpp:1377
 #, c++-format
 msgid "This appears to be the first time you have run LOOT v{0}."
 msgstr "Схоже, що це перший раз, коли ви запустили LOOT v{0}."
 
-#: src/gui/qt/main_window.cpp:1381
+#: src/gui/qt/main_window.cpp:1382
 msgid "Here are some tips to help you get started with the interface."
 msgstr "Ось деякі поради, які допоможуть почати роботу з інтерфейсом."
 
-#: src/gui/qt/main_window.cpp:1384
+#: src/gui/qt/main_window.cpp:1385
 msgid ""
 "CRCs are only displayed after plugins have been loaded, either by overlap "
 "filtering, or by sorting."
@@ -546,7 +546,7 @@ msgstr ""
 "CRC відображаються лише після завантаження плагінів для фільтрації "
 "конфліктів чи сортування."
 
-#: src/gui/qt/main_window.cpp:1388
+#: src/gui/qt/main_window.cpp:1389
 msgid ""
 "Plugins can be drag and dropped from the sidebar into the metadata editor's "
 "\"load after\", \"requirements\" and \"incompatibility\" tables."
@@ -554,7 +554,7 @@ msgstr ""
 "Плагіни можна перетягувати з бічної панелі до таблиць \"завантажувати "
 "після\", \"вимоги\" і \"несумісність\" редактора метаданих."
 
-#: src/gui/qt/main_window.cpp:1393
+#: src/gui/qt/main_window.cpp:1394
 msgid ""
 "Some features are disabled while the metadata editor is open, or while there "
 "is a sorted load order that has not been applied or discarded."
@@ -562,7 +562,7 @@ msgstr ""
 "Деякі функції відключені поки відкрито редактор метаданих чи поки "
 "відсортований порядок завантаження не застосовано чи скасовано."
 
-#: src/gui/qt/main_window.cpp:1399 src/gui/qt/main_window.cpp:2270
+#: src/gui/qt/main_window.cpp:1400 src/gui/qt/main_window.cpp:2273
 #, c++-format
 msgid ""
 "LOOT is free, but if you want to show your appreciation with some money, "
@@ -572,19 +572,19 @@ msgstr ""
 "LOOT безплатний, але якщо ви хочете надати фінансову підтримку, пожертви "
 "можуть бути направлені Ortham (творець і основний розробник LOOT), через {0}."
 
-#: src/gui/qt/main_window.cpp:1413
+#: src/gui/qt/main_window.cpp:1414
 msgid "First-Time Tips"
 msgstr "Поради для новачків"
 
-#: src/gui/qt/main_window.cpp:1448
+#: src/gui/qt/main_window.cpp:1449
 msgid "metadata edits"
 msgstr "зміни метаданих"
 
-#: src/gui/qt/main_window.cpp:1449
+#: src/gui/qt/main_window.cpp:1450
 msgid "sorted load order"
 msgstr "відсортований порядок завантаження"
 
-#: src/gui/qt/main_window.cpp:1451
+#: src/gui/qt/main_window.cpp:1452
 #, c++-format
 msgid ""
 "You have not yet applied or cancelled your {0}. Are you sure you want to "
@@ -636,37 +636,37 @@ msgstr ""
 "\"Гра\", однозначно встановить порядок завантаження відповідно результату "
 "дії LOOT."
 
-#: src/gui/qt/main_window.cpp:1743
+#: src/gui/qt/main_window.cpp:1746
 msgid "Updating all masterlists…"
 msgstr "Оновлюємо всі правила сортування…"
 
-#: src/gui/qt/main_window.cpp:1775
+#: src/gui/qt/main_window.cpp:1778
 #, c++-format
 msgid "Your LOOT data has been backed up to: {0}"
 msgstr "Дані LOOT збережено до: {0}"
 
-#: src/gui/qt/main_window.cpp:1780
+#: src/gui/qt/main_window.cpp:1783
 msgid "No backup has been created as LOOT has no data to backup."
 msgstr "Резервну копію не створено, у LOOT немає даних для збереження."
 
-#: src/gui/qt/main_window.cpp:1824
+#: src/gui/qt/main_window.cpp:1827
 msgid "The load order has been copied to the clipboard."
 msgstr "Порядок завантаження скопійовано до буферу обміну."
 
-#: src/gui/qt/main_window.cpp:1842
+#: src/gui/qt/main_window.cpp:1845
 msgid "LOOT's content has been copied to the clipboard."
 msgstr "Вміст LOOT скопійовано до буферу обміну."
 
-#: src/gui/qt/main_window.cpp:1877
+#: src/gui/qt/main_window.cpp:1880
 msgid "The load order displayed by LOOT has been set."
 msgstr "Порядок завантаження, відображений LOOT, встановлено."
 
 #. translators: Title of a dialog box.
-#: src/gui/qt/main_window.cpp:1932
+#: src/gui/qt/main_window.cpp:1935
 msgid "Redate Plugins?"
 msgstr "Передатувати плагіни?"
 
-#: src/gui/qt/main_window.cpp:1934
+#: src/gui/qt/main_window.cpp:1937
 msgid ""
 "This feature is provided so that modders using the Creation Kit may set the "
 "load order it uses. A side-effect is that any subscribed Steam Workshop mods "
@@ -679,11 +679,11 @@ msgstr ""
 "Edition). Продовжити?"
 
 #. translators: Notification text.
-#: src/gui/qt/main_window.cpp:1946
+#: src/gui/qt/main_window.cpp:1949
 msgid "Plugins were successfully redated."
 msgstr "Плагіни було успішно передатовано."
 
-#: src/gui/qt/main_window.cpp:1958
+#: src/gui/qt/main_window.cpp:1961
 msgid ""
 "Are you sure you want to clear all existing user-added metadata from all "
 "plugins?"
@@ -691,11 +691,11 @@ msgstr ""
 "Ви впевнені що хочете очистити всі існуючі користувацькі метадані для всіх "
 "плагінів?"
 
-#: src/gui/qt/main_window.cpp:2002
+#: src/gui/qt/main_window.cpp:2005
 msgid "All user-added metadata has been cleared."
 msgstr "Користувацькі метадані було очищено."
 
-#: src/gui/qt/main_window.cpp:2015
+#: src/gui/qt/main_window.cpp:2018
 msgid ""
 "The plugin metadata editor is already open, first close the editor before "
 "attempting to edit another plugin's metadata."
@@ -703,22 +703,22 @@ msgstr ""
 "Редактор метаданих плагіна вже відкрито, закрийте редактор, перш ніж "
 "намагатися змінити метадані іншого плагіна."
 
-#: src/gui/qt/main_window.cpp:2078
+#: src/gui/qt/main_window.cpp:2081
 #, c++-format
 msgid "The metadata for \"{0}\" has been copied to the clipboard."
 msgstr "Метадані для \"{0}\" скопійовані до буферу обміну."
 
-#: src/gui/qt/main_window.cpp:2094
+#: src/gui/qt/main_window.cpp:2097
 #, c++-format
 msgid "The plugin name \"{0}\" has been copied to the clipboard."
 msgstr "Назву плагіну \"{0}\" скопійовано до буферу обміну."
 
-#: src/gui/qt/main_window.cpp:2112
+#: src/gui/qt/main_window.cpp:2115
 #, c++-format
 msgid "The card content for \"{0}\" has been copied to the clipboard."
 msgstr "Зміст картки для \"{0}\" скопійовано до буферу обміну."
 
-#: src/gui/qt/main_window.cpp:2143
+#: src/gui/qt/main_window.cpp:2146
 #, c++-format
 msgid ""
 "Are you sure you want to clear all existing user-added metadata from \"{0}\"?"
@@ -726,17 +726,17 @@ msgstr ""
 "Ви впевнені, що хочете очистити усі існуючі користувацькі метадані для "
 "\"{0}\"?"
 
-#: src/gui/qt/main_window.cpp:2177
+#: src/gui/qt/main_window.cpp:2180
 #, c++-format
 msgid "The user-added metadata for \"{0}\" has been cleared."
 msgstr "Користувацькі метадані для \"{0}\" були очищені."
 
-#: src/gui/qt/main_window.cpp:2258
+#: src/gui/qt/main_window.cpp:2261
 #, c++-format
 msgid "Version {0} (build {1})"
 msgstr "Версія {0} (збірка {1})"
 
-#: src/gui/qt/main_window.cpp:2263
+#: src/gui/qt/main_window.cpp:2266
 msgid ""
 "Load order optimisation for Starfield, Morrowind, Oblivion, Nehrim, Skyrim, "
 "Enderal, Skyrim Special Edition, Enderal Special Edition, Skyrim VR, Fallout "
@@ -746,11 +746,11 @@ msgstr ""
 "Skyrim, Enderal, Skyrim Special Edition, Enderal Special Edition, Skyrim VR, "
 "Fallout 3, Fallout: New Vegas, Fallout 4 та Fallout 4 VR."
 
-#: src/gui/qt/main_window.cpp:2279
+#: src/gui/qt/main_window.cpp:2282
 msgid "About LOOT"
 msgstr "Про LOOT"
 
-#: src/gui/qt/main_window.cpp:2354
+#: src/gui/qt/main_window.cpp:2357
 #, c++-format
 msgid ""
 "Oh no, something went wrong! This is usually because \"{0}\" is set to be "
@@ -763,19 +763,19 @@ msgstr ""
 "додаткова інформація може бути у LOOTDebugLog.txt (доступ через меню "
 "\"Файл\")."
 
-#: src/gui/qt/main_window.cpp:2640
+#: src/gui/qt/main_window.cpp:2643
 msgid "Identifying overlapping plugins…"
 msgstr "Визначення конфліктних плагінів…"
 
-#: src/gui/qt/main_window.cpp:2770
+#: src/gui/qt/main_window.cpp:2773
 msgid "A backup of the current load order has been created."
 msgstr "Створено резервну копію поточного порядку завантаження."
 
-#: src/gui/qt/main_window.cpp:2808
+#: src/gui/qt/main_window.cpp:2811
 msgid "Restored load order from backup."
 msgstr "Відновлено порядок завантаження з резервної копії."
 
-#: src/gui/qt/main_window.cpp:2856
+#: src/gui/qt/main_window.cpp:2859
 msgid ""
 "Auto-sort has been cancelled as there is at least one error message "
 "displayed."
@@ -783,20 +783,20 @@ msgstr ""
 "Автосортування скасовано, так як відображається як мінімум одне повідомлення "
 "про помилку."
 
-#: src/gui/qt/main_window.cpp:2915
+#: src/gui/qt/main_window.cpp:2918
 msgid "No masterlist update was necessary."
 msgstr "Оновлення правил сортування не потрібно."
 
-#: src/gui/qt/main_window.cpp:2938
+#: src/gui/qt/main_window.cpp:2941
 #, c++-format
 msgid "Masterlist updated to revision {0}."
 msgstr "Список правил сортування оновлено до версії {0}."
 
-#: src/gui/qt/main_window.cpp:3001
+#: src/gui/qt/main_window.cpp:3004
 msgid "No masterlist updates were necessary."
 msgstr "Оновлення правил сортування не потрібне."
 
-#: src/gui/qt/main_window.cpp:3027
+#: src/gui/qt/main_window.cpp:3030
 msgid ""
 "Masterlists updated for the following games:\n"
 "\n"
@@ -804,12 +804,12 @@ msgstr ""
 "Правила сортування оновлено для ігор:\n"
 "\n"
 
-#: src/gui/qt/main_window.cpp:3089
+#: src/gui/qt/main_window.cpp:3092
 #, c++-format
 msgid "A [new release]({0}) of LOOT is available."
 msgstr "Доступна [нова версія]({0}) LOOT."
 
-#: src/gui/qt/main_window.cpp:3104
+#: src/gui/qt/main_window.cpp:3107
 msgid ""
 "Failed to check for LOOT updates! You can check your LOOTDebugLog.txt (you "
 "can get to it through the main menu) for more information."
@@ -821,69 +821,69 @@ msgstr ""
 msgid "Hide message"
 msgstr "Сховати повідомлення"
 
-#: src/gui/qt/plugin_card.cpp:132
+#: src/gui/qt/plugin_card.cpp:130
 msgid "Source:"
 msgstr "Джерело:"
 
-#: src/gui/qt/plugin_card.cpp:133
+#: src/gui/qt/plugin_card.cpp:131
 msgid "Sources:"
 msgstr "Джерела:"
 
-#: src/gui/qt/plugin_card.cpp:144
+#: src/gui/qt/plugin_card.cpp:142
 #, c++-format
 msgid "Verified clean by {0}"
 msgstr "Перевірено на чистоту в {0}"
 
-#: src/gui/qt/plugin_card.cpp:152
+#: src/gui/qt/plugin_card.cpp:150
 msgid "Small Plugin"
 msgstr "Малий плагін"
 
-#: src/gui/qt/plugin_card.cpp:155 src/gui/qt/plugin_card.cpp:278
+#: src/gui/qt/plugin_card.cpp:153 src/gui/qt/plugin_card.cpp:276
 msgid "Light Plugin"
 msgstr "Легкий плагін"
 
-#: src/gui/qt/plugin_card.cpp:275
+#: src/gui/qt/plugin_card.cpp:273
 msgid "Active Plugin"
 msgstr "Активний плагін"
 
-#: src/gui/qt/plugin_card.cpp:276
+#: src/gui/qt/plugin_card.cpp:274
 msgid "Master Plugin"
 msgstr "Майстер-плагін"
 
-#: src/gui/qt/plugin_card.cpp:277
+#: src/gui/qt/plugin_card.cpp:275
 msgid "Blueprint Master Plugin"
 msgstr "Шаблон майстер-плагіну"
 
-#: src/gui/qt/plugin_card.cpp:279
+#: src/gui/qt/plugin_card.cpp:277
 msgid "Medium Plugin"
 msgstr "Середній плагін"
 
-#: src/gui/qt/plugin_card.cpp:280
+#: src/gui/qt/plugin_card.cpp:278
 msgid "Empty Plugin"
 msgstr "Пустий плагін"
 
-#: src/gui/qt/plugin_card.cpp:281
+#: src/gui/qt/plugin_card.cpp:279
 msgid "Loads Archive"
 msgstr "Завантажує архів"
 
-#: src/gui/qt/plugin_card.cpp:282 src/gui/qt/plugin_item_model.cpp:320
+#: src/gui/qt/plugin_card.cpp:280 src/gui/qt/plugin_item_model.cpp:320
 msgid "Has User Metadata"
 msgstr "Має користувацькі метадані"
 
-#: src/gui/qt/plugin_card.cpp:285
+#: src/gui/qt/plugin_card.cpp:283
 #: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:202
 msgid "Bash Tags"
 msgstr "Bash-теги"
 
-#: src/gui/qt/plugin_card.cpp:286
+#: src/gui/qt/plugin_card.cpp:284
 msgid "Current"
 msgstr "Поточний"
 
-#: src/gui/qt/plugin_card.cpp:287 src/gui/qt/plugin_editor/table_tabs.cpp:522
+#: src/gui/qt/plugin_card.cpp:285 src/gui/qt/plugin_editor/table_tabs.cpp:522
 msgid "Add"
 msgstr "Додати"
 
-#: src/gui/qt/plugin_card.cpp:288 src/gui/qt/plugin_editor/table_tabs.cpp:523
+#: src/gui/qt/plugin_card.cpp:286 src/gui/qt/plugin_editor/table_tabs.cpp:523
 msgid "Remove"
 msgstr "Видалити"
 
@@ -1265,15 +1265,15 @@ msgstr "Додати нову гру"
 msgid "A name is required."
 msgstr "Потрібна назва."
 
-#: src/gui/qt/settings/settings_dialog.cpp:160
+#: src/gui/qt/settings/settings_dialog.cpp:163
 msgid "Settings"
 msgstr "Налаштування"
 
-#: src/gui/qt/settings/settings_dialog.cpp:162
+#: src/gui/qt/settings/settings_dialog.cpp:165
 msgid "General"
 msgstr "Загальні налаштування"
 
-#: src/gui/qt/settings/settings_dialog.cpp:164
+#: src/gui/qt/settings/settings_dialog.cpp:167
 msgid "Add new game…"
 msgstr "Додати нову гру…"
 
@@ -1415,19 +1415,19 @@ msgstr ""
 "Групу \"{0}\" видалено з правил сортування, але присутня у користувацьких "
 "метаданих. Назву групи змінено на \"{1} та додано як користувацьку."
 
-#: src/gui/state/game/game.cpp:1267
+#: src/gui/state/game/game.cpp:1268
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
 "affected plugins to masterlist groups, or rename the user groups to not "
 "include the \"(Recovered)\" suffix in their names."
 msgstr ""
-"Назви однієї або кількох груп у ваших призначеннях закінчуються на \""
-"(Recovered)\". Будь ласка, перевірте налаштування, а також переадресуйте "
+"Назви однієї або кількох груп у ваших призначеннях закінчуються на "
+"\"(Recovered)\". Будь ласка, перевірте налаштування, а також переадресуйте "
 "відповідні плагіни до стандартних груп або видаліть суфікс \"(Recovered)\" з "
 "назв відновлених груп."
 
-#: src/gui/state/game/game.cpp:1457
+#: src/gui/state/game/game.cpp:1458
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
@@ -1435,44 +1435,44 @@ msgstr ""
 "Не вдалося завантажити поточний порядок завантаження, відображена інформація "
 "може бути хибною."
 
-#: src/gui/state/game/helpers.cpp:590
+#: src/gui/state/game/helpers.cpp:587
 msgid "Automatic Load Order Backup"
 msgstr "Автоматичне резервне копіювання порядку завантаження"
 
-#: src/gui/state/game/validation.cpp:88 src/gui/state/game/validation.cpp:117
+#: src/gui/state/game/validation.cpp:86 src/gui/state/game/validation.cpp:115
 #, c++-format
 msgid "This plugin requires \"{0}\" to be installed, but it is missing."
 msgstr "Цей плагін потребує встановленого плагіна \"{0}\", але він відсутній."
 
-#: src/gui/state/game/validation.cpp:105
+#: src/gui/state/game/validation.cpp:103
 #, c++-format
 msgid "This plugin requires \"{0}\" to be active, but it is inactive."
 msgstr "Цей плагін потребує увімкненого плагіна \"{0}\", але він не активний."
 
-#: src/gui/state/game/validation.cpp:122
+#: src/gui/state/game/validation.cpp:120
 #, c++-format
 msgid "This plugin requires {0} to be installed, but it is missing."
 msgstr "Цей плагін потребує встановлення {0}, якого немає."
 
-#: src/gui/state/game/validation.cpp:142
+#: src/gui/state/game/validation.cpp:140
 #, c++-format
 msgid "This plugin is incompatible with \"{0}\", but both are present."
 msgstr "Цей плагін несумісний з \"{0}\", але обидва файли присутні."
 
-#: src/gui/state/game/validation.cpp:147
+#: src/gui/state/game/validation.cpp:145
 #, c++-format
 msgid "This plugin is incompatible with {0}, but both are present."
 msgstr "Цей плагін несумісний з {0}, але обидва присутні."
 
-#: src/gui/state/game/validation.cpp:175
+#: src/gui/state/game/validation.cpp:173
 msgid "small master"
 msgstr "малий майстер"
 
-#: src/gui/state/game/validation.cpp:176
+#: src/gui/state/game/validation.cpp:174
 msgid "light master"
 msgstr "легкий майстер"
 
-#: src/gui/state/game/validation.cpp:182
+#: src/gui/state/game/validation.cpp:180
 #, c++-format
 msgid ""
 "This plugin is a {0} and requires the non-master plugin \"{1}\". This can "
@@ -1481,7 +1481,7 @@ msgstr ""
 "Цей плагін є {0} та потребує не майстер-плагін \"{1}\". Це може спричинити "
 "проблеми у грі та невдале сортування поки цей плагін встановлено."
 
-#: src/gui/state/game/validation.cpp:202
+#: src/gui/state/game/validation.cpp:200
 msgid ""
 "This plugin contains records that have FormIDs outside the valid range for "
 "an ESL plugin. Using this plugin will cause irreversible damage to your game "
@@ -1491,7 +1491,7 @@ msgstr ""
 "Використання цього плагіна може спричинити незворотні пошкодження збережень "
 "гри."
 
-#: src/gui/state/game/validation.cpp:220
+#: src/gui/state/game/validation.cpp:218
 msgid ""
 "This plugin contains records that have FormIDs outside the valid range for a "
 "medium plugin. Using this plugin will cause irreversible damage to your game "
@@ -1501,7 +1501,7 @@ msgstr ""
 "Використання цього плагіна може спричинити незворотні пошкодження збережень "
 "гри."
 
-#: src/gui/state/game/validation.cpp:238
+#: src/gui/state/game/validation.cpp:236
 msgid ""
 "This plugin is an update plugin but adds new records. Using this plugin may "
 "cause irreversible damage to your game saves."
@@ -1509,17 +1509,17 @@ msgstr ""
 "Цей плагін є плагіном оновлення, але додає нові записи. Використання цього "
 "плагіна може призвести до незворотної шкоди вашим збереженням гри."
 
-#: src/gui/state/game/validation.cpp:254
+#: src/gui/state/game/validation.cpp:252
 msgid "plugin"
 msgstr "плагін"
 
 #. translators: master as in a plugin that is
 #. loaded as if its master flag is set.
-#: src/gui/state/game/validation.cpp:257
+#: src/gui/state/game/validation.cpp:255
 msgid "master"
 msgstr "майстер"
 
-#: src/gui/state/game/validation.cpp:267
+#: src/gui/state/game/validation.cpp:265
 #, c++-format
 msgid ""
 "\"{0}\" is a light {1}, but {2} seems to be missing. Please ensure you have "
@@ -1528,7 +1528,7 @@ msgstr ""
 "\"{0}\" це легкий {1}, але {2} здається відсутній. Впевніться, що {2} та всі "
 "його вимоги встановлено правильно."
 
-#: src/gui/state/game/validation.cpp:281
+#: src/gui/state/game/validation.cpp:279
 #, c++-format
 msgid ""
 "\"{0}\" is a .esl plugin, but the game does not support such plugins, and "
@@ -1539,7 +1539,7 @@ msgstr ""
 
 #. translators: {1} in this message can be "master" or "plugin".
 #.
-#: src/gui/state/game/validation.cpp:293
+#: src/gui/state/game/validation.cpp:291
 #, c++-format
 msgid ""
 "\"{0}\" is flagged as a light {1}, but the game does not support such "
@@ -1548,27 +1548,27 @@ msgstr ""
 "\"{0}\" позначено як легкий {1}, але гра не підтримує такі плагіни та "
 "завантажить його як повний {1}."
 
-#: src/gui/state/game/validation.cpp:314
+#: src/gui/state/game/validation.cpp:312
 msgid ""
 "This plugin is a blueprint plugin but not a master. Blueprint non-masters "
 "are unsupported as they cannot be reliably activated."
 msgstr ""
 
-#: src/gui/state/game/validation.cpp:336
+#: src/gui/state/game/validation.cpp:334
 msgid ""
 "This plugin's name starts with \"BlueprintShips-\" but it does not use the "
 "\".esm\" file extension. This is unsupported as it means that this plugin "
 "cannot be reliably activated."
 msgstr ""
 
-#: src/gui/state/game/validation.cpp:359
+#: src/gui/state/game/validation.cpp:357
 msgid ""
 "This plugin's name starts with \"BlueprintShips-\" but it is not a blueprint "
 "plugin. This is unsupported as it means that this plugin may not be given a "
 "consistent load order position."
 msgstr ""
 
-#: src/gui/state/game/validation.cpp:379
+#: src/gui/state/game/validation.cpp:377
 #, c++-format
 msgid ""
 "This plugin is not a blueprint master and requires the blueprint master "
@@ -1581,7 +1581,7 @@ msgstr ""
 
 #. translators: A header is the part of a file that stores data
 #. like file name and version.
-#: src/gui/state/game/validation.cpp:405
+#: src/gui/state/game/validation.cpp:403
 #, c++-format
 msgid ""
 "This plugin has a header version of {0}, which is less than the game's "
@@ -1590,16 +1590,16 @@ msgstr ""
 "Цей плагін має версію заголовку {0}, котра є старішою за мінімально "
 "підтримувану грою версію {1}."
 
-#: src/gui/state/game/validation.cpp:420
+#: src/gui/state/game/validation.cpp:418
 msgid "This plugin has itself as a master."
 msgstr "Цей плагін має себе в якості майстра."
 
-#: src/gui/state/game/validation.cpp:427
+#: src/gui/state/game/validation.cpp:425
 #, c++-format
 msgid "This plugin belongs to the group \"{0}\", which does not exist."
 msgstr "Плагін належить до групи \"{0}\", яка не існує."
 
-#: src/gui/state/game/validation.cpp:451
+#: src/gui/state/game/validation.cpp:449
 #, c++-format
 msgid ""
 "This plugin has a BashTags file that will override the suggestions made by "
@@ -1608,17 +1608,17 @@ msgstr ""
 "Цей плагін має файл BashTags, який перевизначить пропозиції, зроблені LOOT "
 "для наступних тегів: {0}."
 
-#: src/gui/state/game/validation.cpp:613
+#: src/gui/state/game/validation.cpp:611
 #, c++-format
 msgid "You have {0} active full plugins but the game only supports up to {1}."
 msgstr "У вас {0} активних повних плагінів, але гра підтримує лише до {1}."
 
-#: src/gui/state/game/validation.cpp:621
+#: src/gui/state/game/validation.cpp:619
 #, c++-format
 msgid "You have {0} active plugins but the game only supports up to {1}."
 msgstr "У вас {0} активних плагінів, але гра підтримує лише до {1}."
 
-#: src/gui/state/game/validation.cpp:642
+#: src/gui/state/game/validation.cpp:640
 msgid ""
 "Do not launch Morrowind without the use of MWSE or it will cause severe "
 "damage to your game."
@@ -1626,12 +1626,12 @@ msgstr ""
 "Не запускайте Morrowind без використання MWSE, інакше це завдасть серйозної "
 "шкоди вашій грі."
 
-#: src/gui/state/game/validation.cpp:660
+#: src/gui/state/game/validation.cpp:658
 #, c++-format
 msgid "You have {0} active {1} but the game only supports up to {2}."
 msgstr "У вас активних {1}: {0}, але гра підтримує лише до {2}."
 
-#: src/gui/state/game/validation.cpp:681
+#: src/gui/state/game/validation.cpp:679
 #, c++-format
 msgid ""
 "You have a full plugin and {0} {1} sharing the FE load order index. "
@@ -1640,13 +1640,13 @@ msgstr ""
 "Повний плагін та {0} {1} поділяють індекс порядку завантаження FE. "
 "Деактивуйте повний плагін або {1}, щоб уникнути можливих проблем."
 
-#: src/gui/state/game/validation.cpp:701
+#: src/gui/state/game/validation.cpp:699
 #, c++-format
 msgid ""
 "You have {0} active medium plugins but the game only supports up to {1}."
 msgstr "У вас {0} активних середніх плагінів, але гра підтримує лише до {1}."
 
-#: src/gui/state/game/validation.cpp:719
+#: src/gui/state/game/validation.cpp:717
 msgid ""
 "You have a full plugin and at least one medium plugin sharing the FD load "
 "order index. Deactivate a full plugin or all your medium plugins to avoid "
@@ -1658,7 +1658,7 @@ msgstr ""
 
 #. translators: The placeholder is for the current game's name.
 #.
-#: src/gui/state/game/validation.cpp:732
+#: src/gui/state/game/validation.cpp:730
 #, c++-format
 msgid ""
 "{0} is installed in a case-sensitive location. This may cause issues as the "
@@ -1671,7 +1671,7 @@ msgstr ""
 
 #. translators: The placeholder is for the current game's
 #. name.
-#: src/gui/state/game/validation.cpp:748
+#: src/gui/state/game/validation.cpp:746
 #, c++-format
 msgid ""
 "{0}'s local application data is stored in a case-sensitive location. This "
@@ -1682,14 +1682,14 @@ msgstr ""
 "може спричинити проблеми, оскільки гра, моди та LOOT можуть вважати, що "
 "шляхи до файлової системи не залежать від регістру, що є типовим для Windows."
 
-#: src/gui/state/game/validation.cpp:906
+#: src/gui/state/game/validation.cpp:905
 msgid "small plugin"
 msgid_plural "small plugins"
 msgstr[0] "малий плагін"
 msgstr[1] "малих плагіни"
 msgstr[2] "малих плагінів"
 
-#: src/gui/state/game/validation.cpp:908
+#: src/gui/state/game/validation.cpp:907
 msgid "light plugin"
 msgid_plural "light plugins"
 msgstr[0] "легкий плагін"

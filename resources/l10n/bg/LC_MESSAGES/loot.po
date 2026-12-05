@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.22.5\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-11-29 16:56+0000\n"
+"POT-Creation-Date: 2026-12-05 03:31+0000\n"
 "PO-Revision-Date: 2026-10-29 17:22+0000\n"
 "Last-Translator: Georgi Georgiev <racerbg@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/loot/loot/bg/"
@@ -221,7 +221,7 @@ msgstr "Активни леки приставки"
 msgid "General Information"
 msgstr "Обща информация"
 
-#: src/gui/qt/general_info_card.cpp:240 src/gui/qt/plugin_card.cpp:283
+#: src/gui/qt/general_info_card.cpp:240 src/gui/qt/plugin_card.cpp:281
 msgid "Has Hidden Messages"
 msgstr "Има скрити съобщения"
 
@@ -279,27 +279,27 @@ msgstr "Общо приставки"
 msgid "(edited)"
 msgstr "(редактиран)"
 
-#: src/gui/qt/helpers.cpp:245
+#: src/gui/qt/helpers.cpp:249
 msgid "N/A: No masterlist present"
 msgstr "Внимание: Основният списък липсва"
 
 #. translators: N/A is an abbreviation for Not Applicable.
 #. A masterlist is a database that contains information
 #. for various mods.
-#: src/gui/qt/helpers.cpp:250
+#: src/gui/qt/helpers.cpp:254
 msgid "N/A: No masterlist prelude present"
 msgstr "Внимание: Основният каталожен списък липсва"
 
-#: src/gui/qt/helpers.cpp:258
+#: src/gui/qt/helpers.cpp:262
 msgid "Unknown: No revision metadata found"
 msgstr "Внимание: Ревизията на метаданните не е намерена"
 
-#: src/gui/qt/helpers.cpp:380
+#: src/gui/qt/helpers.cpp:384
 #, c++-format
 msgid "Invalid regular expression: {0}"
 msgstr "Невалиден регулярен израз: {0}"
 
-#: src/gui/qt/main_window.cpp:72
+#: src/gui/qt/main_window.cpp:73
 msgid ""
 "LOOT could not unambiguously set the load order. This may be due to the "
 "presence of one or more sTestFile properties in the game's ini files. Remove "
@@ -309,210 +309,210 @@ msgstr ""
 "„sTestFile“ в INI файловете на играта. Премахнете това свойство и след това "
 "рестартирайте LOOT."
 
-#: src/gui/qt/main_window.cpp:76
+#: src/gui/qt/main_window.cpp:77
 msgid "LOOT could not unambiguously set the load order."
 msgstr "LOOT не промени реда за зареждане."
 
-#: src/gui/qt/main_window.cpp:79 src/gui/qt/main_window.cpp:1664
+#: src/gui/qt/main_window.cpp:80 src/gui/qt/main_window.cpp:1664
 msgid "Ambiguous load order detected"
 msgstr "Редът за зареждане е неточен"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:881
+#: src/gui/qt/main_window.cpp:882
 msgid "&Sort Plugins"
 msgstr "Сортира&й приставките"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:883
+#: src/gui/qt/main_window.cpp:884
 msgid "Update &Masterlist"
 msgstr "Обнови основни&я списък"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:885
+#: src/gui/qt/main_window.cpp:886
 msgid "&Apply Sorted Load Order"
 msgstr "При&ложи реда за зареждане"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:887
+#: src/gui/qt/main_window.cpp:888
 msgid "&Discard Sorted Load Order"
 msgstr "Отм&ени реда за зареждане"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:889
+#: src/gui/qt/main_window.cpp:890
 msgid "&View Load Order Changes..."
 msgstr "&Виж промените в реда за зареждане..."
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:894
+#: src/gui/qt/main_window.cpp:895
 msgid "&File"
 msgstr "&Файл"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:896
+#: src/gui/qt/main_window.cpp:897
 msgid "&Settings…"
 msgstr "&Настройки…"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:898
+#: src/gui/qt/main_window.cpp:899
 msgid "&Update All Masterlists"
 msgstr "&Обнови всички основни списъци"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:900
+#: src/gui/qt/main_window.cpp:901
 msgid "&Backup LOOT Data"
 msgstr "&Съхрани данните на LOOT"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:902
+#: src/gui/qt/main_window.cpp:903
 msgid "&Open LOOT Data Folder"
 msgstr "&Папка с данни на LOOT"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:904
+#: src/gui/qt/main_window.cpp:905
 msgid "&Quit"
 msgstr "&Изход"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:908
+#: src/gui/qt/main_window.cpp:909
 msgid "&Game"
 msgstr "&Игра"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:910
+#: src/gui/qt/main_window.cpp:911
 msgid "&Edit Groups…"
 msgstr "&Редактирай групите…"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:912
+#: src/gui/qt/main_window.cpp:913
 msgid "Copy &Load Order"
 msgstr "Копирай реда за &зареждане"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:914
+#: src/gui/qt/main_window.cpp:915
 msgid "&Copy Content"
 msgstr "Копирай &съдържанието"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:916
+#: src/gui/qt/main_window.cpp:917
 msgid "&Refresh Content"
 msgstr "&Опресни съдържанието"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:919
+#: src/gui/qt/main_window.cpp:920
 msgid "U&nhide all individually-hidden messages"
 msgstr "Пока&жи всички индивидуални скрити съобщения"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:922
+#: src/gui/qt/main_window.cpp:923
 msgid "Unhide all individually-hidden &general messages"
 msgstr "Покажи всички индивидуални скрити об&щи съобщения"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:924
+#: src/gui/qt/main_window.cpp:925
 msgid "Redate &Plugins…"
 msgstr "Промени &датата на приставките…"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:926
+#: src/gui/qt/main_window.cpp:927
 msgid "Back Up Load &Order…"
 msgstr "Съ&храни реда за зареждане…"
 
-#: src/gui/qt/main_window.cpp:927
+#: src/gui/qt/main_window.cpp:928
 msgid "Res&tore Load Order…"
 msgstr "Възста&нови реда за зареждане…"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:929
+#: src/gui/qt/main_window.cpp:930
 msgid "&Fix Ambiguous Load Order"
 msgstr "&Поправи реда за зареждане"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:931
+#: src/gui/qt/main_window.cpp:932
 msgid "Clear All &User Metadata…"
 msgstr "&Изчисти всички добавени метаданни…"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:935
+#: src/gui/qt/main_window.cpp:936
 msgid "&Plugin"
 msgstr "&Приставка"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:937
+#: src/gui/qt/main_window.cpp:938
 msgid "Copy &Plugin Name"
 msgstr "Копирай името на &приставката"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:939
+#: src/gui/qt/main_window.cpp:940
 msgid "Copy &Card Content"
 msgstr "Копирай &съдържанието на приставката"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:941
+#: src/gui/qt/main_window.cpp:942
 msgid "Copy &Metadata"
 msgstr "Копирай &метаданните"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:943
+#: src/gui/qt/main_window.cpp:944
 msgid "&Edit Metadata…"
 msgstr "&Редактирай метаданните…"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:946
+#: src/gui/qt/main_window.cpp:947
 msgid "Un&hide individually-hidden messages"
 msgstr "Пока&жи индивидуалните скрити съобщения"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:948
+#: src/gui/qt/main_window.cpp:949
 msgid "Clear &User Metadata…"
 msgstr "&Изчисти добавените метаданни…"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:952
+#: src/gui/qt/main_window.cpp:953
 msgid "&Help"
 msgstr "Помо&щ"
 
 #. translators: This string is an action in the Help menu.
-#: src/gui/qt/main_window.cpp:954
+#: src/gui/qt/main_window.cpp:955
 msgid "&View Documentation"
 msgstr "&Виж документацията"
 
 #. translators: This string is an action in the Help menu.
-#: src/gui/qt/main_window.cpp:956
+#: src/gui/qt/main_window.cpp:957
 msgid "&Open FAQs"
 msgstr "Отвори &ЧЗВ"
 
 #. translators: This string is an action in the Help menu.
-#: src/gui/qt/main_window.cpp:958
+#: src/gui/qt/main_window.cpp:959
 msgid "&Join Discord Server"
 msgstr "&Присъединете се към „Discord“"
 
 #. translators: This string is an action in the Help menu.
-#: src/gui/qt/main_window.cpp:960
+#: src/gui/qt/main_window.cpp:961
 msgid "&About"
 msgstr "&Относно"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:965
+#: src/gui/qt/main_window.cpp:966
 msgid "P&lugins"
 msgstr "П&риставки"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:968
+#: src/gui/qt/main_window.cpp:969
 msgid "F&ilters"
 msgstr "Фи&лтри"
 
-#: src/gui/qt/main_window.cpp:1280 src/gui/qt/main_window.cpp:1721
-#: src/gui/qt/main_window.cpp:2419
+#: src/gui/qt/main_window.cpp:1281 src/gui/qt/main_window.cpp:1724
+#: src/gui/qt/main_window.cpp:2422
 msgid "Updating and parsing masterlist…"
 msgstr "Обновяване и разбор на основния списък…"
 
-#: src/gui/qt/main_window.cpp:1370
+#: src/gui/qt/main_window.cpp:1371
 #, c++-format
 msgid ""
 "This appears to be the first time you have run LOOT v{0}. Your current LOOT "
@@ -521,16 +521,16 @@ msgstr ""
 "Изглежда това е първото стартиране на LOOT {0}. Текущите данни на LOOT са "
 "съхранени в: {1}"
 
-#: src/gui/qt/main_window.cpp:1376
+#: src/gui/qt/main_window.cpp:1377
 #, c++-format
 msgid "This appears to be the first time you have run LOOT v{0}."
 msgstr "Изглежда това е първото стартиране на LOOT {0}."
 
-#: src/gui/qt/main_window.cpp:1381
+#: src/gui/qt/main_window.cpp:1382
 msgid "Here are some tips to help you get started with the interface."
 msgstr "Ето няколко съвета, които ще са Ви от полза."
 
-#: src/gui/qt/main_window.cpp:1384
+#: src/gui/qt/main_window.cpp:1385
 msgid ""
 "CRCs are only displayed after plugins have been loaded, either by overlap "
 "filtering, or by sorting."
@@ -538,7 +538,7 @@ msgstr ""
 "CRC се показва само след като приставките бъдат заредени с филтри за "
 "застъпване или сортиране."
 
-#: src/gui/qt/main_window.cpp:1388
+#: src/gui/qt/main_window.cpp:1389
 msgid ""
 "Plugins can be drag and dropped from the sidebar into the metadata editor's "
 "\"load after\", \"requirements\" and \"incompatibility\" tables."
@@ -547,7 +547,7 @@ msgstr ""
 "таблиците на редактора на метаданните: „Зареди след“, „Изисквания“ и "
 "„Несъвместимости“."
 
-#: src/gui/qt/main_window.cpp:1393
+#: src/gui/qt/main_window.cpp:1394
 msgid ""
 "Some features are disabled while the metadata editor is open, or while there "
 "is a sorted load order that has not been applied or discarded."
@@ -555,7 +555,7 @@ msgstr ""
 "Някои функции са изключени, докато редакторът на метаданните е отворен или "
 "докато има сортиран ред за зареждане, който не е приложен или отхвърлен."
 
-#: src/gui/qt/main_window.cpp:1399 src/gui/qt/main_window.cpp:2270
+#: src/gui/qt/main_window.cpp:1400 src/gui/qt/main_window.cpp:2273
 #, c++-format
 msgid ""
 "LOOT is free, but if you want to show your appreciation with some money, "
@@ -565,19 +565,19 @@ msgstr ""
 "LOOT е безплатен, но ако искате да направите дарение, може да подкрепите "
 "Ortham (създател и главен разработчик на LOOT) чрез {0}."
 
-#: src/gui/qt/main_window.cpp:1413
+#: src/gui/qt/main_window.cpp:1414
 msgid "First-Time Tips"
 msgstr "Начални съвети"
 
-#: src/gui/qt/main_window.cpp:1448
+#: src/gui/qt/main_window.cpp:1449
 msgid "metadata edits"
 msgstr "редакциите на метаданни"
 
-#: src/gui/qt/main_window.cpp:1449
+#: src/gui/qt/main_window.cpp:1450
 msgid "sorted load order"
 msgstr "сортирания ред за зареждане"
 
-#: src/gui/qt/main_window.cpp:1451
+#: src/gui/qt/main_window.cpp:1452
 #, c++-format
 msgid ""
 "You have not yet applied or cancelled your {0}. Are you sure you want to "
@@ -629,37 +629,37 @@ msgstr ""
 "Изберете „Поправи реда за зареждане“ в падащото меню „Игра“ за да използвате "
 "текущия ред за зареждане."
 
-#: src/gui/qt/main_window.cpp:1743
+#: src/gui/qt/main_window.cpp:1746
 msgid "Updating all masterlists…"
 msgstr "Обновяване на всички основни списъци…"
 
-#: src/gui/qt/main_window.cpp:1775
+#: src/gui/qt/main_window.cpp:1778
 #, c++-format
 msgid "Your LOOT data has been backed up to: {0}"
 msgstr "Данните на LOOT са съхранени в: {0}"
 
-#: src/gui/qt/main_window.cpp:1780
+#: src/gui/qt/main_window.cpp:1783
 msgid "No backup has been created as LOOT has no data to backup."
 msgstr "В момента, LOOT няма данни за съхранение."
 
-#: src/gui/qt/main_window.cpp:1824
+#: src/gui/qt/main_window.cpp:1827
 msgid "The load order has been copied to the clipboard."
 msgstr "Редът за зареждане беше копиран в клипборда."
 
-#: src/gui/qt/main_window.cpp:1842
+#: src/gui/qt/main_window.cpp:1845
 msgid "LOOT's content has been copied to the clipboard."
 msgstr "Съдържанието на LOOT беше копирано в клипборда."
 
-#: src/gui/qt/main_window.cpp:1877
+#: src/gui/qt/main_window.cpp:1880
 msgid "The load order displayed by LOOT has been set."
 msgstr "Редът за зареждане е зададен."
 
 #. translators: Title of a dialog box.
-#: src/gui/qt/main_window.cpp:1932
+#: src/gui/qt/main_window.cpp:1935
 msgid "Redate Plugins?"
 msgstr "Промени датата на приставките?"
 
-#: src/gui/qt/main_window.cpp:1934
+#: src/gui/qt/main_window.cpp:1937
 msgid ""
 "This feature is provided so that modders using the Creation Kit may set the "
 "load order it uses. A side-effect is that any subscribed Steam Workshop mods "
@@ -672,11 +672,11 @@ msgstr ""
 "Edition“). Искате ли да продължите?"
 
 #. translators: Notification text.
-#: src/gui/qt/main_window.cpp:1946
+#: src/gui/qt/main_window.cpp:1949
 msgid "Plugins were successfully redated."
 msgstr "Датата на приставките беше променена успешно."
 
-#: src/gui/qt/main_window.cpp:1958
+#: src/gui/qt/main_window.cpp:1961
 msgid ""
 "Are you sure you want to clear all existing user-added metadata from all "
 "plugins?"
@@ -684,11 +684,11 @@ msgstr ""
 "Сигурни ли сте, че искате да изчистите съществуващите добавени метаданни от "
 "всички приставки?"
 
-#: src/gui/qt/main_window.cpp:2002
+#: src/gui/qt/main_window.cpp:2005
 msgid "All user-added metadata has been cleared."
 msgstr "Всички добавени метаданни бяха изчистени."
 
-#: src/gui/qt/main_window.cpp:2015
+#: src/gui/qt/main_window.cpp:2018
 msgid ""
 "The plugin metadata editor is already open, first close the editor before "
 "attempting to edit another plugin's metadata."
@@ -696,22 +696,22 @@ msgstr ""
 "Трябва да затворите редактора на метаданните, преди да редактирате "
 "метаданните на друга приставка."
 
-#: src/gui/qt/main_window.cpp:2078
+#: src/gui/qt/main_window.cpp:2081
 #, c++-format
 msgid "The metadata for \"{0}\" has been copied to the clipboard."
 msgstr "Метаданните на „{0}“ бяха копирани в клипборда."
 
-#: src/gui/qt/main_window.cpp:2094
+#: src/gui/qt/main_window.cpp:2097
 #, c++-format
 msgid "The plugin name \"{0}\" has been copied to the clipboard."
 msgstr "Името на приставката „{0}“ е копирано в клипборда."
 
-#: src/gui/qt/main_window.cpp:2112
+#: src/gui/qt/main_window.cpp:2115
 #, c++-format
 msgid "The card content for \"{0}\" has been copied to the clipboard."
 msgstr "Съдържанието на „{0}“ е копирано в клипборда."
 
-#: src/gui/qt/main_window.cpp:2143
+#: src/gui/qt/main_window.cpp:2146
 #, c++-format
 msgid ""
 "Are you sure you want to clear all existing user-added metadata from \"{0}\"?"
@@ -719,17 +719,17 @@ msgstr ""
 "Сигурни ли сте, че искате да изчистите съществуващите добавени метаданни от "
 "„{0}“?"
 
-#: src/gui/qt/main_window.cpp:2177
+#: src/gui/qt/main_window.cpp:2180
 #, c++-format
 msgid "The user-added metadata for \"{0}\" has been cleared."
 msgstr "Добавените метаданни на „{0}“ бяха изчистени."
 
-#: src/gui/qt/main_window.cpp:2258
+#: src/gui/qt/main_window.cpp:2261
 #, c++-format
 msgid "Version {0} (build {1})"
 msgstr "Версия {0} (Компилация {1})"
 
-#: src/gui/qt/main_window.cpp:2263
+#: src/gui/qt/main_window.cpp:2266
 msgid ""
 "Load order optimisation for Starfield, Morrowind, Oblivion, Nehrim, Skyrim, "
 "Enderal, Skyrim Special Edition, Enderal Special Edition, Skyrim VR, Fallout "
@@ -739,11 +739,11 @@ msgstr ""
 "„Nehrim“, „Skyrim“, „Enderal“, „Skyrim SE“, „Enderal SE“, „Skyrim VR“, "
 "„Fallout 3“, „Fallout: NV“, „Fallout 4“ и „Fallout 4 VR“."
 
-#: src/gui/qt/main_window.cpp:2279
+#: src/gui/qt/main_window.cpp:2282
 msgid "About LOOT"
 msgstr "За LOOT"
 
-#: src/gui/qt/main_window.cpp:2354
+#: src/gui/qt/main_window.cpp:2357
 #, c++-format
 msgid ""
 "Oh no, something went wrong! This is usually because \"{0}\" is set to be "
@@ -755,39 +755,39 @@ msgstr ""
 "така, изключете го и опитайте отново. Ако причината е друга, вижте "
 "„LOOTDebugLog.txt“ (през главното меню) за повече информация."
 
-#: src/gui/qt/main_window.cpp:2640
+#: src/gui/qt/main_window.cpp:2643
 msgid "Identifying overlapping plugins…"
 msgstr "Откриване на застъпените приставки…"
 
-#: src/gui/qt/main_window.cpp:2770
+#: src/gui/qt/main_window.cpp:2773
 msgid "A backup of the current load order has been created."
 msgstr "Текущият ред за зареждане беше съхранен."
 
-#: src/gui/qt/main_window.cpp:2808
+#: src/gui/qt/main_window.cpp:2811
 msgid "Restored load order from backup."
 msgstr "Редът за зареждане е възстановен от резервното копие."
 
-#: src/gui/qt/main_window.cpp:2856
+#: src/gui/qt/main_window.cpp:2859
 msgid ""
 "Auto-sort has been cancelled as there is at least one error message "
 "displayed."
 msgstr ""
 "Автоматичното сортиране е прекратено, поради поне едно съобщение за грешка."
 
-#: src/gui/qt/main_window.cpp:2915
+#: src/gui/qt/main_window.cpp:2918
 msgid "No masterlist update was necessary."
 msgstr "Не беше необходимо обновяване на основния списък."
 
-#: src/gui/qt/main_window.cpp:2938
+#: src/gui/qt/main_window.cpp:2941
 #, c++-format
 msgid "Masterlist updated to revision {0}."
 msgstr "Основният списък е обновен до ревизия {0}."
 
-#: src/gui/qt/main_window.cpp:3001
+#: src/gui/qt/main_window.cpp:3004
 msgid "No masterlist updates were necessary."
 msgstr "Не беше необходимо обновяване на основните списъци."
 
-#: src/gui/qt/main_window.cpp:3027
+#: src/gui/qt/main_window.cpp:3030
 msgid ""
 "Masterlists updated for the following games:\n"
 "\n"
@@ -795,12 +795,12 @@ msgstr ""
 "Основните списъци на следните игри са обновени:\n"
 "\n"
 
-#: src/gui/qt/main_window.cpp:3089
+#: src/gui/qt/main_window.cpp:3092
 #, c++-format
 msgid "A [new release]({0}) of LOOT is available."
 msgstr "Налична е [нова версия]({0}) на LOOT."
 
-#: src/gui/qt/main_window.cpp:3104
+#: src/gui/qt/main_window.cpp:3107
 msgid ""
 "Failed to check for LOOT updates! You can check your LOOTDebugLog.txt (you "
 "can get to it through the main menu) for more information."
@@ -812,69 +812,69 @@ msgstr ""
 msgid "Hide message"
 msgstr "Скрий съобщението"
 
-#: src/gui/qt/plugin_card.cpp:132
+#: src/gui/qt/plugin_card.cpp:130
 msgid "Source:"
 msgstr "Източник:"
 
-#: src/gui/qt/plugin_card.cpp:133
+#: src/gui/qt/plugin_card.cpp:131
 msgid "Sources:"
 msgstr "Източници:"
 
-#: src/gui/qt/plugin_card.cpp:144
+#: src/gui/qt/plugin_card.cpp:142
 #, c++-format
 msgid "Verified clean by {0}"
 msgstr "Според „{0}“, приставката е чиста"
 
-#: src/gui/qt/plugin_card.cpp:152
+#: src/gui/qt/plugin_card.cpp:150
 msgid "Small Plugin"
 msgstr "Малка приставка"
 
-#: src/gui/qt/plugin_card.cpp:155 src/gui/qt/plugin_card.cpp:278
+#: src/gui/qt/plugin_card.cpp:153 src/gui/qt/plugin_card.cpp:276
 msgid "Light Plugin"
 msgstr "Лека приставка"
 
-#: src/gui/qt/plugin_card.cpp:275
+#: src/gui/qt/plugin_card.cpp:273
 msgid "Active Plugin"
 msgstr "Активна приставка"
 
-#: src/gui/qt/plugin_card.cpp:276
+#: src/gui/qt/plugin_card.cpp:274
 msgid "Master Plugin"
 msgstr "Основна приставка"
 
-#: src/gui/qt/plugin_card.cpp:277
+#: src/gui/qt/plugin_card.cpp:275
 msgid "Blueprint Master Plugin"
 msgstr "Основна чертожна приставка"
 
-#: src/gui/qt/plugin_card.cpp:279
+#: src/gui/qt/plugin_card.cpp:277
 msgid "Medium Plugin"
 msgstr "Междинна приставка"
 
-#: src/gui/qt/plugin_card.cpp:280
+#: src/gui/qt/plugin_card.cpp:278
 msgid "Empty Plugin"
 msgstr "Празна приставка"
 
-#: src/gui/qt/plugin_card.cpp:281
+#: src/gui/qt/plugin_card.cpp:279
 msgid "Loads Archive"
 msgstr "Зарежда архив"
 
-#: src/gui/qt/plugin_card.cpp:282 src/gui/qt/plugin_item_model.cpp:320
+#: src/gui/qt/plugin_card.cpp:280 src/gui/qt/plugin_item_model.cpp:320
 msgid "Has User Metadata"
 msgstr "Има добавени метаданни"
 
-#: src/gui/qt/plugin_card.cpp:285
+#: src/gui/qt/plugin_card.cpp:283
 #: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:202
 msgid "Bash Tags"
 msgstr "Етикети на „Bash“"
 
-#: src/gui/qt/plugin_card.cpp:286
+#: src/gui/qt/plugin_card.cpp:284
 msgid "Current"
 msgstr "Текущи"
 
-#: src/gui/qt/plugin_card.cpp:287 src/gui/qt/plugin_editor/table_tabs.cpp:522
+#: src/gui/qt/plugin_card.cpp:285 src/gui/qt/plugin_editor/table_tabs.cpp:522
 msgid "Add"
 msgstr "Добави"
 
-#: src/gui/qt/plugin_card.cpp:288 src/gui/qt/plugin_editor/table_tabs.cpp:523
+#: src/gui/qt/plugin_card.cpp:286 src/gui/qt/plugin_editor/table_tabs.cpp:523
 msgid "Remove"
 msgstr "Премахни"
 
@@ -1253,15 +1253,15 @@ msgstr "Добави нова игра"
 msgid "A name is required."
 msgstr "Изисква се име."
 
-#: src/gui/qt/settings/settings_dialog.cpp:160
+#: src/gui/qt/settings/settings_dialog.cpp:163
 msgid "Settings"
 msgstr "Настройки"
 
-#: src/gui/qt/settings/settings_dialog.cpp:162
+#: src/gui/qt/settings/settings_dialog.cpp:165
 msgid "General"
 msgstr "Общи"
 
-#: src/gui/qt/settings/settings_dialog.cpp:164
+#: src/gui/qt/settings/settings_dialog.cpp:167
 msgid "Add new game…"
 msgstr "Добави нова игра…"
 
@@ -1404,7 +1404,7 @@ msgstr ""
 "имат препратка към нея. Преименувана е на „{1}“ и е въведена отново като "
 "потребителска група."
 
-#: src/gui/state/game/game.cpp:1267
+#: src/gui/state/game/game.cpp:1268
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -1416,7 +1416,7 @@ msgstr ""
 "засегнатите приставки към групи от основния списък или преименувайте "
 "потребителските групи, така че да не включват „(Възстановени)“ в имената си."
 
-#: src/gui/state/game/game.cpp:1457
+#: src/gui/state/game/game.cpp:1458
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
@@ -1424,44 +1424,44 @@ msgstr ""
 "Зареждането на текущия ред за зареждане е неуспешно, показаната информация "
 "може да е невалидна."
 
-#: src/gui/state/game/helpers.cpp:590
+#: src/gui/state/game/helpers.cpp:587
 msgid "Automatic Load Order Backup"
 msgstr "Автоматично съхранение на реда за зареждане"
 
-#: src/gui/state/game/validation.cpp:88 src/gui/state/game/validation.cpp:117
+#: src/gui/state/game/validation.cpp:86 src/gui/state/game/validation.cpp:115
 #, c++-format
 msgid "This plugin requires \"{0}\" to be installed, but it is missing."
 msgstr "Тази приставка изисква „{0}“ да бъде инсталирана, но тя липсва."
 
-#: src/gui/state/game/validation.cpp:105
+#: src/gui/state/game/validation.cpp:103
 #, c++-format
 msgid "This plugin requires \"{0}\" to be active, but it is inactive."
 msgstr "Тази приставка изисква „{0}“ да бъде активна, но тя е неактивна."
 
-#: src/gui/state/game/validation.cpp:122
+#: src/gui/state/game/validation.cpp:120
 #, c++-format
 msgid "This plugin requires {0} to be installed, but it is missing."
 msgstr "Тази приставка изисква {0} да бъде инсталирана, но тя липсва."
 
-#: src/gui/state/game/validation.cpp:142
+#: src/gui/state/game/validation.cpp:140
 #, c++-format
 msgid "This plugin is incompatible with \"{0}\", but both are present."
 msgstr "Тази приставка не е съвместима с „{0}“, но и двете са налични."
 
-#: src/gui/state/game/validation.cpp:147
+#: src/gui/state/game/validation.cpp:145
 #, c++-format
 msgid "This plugin is incompatible with {0}, but both are present."
 msgstr "Тази приставка не е съвместима с {0}, но и двете са налични."
 
-#: src/gui/state/game/validation.cpp:175
+#: src/gui/state/game/validation.cpp:173
 msgid "small master"
 msgstr "малка основна"
 
-#: src/gui/state/game/validation.cpp:176
+#: src/gui/state/game/validation.cpp:174
 msgid "light master"
 msgstr "лека основна"
 
-#: src/gui/state/game/validation.cpp:182
+#: src/gui/state/game/validation.cpp:180
 #, c++-format
 msgid ""
 "This plugin is a {0} and requires the non-master plugin \"{1}\". This can "
@@ -1470,7 +1470,7 @@ msgstr ""
 "Тази приставка е {0} и се нуждае от „{1}“. Това може да причини проблеми в "
 "играта и сортирането няма да е успешно, докато тя е инсталирана."
 
-#: src/gui/state/game/validation.cpp:202
+#: src/gui/state/game/validation.cpp:200
 msgid ""
 "This plugin contains records that have FormIDs outside the valid range for "
 "an ESL plugin. Using this plugin will cause irreversible damage to your game "
@@ -1480,7 +1480,7 @@ msgstr ""
 "на ESL приставките. Използването на тази приставка може да причини "
 "непоправими щети на Вашите записи."
 
-#: src/gui/state/game/validation.cpp:220
+#: src/gui/state/game/validation.cpp:218
 msgid ""
 "This plugin contains records that have FormIDs outside the valid range for a "
 "medium plugin. Using this plugin will cause irreversible damage to your game "
@@ -1490,7 +1490,7 @@ msgstr ""
 "на междинните приставки. Използването на тази приставка може да причини "
 "непоправими щети на Вашите записи."
 
-#: src/gui/state/game/validation.cpp:238
+#: src/gui/state/game/validation.cpp:236
 msgid ""
 "This plugin is an update plugin but adds new records. Using this plugin may "
 "cause irreversible damage to your game saves."
@@ -1498,17 +1498,17 @@ msgstr ""
 "Тази приставка ще добави нови записи. Използването на тази приставка може да "
 "причини непоправими щети на Вашите записи."
 
-#: src/gui/state/game/validation.cpp:254
+#: src/gui/state/game/validation.cpp:252
 msgid "plugin"
 msgstr "приставка"
 
 #. translators: master as in a plugin that is
 #. loaded as if its master flag is set.
-#: src/gui/state/game/validation.cpp:257
+#: src/gui/state/game/validation.cpp:255
 msgid "master"
 msgstr "основна"
 
-#: src/gui/state/game/validation.cpp:267
+#: src/gui/state/game/validation.cpp:265
 #, c++-format
 msgid ""
 "\"{0}\" is a light {1}, but {2} seems to be missing. Please ensure you have "
@@ -1517,7 +1517,7 @@ msgstr ""
 "„{0}“ е лека {1}, но „{2}“ липсва. Моля, уверете се, че сте инсталирали "
 "правилно „{2}“ и всички нейни изисквания."
 
-#: src/gui/state/game/validation.cpp:281
+#: src/gui/state/game/validation.cpp:279
 #, c++-format
 msgid ""
 "\"{0}\" is a .esl plugin, but the game does not support such plugins, and "
@@ -1528,7 +1528,7 @@ msgstr ""
 
 #. translators: {1} in this message can be "master" or "plugin".
 #.
-#: src/gui/state/game/validation.cpp:293
+#: src/gui/state/game/validation.cpp:291
 #, c++-format
 msgid ""
 "\"{0}\" is flagged as a light {1}, but the game does not support such "
@@ -1537,7 +1537,7 @@ msgstr ""
 "„{0}“ е отбелязана като лека {1}, която не се поддържа от играта и ще бъде "
 "заредена като обикновена {1}."
 
-#: src/gui/state/game/validation.cpp:314
+#: src/gui/state/game/validation.cpp:312
 msgid ""
 "This plugin is a blueprint plugin but not a master. Blueprint non-masters "
 "are unsupported as they cannot be reliably activated."
@@ -1545,7 +1545,7 @@ msgstr ""
 "Тази приставка е чертожна, но не е основна. Тази приставка не се поддържа, "
 "защото не може да бъде надеждно активирана."
 
-#: src/gui/state/game/validation.cpp:336
+#: src/gui/state/game/validation.cpp:334
 msgid ""
 "This plugin's name starts with \"BlueprintShips-\" but it does not use the "
 "\".esm\" file extension. This is unsupported as it means that this plugin "
@@ -1555,7 +1555,7 @@ msgstr ""
 "файловото разширение „.esm“. Тази приставка не се поддържа, защото не може "
 "да бъде надеждно активирана."
 
-#: src/gui/state/game/validation.cpp:359
+#: src/gui/state/game/validation.cpp:357
 msgid ""
 "This plugin's name starts with \"BlueprintShips-\" but it is not a blueprint "
 "plugin. This is unsupported as it means that this plugin may not be given a "
@@ -1565,7 +1565,7 @@ msgstr ""
 "приставка не се поддържа, защото може да не получи постоянна позиция в реда "
 "за зареждане."
 
-#: src/gui/state/game/validation.cpp:379
+#: src/gui/state/game/validation.cpp:377
 #, c++-format
 msgid ""
 "This plugin is not a blueprint master and requires the blueprint master "
@@ -1578,7 +1578,7 @@ msgstr ""
 
 #. translators: A header is the part of a file that stores data
 #. like file name and version.
-#: src/gui/state/game/validation.cpp:405
+#: src/gui/state/game/validation.cpp:403
 #, c++-format
 msgid ""
 "This plugin has a header version of {0}, which is less than the game's "
@@ -1587,33 +1587,33 @@ msgstr ""
 "Тази приставка има заглавка с версия {0}, която е по-ниска от минималната "
 "поддържана версия на заглавката, която е {1}."
 
-#: src/gui/state/game/validation.cpp:420
+#: src/gui/state/game/validation.cpp:418
 msgid "This plugin has itself as a master."
 msgstr "Тази приставка се счита за основна."
 
-#: src/gui/state/game/validation.cpp:427
+#: src/gui/state/game/validation.cpp:425
 #, c++-format
 msgid "This plugin belongs to the group \"{0}\", which does not exist."
 msgstr "Тази приставка принадлежи към групата „{0}“, която не съществува."
 
-#: src/gui/state/game/validation.cpp:451
+#: src/gui/state/game/validation.cpp:449
 #, c++-format
 msgid ""
 "This plugin has a BashTags file that will override the suggestions made by "
 "LOOT for the following Bash Tags: {0}."
 msgstr "Тази приставка има етикети на „Bash“, които ще променят: {0}."
 
-#: src/gui/state/game/validation.cpp:613
+#: src/gui/state/game/validation.cpp:611
 #, c++-format
 msgid "You have {0} active full plugins but the game only supports up to {1}."
 msgstr "Активни са {0} обикновени приставки, но играта поддържа само до {1}."
 
-#: src/gui/state/game/validation.cpp:621
+#: src/gui/state/game/validation.cpp:619
 #, c++-format
 msgid "You have {0} active plugins but the game only supports up to {1}."
 msgstr "Активни са {0} приставки, но играта поддържа само до {1}."
 
-#: src/gui/state/game/validation.cpp:642
+#: src/gui/state/game/validation.cpp:640
 msgid ""
 "Do not launch Morrowind without the use of MWSE or it will cause severe "
 "damage to your game."
@@ -1621,12 +1621,12 @@ msgstr ""
 "Не стартирайте „Morrowind“ без MWSE, защото това може да причини сериозни "
 "щети на Вашата игра."
 
-#: src/gui/state/game/validation.cpp:660
+#: src/gui/state/game/validation.cpp:658
 #, c++-format
 msgid "You have {0} active {1} but the game only supports up to {2}."
 msgstr "Активни са {0} {1}, но играта поддържа само до {2}."
 
-#: src/gui/state/game/validation.cpp:681
+#: src/gui/state/game/validation.cpp:679
 #, c++-format
 msgid ""
 "You have a full plugin and {0} {1} sharing the FE load order index. "
@@ -1636,13 +1636,13 @@ msgstr ""
 "зареждане. Изключете обикновената приставка или всички {1} за да избегнете "
 "потенциални проблеми."
 
-#: src/gui/state/game/validation.cpp:701
+#: src/gui/state/game/validation.cpp:699
 #, c++-format
 msgid ""
 "You have {0} active medium plugins but the game only supports up to {1}."
 msgstr "Активни са {0} междинни приставки, но играта поддържа само до {1}."
 
-#: src/gui/state/game/validation.cpp:719
+#: src/gui/state/game/validation.cpp:717
 msgid ""
 "You have a full plugin and at least one medium plugin sharing the FD load "
 "order index. Deactivate a full plugin or all your medium plugins to avoid "
@@ -1654,7 +1654,7 @@ msgstr ""
 
 #. translators: The placeholder is for the current game's name.
 #.
-#: src/gui/state/game/validation.cpp:732
+#: src/gui/state/game/validation.cpp:730
 #, c++-format
 msgid ""
 "{0} is installed in a case-sensitive location. This may cause issues as the "
@@ -1668,7 +1668,7 @@ msgstr ""
 
 #. translators: The placeholder is for the current game's
 #. name.
-#: src/gui/state/game/validation.cpp:748
+#: src/gui/state/game/validation.cpp:746
 #, c++-format
 msgid ""
 "{0}'s local application data is stored in a case-sensitive location. This "
@@ -1680,13 +1680,13 @@ msgstr ""
 "LOOT не различават главните и малките букви, както е по подразбиране в "
 "„Windows“."
 
-#: src/gui/state/game/validation.cpp:906
+#: src/gui/state/game/validation.cpp:905
 msgid "small plugin"
 msgid_plural "small plugins"
 msgstr[0] "малка приставка"
 msgstr[1] "малки приставки"
 
-#: src/gui/state/game/validation.cpp:908
+#: src/gui/state/game/validation.cpp:907
 msgid "light plugin"
 msgid_plural "light plugins"
 msgstr[0] "лека приставка"
