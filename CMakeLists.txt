@@ -290,6 +290,8 @@ if(NOT OGDF_FOUND)
             "${BINARY_DIR}/include/ogdf-${OGDF_CONFIG_LOWERCASE}")
 endif()
 
+add_subdirectory("${CMAKE_SOURCE_DIR}/crates/loot-cxx")
+
 ##############################
 # General Settings
 ##############################
@@ -496,6 +498,7 @@ target_link_libraries(LOOT PRIVATE
     Boost::headers Boost::locale
     fmt::fmt
     libloot::libloot
+    loot_cxx
     spdlog::spdlog
     tomlplusplus::tomlplusplus
     ValveFileVDF::ValveFileVDF)

@@ -1,0 +1,21 @@
+[package]
+name = "loot-cxx"
+version.workspace = true
+repository.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+cxx = { version = "1.0.205", features = ["c++17"] }
+loot-rs = { path = "../loot-rs" }
+
+[build-dependencies]
+cxx-build = "1.0.205"
+
+[lib]
+crate-type = ["staticlib"]
+
+[lints]
+workspace = true

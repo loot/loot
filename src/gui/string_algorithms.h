@@ -49,15 +49,15 @@ bool contains(std::string_view haystack, std::string_view needle);
 // ASCII case-insensitive only.
 bool aciContains(std::string_view haystack, std::string_view needle);
 
-std::string replaceAll(const std::string& haystack,
+std::string replaceAll(std::string_view haystack,
                        std::string_view needle,
                        std::string_view replacement);
 
-std::string trimAsciiWhitespace(const std::string& input);
+std::string trimAsciiWhitespace(std::string_view input);
 
-std::string toLowercase(const std::string& input);
+std::string toLowercase(std::string_view input);
 
-std::string toUppercase(const std::string& input);
+std::string toUppercase(std::string_view input);
 }
 
 #endif

@@ -1,0 +1,64 @@
+
+# cargo-vet config file
+
+[cargo-vet]
+version = "0.10"
+
+[imports.bytecode-alliance]
+url = "https://raw.githubusercontent.com/bytecodealliance/wasmtime/main/supply-chain/audits.toml"
+
+[imports.google]
+url = "https://raw.githubusercontent.com/google/supply-chain/main/audits.toml"
+
+[imports.isrg]
+url = "https://raw.githubusercontent.com/divviup/libprio-rs/main/supply-chain/audits.toml"
+
+[imports.loot]
+url = "https://raw.githubusercontent.com/loot/supply-chain/refs/heads/main/audits.toml"
+
+[imports.mozilla]
+url = "https://raw.githubusercontent.com/mozilla/supply-chain/main/audits.toml"
+
+[imports.ortham]
+url = "https://raw.githubusercontent.com/Ortham/supply-chain/refs/heads/main/audits.toml"
+
+[[exemptions.cxx]]
+version = "1.0.161"
+criteria = "safe-to-deploy"
+
+[[exemptions.cxx-build]]
+version = "1.0.161"
+criteria = "safe-to-deploy"
+
+[[exemptions.cxxbridge-flags]]
+version = "1.0.161"
+criteria = "safe-to-deploy"
+
+[[exemptions.cxxbridge-macro]]
+version = "1.0.161"
+criteria = "safe-to-deploy"
+
+[[exemptions.hashbrown]]
+version = "0.14.5"
+criteria = "safe-to-deploy"
+notes = "This crate's source repo is owned by the rust-lang GitHub org."
+
+[[exemptions.link-cplusplus]]
+version = "1.0.10"
+criteria = "safe-to-deploy"
+
+[[exemptions.scratch]]
+version = "1.0.8"
+criteria = "safe-to-deploy"
+
+[[exemptions.syn]]
+version = "2.0.18"
+criteria = "safe-to-deploy"
+
+[[exemptions.termcolor]]
+version = "1.4.1"
+criteria = "safe-to-deploy"
+
+[[exemptions.winapi-util]]
+version = "0.1.9"
+criteria = "safe-to-deploy"

@@ -25,65 +25,80 @@
 
 #include "gui/string_algorithms.h"
 
-#include <boost/algorithm/string/classification.hpp>
-#include <boost/algorithm/string/join.hpp>
-#include <boost/algorithm/string/predicate.hpp>
-#include <boost/algorithm/string/replace.hpp>
-#include <boost/algorithm/string/split.hpp>
-#include <boost/algorithm/string/trim.hpp>
-#include <boost/locale/conversion.hpp>
+#include "loot-cxx/src/lib.rs.h"
+
+namespace {
+::rust::Str asStr(std::string_view sv) {
+  return ::rust::Str(sv.data(), sv.size());
+}
+}
 
 namespace loot::str {
 std::string join(const std::vector<std::string>& parts,
                  std::string_view separator) {
-  return boost::join(parts, separator);
+  std::vector<::rust::Str> strParts;
+  for (const auto& part : parts) {
+    strParts.push_back(asStr(part));
+  }
+
+  return std::string(loot::rust::join(
+      ::rust::Slice<const ::rust::Str>(strParts), asStr(separator)));
 }
 
 std::vector<std::string> split(std::string_view input, char splitOn) {
+  const auto rustVec =
+      loot::rust::split(asStr(input), asStr(std::string_view(&splitOn, 1)));
+
   std::vector<std::string> parts;
-  return boost::split(
-      parts, input, boost::is_any_of(std::string_view(&splitOn, 1)));
+  parts.reserve(rustVec.size());
+
+  for (const auto& str : rustVec) {
+    parts.push_back(std::string(str));
+  }
+
+  return parts;
 }
 
 bool endsWith(std::string_view input, std::string_view suffix) {
-  return boost::ends_with(input, suffix);
+  return loot::rust::ends_with(asStr(input), asStr(suffix));
 }
 
 bool aciEndsWith(std::string_view input, std::string_view suffix) {
-  return boost::iends_with(input, suffix);
+  return loot::rust::ends_with_ignore_ascii_case(asStr(input), asStr(suffix));
 }
 
 bool startsWith(std::string_view input, std::string_view prefix) {
-  return boost::starts_with(input, prefix);
+  return loot::rust::starts_with(asStr(input), asStr(prefix));
 }
 
 bool aciStartsWith(std::string_view input, std::string_view prefix) {
-  return boost::istarts_with(input, prefix);
+  return loot::rust::starts_with_ignore_ascii_case(asStr(input), asStr(prefix));
 }
 
 bool contains(std::string_view haystack, std::string_view needle) {
-  return boost::contains(haystack, needle);
+  return loot::rust::contains(asStr(haystack), asStr(needle));
 }
 
 bool aciContains(std::string_view haystack, std::string_view needle) {
-  return boost::icontains(haystack, needle);
+  return loot::rust::contains_ignore_ascii_case(asStr(haystack), asStr(needle));
 }
 
-std::string replaceAll(const std::string& haystack,
+std::string replaceAll(std::string_view haystack,
                        std::string_view needle,
                        std::string_view replacement) {
-  return boost::replace_all_copy(haystack, needle, replacement);
+  return std::string(loot::rust::replace_all(
+      asStr(haystack), asStr(needle), asStr(replacement)));
 }
 
-std::string trimAsciiWhitespace(const std::string& input) {
-  return boost::trim_copy(input);
+std::string trimAsciiWhitespace(std::string_view input) {
+  return std::string(loot::rust::trim_ascii_whitespace(asStr(input)));
 }
 
-std::string toLowercase(const std::string& input) {
-  return boost::locale::to_lower(input);
+std::string toLowercase(std::string_view input) {
+  return std::string(loot::rust::to_lowercase(asStr(input)));
 }
 
-std::string toUppercase(const std::string& input) {
-  return boost::locale::to_upper(input);
+std::string toUppercase(std::string_view input) {
+  return std::string(loot::rust::to_uppercase(asStr(input)));
 }
 }
