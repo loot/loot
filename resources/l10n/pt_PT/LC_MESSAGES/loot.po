@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-10-23 21:46+0100\n"
+"POT-Creation-Date: 2026-12-05 04:45+0000\n"
 "PO-Revision-Date: 2025-07-29 20:55+0000\n"
 "Last-Translator: pStyl3 <qp-git@pm.me>\n"
 "Language-Team: Portuguese (Portugal) <https://hosted.weblate.org/projects/"
@@ -19,16 +19,16 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.13-dev\n"
 
-#: src/gui/plugin_item.cpp:49
+#: src/gui/plugin_item.cpp:48
 #, c++-format
 msgid "\"{0}\" contains a condition that could not be evaluated. Details: {1}"
 msgstr "\"{0}\" contém uma condição que não pôde ser avaliada. Detalhes: {1}"
 
-#: src/gui/plugin_item.cpp:201
+#: src/gui/plugin_item.cpp:200
 msgid "Location"
 msgstr "Localização"
 
-#: src/gui/plugin_item.cpp:205
+#: src/gui/plugin_item.cpp:204
 #, c++-format
 msgid "Location {0}"
 msgstr "Localização {0}"
@@ -212,98 +212,98 @@ msgstr ""
 "Se marcado, interpreta o texto do filtro de conteúdo como uma expressão "
 "regular."
 
-#: src/gui/qt/general_info_card.cpp:167
+#: src/gui/qt/general_info_card.cpp:166
 msgid "Active Small Plugins"
 msgstr "Plugins Pequenos Ativos"
 
-#: src/gui/qt/general_info_card.cpp:168 src/gui/qt/general_info_card.cpp:255
+#: src/gui/qt/general_info_card.cpp:167 src/gui/qt/general_info_card.cpp:254
 msgid "Active Light Plugins"
 msgstr "Plugins de luz ativos"
 
-#: src/gui/qt/general_info_card.cpp:240
+#: src/gui/qt/general_info_card.cpp:239
 msgid "General Information"
 msgstr "Informação Geral"
 
-#: src/gui/qt/general_info_card.cpp:241 src/gui/qt/plugin_card.cpp:283
+#: src/gui/qt/general_info_card.cpp:240 src/gui/qt/plugin_card.cpp:281
 msgid "Has Hidden Messages"
 msgstr ""
 
-#: src/gui/qt/general_info_card.cpp:243
+#: src/gui/qt/general_info_card.cpp:242
 msgid "Masterlist Revision ID"
 msgstr "ID de revisão da lista mestra"
 
-#: src/gui/qt/general_info_card.cpp:244
+#: src/gui/qt/general_info_card.cpp:243
 msgid "Masterlist Update Date"
 msgstr "Data de atualização da lista mestra"
 
-#: src/gui/qt/general_info_card.cpp:245
+#: src/gui/qt/general_info_card.cpp:244
 msgid "Masterlist Prelude Revision ID"
 msgstr "ID da revisão do prelúdio da lista mestre"
 
-#: src/gui/qt/general_info_card.cpp:246
+#: src/gui/qt/general_info_card.cpp:245
 msgid "Masterlist Prelude Update Date"
 msgstr "Data de atualização do prelúdio da lista mestre"
 
-#: src/gui/qt/general_info_card.cpp:248
+#: src/gui/qt/general_info_card.cpp:247
 msgid "Warnings"
 msgstr "Avisos"
 
-#: src/gui/qt/general_info_card.cpp:249
+#: src/gui/qt/general_info_card.cpp:248
 msgid "Errors"
 msgstr "Erros"
 
-#: src/gui/qt/general_info_card.cpp:250
+#: src/gui/qt/general_info_card.cpp:249
 msgid "Total Messages"
 msgstr "Total de Mensagens"
 
-#: src/gui/qt/general_info_card.cpp:252
+#: src/gui/qt/general_info_card.cpp:251
 msgid "Active Plugins"
 msgstr "Plugins Ativos"
 
-#: src/gui/qt/general_info_card.cpp:253
+#: src/gui/qt/general_info_card.cpp:252
 msgid "Active Full Plugins"
 msgstr "Plugins Completos Ativos"
 
-#: src/gui/qt/general_info_card.cpp:254
+#: src/gui/qt/general_info_card.cpp:253
 msgid "Active Medium Plugins"
 msgstr "Plugins Médios Ativos"
 
-#: src/gui/qt/general_info_card.cpp:256
+#: src/gui/qt/general_info_card.cpp:255
 msgid "Dirty Plugins"
 msgstr "Plugins Sujos"
 
-#: src/gui/qt/general_info_card.cpp:257
+#: src/gui/qt/general_info_card.cpp:256
 msgid "Total Plugins"
 msgstr "Total de Plugins"
 
 #. translators: this text is displayed if LOOT has detected that the
 #. masterlist has been modified since it was downloaded.
-#: src/gui/qt/helpers.cpp:131
+#: src/gui/qt/helpers.cpp:134
 msgid "(edited)"
 msgstr "(editado)"
 
 # N/A (Not Available) doesn't have a short universal translation to portuguese. I could an abbreviation "Não Disp." or "N/D", but I believe it would confuse some users. Mostly the latter one.
-#: src/gui/qt/helpers.cpp:244
+#: src/gui/qt/helpers.cpp:249
 msgid "N/A: No masterlist present"
 msgstr "Não disponível: A Lista-mestre não está presente"
 
 #. translators: N/A is an abbreviation for Not Applicable.
 #. A masterlist is a database that contains information
 #. for various mods.
-#: src/gui/qt/helpers.cpp:249
+#: src/gui/qt/helpers.cpp:254
 msgid "N/A: No masterlist prelude present"
 msgstr "N/A: Sem presença do prelúdio da lista mestre"
 
-#: src/gui/qt/helpers.cpp:257
+#: src/gui/qt/helpers.cpp:262
 msgid "Unknown: No revision metadata found"
 msgstr "Desconhecido: Nenhum metadados de revisão encontrado"
 
-#: src/gui/qt/helpers.cpp:371
+#: src/gui/qt/helpers.cpp:384
 #, c++-format
 msgid "Invalid regular expression: {0}"
 msgstr "Expressão inválida regular: {0}"
 
-#: src/gui/qt/main_window.cpp:78
+#: src/gui/qt/main_window.cpp:69
 msgid ""
 "LOOT could not unambiguously set the load order. This may be due to the "
 "presence of one or more sTestFile properties in the game's ini files. Remove "
@@ -313,211 +313,211 @@ msgstr ""
 "Isto pode ocorrer devido à presença de uma ou mais propriedades sTestFile "
 "nos ficheiros ini do jogo. Remova todas essas propriedades e reinicie o LOOT."
 
-#: src/gui/qt/main_window.cpp:82
+#: src/gui/qt/main_window.cpp:73
 msgid "LOOT could not unambiguously set the load order."
 msgstr ""
 "O LOOT não conseguiu definir de forma inequívoca a ordem de carregamento."
 
-#: src/gui/qt/main_window.cpp:85 src/gui/qt/main_window.cpp:1685
+#: src/gui/qt/main_window.cpp:76 src/gui/qt/main_window.cpp:1587
 msgid "Ambiguous load order detected"
 msgstr "Ordem de carregamento ambígua detetada"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:872
+#: src/gui/qt/main_window.cpp:830
 msgid "&Sort Plugins"
 msgstr "&Organizar Plugins"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:874
+#: src/gui/qt/main_window.cpp:832
 msgid "Update &Masterlist"
 msgstr "&Atualizar Lista Mestre"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:876
+#: src/gui/qt/main_window.cpp:834
 msgid "&Apply Sorted Load Order"
 msgstr "Ap&licar ordem de carregamento classificada"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:878
+#: src/gui/qt/main_window.cpp:836
 msgid "&Discard Sorted Load Order"
 msgstr "&Descartar ordem de carregamento classificada"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:880
+#: src/gui/qt/main_window.cpp:838
 msgid "&View Load Order Changes..."
 msgstr ""
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:885
+#: src/gui/qt/main_window.cpp:843
 msgid "&File"
 msgstr "&Ficheiro"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:887
+#: src/gui/qt/main_window.cpp:845
 msgid "&Settings…"
 msgstr "&Configurações…"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:889
+#: src/gui/qt/main_window.cpp:847
 msgid "&Update All Masterlists"
 msgstr "Atualizar todas as &Listas Mestras"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:891
+#: src/gui/qt/main_window.cpp:849
 msgid "&Backup LOOT Data"
 msgstr "&Fazer backup dos dados LOOT"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:893
+#: src/gui/qt/main_window.cpp:851
 msgid "&Open LOOT Data Folder"
 msgstr "&Abrir pasta de dados LOOT"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:895
+#: src/gui/qt/main_window.cpp:853
 msgid "&Quit"
 msgstr "&Sair"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:899
+#: src/gui/qt/main_window.cpp:857
 msgid "&Game"
 msgstr "&Jogo"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:901
+#: src/gui/qt/main_window.cpp:859
 msgid "&Edit Groups…"
 msgstr "&Editar grupos…"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:903
+#: src/gui/qt/main_window.cpp:861
 msgid "Copy &Load Order"
 msgstr "&Copiar Ordem de Carregamento"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:905
+#: src/gui/qt/main_window.cpp:863
 msgid "&Copy Content"
 msgstr "Cop&iar Conteúdo"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:907
+#: src/gui/qt/main_window.cpp:865
 msgid "&Refresh Content"
 msgstr "At&ualizar Conteúdo"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:910
+#: src/gui/qt/main_window.cpp:868
 msgid "U&nhide all individually-hidden messages"
 msgstr ""
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:913
+#: src/gui/qt/main_window.cpp:871
 msgid "Unhide all individually-hidden &general messages"
 msgstr ""
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:915
+#: src/gui/qt/main_window.cpp:873
 msgid "Redate &Plugins…"
 msgstr "&Redatar Plugins…"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:917
+#: src/gui/qt/main_window.cpp:875
 msgid "Back Up Load &Order…"
 msgstr "A &fazer backup da ordem de carregamento…"
 
-#: src/gui/qt/main_window.cpp:918
+#: src/gui/qt/main_window.cpp:876
 msgid "Res&tore Load Order…"
 msgstr "A restaurar orde&m de carregamento…"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:920
+#: src/gui/qt/main_window.cpp:878
 msgid "&Fix Ambiguous Load Order"
 msgstr "Corri&gir ordem de carregamento ambígua"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:922
+#: src/gui/qt/main_window.cpp:880
 msgid "Clear All &User Metadata…"
 msgstr "Remover &Todos os Metadados do Utilizador…"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:926
+#: src/gui/qt/main_window.cpp:884
 msgid "&Plugin"
 msgstr "&Plugin"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:928
+#: src/gui/qt/main_window.cpp:886
 msgid "Copy &Plugin Name"
 msgstr "Copiar &Nome do plugin"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:930
+#: src/gui/qt/main_window.cpp:888
 msgid "Copy &Card Content"
 msgstr "&Copiar Conteúdo do cartão"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:932
+#: src/gui/qt/main_window.cpp:890
 msgid "Copy &Metadata"
 msgstr "Copiar &Metadados"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:934
+#: src/gui/qt/main_window.cpp:892
 msgid "&Edit Metadata…"
 msgstr "&Editar Metadados…"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:937
+#: src/gui/qt/main_window.cpp:895
 msgid "Un&hide individually-hidden messages"
 msgstr ""
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:939
+#: src/gui/qt/main_window.cpp:897
 msgid "Clear &User Metadata…"
 msgstr "&Limpar Metadados do Utilizador…"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:943
+#: src/gui/qt/main_window.cpp:901
 msgid "&Help"
 msgstr "Aj&uda"
 
 #. translators: This string is an action in the Help menu.
-#: src/gui/qt/main_window.cpp:945
+#: src/gui/qt/main_window.cpp:903
 msgid "&View Documentation"
 msgstr "&Ver Documentação"
 
 #. translators: This string is an action in the Help menu.
-#: src/gui/qt/main_window.cpp:947
+#: src/gui/qt/main_window.cpp:905
 msgid "&Open FAQs"
 msgstr "Abrir o &FAQs"
 
 #. translators: This string is an action in the Help menu.
-#: src/gui/qt/main_window.cpp:949
+#: src/gui/qt/main_window.cpp:907
 msgid "&Join Discord Server"
 msgstr "&Ingressar no servidor do Discord"
 
 #. translators: This string is an action in the Help menu.
-#: src/gui/qt/main_window.cpp:951
+#: src/gui/qt/main_window.cpp:909
 msgid "&About"
 msgstr "&Sobre"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:956
+#: src/gui/qt/main_window.cpp:914
 msgid "P&lugins"
 msgstr "P&lugins"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:959
+#: src/gui/qt/main_window.cpp:917
 msgid "F&ilters"
 msgstr "F&iltros"
 
-#: src/gui/qt/main_window.cpp:1271 src/gui/qt/main_window.cpp:1751
-#: src/gui/qt/main_window.cpp:2448
+#: src/gui/qt/main_window.cpp:1212 src/gui/qt/main_window.cpp:1645
+#: src/gui/qt/main_window.cpp:2321
 msgid "Updating and parsing masterlist…"
 msgstr "Atualizando e analisando a lista-mestre…"
 
-#: src/gui/qt/main_window.cpp:1359
+#: src/gui/qt/main_window.cpp:1296
 #, c++-format
 msgid ""
 "This appears to be the first time you have run LOOT v{0}. Your current LOOT "
@@ -526,16 +526,16 @@ msgstr ""
 "Esta parece ser a primeira vez que executou LOOT v{0}. Os seus dados do LOOT "
 "atuais foram copiados para: {1}"
 
-#: src/gui/qt/main_window.cpp:1365
+#: src/gui/qt/main_window.cpp:1302
 #, c++-format
 msgid "This appears to be the first time you have run LOOT v{0}."
 msgstr "Esta parece ser a primeira vez que executou LOOT v{0}."
 
-#: src/gui/qt/main_window.cpp:1370
+#: src/gui/qt/main_window.cpp:1307
 msgid "Here are some tips to help you get started with the interface."
 msgstr "Aqui estão algumas dicas para ajudá-lo a começar a usar a interface."
 
-#: src/gui/qt/main_window.cpp:1373
+#: src/gui/qt/main_window.cpp:1310
 msgid ""
 "CRCs are only displayed after plugins have been loaded, either by overlap "
 "filtering, or by sorting."
@@ -543,7 +543,7 @@ msgstr ""
 "Os CRCs são exibidos somente depois que os plugins são carregados, seja por "
 "filtragem de sobreposição ou por classificação."
 
-#: src/gui/qt/main_window.cpp:1377
+#: src/gui/qt/main_window.cpp:1314
 msgid ""
 "Plugins can be drag and dropped from the sidebar into the metadata editor's "
 "\"load after\", \"requirements\" and \"incompatibility\" tables."
@@ -552,7 +552,7 @@ msgstr ""
 "\"Carregar Após\", \"Requerimentos\" e \"Incompatibilidade\" do editor de "
 "metadados."
 
-#: src/gui/qt/main_window.cpp:1382
+#: src/gui/qt/main_window.cpp:1319
 msgid ""
 "Some features are disabled while the metadata editor is open, or while there "
 "is a sorted load order that has not been applied or discarded."
@@ -561,7 +561,7 @@ msgstr ""
 "aberto, ou enquanto existe uma ordenação da ordem de carregamento que não "
 "tenha sido aplicada ou descartada."
 
-#: src/gui/qt/main_window.cpp:1388 src/gui/qt/main_window.cpp:2308
+#: src/gui/qt/main_window.cpp:1325 src/gui/qt/main_window.cpp:2184
 #, c++-format
 msgid ""
 "LOOT is free, but if you want to show your appreciation with some money, "
@@ -572,37 +572,37 @@ msgstr ""
 "dinheiro, doações podem ser feita para o Ortham (Criador do LOOT e "
 "desenvolvedor principal) usando {0}."
 
-#: src/gui/qt/main_window.cpp:1402
+#: src/gui/qt/main_window.cpp:1339
 msgid "First-Time Tips"
 msgstr "Dicas para a primeira vez"
 
 # 'your' was added here to be used in the correct genre.
-#: src/gui/qt/main_window.cpp:1437
+#: src/gui/qt/main_window.cpp:1374
 msgid "metadata edits"
 msgstr "a sua edição de metadados"
 
 # 'your' was added here to be used in the correct genre.
-#: src/gui/qt/main_window.cpp:1438
+#: src/gui/qt/main_window.cpp:1375
 msgid "sorted load order"
 msgstr "a sua ordem de carregamento ordenada"
 
 # 'your' was not added here due to the need of using the correct gender in context of the interpolated string.
-#: src/gui/qt/main_window.cpp:1440
+#: src/gui/qt/main_window.cpp:1377
 #, c++-format
 msgid ""
 "You have not yet applied or cancelled your {0}. Are you sure you want to "
 "quit?"
 msgstr "Ainda não aplicou ou cancelou {0}. Tem a certeza que deseja sair?"
 
-#: src/gui/qt/main_window.cpp:1558 src/gui/qt/restore_load_order_dialog.cpp:222
+#: src/gui/qt/main_window.cpp:1492 src/gui/qt/restore_load_order_dialog.cpp:222
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:454
-#: src/gui/qt/plugin_editor/table_tabs.cpp:429
+#: src/gui/qt/plugin_editor/table_tabs.cpp:428
 msgid "Error"
 msgstr "Erro"
 
-#: src/gui/qt/main_window.cpp:1568
+#: src/gui/qt/main_window.cpp:1502
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:450
-#: src/gui/qt/tasks/network_task.cpp:36 src/gui/query/query.h:67
+#: src/gui/qt/tasks/network_task.cpp:37 src/gui/qt/tasks/tasks.cpp:34
 msgid ""
 "Oh no, something went wrong! You can check your LOOTDebugLog.txt (you can "
 "get to it through the main menu) for more information."
@@ -610,7 +610,7 @@ msgstr ""
 "Oh não, algo correu mal! Pode verificar o seu LOOTDebugLog.txt (poderá ser "
 "obtido pelo menu principal) para mais informação."
 
-#: src/gui/qt/main_window.cpp:1616
+#: src/gui/qt/main_window.cpp:1540
 msgid ""
 "Failed to sort plugins. Details may be provided in the General Information "
 "section."
@@ -618,11 +618,11 @@ msgstr ""
 "Falha ao classificar os plugins. Os pormenores podem ser fornecidos na "
 "secção Informações Gerais."
 
-#: src/gui/qt/main_window.cpp:1634
+#: src/gui/qt/main_window.cpp:1558
 msgid "Sorting made no changes to the load order."
 msgstr "A ordenação não fez alterações à ordem de carregamento."
 
-#: src/gui/qt/main_window.cpp:1686
+#: src/gui/qt/main_window.cpp:1588
 msgid ""
 "LOOT has detected that the current load order is ambiguous, which means that "
 "other applications might use a different load order than what LOOT "
@@ -639,39 +639,39 @@ msgstr ""
 "para definir sem ambiguidade a ordem de carregamento para o que é exibido "
 "por LOOT."
 
-#: src/gui/qt/main_window.cpp:1774
+#: src/gui/qt/main_window.cpp:1666
 msgid "Updating all masterlists…"
 msgstr "A atualizar todas as listas mestras…"
 
-#: src/gui/qt/main_window.cpp:1806
+#: src/gui/qt/main_window.cpp:1698
 #, c++-format
 msgid "Your LOOT data has been backed up to: {0}"
 msgstr "Os seus dados do LOOT foram copiados para: {0}"
 
-#: src/gui/qt/main_window.cpp:1811
+#: src/gui/qt/main_window.cpp:1703
 msgid "No backup has been created as LOOT has no data to backup."
 msgstr "Nenhum backup foi criado, pois LOOT não possui dados para backup."
 
-#: src/gui/qt/main_window.cpp:1855
+#: src/gui/qt/main_window.cpp:1746
 msgid "The load order has been copied to the clipboard."
 msgstr "A ordem de carregamento foi copiada para a área de transferência."
 
-#: src/gui/qt/main_window.cpp:1873
+#: src/gui/qt/main_window.cpp:1764
 msgid "LOOT's content has been copied to the clipboard."
 msgstr "Conteúdo do LOOT foi copiado para a área de transferência."
 
-#: src/gui/qt/main_window.cpp:1908
+#: src/gui/qt/main_window.cpp:1798
 msgid "The load order displayed by LOOT has been set."
 msgstr "A ordem de carregamento exibida por LOOT foi definida."
 
 # 'Redate' translated as if it said 'Change Dates'. No word for 'Redate' in portuguese.
 #. translators: Title of a dialog box.
-#: src/gui/qt/main_window.cpp:1962
+#: src/gui/qt/main_window.cpp:1851
 msgid "Redate Plugins?"
 msgstr "Alterar data a Plugins?"
 
 # Term 'modders' was kept. A literal translation would be confusing in the apps context.
-#: src/gui/qt/main_window.cpp:1964
+#: src/gui/qt/main_window.cpp:1853
 msgid ""
 "This feature is provided so that modders using the Creation Kit may set the "
 "load order it uses. A side-effect is that any subscribed Steam Workshop mods "
@@ -685,11 +685,11 @@ msgstr ""
 
 # 'Redate' translated as if it said 'Changed Dates'. No word for 'Redate' in portuguese.
 #. translators: Notification text.
-#: src/gui/qt/main_window.cpp:1976
+#: src/gui/qt/main_window.cpp:1865
 msgid "Plugins were successfully redated."
 msgstr "As datas dos plugins foram alteradas com sucesso."
 
-#: src/gui/qt/main_window.cpp:1988
+#: src/gui/qt/main_window.cpp:1877
 msgid ""
 "Are you sure you want to clear all existing user-added metadata from all "
 "plugins?"
@@ -697,11 +697,11 @@ msgstr ""
 "Tem a certeza que deseja apagar todos os metadados adicionados por "
 "utilizador de todos os plugins?"
 
-#: src/gui/qt/main_window.cpp:2036
+#: src/gui/qt/main_window.cpp:1920
 msgid "All user-added metadata has been cleared."
 msgstr "Todos os metadados adicionados por utilizador foram apagados."
 
-#: src/gui/qt/main_window.cpp:2049
+#: src/gui/qt/main_window.cpp:1933
 msgid ""
 "The plugin metadata editor is already open, first close the editor before "
 "attempting to edit another plugin's metadata."
@@ -709,23 +709,23 @@ msgstr ""
 "O editor de metadados do plugin já está aberto, primeiro feche o editor "
 "antes de tentar editar os metadados de outro plugin."
 
-#: src/gui/qt/main_window.cpp:2112
+#: src/gui/qt/main_window.cpp:1994
 #, c++-format
 msgid "The metadata for \"{0}\" has been copied to the clipboard."
 msgstr "Metadados para \"{0}\" foram copiados para a área de transferência."
 
-#: src/gui/qt/main_window.cpp:2128
+#: src/gui/qt/main_window.cpp:2010
 #, c++-format
 msgid "The plugin name \"{0}\" has been copied to the clipboard."
 msgstr "O nome do plugin \"{0}\" foi copiado para a área de transferência."
 
-#: src/gui/qt/main_window.cpp:2146
+#: src/gui/qt/main_window.cpp:2028
 #, c++-format
 msgid "The card content for \"{0}\" has been copied to the clipboard."
 msgstr ""
 "O conteúdo do cartão para \"{0}\" foi copiado para a área de transferência."
 
-#: src/gui/qt/main_window.cpp:2177
+#: src/gui/qt/main_window.cpp:2058
 #, c++-format
 msgid ""
 "Are you sure you want to clear all existing user-added metadata from \"{0}\"?"
@@ -733,19 +733,19 @@ msgstr ""
 "Tem a certeza que deseja apagar todos os metadados adicionados por "
 "utilizador em \"{0}\"?"
 
-#: src/gui/qt/main_window.cpp:2215
+#: src/gui/qt/main_window.cpp:2091
 #, c++-format
 msgid "The user-added metadata for \"{0}\" has been cleared."
 msgstr "Os metadados adicionados por utilizador em \"{0}\" foram apagados."
 
 # Version and build (in this context) have pretty similar terms in portuguese.
 # I prefer to leave "build' as-is, since it is used as a technical term.
-#: src/gui/qt/main_window.cpp:2296
+#: src/gui/qt/main_window.cpp:2172
 #, c++-format
 msgid "Version {0} (build {1})"
 msgstr "Versão {0} (build {1})"
 
-#: src/gui/qt/main_window.cpp:2301
+#: src/gui/qt/main_window.cpp:2177
 msgid ""
 "Load order optimisation for Starfield, Morrowind, Oblivion, Nehrim, Skyrim, "
 "Enderal, Skyrim Special Edition, Enderal Special Edition, Skyrim VR, Fallout "
@@ -755,23 +755,36 @@ msgstr ""
 "Nehrim, Skyrim, Enderal, Skyrim Special Edition, Enderal Special Edition, "
 "Skyrim VR, Fallout 3, Fallout: New Vegas, Fallout 4 e Fallout 4 VR."
 
-#: src/gui/qt/main_window.cpp:2317
+#: src/gui/qt/main_window.cpp:2193
 msgid "About LOOT"
 msgstr "Sobre LOOT"
 
-#: src/gui/qt/main_window.cpp:2667
+#: src/gui/qt/main_window.cpp:2258
+#, c++-format
+msgid ""
+"Oh no, something went wrong! This is usually because \"{0}\" is set to be "
+"read-only. If it is, unset it and try again. If it isn't, you can check your "
+"LOOTDebugLog.txt (you can get to it through the main menu) for more "
+"information."
+msgstr ""
+"Oh não, algo correu mal! Isto geralmente ocorre devido a \"{0}\" estar "
+"definido apenas para leitura. Se este for o caso, indefina-o e tente "
+"novamente. Se não for o caso, pode verificar o seu LOOTDebugLog.txt (poderá "
+"ser obtido pelo menu principal) para mais informação."
+
+#: src/gui/qt/main_window.cpp:2523
 msgid "Identifying overlapping plugins…"
 msgstr "Identificação de plugins sobrepostos…"
 
-#: src/gui/qt/main_window.cpp:2792
+#: src/gui/qt/main_window.cpp:2646
 msgid "A backup of the current load order has been created."
 msgstr "Um backup da ordem de carregamento atual foi criado."
 
-#: src/gui/qt/main_window.cpp:2830
+#: src/gui/qt/main_window.cpp:2684
 msgid "Restored load order from backup."
 msgstr "Ordem de carregamento restaurada a partir do backup."
 
-#: src/gui/qt/main_window.cpp:2878
+#: src/gui/qt/main_window.cpp:2732
 msgid ""
 "Auto-sort has been cancelled as there is at least one error message "
 "displayed."
@@ -779,20 +792,20 @@ msgstr ""
 "A ordenação automática foi cancelada e há pelo menos uma mensagem de erro a "
 "ser mostrada."
 
-#: src/gui/qt/main_window.cpp:2937
+#: src/gui/qt/main_window.cpp:2791
 msgid "No masterlist update was necessary."
 msgstr "Atualização à lista-mestre não foi necessária."
 
-#: src/gui/qt/main_window.cpp:2960
+#: src/gui/qt/main_window.cpp:2810
 #, c++-format
 msgid "Masterlist updated to revision {0}."
 msgstr "Lista-mestre atualizada para a revisão {0}."
 
-#: src/gui/qt/main_window.cpp:3023
+#: src/gui/qt/main_window.cpp:2872
 msgid "No masterlist updates were necessary."
 msgstr "Nenhuma atualização de lista mestra foi necessária."
 
-#: src/gui/qt/main_window.cpp:3049
+#: src/gui/qt/main_window.cpp:2895
 msgid ""
 "Masterlists updated for the following games:\n"
 "\n"
@@ -800,12 +813,12 @@ msgstr ""
 "Listas mestras atualizadas para os seguintes jogos:\n"
 "\n"
 
-#: src/gui/qt/main_window.cpp:3111
+#: src/gui/qt/main_window.cpp:2957
 #, c++-format
 msgid "A [new release]({0}) of LOOT is available."
 msgstr "Uma [nova versão]({0}) do LOOT está disponível."
 
-#: src/gui/qt/main_window.cpp:3126
+#: src/gui/qt/main_window.cpp:2972
 msgid ""
 "Failed to check for LOOT updates! You can check your LOOTDebugLog.txt (you "
 "can get to it through the main menu) for more information."
@@ -814,89 +827,89 @@ msgstr ""
 "LOOTDebugLog.txt (poderá ser obtido pelo menu principal) para mais "
 "informação."
 
-#: src/gui/qt/messages_widget.cpp:200
+#: src/gui/qt/messages_widget.cpp:199
 msgid "Hide message"
 msgstr ""
 
-#: src/gui/qt/plugin_card.cpp:132
+#: src/gui/qt/plugin_card.cpp:130
 msgid "Source:"
 msgstr "Fonte:"
 
-#: src/gui/qt/plugin_card.cpp:133
+#: src/gui/qt/plugin_card.cpp:131
 msgid "Sources:"
 msgstr "Fontes:"
 
-#: src/gui/qt/plugin_card.cpp:144
+#: src/gui/qt/plugin_card.cpp:142
 #, c++-format
 msgid "Verified clean by {0}"
 msgstr "Verificado como limpo por {0}"
 
-#: src/gui/qt/plugin_card.cpp:152
+#: src/gui/qt/plugin_card.cpp:150
 msgid "Small Plugin"
 msgstr "Plugin Pequeno"
 
-#: src/gui/qt/plugin_card.cpp:155 src/gui/qt/plugin_card.cpp:278
+#: src/gui/qt/plugin_card.cpp:153 src/gui/qt/plugin_card.cpp:276
 msgid "Light Plugin"
 msgstr "Plugin Light"
 
-#: src/gui/qt/plugin_card.cpp:275
+#: src/gui/qt/plugin_card.cpp:273
 msgid "Active Plugin"
 msgstr "Plugin Ativo"
 
-#: src/gui/qt/plugin_card.cpp:276
+#: src/gui/qt/plugin_card.cpp:274
 msgid "Master Plugin"
 msgstr "Plugin Mestre"
 
-#: src/gui/qt/plugin_card.cpp:277
+#: src/gui/qt/plugin_card.cpp:275
 msgid "Blueprint Master Plugin"
 msgstr "Plugin Mestre Blueprint"
 
-#: src/gui/qt/plugin_card.cpp:279
+#: src/gui/qt/plugin_card.cpp:277
 msgid "Medium Plugin"
 msgstr "Plugin Médio"
 
-#: src/gui/qt/plugin_card.cpp:280
+#: src/gui/qt/plugin_card.cpp:278
 msgid "Empty Plugin"
 msgstr "Plugin Vazio"
 
-#: src/gui/qt/plugin_card.cpp:281
+#: src/gui/qt/plugin_card.cpp:279
 msgid "Loads Archive"
 msgstr "Carrega Arquivo"
 
-#: src/gui/qt/plugin_card.cpp:282 src/gui/qt/plugin_item_model.cpp:319
+#: src/gui/qt/plugin_card.cpp:280 src/gui/qt/plugin_item_model.cpp:320
 msgid "Has User Metadata"
 msgstr "Tem Metadados de Utilizador"
 
-#: src/gui/qt/plugin_card.cpp:285
-#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:204
+#: src/gui/qt/plugin_card.cpp:283
+#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:202
 msgid "Bash Tags"
 msgstr "Etiquetas Bash"
 
-#: src/gui/qt/plugin_card.cpp:286
+#: src/gui/qt/plugin_card.cpp:284
 msgid "Current"
 msgstr "Atual"
 
-#: src/gui/qt/plugin_card.cpp:287 src/gui/qt/plugin_editor/table_tabs.cpp:523
+#: src/gui/qt/plugin_card.cpp:285 src/gui/qt/plugin_editor/table_tabs.cpp:522
 msgid "Add"
 msgstr "Adicionar"
 
-#: src/gui/qt/plugin_card.cpp:288 src/gui/qt/plugin_editor/table_tabs.cpp:524
+#: src/gui/qt/plugin_card.cpp:286 src/gui/qt/plugin_editor/table_tabs.cpp:523
 msgid "Remove"
 msgstr "Remover"
 
-#: src/gui/qt/plugin_item_model.cpp:317
+#: src/gui/qt/plugin_item_model.cpp:318
 msgid "Editor Is Open"
 msgstr "O Editor Está Aberto"
 
-#: src/gui/qt/plugin_item_model.cpp:367
+#: src/gui/qt/plugin_item_model.cpp:368
 msgid "Position"
 msgstr "Posição"
 
-#: src/gui/qt/plugin_item_model.cpp:369
+#: src/gui/qt/plugin_item_model.cpp:370
 msgid "Index"
 msgstr "Índice"
 
-#: src/gui/qt/plugin_item_model.cpp:371
+#: src/gui/qt/plugin_item_model.cpp:372
 msgid "Plugin Name"
 msgstr "Nome do plugin"
 
@@ -1030,39 +1043,39 @@ msgid "{0} (Group does not exist)"
 msgstr "{0} (O grupo não existe)"
 
 #: src/gui/qt/plugin_editor/group_tab.cpp:100
-#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:198
+#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:196
 msgid "Group"
 msgstr "Grupo"
 
-#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:199
+#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:197
 msgid "Load After"
 msgstr "Carregar Após"
 
-#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:200
+#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:198
 msgid "Requirements"
 msgstr "Requerimentos"
 
-#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:202
+#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:200
 msgid "Incompatibilities"
 msgstr "Incompatibilidades"
 
-#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:203
+#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:201
 msgid "Messages"
 msgstr "Mensagens"
 
-#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:206
+#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:204
 msgid "Dirty Plugin Info"
 msgstr "Informação de Plugin Sujo"
 
-#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:208
+#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:206
 msgid "Clean Plugin Info"
 msgstr "Informação de Plugin Limpo"
 
-#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:209
+#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:207
 msgid "Locations"
 msgstr "Localizaçãos"
 
-#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:261
+#: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:259
 msgid "This tab contains user metadata."
 msgstr "Esta guia contém metadados do utilizador."
 
@@ -1074,11 +1087,11 @@ msgstr "Adicionar nova linha"
 msgid "Delete row"
 msgstr "Apagar linha"
 
-#: src/gui/qt/plugin_editor/table_tabs.cpp:427
+#: src/gui/qt/plugin_editor/table_tabs.cpp:426
 msgid "Note"
 msgstr "Nota"
 
-#: src/gui/qt/plugin_editor/table_tabs.cpp:428
+#: src/gui/qt/plugin_editor/table_tabs.cpp:427
 msgid "Warning"
 msgstr "Aviso"
 
@@ -1109,7 +1122,7 @@ msgstr "Pormenor"
 
 #: src/gui/qt/plugin_editor/models/cleaning_data_table_model.cpp:97
 #: src/gui/qt/plugin_editor/models/file_table_model.cpp:83
-#: src/gui/qt/plugin_editor/models/message_table_model.cpp:98
+#: src/gui/qt/plugin_editor/models/message_table_model.cpp:97
 #: src/gui/qt/plugin_editor/models/tag_table_model.cpp:67
 msgid "Condition"
 msgstr "Condição"
@@ -1130,20 +1143,20 @@ msgstr "Restrição"
 msgid "URL"
 msgstr "URL"
 
-#: src/gui/qt/plugin_editor/models/message_content_table_model.cpp:69
-#: src/gui/qt/settings/general_tab.cpp:186
+#: src/gui/qt/plugin_editor/models/message_content_table_model.cpp:68
+#: src/gui/qt/settings/general_tab.cpp:178
 msgid "Language"
 msgstr "Língua"
 
-#: src/gui/qt/plugin_editor/models/message_content_table_model.cpp:71
+#: src/gui/qt/plugin_editor/models/message_content_table_model.cpp:70
 msgid "Text"
 msgstr "Texto"
 
-#: src/gui/qt/plugin_editor/models/message_table_model.cpp:94
+#: src/gui/qt/plugin_editor/models/message_table_model.cpp:93
 msgid "Type"
 msgstr "Tipo"
 
-#: src/gui/qt/plugin_editor/models/message_table_model.cpp:96
+#: src/gui/qt/plugin_editor/models/message_table_model.cpp:95
 msgid "Content"
 msgstr "Conteúdo"
 
@@ -1202,54 +1215,54 @@ msgstr "{0} (Escuro)"
 msgid "{0} (Light)"
 msgstr "{0} (Leve)"
 
-#: src/gui/qt/settings/general_tab.cpp:185
+#: src/gui/qt/settings/general_tab.cpp:177
 msgid "Default Game"
 msgstr "Jogo Padrão"
 
-#: src/gui/qt/settings/general_tab.cpp:187
+#: src/gui/qt/settings/general_tab.cpp:179
 msgid "Theme"
 msgstr "Tema"
 
-#: src/gui/qt/settings/general_tab.cpp:189
+#: src/gui/qt/settings/general_tab.cpp:181
 msgid "Update masterlist before sorting"
 msgstr "Atualize a Lista-mestre antes de ordenar"
 
-#: src/gui/qt/settings/general_tab.cpp:190
+#: src/gui/qt/settings/general_tab.cpp:182
 msgid "Check for LOOT updates on startup"
 msgstr "Verificar atualização para o LOOT no arranque"
 
-#: src/gui/qt/settings/general_tab.cpp:191
+#: src/gui/qt/settings/general_tab.cpp:183
 msgid "Enable debug logging"
 msgstr "Ativar registros de depuração"
 
-#: src/gui/qt/settings/general_tab.cpp:192
+#: src/gui/qt/settings/general_tab.cpp:184
 msgid "Masterlist prelude source"
 msgstr "Fonte do prelúdio da lista mestre"
 
-#: src/gui/qt/settings/general_tab.cpp:194
+#: src/gui/qt/settings/general_tab.cpp:186
 msgid "Display dialog when sorting makes no changes"
 msgstr "Exibir caixa de diálogo quando a classificação não faz alterações"
 
-#: src/gui/qt/settings/general_tab.cpp:196
+#: src/gui/qt/settings/general_tab.cpp:188
 msgid "Warn if the game's paths are in a case-sensitive filesystem"
 msgstr ""
 "Avisar se os caminhos do jogo estão num sistema de ficheiros sensível a "
 "maiúsculas e minúsculas"
 
 # Translated 'The output' as 'The content'. The term output doesn't have a direct translation and this seems to be the one that best fits.
-#: src/gui/qt/settings/general_tab.cpp:199
+#: src/gui/qt/settings/general_tab.cpp:191
 msgid "The output is logged to the LOOTDebugLog.txt file."
 msgstr "O conteúdo é registado para o ficheiro LOOTDebugLog.txt."
 
-#: src/gui/qt/settings/general_tab.cpp:201
+#: src/gui/qt/settings/general_tab.cpp:193
 msgid "A prelude source is required."
 msgstr "Uma fonte de prelúdio é necessária."
 
-#: src/gui/qt/settings/general_tab.cpp:204
+#: src/gui/qt/settings/general_tab.cpp:196
 msgid "Language changes will be applied after LOOT is restarted."
 msgstr "Alteração à língua serão aplicadas após o LOOT ser reiniciado."
 
-#: src/gui/qt/settings/general_tab.cpp:206
+#: src/gui/qt/settings/general_tab.cpp:198
 msgid "Autodetect"
 msgstr "Detecção Automática"
 
@@ -1261,64 +1274,27 @@ msgstr "Adicionar novo jogo"
 msgid "A name is required."
 msgstr "Um nome é necessário."
 
-#: src/gui/qt/settings/settings_dialog.cpp:161
+#: src/gui/qt/settings/settings_dialog.cpp:163
 msgid "Settings"
 msgstr "Configurações"
 
-#: src/gui/qt/settings/settings_dialog.cpp:163
+#: src/gui/qt/settings/settings_dialog.cpp:165
 msgid "General"
 msgstr "Geral"
 
-#: src/gui/qt/settings/settings_dialog.cpp:165
+#: src/gui/qt/settings/settings_dialog.cpp:167
 msgid "Add new game…"
 msgstr "Adicionar novo jogo…"
 
-#: src/gui/query/types/apply_sort_query.h:74
-msgid ""
-"Oh no, something went wrong! This is usually because \"{0}\" is set to be "
-"read-only. If it is, unset it and try again. If it isn't, you can check your "
-"LOOTDebugLog.txt (you can get to it through the main menu) for more "
-"information."
-msgstr ""
-"Oh não, algo correu mal! Isto geralmente ocorre devido a \"{0}\" estar "
-"definido apenas para leitura. Se este for o caso, indefina-o e tente "
-"novamente. Se não for o caso, pode verificar o seu LOOTDebugLog.txt (poderá "
-"ser obtido pelo menu principal) para mais informação."
-
-#: src/gui/query/types/get_game_data_query.h:43
+#: src/gui/query/queries.cpp:146
 msgid "Parsing, merging and evaluating metadata…"
 msgstr "Analisando, juntando e avaliando metadados…"
 
-#: src/gui/query/types/sort_plugins_query.h:51
+#: src/gui/query/queries.cpp:296
 msgid "Sorting load order…"
 msgstr "Ordenando a ordem de carregamento…"
 
-#: src/gui/state/loot_state.cpp:167
-#, c++-format
-msgid "Error: Game-specific settings could not be initialised. {0}"
-msgstr "Erro: Configuração específica a um jogo não pôde ser inicializada. {0}"
-
-#: src/gui/state/loot_state.cpp:205
-#, c++-format
-msgid "Error: Could not create LOOT data directory. {0}"
-msgstr "Erro: Não foi possível criar o diretório de dados LOOT. {0}"
-
-#. translators: This error is displayed when LOOT is unable to
-#. load its own settings file. The placeholder is for additional
-#. detail about what went wrong.
-#: src/gui/state/loot_state.cpp:219 src/gui/state/loot_state.cpp:297
-#, c++-format
-msgid "Error: Settings parsing failed. {0}"
-msgstr "Erro: A análise das configurações falhou. {0}"
-
-#. translators: --auto-sort and --game are command-line arguments and
-#. shouldn't be translated.
-#: src/gui/state/loot_state.cpp:236
-msgid "Error: --auto-sort was passed but no --game parameter was provided."
-msgstr ""
-"Erro: --auto-sort foi passado mas o parâmetro --game não foi fornecido."
-
-#: src/gui/state/loot_state.cpp:278
+#: src/gui/state/loot_state.cpp:652
 msgid ""
 "Your masterlist prelude repository URL and branch settings could not be "
 "migrated! You can check your LOOTDebugLog.txt (you can get to it through the "
@@ -1328,7 +1304,7 @@ msgstr ""
 "as configurações da ramificação! Pode verificar o seu LOOTDebugLog.txt "
 "( pode acedê-lo através do menu Ficheiro) para obter mais informações."
 
-#: src/gui/state/loot_state.cpp:288
+#: src/gui/state/loot_state.cpp:664
 msgid ""
 "Your masterlist repository URL and branch settings could not be migrated! "
 "You can check your LOOTDebugLog.txt (you can get to it through the File "
@@ -1338,25 +1314,29 @@ msgstr ""
 "configurações de ramificação! Pode verificar o seu LOOTDebugLog.txt (pode "
 "acedê-lo através do menu Ficheiro) para obter mais informações."
 
-#: src/gui/state/loot_state.cpp:338
+#. translators: This error is displayed when LOOT is unable to
+#. load its own settings file. The placeholder is for additional
+#. detail about what went wrong.
+#: src/gui/state/loot_state.cpp:676
 #, c++-format
-msgid "Error: Could not create LOOT prelude directory. {0}"
-msgstr "Erro: Não foi possível criar o diretório de prelúdio LOOT. {0}"
+msgid "Error: Settings parsing failed. {0}"
+msgstr "Erro: A análise das configurações falhou. {0}"
+
+#. translators: --auto-sort and --game are command-line arguments and
+#. shouldn't be translated.
+#: src/gui/state/loot_state.cpp:700
+msgid "Error: --auto-sort was passed but no --game parameter was provided."
+msgstr ""
+"Erro: --auto-sort foi passado mas o parâmetro --game não foi fornecido."
 
 #. translators: --game and --game-path are command-line arguments and
 #. shouldn't be translated.
-#: src/gui/state/loot_state.cpp:354
+#: src/gui/state/loot_state.cpp:711
 msgid "Error: --game-path was passed but no --game parameter was provided."
 msgstr ""
 "Erro: --game-path foi passado, mas nenhum parâmetro --game foi fornecido."
 
-#: src/gui/state/loot_state.cpp:367
-#, c++-format
-msgid "Error: failed to override game path, the game {0} was not recognised."
-msgstr ""
-"Erro: falha ao substituir o caminho do jogo, o jogo {0} não foi reconhecido."
-
-#: src/gui/state/loot_state.cpp:400
+#: src/gui/state/loot_state.cpp:732
 msgid ""
 "No supported games were detected. Try running the launcher(s) for the "
 "supported game(s) that you have installed (e.g. press \"Play\" in Steam or "
@@ -1366,7 +1346,7 @@ msgstr ""
 "jogo(s) suportado(s) que tem instalado(s) (por exemplo, pressione 'Jogar' no "
 "Steam ou GOG Galaxy), depois reinicie o LOOT."
 
-#: src/gui/state/loot_state.cpp:419
+#: src/gui/state/loot_state.cpp:761
 #, c++-format
 msgid ""
 "The initial game with folder name \"{0}\" could not be set. If it is "
@@ -1375,22 +1355,22 @@ msgstr ""
 "O jogo inicial com o nome de pasta '{0}' não pôde ser definido. Se estiver "
 "instalado, tente executar o seu lançador e depois reiniciar o LOOT."
 
-#: src/gui/state/game/game.cpp:209
+#: src/gui/state/game/game.cpp:192
 #, c++-format
 msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
 msgstr "Interação cíclica detectada entre \"{0}\" e \"{1}\": {2}"
 
-#: src/gui/state/game/game.cpp:225
+#: src/gui/state/game/game.cpp:208
 #, c++-format
 msgid "The group \"{0}\" does not exist."
 msgstr "O grupo \"{0}\" não existe."
 
-#: src/gui/state/game/game.cpp:345
+#: src/gui/state/game/game.cpp:328
 #, c++-format
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr "O LOOT detetou que \"{0}\" é inválido e agora o está ignorando."
 
-#: src/gui/state/game/game.cpp:1153
+#: src/gui/state/game/game.cpp:1058
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
 "on at least one plugin that is not installed."
@@ -1398,11 +1378,11 @@ msgstr ""
 "A classificação falhou porque há pelo menos um plug-in instalado que depende "
 "de pelo menos um plug-in que não está instalado."
 
-#: src/gui/state/game/game.cpp:1181
+#: src/gui/state/game/game.cpp:1086
 msgid "You have not sorted your load order this session."
 msgstr "Não ordenou a sua ordem de carregamento nesta sessão."
 
-#: src/gui/state/game/game.cpp:1246
+#: src/gui/state/game/game.cpp:1151
 #, c++-format
 msgid ""
 "An error occurred while parsing the metadata list(s): {0}.\n"
@@ -1413,7 +1393,7 @@ msgstr ""
 "\n"
 "Tente atualizar a sua lista mestre para resolver o erro."
 
-#: src/gui/state/game/game.cpp:1279
+#: src/gui/state/game/game.cpp:1184
 #, c++-format
 msgid ""
 "An error occurred while parsing your userlist: {0}.\n"
@@ -1437,7 +1417,7 @@ msgstr ""
 "editar os metadados contidos nele com a ajuda da [documentação sobre sintaxe "
 "de metadados]({1})."
 
-#: src/gui/state/game/game.cpp:1320
+#: src/gui/state/game/game.cpp:1225
 #, c++-format
 msgid ""
 "The group \"{0}\" has been removed from the masterlist but was referenced by "
@@ -1445,7 +1425,7 @@ msgid ""
 "group."
 msgstr ""
 
-#: src/gui/state/game/game.cpp:1362
+#: src/gui/state/game/game.cpp:1268
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -1453,7 +1433,7 @@ msgid ""
 "include the \"(Recovered)\" suffix in their names."
 msgstr ""
 
-#: src/gui/state/game/game.cpp:1552
+#: src/gui/state/game/game.cpp:1458
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
@@ -1461,44 +1441,44 @@ msgstr ""
 "Falha ao carregar a ordem de carregamento atual, a informação mostrada "
 "poderá ser incorreta."
 
-#: src/gui/state/game/helpers.cpp:600
+#: src/gui/state/game/helpers.cpp:587
 msgid "Automatic Load Order Backup"
 msgstr "Backup automática da ordem de carregamento"
 
-#: src/gui/state/game/validation.cpp:85 src/gui/state/game/validation.cpp:114
+#: src/gui/state/game/validation.cpp:86 src/gui/state/game/validation.cpp:115
 #, c++-format
 msgid "This plugin requires \"{0}\" to be installed, but it is missing."
 msgstr "Este plugin requer \"{0}\" para ser instalado, mas está em falta."
 
-#: src/gui/state/game/validation.cpp:102
+#: src/gui/state/game/validation.cpp:103
 #, c++-format
 msgid "This plugin requires \"{0}\" to be active, but it is inactive."
 msgstr "Este plugin requer \"{0}\" para ser instalado, mas está em desativado."
 
-#: src/gui/state/game/validation.cpp:119
+#: src/gui/state/game/validation.cpp:120
 #, c++-format
 msgid "This plugin requires {0} to be installed, but it is missing."
 msgstr "Este plug-in requer a instalação de {0}, mas está ausente."
 
-#: src/gui/state/game/validation.cpp:139
+#: src/gui/state/game/validation.cpp:140
 #, c++-format
 msgid "This plugin is incompatible with \"{0}\", but both are present."
 msgstr "Este plugin é incompatível com \"{0}\", mas ambos estão presentes."
 
-#: src/gui/state/game/validation.cpp:144
+#: src/gui/state/game/validation.cpp:145
 #, c++-format
 msgid "This plugin is incompatible with {0}, but both are present."
 msgstr "Este plug-in é incompatível com {0}, mas ambos estão presentes."
 
-#: src/gui/state/game/validation.cpp:172
+#: src/gui/state/game/validation.cpp:173
 msgid "small master"
 msgstr "master pequeno"
 
-#: src/gui/state/game/validation.cpp:173
+#: src/gui/state/game/validation.cpp:174
 msgid "light master"
 msgstr "master leve"
 
-#: src/gui/state/game/validation.cpp:179
+#: src/gui/state/game/validation.cpp:180
 #, c++-format
 msgid ""
 "This plugin is a {0} and requires the non-master plugin \"{1}\". This can "
@@ -1508,7 +1488,7 @@ msgstr ""
 "problemas no jogo e a classificação falhará enquanto este plugin estiver "
 "instalado."
 
-#: src/gui/state/game/validation.cpp:199
+#: src/gui/state/game/validation.cpp:200
 msgid ""
 "This plugin contains records that have FormIDs outside the valid range for "
 "an ESL plugin. Using this plugin will cause irreversible damage to your game "
@@ -1518,7 +1498,7 @@ msgstr ""
 "plugin ESL. Usar este plugin irá causar danos irreversíveis aos seus jogos "
 "salvos."
 
-#: src/gui/state/game/validation.cpp:217
+#: src/gui/state/game/validation.cpp:218
 msgid ""
 "This plugin contains records that have FormIDs outside the valid range for a "
 "medium plugin. Using this plugin will cause irreversible damage to your game "
@@ -1528,7 +1508,7 @@ msgstr ""
 "plugin médio. O uso desse plugin causará danos irreversíveis às gravações "
 "dos seus jogos."
 
-#: src/gui/state/game/validation.cpp:235
+#: src/gui/state/game/validation.cpp:236
 msgid ""
 "This plugin is an update plugin but adds new records. Using this plugin may "
 "cause irreversible damage to your game saves."
@@ -1536,17 +1516,17 @@ msgstr ""
 "Este plugin é um plugin de atualização, mas adiciona novos registos. O uso "
 "desse plugin pode causar danos irreversíveis às gravações dos seus jogos."
 
-#: src/gui/state/game/validation.cpp:251
+#: src/gui/state/game/validation.cpp:252
 msgid "plugin"
 msgstr "plugin"
 
 #. translators: master as in a plugin that is
 #. loaded as if its master flag is set.
-#: src/gui/state/game/validation.cpp:254
+#: src/gui/state/game/validation.cpp:255
 msgid "master"
 msgstr "master"
 
-#: src/gui/state/game/validation.cpp:264
+#: src/gui/state/game/validation.cpp:265
 #, c++-format
 msgid ""
 "\"{0}\" is a light {1}, but {2} seems to be missing. Please ensure you have "
@@ -1555,7 +1535,7 @@ msgstr ""
 "\"{0}\" é um leve {1}, mas {2} parece estar faltando. Verifique se instalou "
 "corretamente {2} e todos os seus requisitos."
 
-#: src/gui/state/game/validation.cpp:278
+#: src/gui/state/game/validation.cpp:279
 #, c++-format
 msgid ""
 "\"{0}\" is a .esl plugin, but the game does not support such plugins, and "
@@ -1566,7 +1546,7 @@ msgstr ""
 
 #. translators: {1} in this message can be "master" or "plugin".
 #.
-#: src/gui/state/game/validation.cpp:290
+#: src/gui/state/game/validation.cpp:291
 #, c++-format
 msgid ""
 "\"{0}\" is flagged as a light {1}, but the game does not support such "
@@ -1575,27 +1555,27 @@ msgstr ""
 "\"{0}\" é sinalizado como um {1} leve, mas o jogo não é compatível com esses "
 "plugins e o carregará como um {1} completo."
 
-#: src/gui/state/game/validation.cpp:311
+#: src/gui/state/game/validation.cpp:312
 msgid ""
 "This plugin is a blueprint plugin but not a master. Blueprint non-masters "
 "are unsupported as they cannot be reliably activated."
 msgstr ""
 
-#: src/gui/state/game/validation.cpp:333
+#: src/gui/state/game/validation.cpp:334
 msgid ""
 "This plugin's name starts with \"BlueprintShips-\" but it does not use the "
 "\".esm\" file extension. This is unsupported as it means that this plugin "
 "cannot be reliably activated."
 msgstr ""
 
-#: src/gui/state/game/validation.cpp:356
+#: src/gui/state/game/validation.cpp:357
 msgid ""
 "This plugin's name starts with \"BlueprintShips-\" but it is not a blueprint "
 "plugin. This is unsupported as it means that this plugin may not be given a "
 "consistent load order position."
 msgstr ""
 
-#: src/gui/state/game/validation.cpp:376
+#: src/gui/state/game/validation.cpp:377
 #, c++-format
 msgid ""
 "This plugin is not a blueprint master and requires the blueprint master "
@@ -1608,7 +1588,7 @@ msgstr ""
 
 #. translators: A header is the part of a file that stores data
 #. like file name and version.
-#: src/gui/state/game/validation.cpp:402
+#: src/gui/state/game/validation.cpp:403
 #, c++-format
 msgid ""
 "This plugin has a header version of {0}, which is less than the game's "
@@ -1617,16 +1597,16 @@ msgstr ""
 "Este plugin tem uma versão de cabeçalho de {0}, que é inferior à versão de "
 "cabeçalho mínima de {1} suportada pelo jogo."
 
-#: src/gui/state/game/validation.cpp:417
+#: src/gui/state/game/validation.cpp:418
 msgid "This plugin has itself as a master."
 msgstr "Este plugin tem a si mesmo como mestre."
 
-#: src/gui/state/game/validation.cpp:424
+#: src/gui/state/game/validation.cpp:425
 #, c++-format
 msgid "This plugin belongs to the group \"{0}\", which does not exist."
 msgstr "Este plugin pertence ao grupo \"{0}\", que não existe."
 
-#: src/gui/state/game/validation.cpp:448
+#: src/gui/state/game/validation.cpp:449
 #, c++-format
 msgid ""
 "This plugin has a BashTags file that will override the suggestions made by "
@@ -1635,29 +1615,29 @@ msgstr ""
 "Este plugin possui um ficheiro BashTags que substituirá as sugestões feitas "
 "pelo LOOT para as seguintes Tags do Bash: {0}."
 
-#: src/gui/state/game/validation.cpp:610
+#: src/gui/state/game/validation.cpp:611
 #, c++-format
 msgid "You have {0} active full plugins but the game only supports up to {1}."
 msgstr "Tem {0} plugins completos ativos, mas o jogo suporta apenas até {1}."
 
-#: src/gui/state/game/validation.cpp:618
+#: src/gui/state/game/validation.cpp:619
 #, c++-format
 msgid "You have {0} active plugins but the game only supports up to {1}."
 msgstr "Tem {0} plugins ativos, mas o jogo suporta apenas até {1}."
 
-#: src/gui/state/game/validation.cpp:639
+#: src/gui/state/game/validation.cpp:640
 msgid ""
 "Do not launch Morrowind without the use of MWSE or it will cause severe "
 "damage to your game."
 msgstr ""
 "Não inicie o Morrowind sem o uso do MWSE ou causará danos graves ao seu jogo."
 
-#: src/gui/state/game/validation.cpp:657
+#: src/gui/state/game/validation.cpp:658
 #, c++-format
 msgid "You have {0} active {1} but the game only supports up to {2}."
 msgstr "Tem {0} ativo {1}, mas o jogo só suporta até {2}."
 
-#: src/gui/state/game/validation.cpp:678
+#: src/gui/state/game/validation.cpp:679
 #, c++-format
 msgid ""
 "You have a full plugin and {0} {1} sharing the FE load order index. "
@@ -1667,13 +1647,13 @@ msgstr ""
 "carregamento FE. Desative um plugin completo ou o seu {1} para evitar "
 "possíveis problemas."
 
-#: src/gui/state/game/validation.cpp:698
+#: src/gui/state/game/validation.cpp:699
 #, c++-format
 msgid ""
 "You have {0} active medium plugins but the game only supports up to {1}."
 msgstr "Tem {0} plugins médios ativos, mas o jogo suporta apenas até {1}."
 
-#: src/gui/state/game/validation.cpp:716
+#: src/gui/state/game/validation.cpp:717
 msgid ""
 "You have a full plugin and at least one medium plugin sharing the FD load "
 "order index. Deactivate a full plugin or all your medium plugins to avoid "
@@ -1685,7 +1665,7 @@ msgstr ""
 
 #. translators: The placeholder is for the current game's name.
 #.
-#: src/gui/state/game/validation.cpp:729
+#: src/gui/state/game/validation.cpp:730
 #, c++-format
 msgid ""
 "{0} is installed in a case-sensitive location. This may cause issues as the "
@@ -1699,7 +1679,7 @@ msgstr ""
 
 #. translators: The placeholder is for the current game's
 #. name.
-#: src/gui/state/game/validation.cpp:745
+#: src/gui/state/game/validation.cpp:746
 #, c++-format
 msgid ""
 "{0}'s local application data is stored in a case-sensitive location. This "
@@ -1710,13 +1690,13 @@ msgstr ""
 "Isto pode causar problemas, pois o jogo, mods e LOOT podem assumir que os "
 "caminhos do sistema não fazem essa diferenciação, que é o padrão no Windows."
 
-#: src/gui/state/game/validation.cpp:903
+#: src/gui/state/game/validation.cpp:905
 msgid "small plugin"
 msgid_plural "small plugins"
 msgstr[0] "plugin pequeno"
 msgstr[1] "plugins pequenos"
 
-#: src/gui/state/game/validation.cpp:905
+#: src/gui/state/game/validation.cpp:907
 msgid "light plugin"
 msgid_plural "light plugins"
 msgstr[0] "plugin leve"
@@ -1840,6 +1820,26 @@ msgstr ""
 #: resources/linux/io.github.loot.loot.metainfo.xml:69
 msgid "The LOOT groups editor window"
 msgstr ""
+
+#, c++-format
+#~ msgid "Error: Game-specific settings could not be initialised. {0}"
+#~ msgstr ""
+#~ "Erro: Configuração específica a um jogo não pôde ser inicializada. {0}"
+
+#, c++-format
+#~ msgid "Error: Could not create LOOT data directory. {0}"
+#~ msgstr "Erro: Não foi possível criar o diretório de dados LOOT. {0}"
+
+#, c++-format
+#~ msgid "Error: Could not create LOOT prelude directory. {0}"
+#~ msgstr "Erro: Não foi possível criar o diretório de prelúdio LOOT. {0}"
+
+#, c++-format
+#~ msgid ""
+#~ "Error: failed to override game path, the game {0} was not recognised."
+#~ msgstr ""
+#~ "Erro: falha ao substituir o caminho do jogo, o jogo {0} não foi "
+#~ "reconhecido."
 
 #~ msgid "Searc&h Cards…"
 #~ msgstr "&Procurar cartões…"
