@@ -1,0 +1,11 @@
+[package]
+name = "loot-rs"
+version.workspace = true
+repository.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

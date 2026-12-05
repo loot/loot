@@ -23,6 +23,81 @@ permissions:
   contents: read
 
 jobs:
+  rustfmt:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check formatting
+        run: |
+          cargo fmt -- --version
+          cargo fmt --all -- --check
+
+  clippy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Run clippy
+        run: |
+          cargo clippy -- --version
+          cargo clippy --workspace --all-targets -- -Dwarnings
+
+  cargo-vet:
+    runs-on: ubuntu-24.04
+
+    env:
+      CARGO_VET_VERSION: v0.10.4
+      CARGO_VET_HASH: e367f8ac156208711511274abab0c309e19ed0f11ef2bbe8a7b0294f824cb032
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Download cargo-vet
+      run: |
+          curl --proto '=https' --tlsv1.3 -fsSLO "https://github.com/mozilla/cargo-vet/releases/download/${CARGO_VET_VERSION}/cargo-vet-x86_64-unknown-linux-gnu.tar.xz"
+          sha256sum -c <<< "${CARGO_VET_HASH} cargo-vet-x86_64-unknown-linux-gnu.tar.xz"
+          tar -xJf cargo-vet-x86_64-unknown-linux-gnu.tar.xz
+
+          mv cargo-vet-x86_64-unknown-linux-gnu/cargo-vet ~/.cargo/bin/
+
+    - name: Run cargo-vet
+      run: |
+        cargo vet --version
+        cargo vet --locked
+
+  msrv:
+    strategy:
+      matrix:
+        os:
+          - windows-2022
+          - ubuntu-24.04
+
+    runs-on: ${{ matrix.os }}
+
+    env:
+      EXPECTED_MSRV: "1.98"
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/cache@v6
+        id: cache-cargo
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: ${{ runner.os }}-msrv-cargo-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Install Rust v${{ env.EXPECTED_MSRV }}
+        run: rustup install ${{ env.EXPECTED_MSRV }}
+
+      - name: Run cargo build using Rust v${{ env.EXPECTED_MSRV }}
+        run: cargo +${{ env.EXPECTED_MSRV }} build
+
   # Check if the template.pot file is up to date. Run this as a separate job
   # so that an outdated POT file causes a visible error but does not block the
   # main CI builds.
@@ -75,6 +150,17 @@ jobs:
           path: ~/.cache/pip
           key: ${{ runner.os }}-pip-aqtinstall-${{ env.AQTINSTALL_SPECIFIER }}
 
+      - name: Cargo cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: ${{ github.job }}-${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+
       - name: Get Boost metadata
         id: boost-metadata
         run: |
@@ -100,18 +186,19 @@ jobs:
           path: ${{ env.LIBLOOT_INSTALL_PATH }}
           key: ${{ runner.os }}-libloot-${{ env.LIBLOOT_VERSION }}
 
-      - name: Install C++ dependencies
+      - name: Install C++ dependencies and gettext
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-upgrade \
             build-essential \
+            gettext \
             libgl1-mesa-dev \
             libicu-dev \
             libtbb-dev
 
       - name: Download and extract svg_to_ico
         run: |
-          wget https://github.com/Ortham/svg_to_ico/releases/download/${SVG_TO_ICO_VERSION}/svg_to_ico.tar.xz
+          curl --proto '=https' --tlsv1.3 -fsSLO https://github.com/Ortham/svg_to_ico/releases/download/${SVG_TO_ICO_VERSION}/svg_to_ico.tar.xz
           sha256sum -c <<< '04897b6384e7c3141c8343335b66bde3b184d7d65940980c38689b3ef4453f2f svg_to_ico.tar.xz'
           tar -xf svg_to_ico.tar.xz
 
@@ -153,6 +240,11 @@ jobs:
           cmake --build "$LIBLOOT_BUILD_DIR" --target libloot --config Release
           cmake --install "$LIBLOOT_BUILD_DIR" --config Release
         if: steps.libloot-cache.outputs.cache-hit != 'true'
+
+      - name: Run cargo test
+        run: |
+          python scripts/po_to_mo.py
+          cargo test
 
       - name: Run CMake
         run: |
@@ -267,10 +359,31 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
+      - name: Cargo cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: ${{ github.job }}-${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+
       - name: Install uv
         uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
         with:
           version: ${{ env.UV_VERSION }}
+
+      - name: Install Gettext
+        run: |
+          $filename = scripts\download_file.ps1 `
+            "https://github.com/mlocati/gettext-iconv-windows/releases/download/${env:GETTEXT_VERSION}/gettext0.26-iconv1.17-shared-64.zip" `
+            'd820cdc8199162377b11e2088143b48f1898050ffd5376d63b05f0dee478e030'
+
+          7z x -y -ogettext ".\$filename"
+
+          echo "$PWD/gettext/bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
       - name: Get Boost metadata
         id: boost-metadata
@@ -376,6 +489,11 @@ jobs:
           cmake --install "$LIBLOOT_BUILD_DIR" --config Release
         if: steps.libloot-cache.outputs.cache-hit != 'true'
 
+      - name: Run cargo test
+        run: |
+          python scripts/po_to_mo.py
+          cargo test
+
       - name: Run CMake
         run: |
           cmake -G "Visual Studio 17 2022" `
@@ -396,16 +514,6 @@ jobs:
       - name: Build docs
         working-directory: docs
         run: uv run --locked -- sphinx-build -b html . ..\build\docs\html
-
-      - name: Install Gettext
-        run: |
-          $filename = scripts\download_file.ps1 `
-            "https://github.com/mlocati/gettext-iconv-windows/releases/download/${env:GETTEXT_VERSION}/gettext0.26-iconv1.17-shared-64.zip" `
-            'd820cdc8199162377b11e2088143b48f1898050ffd5376d63b05f0dee478e030'
-
-          7z x -y -ogettext ".\$filename"
-
-          echo "$PWD/gettext/bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
       - name: Build translation message object files
         run: python scripts/po_to_mo.py

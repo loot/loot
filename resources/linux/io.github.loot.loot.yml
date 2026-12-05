@@ -162,6 +162,10 @@ modules:
   - name: LOOT
     buildsystem: cmake-ninja
     builddir: true
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/LOOT/cargo
     config-opts:
       - -DCMAKE_BUILD_TYPE=RelWithDebInfo
       - -DLOOT_BUILD_TESTS=OFF
@@ -191,6 +195,8 @@ modules:
         url: https://github.com/TinyTinni/ValveFileVDF/archive/refs/tags/v1.1.0.tar.gz
         sha256: 9149a6b01ca857f49f5660d608639acd579542bf862ad23e9cbf4c1e80ade55e
         dest: ValveFileVDF
+      # Generated using scripts/generate_manifests.sh
+      - ../../build/flatpak-manifests/loot.json
 cleanup:
   - /bin/svg_to_ico
   - /include

@@ -144,6 +144,7 @@ target_link_libraries(loot_gui_tests PRIVATE
     GTest::gtest_main
     fmt::fmt
     libloot::libloot
+    loot_cxx
     spdlog::spdlog
     tomlplusplus::tomlplusplus
     ValveFileVDF::ValveFileVDF)

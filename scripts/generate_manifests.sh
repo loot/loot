@@ -24,6 +24,11 @@ generate_libloot_cargo_manifest() {
     uv run --locked -- ./flatpak-cargo-generator.py "Cargo.lock" -o "libloot.json"
 }
 
+generate_loot_rs_cargo_manifest() {
+    echo "Generating manifest for LOOT's Cargo dependencies..."
+    uv run --locked -- ./flatpak-cargo-generator.py "../../Cargo.lock" -o "loot.json"
+}
+
 mkdir -p build/flatpak-manifests
 cd build/flatpak-manifests
 
@@ -60,3 +65,4 @@ echo "Generating manifest for docs..."
 uv run --locked -- ./flatpak-pip-generator.py --runtime="$RUNTIME" --pyproject-file ../../docs/pyproject.toml --output docs --cleanup=all
 
 generate_libloot_cargo_manifest
+generate_loot_rs_cargo_manifest

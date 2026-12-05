@@ -61,3 +61,8 @@ coverage/
 docs/Pipfile
 docs/Pipfile.lock
 !resources/icons
+
+
+# Added by cargo
+
+/target
