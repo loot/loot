@@ -29,7 +29,6 @@
 #include <QtCore/QJsonArray>
 #include <QtCore/QJsonDocument>
 #include <QtCore/QJsonObject>
-#include <boost/locale/generator.hpp>
 #include <fstream>
 
 #include "gui/state/game/game.h"
@@ -128,13 +127,7 @@ protected:
       defaultGameSettings(GameSettings(GetParam(), u8"non\u00C1sciiFolder")
                               .setMinimumHeaderVersion(0.0f)
                               .setGamePath(gamePath)
-                              .setGameLocalPath(localPath)) {
-#ifndef _WIN32
-    // Do some preliminary locale / UTF-8 support setup.
-    boost::locale::generator gen;
-    std::locale::global(gen("en.UTF-8"));
-#endif
-  }
+                              .setGameLocalPath(localPath)) {}
 
   void createMorrowindIni() const {
     if (GetParam() == GameId::tes3) {
