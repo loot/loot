@@ -65,10 +65,6 @@ pub fn to_uppercase(text: &str) -> String {
     text.to_uppercase()
 }
 
-#[expect(
-    clippy::non_ascii_literal,
-    reason = "The tests are easier to understand when using the literals"
-)]
 #[cfg(test)]
 mod tests {
     use super::*;
