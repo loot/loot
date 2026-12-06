@@ -135,10 +135,8 @@ rustup default stable
 git clone https://github.com/loot/loot.git
 cd loot
 cmake -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel $(nproc)
+cmake --build build --parallel
 ```
-
-`--parallel` is given a value here because the default behaviour on Fedora 43 results causes memory usage to exceed 48 GB while building OGDF (vs. ~ 3.2 GB without `--parallel`).
 
 The `linux` dev container can also be used, though binaries built in it may link to libraries that are not available on your host distribution.
 
@@ -154,7 +152,6 @@ Parameter | Values | Default |Description
 `LIBLOOT_USE_PREBUILT_MSVC_BINARY` | `ON`, `OFF` | `ON` | Controls whether builds that use MSVC will use prebuilt libloot release binaries (`ON`) or build libloot from source (`OFF`). Is effectively forced `OFF` if not using MSVC to build LOOT, or if Git is installed and a non-default value is provided for `LIBLOOT_GIT_REPOSITORY` or `LIBLOOT_GIT_COMMIT`.
 `LOOT_BUILD_TESTS` | `ON`, `OFF` | `ON` | Whether or not to build LOOT's tests.
 `LOOT_RUN_CLANG_TIDY` | `ON`, `OFF` | `OFF` | Whether or not to run clang-tidy during build. Has no effect when using CMake's MSVC generator.
-`OGDF_URL` | A URL | A release archive URL | The URL to get a source archive from.
 `ZLIB_REPOSITORY` | A URL | `https://github.com/madler/zlib` | The URL of the Git repository to clone when building zlib.
 `ZLIB_TAG` | A Git branch, tag or commit hash | The Git commit hash for a release | The Git branch, tag or commit to checkout when building zlib.
 

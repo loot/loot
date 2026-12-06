@@ -223,64 +223,6 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(fmt MINIZIP spdlog tomlplusplus ValveFileVDF)
 
-find_package(OGDF CONFIG)
-if(NOT OGDF_FOUND)
-    set(IS_RELEASE_BUILD "$<CONFIG:Release,RelWithDebInfo>")
-    set(OGDF_CONFIG "$<IF:${IS_RELEASE_BUILD},Release,Debug>")
-    set(OGDF_CONFIG_LOWERCASE "$<IF:${IS_RELEASE_BUILD},release,debug>")
-    set(OGDF_BASENAME_SUFFIX "$<$<NOT:${IS_RELEASE_BUILD}>:-debug>")
-
-    if(WIN32)
-        set(OGDF_BUILD_COMMAND
-            "${CMAKE_COMMAND}"
-            --build .
-            --target OGDF
-            --config "${OGDF_CONFIG}")
-    else()
-        set(OGDF_BUILD_COMMAND "${CMAKE_COMMAND}" --build . --target OGDF)
-    endif()
-
-    if(NOT DEFINED OGDF_URL)
-        set(OGDF_URL "https://ogdf.uos.de/wp-content/uploads/2025/10/ogdf.v2025.10.zip")
-        set(OGDF_HASH "SHA256=54f8fc9c2b44b3e4f34ca85be3ae77ce2a309337397662c1432a960367522ccb")
-    endif()
-
-    get_property(GENERATOR_IS_MULTI_CONFIG GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
-    if(GENERATOR_IS_MULTI_CONFIG)
-        set(OGDF_CFG_INTDIR "${OGDF_CONFIG}")
-    else()
-        set(OGDF_CFG_INTDIR ".")
-    endif()
-
-    # Use ExternalProject for OGDF as otherwise there's no way to stop it from
-    # creating and building loads of unnecessary targets.
-    ExternalProject_Add(OGDF
-        URL "${OGDF_URL}"
-        URL_HASH "${OGDF_HASH}"
-        CMAKE_ARGS
-            -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
-            -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}
-            -DOGDF_ARCH=x86-64
-        BUILD_COMMAND ${OGDF_BUILD_COMMAND}
-        BUILD_BYPRODUCTS
-            "<BINARY_DIR>/${OGDF_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}OGDF${OGDF_BASENAME_SUFFIX}${CMAKE_STATIC_LIBRARY_SUFFIX}"
-            "<BINARY_DIR>/${OGDF_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}COIN${OGDF_BASENAME_SUFFIX}${CMAKE_STATIC_LIBRARY_SUFFIX}"
-            "<BINARY_DIR>/include/ogdf-${OGDF_CONFIG_LOWERCASE}"
-        INSTALL_COMMAND "")
-    ExternalProject_Get_Property(OGDF SOURCE_DIR BINARY_DIR)
-
-    add_library(OGDF_INTERFACE INTERFACE)
-    add_dependencies(OGDF_INTERFACE OGDF)
-
-    target_link_libraries(OGDF_INTERFACE INTERFACE
-            "${BINARY_DIR}/${OGDF_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}OGDF${OGDF_BASENAME_SUFFIX}${CMAKE_STATIC_LIBRARY_SUFFIX}"
-            "${BINARY_DIR}/${OGDF_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}COIN${OGDF_BASENAME_SUFFIX}${CMAKE_STATIC_LIBRARY_SUFFIX}")
-
-    target_include_directories(OGDF_INTERFACE INTERFACE
-            "${SOURCE_DIR}/include"
-            "${BINARY_DIR}/include/ogdf-${OGDF_CONFIG_LOWERCASE}")
-endif()
-
 add_subdirectory("${CMAKE_SOURCE_DIR}/crates/loot-cxx")
 
 ##############################
@@ -501,12 +443,6 @@ if(TARGET MINIZIP::minizip)
     target_link_libraries(LOOT PRIVATE MINIZIP::minizip)
 elseif(TARGET MINIZIP::minizip-ng)
     target_link_libraries(LOOT PRIVATE MINIZIP::minizip-ng)
-endif()
-
-if(OGDF_FOUND)
-    target_link_libraries(LOOT PRIVATE OGDF)
-else()
-    target_link_libraries(LOOT PRIVATE OGDF_INTERFACE)
 endif()
 
 # Include source and library directories.

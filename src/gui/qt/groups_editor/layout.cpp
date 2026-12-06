@@ -24,56 +24,39 @@
 
 #include "gui/qt/groups_editor/layout.h"
 
-#include <ogdf/basic/GraphAttributes.h>
-#include <ogdf/layered/MedianHeuristic.h>
-#include <ogdf/layered/OptimalHierarchyLayout.h>
-#include <ogdf/layered/OptimalRanking.h>
-#include <ogdf/layered/SugiyamaLayout.h>
-
 #include "gui/qt/groups_editor/edge.h"
+#include "loot-cxx/src/lib.rs.h"
+#include "rust/cxx.h"
 
 namespace loot {
-constexpr double LAYER_SPACING = 30.0;
-
 std::map<Node*, QPointF> calculateGraphLayout(const std::vector<Node*>& nodes) {
-  ogdf::Graph graph;
-  ogdf::GraphAttributes graphAttributes(
-      graph,
-      ogdf::GraphAttributes::nodeGraphics |
-          ogdf::GraphAttributes::edgeGraphics |
-          ogdf::GraphAttributes::edgeArrow | ogdf::GraphAttributes::nodeLabel |
-          ogdf::GraphAttributes::edgeStyle | ogdf::GraphAttributes::nodeStyle |
-          ogdf::GraphAttributes::nodeTemplate);
+  // Collect the node sizes.
+  ::rust::Vec<rust::NodeSize> nodeSizes;
+  nodeSizes.reserve(nodes.size());
 
-  graphAttributes.directed() = true;
+  std::map<Node*, size_t> nodeIndexes;
 
-  // Add all nodes to the graph.
-  std::map<Node*, ogdf::node> graphNodes;
-  std::map<ogdf::node, Node*> sceneNodes;
   for (const auto node : nodes) {
     if (node == nullptr) {
       throw std::invalid_argument("nodes vector contains a null pointer");
     }
 
-    const auto graphNode = graph.newNode();
     const auto boundingRect =
         node->boundingRect().marginsRemoved(Node::MARGINS);
 
-    // The height and width are transposed because the layout algorithm
-    // arranges layers vertically, and the result is then rotated to get a
-    // horizontal layout.
-    graphAttributes.width(graphNode) = boundingRect.height();
-    graphAttributes.height(graphNode) = boundingRect.width();
+    rust::NodeSize nodeSize;
+    nodeSize.height = boundingRect.height();
+    nodeSize.width = boundingRect.width();
 
-    graphNodes.emplace(node, graphNode);
-    sceneNodes.emplace(graphNode, node);
+    nodeIndexes.emplace(node, nodeSizes.size());
+    nodeSizes.push_back(nodeSize);
   }
 
-  // Now add all edges to the graph, without having to worry if the nodes
-  // already exist or not.
+  // Now collect the graph edges.
+  ::rust::Vec<rust::Edge> edges;
   for (const auto node : nodes) {
-    const auto fromGraphNode = graphNodes.find(node);
-    if (fromGraphNode == graphNodes.end()) {
+    const auto fromGraphNode = nodeIndexes.find(node);
+    if (fromGraphNode == nodeIndexes.end()) {
       throw std::logic_error("Node is not in graph");
     }
 
@@ -86,40 +69,29 @@ std::map<Node*, QPointF> calculateGraphLayout(const std::vector<Node*>& nodes) {
         throw std::invalid_argument("nodes vector contains a null pointer");
       }
 
-      const auto toGraphNode = graphNodes.find(outEdge->getDestNode());
-      if (toGraphNode == graphNodes.end()) {
+      const auto toGraphNode = nodeIndexes.find(outEdge->getDestNode());
+      if (toGraphNode == nodeIndexes.end()) {
         throw std::logic_error("Node is not in graph");
       }
 
-      graph.newEdge(fromGraphNode->second, toGraphNode->second);
+      rust::Edge edge;
+      edge.source = fromGraphNode->second;
+      edge.destination = toGraphNode->second;
+
+      edges.push_back(edge);
     }
   }
 
-  ogdf::SugiyamaLayout SL;
-  SL.setRanking(new ogdf::OptimalRanking);
-  SL.setCrossMin(new ogdf::MedianHeuristic);
-
-  ogdf::OptimalHierarchyLayout* ohl = new ogdf::OptimalHierarchyLayout;
-  ohl->layerDistance(LAYER_SPACING);
-  ohl->nodeDistance(NODE_SPACING);
-  SL.setLayout(ohl);
-
-  SL.call(graphAttributes);
-
-  // Now rotate the layout to get a layers arranged horizontally.
-  graphAttributes.rotateLeft90();
+  const auto nodePositionsByIndex = rust::calculate_graph_layout(
+      nodeSizes,
+      edges);
 
   std::map<Node*, QPointF> nodePositions;
 
-  for (const auto node : graph.nodes) {
-    QPointF position(graphAttributes.x(node), graphAttributes.y(node));
+  for (size_t i = 0; i < nodePositionsByIndex.size(); ++i) {
+    QPointF position(nodePositionsByIndex[i].x, nodePositionsByIndex[i].y);
 
-    const auto sceneNode = sceneNodes.find(node);
-    if (sceneNode == sceneNodes.end()) {
-      throw std::logic_error("Node is not in scene");
-    }
-
-    nodePositions.emplace(sceneNode->second, position);
+    nodePositions.emplace(nodes.at(i), position);
   }
 
   return nodePositions;

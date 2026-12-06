@@ -4,7 +4,7 @@ use std::{
     path::Path,
 };
 
-use crate::{Error, gettext::plural_forms::parse_plural_forms};
+use crate::{Error, gettext::plural_forms::parse_plural_forms, to_usize};
 
 use super::plural_forms::PluralForms;
 
@@ -62,16 +62,6 @@ fn as_u32(bytes: [u8; 4], endianness: Endianness) -> u32 {
         Endianness::BigEndian => u32::from_be_bytes(bytes),
         Endianness::LittleEndian => u32::from_le_bytes(bytes),
     }
-}
-
-#[expect(
-    clippy::as_conversions,
-    reason = "A compile-time assertion ensures that this conversion will be lossless on all relevant target platforms"
-)]
-pub(super) const fn to_usize(value: u32) -> usize {
-    // Error at compile time if this conversion isn't lossless.
-    const _: () = assert!(u32::BITS <= usize::BITS, "cannot fit a u32 into a usize!");
-    value as usize
 }
 
 fn read_bytes(

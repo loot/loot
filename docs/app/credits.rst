@@ -33,7 +33,7 @@ In addition, the following are credited with application-related support:
 
 * Testing: Too many to list, thank you all!
 
-LOOT uses the `spdlog`_, `toml++`_ and `ValveFileVDF`_ libraries and the `OGDF`_ and `Qt`_ frameworks.
+LOOT uses the `spdlog`_, `toml++`_ and `ValveFileVDF`_ libraries and the `Qt`_ framework.
 
 .. _GitHub: https://github.com/loot/
 .. _here: https://loot.github.io/credits/
@@ -41,5 +41,4 @@ LOOT uses the `spdlog`_, `toml++`_ and `ValveFileVDF`_ libraries and the `OGDF`_
 .. _spdlog: https://github.com/gabime/spdlog
 .. _toml++: https://github.com/marzer/tomlplusplus
 .. _ValveFileVDF: https://github.com/TinyTinni/ValveFileVDF
-.. _OGDF: https://ogdf.uos.de/
 .. _Qt: https://www.qt.io/
