@@ -26,7 +26,6 @@
 #include <fmt/format.h>
 
 #include <QtCore/QDateTime>
-#include <boost/locale/generator.hpp>
 
 #include "gui/backup.h"
 #include "gui/helpers.h"
@@ -38,6 +37,7 @@
 #include "gui/state/loot_paths.h"
 #include "gui/translate.h"
 #include "gui/version.h"
+#include "loot-cxx/src/lib.rs.h"
 
 using fmt::format;
 using std::exception;
@@ -85,9 +85,8 @@ std::vector<std::filesystem::path> findXboxGamingRootPaths() {
 #endif
 }
 
-std::locale generateLocaleForTranslations(
-    std::string_view language,
-    const std::filesystem::path& l10nPath) {
+void setUpTranslations(std::string_view language,
+                       const std::filesystem::path& l10nPath) {
   const auto logger = loot::getLogger();
   if (logger) {
     logger->debug("Generating locale for language {} using messages path {}",
@@ -95,10 +94,8 @@ std::locale generateLocaleForTranslations(
                   l10nPath.u8string());
   }
 
-  boost::locale::generator gen;
-  gen.add_messages_path(l10nPath.u8string());
-  gen.add_messages_domain("loot");
-  return gen(std::string(language) + ".UTF-8");
+  loot::rust::set_up_translations(
+      ::rust::Str(language.data(), language.size()));
 }
 }
 
@@ -118,8 +115,7 @@ void LootState::init(std::string_view cmdLineGame,
   // Now that settings have been loaded, set the locale again to handle
   // translations.
   if (settings_.getLanguage() != MessageContent::DEFAULT_LANGUAGE) {
-    std::locale::global(generateLocaleForTranslations(settings_.getLanguage(),
-                                                      paths_.getL10nPath()));
+    setUpTranslations(settings_.getLanguage(), paths_.getL10nPath());
   }
 
   for (const auto& lazyMessageCreator : lazyMessageCreators) {
