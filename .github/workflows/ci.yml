@@ -10,6 +10,7 @@ on:
 env:
   AQTINSTALL_SPECIFIER: git+https://github.com/miurahr/aqtinstall.git@8c3695d4a4e1ceabf6a74dc6c79681656dc6b74b
   GETTEXT_VERSION: v0.26-v1.17
+  MINISIGN_VERSION: 2.0.1
   PYTHON_VERSION: 3.15.1
   QT_VERSION: 6.11.3
   SVG_TO_ICO_VERSION: 1.3.1
@@ -293,13 +294,36 @@ jobs:
             --exceptions \
             --user-exceptions resources/linux/flatpak-builder-lint-exceptions.json
 
-      - name: Import GPG key
-        run: echo -n "${{ secrets.GPG_SIGNING_KEY }}" | gpg --import
+      - name: Set up minisign
+        working-directory: build
+        run: |
+          curl --proto '=https' --tlsv1.3 -sSfLO "https://github.com/jedisct1/minisign/releases/download/${MINISIGN_VERSION}/minisign-${MINISIGN_VERSION}-linux.tar.gz"
+          sha256sum -c <<< "a6e6f0eb5affcd13b730fcd04acc0537c9260ef03eee0b510af2c35255c4273d minisign-${MINISIGN_VERSION}-linux.tar.gz"
+
+          tar xzf "minisign-${MINISIGN_VERSION}-linux.tar.gz"
+          mv minisign-linux/x86_64/minisign minisign
+        if: github.event_name == 'push'
+
+      - name: Import signing key
+        working-directory: build
+        run: |
+          echo -n "${{ secrets.MINISIGN2_KEY }}" > minisign2.key
+          chmod u=rw minisign2.key
+
+          ./minisign -Rs minisign2.key
+          echo "Using signing key:"
+          cat minisign2.pub
         if: github.event_name == 'push'
 
       - name: Sign Flatpak package
-        run: gpg --output "build/${{ steps.build-flatpak.outputs.filename }}.sig" --detach-sig "build/${{ steps.build-flatpak.outputs.filename }}"
+        working-directory: build
+        run: ./minisign -s minisign2.key -Sm "${{ steps.build-flatpak.outputs.filename }}"
         if: github.event_name == 'push'
+
+      - name: Delete signing key
+        working-directory: build
+        run: rm -f minisign2.key minisign2.pub
+        if: always()
 
       - name: Upload Flatpak package
         uses: actions/upload-artifact@v7
@@ -307,7 +331,7 @@ jobs:
           name: ${{ steps.build-flatpak.outputs.filename }}
           path: |
             build/${{ steps.build-flatpak.outputs.filename }}
-            build/${{ steps.build-flatpak.outputs.filename }}.sig
+            build/${{ steps.build-flatpak.outputs.filename }}.minisig2
         if: github.event_name == 'push'
 
   windows:
@@ -408,18 +432,37 @@ jobs:
           VERSION="${{ steps.get-loot-version.outputs.version }}"
           echo "basename=loot_${VERSION}-win64" >> $GITHUB_OUTPUT
 
-      - name: Import GPG key
-        run: echo -n "${{ secrets.GPG_SIGNING_KEY }}" | gpg --import
-        if: github.event_name == 'push'
-
       - name: Build archive
         run: |
           $env:PATH="${{ steps.qt-metadata.outputs.root }}/bin;$env:PATH"
           python scripts\archive.py . "${{ steps.get-loot-version.outputs.ref }}"
           mv "build\loot_${{ steps.get-loot-version.outputs.version }}.7z" "build\${{ steps.get-artifact-basename.outputs.basename }}.7z"
 
+      - name: Set up minisign
+        working-directory: build
+        run: |
+          $filename = ..\scripts\download_file.ps1 `
+            "https://github.com/jedisct1/minisign/releases/download/${env:MINISIGN_VERSION}/minisign-${env:MINISIGN_VERSION}-win64.zip" `
+            'c96dba875b7b8ad9c0e5f1341182ee1854f03f8b0315dfd7faa39a9770297bf9'
+
+          Expand-Archive minisign-${env:MINISIGN_VERSION}-win64.zip .
+          mv minisign-win64/x86_64/minisign.exe minisign.exe
+        if: github.event_name == 'push'
+
+      - name: Import signing key
+        working-directory: build
+        run: |
+          echo -n "${{ secrets.MINISIGN2_KEY }}" > minisign2.key
+          chmod u=rw minisign2.key
+
+          ./minisign -Rs minisign2.key
+          echo "Using signing key:"
+          cat minisign2.pub
+        if: github.event_name == 'push'
+
       - name: Sign archive
-        run: gpg --output "build/${{ steps.get-artifact-basename.outputs.basename }}.7z.sig" --detach-sig "build/${{ steps.get-artifact-basename.outputs.basename }}.7z"
+        working-directory: build
+        run: ./minisign -s minisign2.key -Sm "${{ steps.get-artifact-basename.outputs.basename }}.7z"
         if: github.event_name == 'push'
 
       - name: Build installer
@@ -432,8 +475,21 @@ jobs:
           mv "build\LOOT Installer.exe" "build\${{ steps.get-artifact-basename.outputs.basename }}.exe"
 
       - name: Sign installer
-        run: gpg --output "build/${{ steps.get-artifact-basename.outputs.basename }}.exe.sig"  --detach-sig "build/${{ steps.get-artifact-basename.outputs.basename }}.exe"
+        working-directory: build
+        run: ./minisign -s minisign2.key -Sm "${{ steps.get-artifact-basename.outputs.basename }}.exe"
         if: github.event_name == 'push'
+
+      - name: Delete signing key
+        working-directory: build
+        run: |
+          function rm_f($file) {
+            if (Test-Path $file) {
+              Remove-Item -Force -Path $file
+            }
+          }
+          rm_f minisign2.key
+          rm_f minisign2.pub
+        if: always()
 
       - name: Upload archive
         uses: actions/upload-artifact@v7
@@ -441,7 +497,7 @@ jobs:
           name: ${{ steps.get-artifact-basename.outputs.basename }}.7z
           path: |
             build/${{ steps.get-artifact-basename.outputs.basename }}.7z
-            build/${{ steps.get-artifact-basename.outputs.basename }}.7z.sig
+            build/${{ steps.get-artifact-basename.outputs.basename }}.7z.minisig2
         if: github.event_name == 'push'
 
       - name: Upload installer
@@ -450,5 +506,5 @@ jobs:
           name: ${{ steps.get-artifact-basename.outputs.basename }}.exe
           path: |
             build/${{ steps.get-artifact-basename.outputs.basename }}.exe
-            build/${{ steps.get-artifact-basename.outputs.basename }}.exe.sig
+            build/${{ steps.get-artifact-basename.outputs.basename }}.exe.minisig2
         if: github.event_name == 'push'
