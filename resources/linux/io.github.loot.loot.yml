@@ -61,16 +61,6 @@ modules:
         url: https://ogdf.uos.de/wp-content/uploads/2025/10/ogdf.v2025.10.zip
         sha256: 54f8fc9c2b44b3e4f34ca85be3ae77ce2a309337397662c1432a960367522ccb
 
-  - name: Boost
-    buildsystem: simple
-    build-commands:
-      - ./bootstrap.sh --prefix=/app
-      - ./b2 link=static runtime-link=shared variant=release debug-symbols=on cxxflags="-std=c++17 -fPIC" --with-locale install
-    sources:
-      - type: archive
-        url: https://archives.boost.io/release/1.91.0/source/boost_1_91_0.tar.bz2
-        sha256: de5e6b0e4913395c6bdfa90537febd9028ea4c0735d2cdb0cd9b45d5f51264f5
-
   - name: libtbb
     buildsystem: cmake-ninja
     builddir: true

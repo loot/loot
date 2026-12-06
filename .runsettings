@@ -15,7 +15,6 @@
 
             <Functions>
               <Exclude>
-                <Function>^boost::.*</Function>
                 <Function>^fmt::.*</Function>
                 <Function>^loot::test::.*</Function>
                 <Function>^spdlog::.*</Function>
@@ -31,8 +30,6 @@
               <Exclude>
                 <!-- LOOT test sources (not everything can be in loot::test) -->
                 <Source>.*\\src\\tests\\.*</Source>
-                <!-- Boost.Locale sources -->
-                <Source>.*\\libs\\locale\\src\\.*</Source>
                 <!-- Qt sources -->
                 <Source>.*\\include\\QtConcurrent\\.*</Source>
                 <Source>.*\\include\\QtCore\\.*</Source>

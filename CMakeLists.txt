@@ -70,15 +70,6 @@ add_custom_command(
 # External Projects
 ##############################
 
-# Allow use of shared Boost libs, e.g. if installed through the Linux distribution's package manager.
-if(NOT DEFINED Boost_USE_STATIC_LIBS)
-    set(Boost_USE_STATIC_LIBS ON)
-endif()
-set(Boost_USE_MULTITHREADED ON)
-set(Boost_USE_STATIC_RUNTIME OFF)
-
-find_package(Boost REQUIRED COMPONENTS locale CONFIG)
-
 if(LINUX)
     find_package(ICU REQUIRED COMPONENTS data uc i18n)
     find_package(TBB REQUIRED)
@@ -495,7 +486,6 @@ endif()
 add_executable(LOOT ${LOOT_ALL_SOURCES})
 target_link_libraries(LOOT PRIVATE
     Qt::Widgets Qt::Network Qt::Concurrent
-    Boost::headers Boost::locale
     fmt::fmt
     libloot::libloot
     loot_cxx
