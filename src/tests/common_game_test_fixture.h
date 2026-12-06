@@ -27,13 +27,13 @@
 #include <gtest/gtest.h>
 
 #include <array>
-#include <boost/locale/encoding.hpp>
 #include <filesystem>
 #include <fstream>
 #include <map>
 
 #include "gui/state/game/game_id.h"
 #include "gui/string_algorithms.h"
+#include "loot-cxx/src/lib.rs.h"
 #include "loot/enum/game_type.h"
 #include "tests/gui/test_helpers.h"
 
@@ -267,9 +267,11 @@ protected:
     } else {
       actual = readFileLines(localPath / "Plugins.txt");
       for (auto& line : actual) {
-        if (line[0] == '*')
+        if (line[0] == '*') {
           line = line.substr(1);
-        line = boost::locale::conv::to_utf<char>(line, "Windows-1252");
+        }
+        line = std::string(rust::from_windows_1252(::rust::Slice(
+            reinterpret_cast<const uint8_t*>(line.data()), line.size())));
       }
     }
 
@@ -299,8 +301,10 @@ protected:
       size_t activeIndex = 0;
       for (const auto& plugin : loadOrder) {
         if (plugin.second) {
+          const auto win1252 = rust::to_windows_1252(::rust::Str(plugin.first));
           out << "GameFile" << activeIndex << "="
-              << boost::locale::conv::from_utf(plugin.first, "Windows-1252")
+              << std::string_view(reinterpret_cast<const char*>(win1252.data()),
+                                  win1252.size())
               << std::endl;
           activeIndex += 1;
         }
@@ -318,7 +322,9 @@ protected:
         } else if (!plugin.second)
           continue;
 
-        out << boost::locale::conv::from_utf(plugin.first, "Windows-1252")
+        const auto win1252 = rust::to_windows_1252(::rust::Str(plugin.first));
+        out << std::string_view(reinterpret_cast<const char*>(win1252.data()),
+                                win1252.size())
             << std::endl;
       }
     }

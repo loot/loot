@@ -1,15 +1,19 @@
 #![allow(unsafe_code)]
 
 use loot_rs::{
-    contains, contains_ignore_ascii_case, ends_with, ends_with_ignore_ascii_case, join,
-    replace_all, split, starts_with, starts_with_ignore_ascii_case, to_lowercase, to_uppercase,
-    trim_ascii_whitespace,
+    contains, contains_ignore_ascii_case, ends_with, ends_with_ignore_ascii_case,
+    from_windows_1252, join, replace_all, split, starts_with, starts_with_ignore_ascii_case,
+    to_lowercase, to_uppercase, to_windows_1252, trim_ascii_whitespace,
 };
 
 #[allow(clippy::allow_attributes, clippy::multiple_unsafe_ops_per_block)]
 #[cxx::bridge(namespace = "loot::rust")]
 mod ffi {
     extern "Rust" {
+        fn to_windows_1252(text: &str) -> Result<Vec<u8>>;
+
+        fn from_windows_1252(text: &[u8]) -> String;
+
         fn join(parts: &[&str], separator: &str) -> String;
 
         unsafe fn split<'a>(text: &'a str, split_on: &str) -> Vec<&'a str>;
