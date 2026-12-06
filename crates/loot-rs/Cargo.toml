@@ -13,6 +13,7 @@ workspace = true
 [dependencies]
 encoding_rs = "0.8"
 log = { version = "0.4", features = ["std"] }
+rust-sugiyama = "0.4"
 
 [dev-dependencies]
 formatx = "0.4"

@@ -38,6 +38,10 @@ criteria = "safe-to-deploy"
 version = "1.0.161"
 criteria = "safe-to-deploy"
 
+[[exemptions.fixedbitset]]
+version = "0.5.7"
+criteria = "safe-to-deploy"
+
 [[exemptions.hashbrown]]
 version = "0.14.5"
 criteria = "safe-to-deploy"
@@ -45,6 +49,10 @@ notes = "This crate's source repo is owned by the rust-lang GitHub org."
 
 [[exemptions.link-cplusplus]]
 version = "1.0.10"
+criteria = "safe-to-deploy"
+
+[[exemptions.petgraph]]
+version = "0.8.2"
 criteria = "safe-to-deploy"
 
 [[exemptions.scratch]]

@@ -50,17 +50,6 @@ finish-args:
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
 modules:
-  - name: OGDF
-    buildsystem: cmake-ninja
-    builddir: true
-    config-opts:
-      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
-      - -DOGDF_ARCH=x86-64
-    sources:
-      - type: archive
-        url: https://ogdf.uos.de/wp-content/uploads/2025/10/ogdf.v2025.10.zip
-        sha256: 54f8fc9c2b44b3e4f34ca85be3ae77ce2a309337397662c1432a960367522ccb
-
   - name: libtbb
     buildsystem: cmake-ninja
     builddir: true
@@ -195,6 +184,5 @@ cleanup:
   - /lib/pkgconfig
   - /lib/python3.10
   - /lib/x86_64-linux-gnu
-  - /share/doc/libogdf
   - /share/doc/TBB
   - /share/tomlplusplus

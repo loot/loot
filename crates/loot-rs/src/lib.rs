@@ -2,10 +2,12 @@
 
 mod encoding;
 mod gettext;
+mod groups_graph;
 mod str;
 
 pub use encoding::{from_windows_1252, to_windows_1252};
 pub use gettext::{set_up_translations, translate, translate_with_plural};
+pub use groups_graph::{Edge, NodePosition, NodeSize, calculate_graph_layout};
 pub use str::{
     contains, contains_ignore_ascii_case, ends_with, ends_with_ignore_ascii_case, join,
     replace_all, split, starts_with, starts_with_ignore_ascii_case, to_lowercase, to_uppercase,
@@ -13,3 +15,13 @@ pub use str::{
 };
 
 pub type Error = Box<dyn std::error::Error>;
+
+#[expect(
+    clippy::as_conversions,
+    reason = "A compile-time assertion ensures that this conversion will be lossless on all relevant target platforms"
+)]
+const fn to_usize(value: u32) -> usize {
+    // Error at compile time if this conversion isn't lossless.
+    const _: () = assert!(u32::BITS <= usize::BITS, "cannot fit a u32 into a usize!");
+    value as usize
+}

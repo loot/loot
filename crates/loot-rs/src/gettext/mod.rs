@@ -1,7 +1,6 @@
 use std::sync::RwLock;
 
 use crate::Error;
-use crate::gettext::parse::to_usize;
 
 use self::parse::Translations;
 

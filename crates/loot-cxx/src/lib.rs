@@ -1,4 +1,6 @@
-#![allow(unsafe_code)]
+#![allow(unsafe_code, unreachable_pub)]
+
+mod wrappers;
 
 use loot_rs::{
     contains, contains_ignore_ascii_case, ends_with, ends_with_ignore_ascii_case,
@@ -7,10 +9,39 @@ use loot_rs::{
     translate_with_plural, trim_ascii_whitespace,
 };
 
+use wrappers::calculate_graph_layout;
+
 #[allow(clippy::allow_attributes, clippy::multiple_unsafe_ops_per_block)]
 #[cxx::bridge(namespace = "loot::rust")]
-mod ffi {
+pub(crate) mod ffi {
+
+    #[derive(Copy, Clone, Debug)]
+    pub struct NodeSize {
+        pub width: f64,
+        pub height: f64,
+    }
+
+    #[derive(Copy, Clone, Debug)]
+    pub struct Edge {
+        pub source: usize,
+        pub destination: usize,
+    }
+
+    #[derive(Copy, Clone, Debug)]
+    pub struct NodePosition {
+        pub x: f64,
+        pub y: f64,
+    }
+
     extern "Rust" {
+        // Groups Graph Layout
+        /////////////////////////
+
+        fn calculate_graph_layout(
+            node_sizes: Vec<NodeSize>,
+            edges: Vec<Edge>,
+        ) -> Result<Vec<NodePosition>>;
+
         // Encoding conversions
         /////////////////////////
 
