@@ -23,28 +23,25 @@
 
 #include "gui/translate.h"
 
-#include <boost/locale/message.hpp>
+#include "loot-cxx/src/lib.rs.h"
 
 namespace loot {
 std::string translate(const char* text) {
-  return boost::locale::translate(text).str();
+  return std::string(rust::translate(::rust::Str(text)));
 }
 
 std::string translate(const char* singularText,
                       const char* pluralText,
                       unsigned int count) {
-  return boost::locale::translate(singularText,
-                                  pluralText,
-                                  static_cast<boost::locale::count_type>(count))
-      .str();
+  return std::string(rust::translate_with_plural(
+      ::rust::Str(singularText), ::rust::Str(pluralText), count));
 }
 
 std::string translate(const char* singularText,
                       const char* pluralText,
                       size_t count) {
-  return boost::locale::translate(singularText,
-                                  pluralText,
-                                  static_cast<boost::locale::count_type>(count))
-      .str();
+  return std::string(rust::translate_with_plural(::rust::Str(singularText),
+                                                 ::rust::Str(pluralText),
+                                                 static_cast<uint32_t>(count)));
 }
 }

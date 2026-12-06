@@ -29,7 +29,6 @@
 #include <QtCore/QTranslator>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QStyleFactory>
-#include <boost/locale/generator.hpp>
 
 #include "gui/application_mutex.h"
 #include "gui/helpers.h"
@@ -39,11 +38,6 @@
 #include "gui/version.h"
 
 namespace {
-void setUpUtf8Support() {
-  boost::locale::generator gen;
-  std::locale::global(gen("en.UTF-8"));
-}
-
 bool isRunningThroughModOrganiser() {
 #ifdef _WIN32
   const std::array<const char*, 3> dlls = {
@@ -88,8 +82,6 @@ void logRuntimeEnvironment() {
 }
 
 int main(int argc, char* argv[]) {
-  setUpUtf8Support();
-
 #ifdef _WIN32
   // Check if LOOT is already running
   //---------------------------------
@@ -167,9 +159,8 @@ int main(int argc, char* argv[]) {
   loot::MainWindow mainWindow(state);
   mainWindow.applyTheme();
 
-  const auto wasMaximised = state.getMainWindowPosition()
-                                .value_or(loot::WindowPosition())
-                                .maximised;
+  const auto wasMaximised =
+      state.getMainWindowPosition().value_or(loot::WindowPosition()).maximised;
 
   if (wasMaximised) {
     mainWindow.showMaximized();
