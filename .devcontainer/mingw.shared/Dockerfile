@@ -9,18 +9,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /opt
 
-ARG BOOST_VERSION="1.91.0"
-ARG BOOST_SUFFIX="1_91_0"
-RUN curl --proto '=https' --tlsv1.3 -sSLO https://archives.boost.io/release/${BOOST_VERSION}/source/boost_${BOOST_SUFFIX}.zip \
-    && echo "69c6f32fbda3c478fb310ec251e6699e5e584dbc71afb5425c2f6e98c9540a77 boost_${BOOST_SUFFIX}.zip" | sha256sum -c \
-    && unzip boost_${BOOST_SUFFIX}.zip \
-    && cd boost_${BOOST_SUFFIX} \
-    && echo "using gcc : mingw : x86_64-w64-mingw32-g++ ;" > user-config.jam \
-    && ./bootstrap.sh \
-    && ./b2 install --prefix=/usr/x86_64-w64-mingw32 --user-config=./user-config.jam toolset=gcc-mingw link=static runtime-link=shared variant=release address-model=64 target-os=windows cxxflags="-std=c++17 -fPIC" --with-locale \
-    && cd .. \
-    && rm -rf boost_${BOOST_SUFFIX} boost_${BOOST_SUFFIX}.zip
-
 RUN curl --proto '=https' --tlsv1.3 -sSfLO https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz \
     && echo "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269 bzip2-1.0.8.tar.gz" | sha256sum -c \
     && tar -xf bzip2-1.0.8.tar.gz \

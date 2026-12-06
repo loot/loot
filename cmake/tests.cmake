@@ -140,7 +140,6 @@ add_executable(loot_gui_tests ${LOOT_GUI_TESTS_ALL_SOURCES})
 add_dependencies(loot_gui_tests ValveFileVDF)
 target_link_libraries(loot_gui_tests PRIVATE
     Qt::Widgets Qt::Network Qt::Concurrent Qt::Test
-    Boost::headers Boost::locale
     GTest::gtest_main
     fmt::fmt
     libloot::libloot
@@ -171,8 +170,7 @@ set_target_properties(loot_gui_tests PROPERTIES
         AUTOUIC ON)
 
 if(WIN32)
-    target_compile_definitions(loot_gui_tests PRIVATE
-        UNICODE _UNICODE NOMINMAX BOOST_UUID_FORCE_AUTO_LINK)
+    target_compile_definitions(loot_gui_tests PRIVATE UNICODE _UNICODE NOMINMAX)
 
     if(CMAKE_HOST_LINUX)
         target_compile_definitions(loot_gui_tests PRIVATE LOOT_STATIC)

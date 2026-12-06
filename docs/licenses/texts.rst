@@ -4,14 +4,6 @@ Copyright License Texts
 
 .. contents::
 
-`Boost`_
-========
-
-.. _Boost: https://www.boost.org/
-
-.. include:: Boost Software License v1.0.txt
-  :literal:
-
 LOOT, `libloot`_, `OGDF`_ & `Qt`_
 =================================
 

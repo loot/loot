@@ -3,7 +3,6 @@ FROM mcr.microsoft.com/devcontainers/rust:2-1-trixie
 RUN apt-get update && apt-get install -y --no-install-recommends \
     cmake \
     gettext \
-    libboost-locale-dev \
     libicu-dev \
     libtbb-dev \
     qt6-base-dev \

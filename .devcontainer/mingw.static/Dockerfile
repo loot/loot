@@ -26,7 +26,7 @@ WORKDIR /opt
 RUN git clone https://github.com/mxe/mxe.git \
     && cd mxe \
     && git checkout 6da7648ef4bf058e6c2719cd4094a498a340dbc7 \
-    && make MXE_TARGETS=x86_64-w64-mingw32.static boost qt6-qtbase --jobs=2 JOBS=8
+    && make MXE_TARGETS=x86_64-w64-mingw32.static qt6-qtbase --jobs=2 JOBS=8
 
 USER vscode
 WORKDIR /home/vscode
