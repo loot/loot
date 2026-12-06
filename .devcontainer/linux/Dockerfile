@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 USER vscode
 WORKDIR /home/vscode
 
-RUN curl --proto '=https' --tlsv1.2 -sSfLO https://releases.astral.sh/github/uv/releases/download/0.13.5/uv-x86_64-unknown-linux-gnu.tar.gz \
+RUN curl --proto '=https' --tlsv1.3 -sSfLO https://releases.astral.sh/github/uv/releases/download/0.13.5/uv-x86_64-unknown-linux-gnu.tar.gz \
     && echo "f68d291c75783122dad58ab77def0e13f3233f358731db5d6d7e8715603b928f  uv-x86_64-unknown-linux-gnu.tar.gz" | sha256sum -c \
     && mkdir -p /home/vscode/.local/bin \
     && tar -xzf uv-x86_64-unknown-linux-gnu.tar.gz -C /home/vscode/.local/bin --strip-components=1 \

@@ -18,7 +18,7 @@ generate_libloot_cargo_manifest() {
     CARGO_LOCK_URL="https://raw.githubusercontent.com/loot/libloot/${COMMIT_HASH}/Cargo.lock"
 
     echo "Downloading and extracting $CARGO_LOCK_URL..."
-    curl -sSfLO "$CARGO_LOCK_URL"
+    curl --proto '=https' --tlsv1.3 -sSfLO "$CARGO_LOCK_URL"
 
     echo "Generating manifest for libloot commit $COMMIT_HASH..."
     uv run --locked -- ./flatpak-cargo-generator.py "Cargo.lock" -o "libloot.json"
@@ -27,10 +27,10 @@ generate_libloot_cargo_manifest() {
 mkdir -p build/flatpak-manifests
 cd build/flatpak-manifests
 
-curl -sSfLO https://raw.githubusercontent.com/flatpak/flatpak-builder-tools/f03a673abe6ce189cea1c2857e2b44af2dd79d1f/cargo/flatpak-cargo-generator.py
+curl --proto '=https' --tlsv1.3 -sSfLO https://raw.githubusercontent.com/flatpak/flatpak-builder-tools/f03a673abe6ce189cea1c2857e2b44af2dd79d1f/cargo/flatpak-cargo-generator.py
 echo "b373c8ab1a05378ec5d8ed0645c7b127bcec7d2f7a1798694fbc627d570d856c flatpak-cargo-generator.py" | sha256sum -c
 
-curl -sSfLO https://raw.githubusercontent.com/flatpak/flatpak-builder-tools/ea92dc22ab7e4ab44133407b883c9a6792e54302/pip/flatpak-pip-generator.py
+curl --proto '=https' --tlsv1.3 -sSfLO https://raw.githubusercontent.com/flatpak/flatpak-builder-tools/ea92dc22ab7e4ab44133407b883c9a6792e54302/pip/flatpak-pip-generator.py
 echo "3b3c0c06940cd3ab77c3ad2990f38ad8e421b4c564561ad275b64c4f020f6397 flatpak-pip-generator.py" | sha256sum -c
 
 cp -f ../../resources/linux/flatpak-cargo-generator.py.lock ./
