@@ -186,7 +186,7 @@ jobs:
           path: ${{ env.LIBLOOT_INSTALL_PATH }}
           key: ${{ runner.os }}-libloot-${{ env.LIBLOOT_VERSION }}
 
-      - name: Install C++ dependencies and gettext
+      - name: Install C++ dependencies, gettext and language packs for tests
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-upgrade \
@@ -194,7 +194,9 @@ jobs:
             gettext \
             libgl1-mesa-dev \
             libicu-dev \
-            libtbb-dev
+            libtbb-dev \
+            language-pack-el \
+            language-pack-tr
 
       - name: Download and extract svg_to_ico
         run: |

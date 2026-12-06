@@ -25,8 +25,6 @@
 
 #include <gtest/gtest.h>
 
-#include <boost/locale/generator.hpp>
-
 #include "gui/helpers.h"
 #include "tests/common_game_test_fixture.h"
 
@@ -124,7 +122,7 @@ TEST(CompareFilenames, shouldBeCaseInsensitiveAndLocaleInvariant) {
   EXPECT_EQ(0, compareFilenames(u8"\u03a1", u8"\u03c1"));
 
   // Set locale to Turkish.
-  std::locale::global(boost::locale::generator().generate("tr_TR.UTF-8"));
+  std::locale::global(std::locale("tr_TR.UTF-8"));
 
   EXPECT_EQ(0, compareFilenames("i", "I"));
   EXPECT_EQ(-1, compareFilenames("i", u8"\u0130"));
@@ -142,7 +140,7 @@ TEST(CompareFilenames, shouldBeCaseInsensitiveAndLocaleInvariant) {
   EXPECT_EQ(0, compareFilenames(u8"\u03a1", u8"\u03c1"));
 
   // Set locale to Greek.
-  std::locale::global(boost::locale::generator().generate("el_GR.UTF-8"));
+  std::locale::global(std::locale("el_GR.UTF-8"));
 
   EXPECT_EQ(0, compareFilenames("i", "I"));
   EXPECT_EQ(-1, compareFilenames("i", u8"\u0130"));
@@ -160,7 +158,7 @@ TEST(CompareFilenames, shouldBeCaseInsensitiveAndLocaleInvariant) {
   EXPECT_EQ(0, compareFilenames(u8"\u03a1", u8"\u03c1"));
 
   // Reset locale.
-  std::locale::global(boost::locale::generator().generate(""));
+  std::locale::global(std::locale(""));
 }
 }
 }
