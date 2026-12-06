@@ -26,16 +26,14 @@
 #include <string>
 
 namespace loot {
-// Can't take a string_view because boost::locale::translate only accepts C
-// strings and std::string.
-std::string translate(const char* text);
+std::string translate(std::string_view text);
 
-std::string translate(const char* singularText,
-                      const char* pluralText,
+std::string translate(std::string_view singularText,
+                      std::string_view pluralText,
                       unsigned int count);
 
-std::string translate(const char* singularText,
-                      const char* pluralText,
+std::string translate(std::string_view singularText,
+                      std::string_view pluralText,
                       size_t count);
 }
 

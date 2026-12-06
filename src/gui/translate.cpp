@@ -25,23 +25,28 @@
 
 #include "loot-cxx/src/lib.rs.h"
 
+namespace {
+::rust::Str as_str(std::string_view sv) {
+  return ::rust::Str(sv.data(), sv.size());
+}
+}
+
 namespace loot {
-std::string translate(const char* text) {
-  return std::string(rust::translate(::rust::Str(text)));
+std::string translate(std::string_view text) {
+  return std::string(loot::rust::translate(as_str(text)));
 }
 
-std::string translate(const char* singularText,
-                      const char* pluralText,
+std::string translate(std::string_view singularText,
+                      std::string_view pluralText,
                       unsigned int count) {
-  return std::string(rust::translate_with_plural(
-      ::rust::Str(singularText), ::rust::Str(pluralText), count));
+  return std::string(loot::rust::translate_with_plural(
+      as_str(singularText), as_str(pluralText), count));
 }
 
-std::string translate(const char* singularText,
-                      const char* pluralText,
+std::string translate(std::string_view singularText,
+                      std::string_view pluralText,
                       size_t count) {
-  return std::string(rust::translate_with_plural(::rust::Str(singularText),
-                                                 ::rust::Str(pluralText),
-                                                 static_cast<uint32_t>(count)));
+  return std::string(loot::rust::translate_with_plural(
+      as_str(singularText), as_str(pluralText), static_cast<uint32_t>(count)));
 }
 }
