@@ -29,6 +29,11 @@
 
 #include "gui/helpers.h"
 #include "gui/string_algorithms.h"
+#include "loot-cxx/src/lib.rs.h"
+
+extern "C" {
+bool loot_init_rust_logger(void (*callback)(uint8_t, const char*, size_t));
+}
 
 namespace {
 using loot::LogLevel;
@@ -151,6 +156,19 @@ void apiLogCallback(LogLevel level, std::string_view message) {
       break;
   }
 }
+
+void lootRustLogCallback(uint8_t rawLevel,
+                         const char* messageStart,
+                         size_t messageLength) noexcept {
+  try {
+    LogLevel level = static_cast<LogLevel>(rawLevel);
+    std::string_view message(messageStart, messageLength);
+
+    apiLogCallback(level, message);
+  } catch (...) {
+    return;
+  }
+}
 }
 
 namespace loot {
@@ -182,6 +200,13 @@ void setUpLogging(const std::filesystem::path& logFilePath) {
   setLogPath(logFilePath);
   SetLoggingCallback(apiLogCallback);
 
+  if (!::loot_init_rust_logger(lootRustLogCallback)) {
+    const auto logger = getLogger();
+    if (logger) {
+      logger->error("Failed to set up the Rust logging callback");
+    }
+  }
+
   // Initially enable debug logging to capture as much information as possible
   // if settings can't be loaded.
   enableDebugLogging(true);
@@ -196,5 +221,7 @@ void enableDebugLogging(bool enable) {
       logger->set_level(spdlog::level::level_enum::info);
     }
   }
+
+  rust::set_log_level(enable);
 }
 }
