@@ -9,6 +9,7 @@ publish.workspace = true
 
 [dependencies]
 cxx = { version = "1.0.205", features = ["c++17"] }
+log = { version = "0.4", features = ["std"] }
 loot-rs = { path = "../loot-rs" }
 
 [build-dependencies]

@@ -1,5 +1,6 @@
 #![allow(unsafe_code, unreachable_pub)]
 
+mod log;
 mod wrappers;
 
 use loot_rs::{
@@ -9,7 +10,28 @@ use loot_rs::{
     translate_with_plural, trim_ascii_whitespace,
 };
 
+use log::{Callback, CallbackLogger, init_logger, set_log_level};
 use wrappers::calculate_graph_layout;
+
+/// # Safety
+///
+/// `callback` should be a pointer to a function with static lifetime and
+/// matching signature.
+///
+/// The first argument is the logging severity level, using the values defined
+/// by libloot's `LogLevel` enum.
+///
+/// The second argument is a pointer to the start of the message string to log,
+/// which must be encoded using UTF-8. The string must not be assumed to be
+/// null-terminated.
+///
+/// The third argument is the length of the message string to log.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn loot_init_rust_logger(callback: Callback) -> bool {
+    let logger = CallbackLogger::new(callback);
+
+    init_logger(logger).is_ok()
+}
 
 #[allow(clippy::allow_attributes, clippy::multiple_unsafe_ops_per_block)]
 #[cxx::bridge(namespace = "loot::rust")]
@@ -34,6 +56,8 @@ pub(crate) mod ffi {
     }
 
     extern "Rust" {
+        fn set_log_level(enable_debug: bool);
+
         // Groups Graph Layout
         /////////////////////////
 
