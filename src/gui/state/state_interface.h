@@ -83,15 +83,15 @@ public:
   virtual bool isLootUpdateCheckEnabled() const = 0;
   virtual bool isNoSortingChangesDialogEnabled() const = 0;
 
-  virtual const FilterSettings& getFilters() const = 0;
+  virtual FilterSettings getFilters() const = 0;
   virtual std::optional<WindowPosition> getMainWindowPosition() const = 0;
   virtual std::optional<WindowPosition> getGroupsEditorWindowPosition()
       const = 0;
   virtual std::optional<WindowPosition> getCompareLoadOrdersWindowPosition()
       const = 0;
-  virtual const GeneralSettings& getGeneralSettings() const = 0;
-  virtual const std::vector<GameSettings>& getGameSettings() const = 0;
-  virtual const std::vector<Language>& getLanguages() const = 0;
+  virtual GeneralSettings getGeneralSettings() const = 0;
+  virtual std::vector<GameSettings> getGameSettings() const = 0;
+  virtual std::vector<Language> getLanguages() const = 0;
 
   virtual void storeMainWindowPosition(const WindowPosition& position) = 0;
   virtual void storeGroupsEditorWindowPosition(

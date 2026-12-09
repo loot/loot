@@ -35,6 +35,7 @@ bool shouldAllowRedating(const GameId gameId) {
          gameId == GameId::tes5se || gameId == GameId::enderalse ||
          gameId == GameId::oblivionRemastered;
 }
+
 std::string getMasterFilename(const GameId gameId) {
   return std::string(rust::master_filename(gameId));
 }

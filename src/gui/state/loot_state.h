@@ -62,14 +62,14 @@ public:
   bool isLootUpdateCheckEnabled() const override;
   bool isNoSortingChangesDialogEnabled() const override;
 
-  const FilterSettings& getFilters() const override;
+  FilterSettings getFilters() const override;
   std::optional<WindowPosition> getMainWindowPosition() const override;
   std::optional<WindowPosition> getGroupsEditorWindowPosition() const override;
   std::optional<WindowPosition> getCompareLoadOrdersWindowPosition()
       const override;
-  const GeneralSettings& getGeneralSettings() const override;
-  const std::vector<GameSettings>& getGameSettings() const override;
-  const std::vector<Language>& getLanguages() const override;
+  GeneralSettings getGeneralSettings() const override;
+  std::vector<GameSettings> getGameSettings() const override;
+  std::vector<Language> getLanguages() const override;
 
   void storeMainWindowPosition(const WindowPosition& position) override;
   void storeGroupsEditorWindowPosition(const WindowPosition& position) override;

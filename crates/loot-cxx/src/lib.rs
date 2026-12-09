@@ -23,7 +23,7 @@ use wrappers::{
     },
     game_settings::{GameSettings, default_game_settings, new_game_settings},
     metadata_revision::{read_file_revision, update_file, update_file_with_data},
-    settings::find_preferred_language,
+    settings::{LootSettings, default_loot_settings, find_preferred_language},
 };
 
 /// # Safety
@@ -47,9 +47,10 @@ pub unsafe extern "C" fn loot_init_rust_logger(callback: Callback) -> bool {
 }
 
 #[allow(
+    let_underscore_drop,
     clippy::allow_attributes,
     clippy::multiple_unsafe_ops_per_block,
-    let_underscore_drop
+    clippy::vec_box
 )]
 #[cxx::bridge(namespace = "loot::rust")]
 pub(crate) mod ffi {
@@ -96,6 +97,50 @@ pub(crate) mod ffi {
     pub struct Language {
         pub locale: String,
         pub name: String,
+    }
+
+    pub struct SettingsMigrationResult {
+        pub preludeMigrationFailed: bool,
+        pub masterlistMigrationFailed: bool,
+    }
+
+    #[derive(Copy, Clone, Debug, Default)]
+    pub struct WindowPosition {
+        pub top: i32,
+        pub bottom: i32,
+        pub left: i32,
+        pub right: i32,
+        pub maximised: bool,
+    }
+
+    pub struct FilterSettings {
+        pub hideVersionNumbers: bool,
+        pub hideCRCs: bool,
+        pub hideBashTags: bool,
+        pub hideLocations: bool,
+        pub hideNotes: bool,
+        pub hideOfficialPluginsCleaningMessages: bool,
+        pub hideAllPluginMessages: bool,
+        pub hideInactivePlugins: bool,
+        pub hideMessagelessPlugins: bool,
+        pub hideCreationClubPlugins: bool,
+        pub showOnlyNewMessages: bool,
+        pub showOnlyEmptyPlugins: bool,
+        pub showOnlyPluginsWithLoadAfterMetadata: bool,
+        pub showOnlyPluginsWithLoadAfterUserMetadata: bool,
+        pub showOnlyPluginsWithoutLoadOrderMetadata: bool,
+    }
+
+    pub struct GeneralSettings {
+        pub enableDebugLogging: bool,
+        pub updateMasterlistBeforeSort: bool,
+        pub enableLootUpdateCheck: bool,
+        pub useNoSortingChangesDialog: bool,
+        pub warnOnCaseSensitiveGamePaths: bool,
+        pub defaultGame: String,
+        pub language: String,
+        pub preludeSource: String,
+        pub theme: String,
     }
 
     #[derive(Debug)]
@@ -184,6 +229,72 @@ pub(crate) mod ffi {
         pub fn has_hidden_general_messages(&self) -> bool;
 
         pub fn plugin_has_hidden_messages(&self, plugin_name: &str) -> bool;
+    }
+
+    extern "Rust" {
+        type LootSettings;
+
+        pub fn default_loot_settings() -> Box<LootSettings>;
+
+        pub fn load(
+            &mut self,
+            file_path: &str,
+            preferred_ui_languages: &[&str],
+        ) -> Result<SettingsMigrationResult>;
+
+        pub fn save(&self, file_path: &str) -> Result<()>;
+
+        pub fn is_debug_logging_enabled(&self) -> bool;
+
+        pub fn is_masterlist_update_before_sort_enabled(&self) -> bool;
+
+        pub fn is_loot_update_check_enabled(&self) -> bool;
+
+        pub fn is_no_sorting_changes_dialog_enabled(&self) -> bool;
+
+        pub fn is_warn_on_case_sensitive_game_paths_enabled(&self) -> bool;
+
+        pub fn default_game(&self) -> &str;
+
+        pub fn last_game(&self) -> &str;
+
+        pub fn last_version(&self) -> &str;
+
+        pub fn language(&self) -> &str;
+
+        pub fn theme(&self) -> &str;
+
+        pub fn prelude_source(&self) -> &str;
+
+        pub fn main_window_position(&self) -> WindowPosition;
+
+        pub fn groups_editor_window_position(&self) -> WindowPosition;
+
+        pub fn compare_load_orders_window_position(&self) -> WindowPosition;
+
+        pub fn general_settings(&self) -> GeneralSettings;
+
+        pub fn game_settings(&self) -> Vec<Box<GameSettings>>;
+
+        pub fn languages(&self) -> Vec<Language>;
+
+        pub fn filters(&self) -> FilterSettings;
+
+        pub fn set_general_settings(&mut self, settings: GeneralSettings);
+
+        pub fn set_last_game(&mut self, value: String);
+
+        pub fn set_last_version(&mut self, value: String);
+
+        pub fn set_main_window_position(&mut self, value: WindowPosition);
+
+        pub fn set_groups_editor_window_position(&mut self, value: WindowPosition);
+
+        pub fn set_compare_load_orders_window_position(&mut self, value: WindowPosition);
+
+        pub fn set_game_settings(&mut self, value: Vec<Box<GameSettings>>);
+
+        pub fn set_filters(&mut self, filters: &FilterSettings);
     }
 
     extern "Rust" {

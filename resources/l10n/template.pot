@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.2\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-11 22:48+0000\n"
+"POT-Creation-Date: 2026-12-12 00:02+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -282,22 +282,22 @@ msgstr ""
 msgid "Total Plugins"
 msgstr ""
 
-#: src/gui/qt/helpers.cpp:103
+#: src/gui/qt/helpers.cpp:101
 msgid "N/A: No masterlist present"
 msgstr ""
 
 #. translators: N/A is an abbreviation for Not Applicable.
 #. A masterlist is a database that contains information
 #. for various mods.
-#: src/gui/qt/helpers.cpp:108
+#: src/gui/qt/helpers.cpp:106
 msgid "N/A: No masterlist prelude present"
 msgstr ""
 
-#: src/gui/qt/helpers.cpp:116
+#: src/gui/qt/helpers.cpp:114
 msgid "Unknown: No revision metadata found"
 msgstr ""
 
-#: src/gui/qt/helpers.cpp:169
+#: src/gui/qt/helpers.cpp:167
 #, c++-format
 msgid "Invalid regular expression: {0}"
 msgstr ""
@@ -1082,7 +1082,7 @@ msgid "URL"
 msgstr ""
 
 #: src/gui/qt/plugin_editor/models/message_content_table_model.cpp:68
-#: src/gui/qt/settings/general_tab.cpp:178
+#: src/gui/qt/settings/general_tab.cpp:176
 msgid "Language"
 msgstr ""
 
@@ -1153,51 +1153,51 @@ msgstr ""
 msgid "{0} (Light)"
 msgstr ""
 
-#: src/gui/qt/settings/general_tab.cpp:177
+#: src/gui/qt/settings/general_tab.cpp:175
 msgid "Default Game"
 msgstr ""
 
-#: src/gui/qt/settings/general_tab.cpp:179
+#: src/gui/qt/settings/general_tab.cpp:177
 msgid "Theme"
 msgstr ""
 
-#: src/gui/qt/settings/general_tab.cpp:181
+#: src/gui/qt/settings/general_tab.cpp:179
 msgid "Update masterlist before sorting"
 msgstr ""
 
-#: src/gui/qt/settings/general_tab.cpp:182
+#: src/gui/qt/settings/general_tab.cpp:180
 msgid "Check for LOOT updates on startup"
 msgstr ""
 
-#: src/gui/qt/settings/general_tab.cpp:183
+#: src/gui/qt/settings/general_tab.cpp:181
 msgid "Enable debug logging"
 msgstr ""
 
-#: src/gui/qt/settings/general_tab.cpp:184
+#: src/gui/qt/settings/general_tab.cpp:182
 msgid "Masterlist prelude source"
 msgstr ""
 
-#: src/gui/qt/settings/general_tab.cpp:186
+#: src/gui/qt/settings/general_tab.cpp:184
 msgid "Display dialog when sorting makes no changes"
 msgstr ""
 
-#: src/gui/qt/settings/general_tab.cpp:188
+#: src/gui/qt/settings/general_tab.cpp:186
 msgid "Warn if the game's paths are in a case-sensitive filesystem"
 msgstr ""
 
-#: src/gui/qt/settings/general_tab.cpp:191
+#: src/gui/qt/settings/general_tab.cpp:189
 msgid "The output is logged to the LOOTDebugLog.txt file."
 msgstr ""
 
-#: src/gui/qt/settings/general_tab.cpp:193
+#: src/gui/qt/settings/general_tab.cpp:191
 msgid "A prelude source is required."
 msgstr ""
 
-#: src/gui/qt/settings/general_tab.cpp:196
+#: src/gui/qt/settings/general_tab.cpp:194
 msgid "Language changes will be applied after LOOT is restarted."
 msgstr ""
 
-#: src/gui/qt/settings/general_tab.cpp:198
+#: src/gui/qt/settings/general_tab.cpp:196
 msgid "Autodetect"
 msgstr ""
 
@@ -1229,14 +1229,14 @@ msgstr ""
 msgid "Sorting load order…"
 msgstr ""
 
-#: src/gui/state/loot_state.cpp:639
+#: src/gui/state/loot_state.cpp:636
 msgid ""
 "Your masterlist prelude repository URL and branch settings could not be "
 "migrated! You can check your LOOTDebugLog.txt (you can get to it through the "
 "File menu) for more information."
 msgstr ""
 
-#: src/gui/state/loot_state.cpp:651
+#: src/gui/state/loot_state.cpp:648
 msgid ""
 "Your masterlist repository URL and branch settings could not be migrated! "
 "You can check your LOOTDebugLog.txt (you can get to it through the File "
@@ -1246,31 +1246,31 @@ msgstr ""
 #. translators: This error is displayed when LOOT is unable to
 #. load its own settings file. The placeholder is for additional
 #. detail about what went wrong.
-#: src/gui/state/loot_state.cpp:663
+#: src/gui/state/loot_state.cpp:660
 #, c++-format
 msgid "Error: Settings parsing failed. {0}"
 msgstr ""
 
 #. translators: --auto-sort and --game are command-line arguments and
 #. shouldn't be translated.
-#: src/gui/state/loot_state.cpp:687
+#: src/gui/state/loot_state.cpp:684
 msgid "Error: --auto-sort was passed but no --game parameter was provided."
 msgstr ""
 
 #. translators: --game and --game-path are command-line arguments and
 #. shouldn't be translated.
-#: src/gui/state/loot_state.cpp:698
+#: src/gui/state/loot_state.cpp:695
 msgid "Error: --game-path was passed but no --game parameter was provided."
 msgstr ""
 
-#: src/gui/state/loot_state.cpp:719
+#: src/gui/state/loot_state.cpp:716
 msgid ""
 "No supported games were detected. Try running the launcher(s) for the "
 "supported game(s) that you have installed (e.g. press \"Play\" in Steam or "
 "GOG Galaxy), then restarting LOOT."
 msgstr ""
 
-#: src/gui/state/loot_state.cpp:748
+#: src/gui/state/loot_state.cpp:745
 #, c++-format
 msgid ""
 "The initial game with folder name \"{0}\" could not be set. If it is "
