@@ -776,7 +776,7 @@ bool CreationClubPlugins::isCreationClubPlugin(std::string_view name) const {
 namespace gui {
 Game::Game(GameSettings&& gameSettings,
            const std::filesystem::path& lootDataPath) :
-    settings_(gameSettings),
+    settings_(std::move(gameSettings)),
     gameHandle_(CreateGameHandle(getGameType(settings_.getId()),
                                  settings_.getGamePath(),
                                  settings_.getGameLocalPath())),

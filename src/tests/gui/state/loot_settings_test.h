@@ -75,6 +75,13 @@ protected:
     return str::replaceAll(path.u8string(), "\\", "\\\\");
   }
 
+  static Language cLanguage(std::pair<std::string_view, std::string_view> pair) {
+    Language language;
+    language.locale = ::rust::String(pair.first.data(), pair.first.size());
+    language.name = ::rust::String(pair.second.data(), pair.second.size());
+    return language;
+  }
+
   std::filesystem::path settingsFile_;
   std::filesystem::path unicodeSettingsFile_;
   std::filesystem::path gitRepoPath_;
@@ -111,26 +118,26 @@ TEST_F(LootSettingsTest, defaultConstructorShouldSetDefaultValues) {
 
   const auto& actualLanguages = settings_.getLanguages();
   EXPECT_EQ(20, actualLanguages.size());
-  EXPECT_EQ(Language({"en", "English"}), actualLanguages[0]);
-  EXPECT_EQ(Language({"bg", "Български"}), actualLanguages[1]);
-  EXPECT_EQ(Language({"cs", "Čeština"}), actualLanguages[2]);
-  EXPECT_EQ(Language({"da", "Dansk"}), actualLanguages[3]);
-  EXPECT_EQ(Language({"de", "Deutsch"}), actualLanguages[4]);
-  EXPECT_EQ(Language({"es", "Español"}), actualLanguages[5]);
-  EXPECT_EQ(Language({"fi", "Suomi"}), actualLanguages[6]);
-  EXPECT_EQ(Language({"fr", "Français"}), actualLanguages[7]);
-  EXPECT_EQ(Language({"it", "Italiano"}), actualLanguages[8]);
-  EXPECT_EQ(Language({"ja", "日本語"}), actualLanguages[9]);
-  EXPECT_EQ(Language({"ko", "한국어"}), actualLanguages[10]);
-  EXPECT_EQ(Language({"pl", "Polski"}), actualLanguages[11]);
-  EXPECT_EQ(Language({"pt_BR", "Português do Brasil"}), actualLanguages[12]);
-  EXPECT_EQ(Language({"pt_PT", "Português de Portugal"}), actualLanguages[13]);
-  EXPECT_EQ(Language({"ru", "Русский"}), actualLanguages[14]);
-  EXPECT_EQ(Language({"sv", "Svenska"}), actualLanguages[15]);
-  EXPECT_EQ(Language({"ta", "தமிழ்"}), actualLanguages[16]);
-  EXPECT_EQ(Language({"tr_TR", "Türkçe"}), actualLanguages[17]);
-  EXPECT_EQ(Language({"uk_UA", "Українська"}), actualLanguages[18]);
-  EXPECT_EQ(Language({"zh_CN", "简体中文"}), actualLanguages[19]);
+  EXPECT_EQ(cLanguage({"en", "English"}), actualLanguages[0]);
+  EXPECT_EQ(cLanguage({"bg", "Български"}), actualLanguages[1]);
+  EXPECT_EQ(cLanguage({"cs", "Čeština"}), actualLanguages[2]);
+  EXPECT_EQ(cLanguage({"da", "Dansk"}), actualLanguages[3]);
+  EXPECT_EQ(cLanguage({"de", "Deutsch"}), actualLanguages[4]);
+  EXPECT_EQ(cLanguage({"es", "Español"}), actualLanguages[5]);
+  EXPECT_EQ(cLanguage({"fi", "Suomi"}), actualLanguages[6]);
+  EXPECT_EQ(cLanguage({"fr", "Français"}), actualLanguages[7]);
+  EXPECT_EQ(cLanguage({"it", "Italiano"}), actualLanguages[8]);
+  EXPECT_EQ(cLanguage({"ja", "日本語"}), actualLanguages[9]);
+  EXPECT_EQ(cLanguage({"ko", "한국어"}), actualLanguages[10]);
+  EXPECT_EQ(cLanguage({"pl", "Polski"}), actualLanguages[11]);
+  EXPECT_EQ(cLanguage({"pt_BR", "Português do Brasil"}), actualLanguages[12]);
+  EXPECT_EQ(cLanguage({"pt_PT", "Português de Portugal"}), actualLanguages[13]);
+  EXPECT_EQ(cLanguage({"ru", "Русский"}), actualLanguages[14]);
+  EXPECT_EQ(cLanguage({"sv", "Svenska"}), actualLanguages[15]);
+  EXPECT_EQ(cLanguage({"ta", "தமிழ்"}), actualLanguages[16]);
+  EXPECT_EQ(cLanguage({"tr_TR", "Türkçe"}), actualLanguages[17]);
+  EXPECT_EQ(cLanguage({"uk_UA", "Українська"}), actualLanguages[18]);
+  EXPECT_EQ(cLanguage({"zh_CN", "简体中文"}), actualLanguages[19]);
 }
 
 TEST_F(LootSettingsTest, loadingShouldReadFromATomlFile) {
@@ -219,7 +226,7 @@ TEST_F(LootSettingsTest, loadingShouldReadFromATomlFile) {
   EXPECT_TRUE(settings_.getFilters().hideCRCs);
 
   EXPECT_EQ(1, settings_.getLanguages().size());
-  EXPECT_EQ(Language({"en", "English"}), settings_.getLanguages()[0]);
+  EXPECT_EQ(cLanguage({"en", "English"}), settings_.getLanguages()[0]);
 }
 
 TEST_F(LootSettingsTest,
@@ -379,9 +386,6 @@ TEST_F(LootSettingsTest, loadShouldDisableFiltersForFiltersDisabledInTomlFile) {
 
 TEST_F(LootSettingsTest,
        loadShouldRetainCurrentValueOfFilterNotPresentInTomlFile) {
-  FilterSettings filters;
-  settings_.storeFilters(filters);
-
   using std::endl;
   std::ofstream out(settingsFile_);
   out << "[filters]" << endl << "hideCRCs = true" << endl;
@@ -1752,7 +1756,7 @@ TEST_F(LootSettingsTest, saveShouldWriteSettingsToPassedTomlFile) {
       HiddenMessage{"", "general message"},
       HiddenMessage{"plugin name", "plugin message"}};
 
-  const std::vector<GameSettings> games({
+  std::vector<GameSettings> games({
       GameSettings(GameId::tes4, "")
           .setName("Game Name")
           .setMinimumHeaderVersion(2.5)
@@ -1769,7 +1773,7 @@ TEST_F(LootSettingsTest, saveShouldWriteSettingsToPassedTomlFile) {
   settings_.storeGroupsEditorWindowPosition(groupsEditorWindowPosition);
   settings_.storeCompareLoadOrdersWindowPosition(
       compareLoadOrdersWindowPosition);
-  settings_.storeGameSettings(games);
+  settings_.storeGameSettings(std::vector<GameSettings>(games));
   settings_.storeFilters(filters);
 
   settings_.save(settingsFile_);

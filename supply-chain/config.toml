@@ -22,6 +22,10 @@ url = "https://raw.githubusercontent.com/mozilla/supply-chain/main/audits.toml"
 [imports.ortham]
 url = "https://raw.githubusercontent.com/Ortham/supply-chain/refs/heads/main/audits.toml"
 
+[[exemptions.aho-corasick]]
+version = "1.1.3"
+criteria = "safe-to-deploy"
+
 [[exemptions.block-buffer]]
 version = "0.12.2"
 criteria = "safe-to-deploy"
@@ -52,6 +56,14 @@ criteria = "safe-to-deploy"
 version = "1.0.161"
 criteria = "safe-to-deploy"
 
+[[exemptions.dirs]]
+version = "6.0.0"
+criteria = "safe-to-deploy"
+
+[[exemptions.dirs-sys]]
+version = "0.5.0"
+criteria = "safe-to-deploy"
+
 [[exemptions.fixedbitset]]
 version = "0.5.7"
 criteria = "safe-to-deploy"
@@ -74,6 +86,12 @@ version = "0.3.107"
 criteria = "safe-to-deploy"
 suggest = false
 notes = "At time of review this was only built if targeting WASM, which is not an intended target."
+
+[[exemptions.libredox]]
+version = "0.1.25"
+criteria = "safe-to-deploy"
+suggest = false
+notes = "At time of review this was only built if targeting Redox, which is not an intended target."
 
 [[exemptions.link-cplusplus]]
 version = "1.0.10"
@@ -112,6 +130,22 @@ version = "6.0.0"
 criteria = "safe-to-deploy"
 suggest = false
 notes = "At time of review this was only built if targeting UEFI, which is not an intended target."
+
+[[exemptions.redox_users]]
+version = "0.5.3"
+criteria = "safe-to-deploy"
+suggest = false
+notes = "At time of review this was only built if targeting Redox, which is not an intended target."
+
+[[exemptions.regex]]
+version = "1.11.1"
+criteria = "safe-to-deploy"
+notes = "This crate's source repo is owned by the rust-lang GitHub org."
+
+[[exemptions.regex-automata]]
+version = "0.4.9"
+criteria = "safe-to-deploy"
+notes = "This crate's source repo is owned by the rust-lang GitHub org."
 
 [[exemptions.rustix]]
 version = "1.1.5"

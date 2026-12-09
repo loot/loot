@@ -2,6 +2,24 @@ use std::path::{Path, PathBuf};
 
 use crate::settings::default_masterlist_url;
 
+pub(crate) static ALL_GAME_IDS: [GameId; 15] = [
+    GameId::TES3,
+    GameId::TES4,
+    GameId::Nehrim,
+    GameId::TES5,
+    GameId::Enderal,
+    GameId::TES5SE,
+    GameId::EnderalSE,
+    GameId::TES5VR,
+    GameId::FO3,
+    GameId::FONV,
+    GameId::FO4,
+    GameId::FO4VR,
+    GameId::Starfield,
+    GameId::OpenMW,
+    GameId::OblivionRemastered,
+];
+
 #[expect(clippy::exhaustive_enums)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum GameId {
@@ -104,6 +122,23 @@ impl GameId {
     }
 
     #[must_use]
+    pub(crate) fn old_default_repo_url(self) -> Option<&'static str> {
+        match self {
+            GameId::TES3 => Some("https://github.com/loot/morrowind.git"),
+            GameId::TES4 | GameId::Nehrim => Some("https://github.com/loot/oblivion.git"),
+            GameId::TES5 => Some("https://github.com/loot/skyrim.git"),
+            GameId::Enderal | GameId::EnderalSE => Some("https://github.com/loot/enderal.git"),
+            GameId::TES5SE => Some("https://github.com/loot/skyrimse.git"),
+            GameId::TES5VR => Some("https://github.com/loot/skyrimvr.git"),
+            GameId::FO3 => Some("https://github.com/loot/fallout3.git"),
+            GameId::FONV => Some("https://github.com/loot/falloutnv.git"),
+            GameId::FO4 => Some("https://github.com/loot/fallout4.git"),
+            GameId::FO4VR => Some("https://github.com/loot/fallout4vr.git"),
+            GameId::Starfield | GameId::OpenMW | GameId::OblivionRemastered => None,
+        }
+    }
+
+    #[must_use]
     pub(crate) fn default_masterlist_url(self) -> String {
         default_masterlist_url(self.default_masterlist_repo_name())
     }
@@ -193,5 +228,31 @@ fn openmw_data_path(game_path: &Path) -> PathBuf {
             game_path.join("../share/games/openmw/resources/vfs")
         }
         _ => game_path.join("resources/vfs"),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn default_masterlist_url_should_be_non_empty_for_every_game_id() {
+        for game_id in ALL_GAME_IDS {
+            assert_ne!("", game_id.default_masterlist_url());
+        }
+    }
+
+    #[test]
+    fn old_default_repo_url_should_be_some_for_games_older_than_starfield_and_openmw() {
+        for game_id in ALL_GAME_IDS {
+            if matches!(
+                game_id,
+                GameId::OpenMW | GameId::Starfield | GameId::OblivionRemastered
+            ) {
+                assert!(game_id.old_default_repo_url().is_none());
+            } else {
+                assert!(game_id.old_default_repo_url().is_some());
+            }
+        }
     }
 }

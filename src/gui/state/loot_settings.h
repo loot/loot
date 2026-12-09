@@ -40,53 +40,20 @@
 namespace loot {
 extern const std::string DEFAULT_PRELUDE_SOURCE;
 
-struct LoadSettingsResult {
-  bool preludeMigrationFailed{false};
-  bool masterlistMigrationFailed{false};
-};
-
-struct WindowPosition {
-  int top{0};
-  int bottom{0};
-  int left{0};
-  int right{0};
-  bool maximised{false};
-};
-
 typedef rust::Language Language;
 
-struct FilterSettings {
-  bool hideVersionNumbers{false};
-  bool hideCRCs{false};
-  bool hideBashTags{true};
-  bool hideLocations{true};
-  bool hideNotes{false};
-  bool hideOfficialPluginsCleaningMessages{false};
-  bool hideAllPluginMessages{false};
-  bool hideInactivePlugins{false};
-  bool hideMessagelessPlugins{false};
-  bool hideCreationClubPlugins{false};
-  bool showOnlyNewMessages{false};
-  bool showOnlyEmptyPlugins{false};
-  bool showOnlyPluginsWithLoadAfterMetadata{false};
-  bool showOnlyPluginsWithLoadAfterUserMetadata{false};
-  bool showOnlyPluginsWithoutLoadOrderMetadata{false};
-};
+typedef rust::SettingsMigrationResult LoadSettingsResult;
 
-struct GeneralSettings {
-  bool enableDebugLogging{false};
-  bool updateMasterlistBeforeSort{true};
-  bool enableLootUpdateCheck{true};
-  bool useNoSortingChangesDialog{true};
-  bool warnOnCaseSensitiveGamePaths{true};
-  std::string defaultGame{"auto"};
-  std::string language{"en"};
-  std::string preludeSource{DEFAULT_PRELUDE_SOURCE};
-  std::string theme{"default"};
-};
+typedef rust::WindowPosition WindowPosition;
+
+typedef rust::FilterSettings FilterSettings;
+
+typedef rust::GeneralSettings GeneralSettings;
 
 class LootSettings {
 public:
+  LootSettings();
+
   LoadSettingsResult load(const std::filesystem::path& file,
                           const std::vector<std::string>& preferredUILanguages);
   void save(const std::filesystem::path& file);
@@ -105,53 +72,24 @@ public:
   std::optional<WindowPosition> getMainWindowPosition() const;
   std::optional<WindowPosition> getGroupsEditorWindowPosition() const;
   std::optional<WindowPosition> getCompareLoadOrdersWindowPosition() const;
-  const GeneralSettings& getGeneralSettings() const;
-  const std::vector<GameSettings>& getGameSettings() const;
-  const FilterSettings& getFilters() const;
-  const std::vector<Language>& getLanguages() const;
+  GeneralSettings getGeneralSettings() const;
+  std::vector<GameSettings> getGameSettings() const;
+  FilterSettings getFilters() const;
+  std::vector<Language> getLanguages() const;
 
   void setLanguage(std::string_view languageLocaleCode);
 
-  void storeGeneralSettings(const GeneralSettings& generalSettings);
+  void storeGeneralSettings(const loot::GeneralSettings& generalSettings);
   void storeLastGame(std::string_view lastGame);
   void storeMainWindowPosition(const WindowPosition& position);
   void storeGroupsEditorWindowPosition(const WindowPosition& position);
   void storeCompareLoadOrdersWindowPosition(const WindowPosition& position);
-  void storeGameSettings(const std::vector<GameSettings>& gameSettings);
+  void storeGameSettings(std::vector<GameSettings>&& gameSettings);
   void storeFilters(const FilterSettings& filters);
   void updateLastVersion();
 
 private:
-  std::string lastGame_{"auto"};
-  std::string lastVersion_;
-  GeneralSettings generalSettings_;
-  std::optional<WindowPosition> mainWindowPosition_;
-  std::optional<WindowPosition> groupsEditorWindowPosition_;
-  std::optional<WindowPosition> compareLoadOrdersWindowPosition_;
-  std::vector<GameSettings> gameSettings_;
-  FilterSettings filters_;
-  std::vector<Language> languages_{
-      Language({"en", "English"}),
-      Language({"bg", "Български"}),
-      Language({"cs", "Čeština"}),
-      Language({"da", "Dansk"}),
-      Language({"de", "Deutsch"}),
-      Language({"es", "Español"}),
-      Language({"fi", "Suomi"}),
-      Language({"fr", "Français"}),
-      Language({"it", "Italiano"}),
-      Language({"ja", "日本語"}),
-      Language({"ko", "한국어"}),
-      Language({"pl", "Polski"}),
-      Language({"pt_BR", "Português do Brasil"}),
-      Language({"pt_PT", "Português de Portugal"}),
-      Language({"ru", "Русский"}),
-      Language({"sv", "Svenska"}),
-      Language({"ta", "தமிழ்"}),
-      Language({"tr_TR", "Türkçe"}),
-      Language({"uk_UA", "Українська"}),
-      Language({"zh_CN", "简体中文"}),
-  };
+  ::rust::Box<rust::LootSettings> settings_;
 
   mutable std::recursive_mutex mutex_;
 };

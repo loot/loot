@@ -74,8 +74,8 @@ void GeneralTab::initialiseInputs(const GeneralSettings& settings,
         QVariant(QString::fromStdString(game.getFolderName())));
   }
 
-  auto gameIndex = defaultGameComboBox->findData(
-      QVariant(QString::fromStdString(settings.defaultGame)));
+  auto gameIndex =
+      defaultGameComboBox->findData(QVariant(fromUtf8(settings.defaultGame)));
   defaultGameComboBox->setCurrentIndex(gameIndex);
 
   while (languageComboBox->count() > 0) {
@@ -87,8 +87,8 @@ void GeneralTab::initialiseInputs(const GeneralSettings& settings,
                               QVariant(fromUtf8(language.locale)));
   }
 
-  auto languageIndex = languageComboBox->findData(
-      QVariant(QString::fromStdString(settings.language)));
+  auto languageIndex =
+      languageComboBox->findData(QVariant(fromUtf8(settings.language)));
   languageComboBox->setCurrentIndex(languageIndex);
 
   while (themeComboBox->count() > 0) {
@@ -102,8 +102,7 @@ void GeneralTab::initialiseInputs(const GeneralSettings& settings,
     themeComboBox->addItem(QString::fromStdString(label), QVariant(qtTheme));
   }
 
-  auto themeIndex =
-      themeComboBox->findData(QVariant(QString::fromStdString(settings.theme)));
+  auto themeIndex = themeComboBox->findData(QVariant(fromUtf8(settings.theme)));
   themeComboBox->setCurrentIndex(themeIndex);
 
   updateMasterlistCheckbox->setChecked(settings.updateMasterlistBeforeSort);
@@ -114,7 +113,7 @@ void GeneralTab::initialiseInputs(const GeneralSettings& settings,
   warnOnCaseSensitiveGamePathsCheckbox->setChecked(
       settings.warnOnCaseSensitiveGamePaths);
 
-  preludeSourceInput->setText(QString::fromStdString(settings.preludeSource));
+  preludeSourceInput->setText(fromUtf8(settings.preludeSource));
 }
 
 GeneralSettings GeneralTab::getInputValues() const {

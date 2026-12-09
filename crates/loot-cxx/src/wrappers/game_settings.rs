@@ -24,6 +24,18 @@ impl From<&loot_rs::HiddenMessage> for ffi::HiddenMessage {
     }
 }
 
+impl From<Box<GameSettings>> for loot_rs::GameSettings {
+    fn from(value: Box<GameSettings>) -> Self {
+        value.0
+    }
+}
+
+impl From<loot_rs::GameSettings> for GameSettings {
+    fn from(value: loot_rs::GameSettings) -> Self {
+        GameSettings(value)
+    }
+}
+
 #[derive(Debug)]
 pub struct GameSettings(loot_rs::GameSettings);
 

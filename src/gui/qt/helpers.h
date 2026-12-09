@@ -35,6 +35,7 @@
 #include <vector>
 
 #include "gui/state/game/game_settings.h"
+#include "loot-cxx/src/lib.rs.h"
 
 namespace loot {
 enum class FileType { Masterlist, MasterlistPrelude };

@@ -49,7 +49,6 @@
 
 #include "gui/state/logging.h"
 #include "gui/translate.h"
-#include "loot-cxx/src/lib.rs.h"
 
 namespace loot {
 QString qTranslate(const char* text) {
@@ -276,8 +275,7 @@ void writeOldMessages(const std::filesystem::path& filePath,
   for (const auto& oldMessage : oldMessages) {
     QJsonObject jsonMessage;
     if (!oldMessage.pluginName.empty()) {
-      jsonMessage["pluginName"] =
-          fromUtf8(oldMessage.pluginName);
+      jsonMessage["pluginName"] = fromUtf8(oldMessage.pluginName);
     }
     jsonMessage["text"] = fromUtf8(oldMessage.text);
 

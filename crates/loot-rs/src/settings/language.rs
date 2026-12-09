@@ -1,3 +1,5 @@
+use crate::Error;
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Language {
     pub locale: String,
@@ -7,6 +9,28 @@ pub struct Language {
 impl Language {
     pub(super) fn new(locale: String, name: String) -> Language {
         Language { locale, name }
+    }
+
+    pub(super) fn from_toml_table(language_table: &toml::Table) -> Result<Language, Error> {
+        let Some(locale) = language_table.get("locale").and_then(toml::Value::as_str) else {
+            return Err("'locale' key missing from language table".into());
+        };
+
+        let Some(name) = language_table.get("name").and_then(toml::Value::as_str) else {
+            return Err("'name' key missing from language table".into());
+        };
+
+        Ok(Language {
+            locale: locale.to_owned(),
+            name: name.to_owned(),
+        })
+    }
+
+    pub(super) fn as_toml_table(&self) -> toml::Table {
+        let mut table = toml::Table::new();
+        table.insert("locale".to_owned(), self.locale.clone().into());
+        table.insert("name".to_owned(), self.name.clone().into());
+        table
     }
 }
 
@@ -184,6 +208,36 @@ mod tests {
                     "preferred: {preferred:?}"
                 );
             }
+        }
+    }
+
+    mod from_toml_table {
+        use toml::toml;
+
+        use super::*;
+
+        #[test]
+        fn should_return_error_if_locale_is_missing() {
+            let table = toml! {
+                name = "English"
+            };
+
+            assert_eq!(
+                "'locale' key missing from language table",
+                Language::from_toml_table(&table).unwrap_err().to_string()
+            );
+        }
+
+        #[test]
+        fn should_return_error_if_name_is_missing() {
+            let table = toml! {
+                locale = "en"
+            };
+
+            assert_eq!(
+                "'name' key missing from language table",
+                Language::from_toml_table(&table).unwrap_err().to_string()
+            );
         }
     }
 }

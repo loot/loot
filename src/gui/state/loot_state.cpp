@@ -175,8 +175,8 @@ void LootState::decrementUnappliedChangeCount() {
 }
 
 std::optional<std::filesystem::path> LootState::createLOOTDataBackup() const {
-  auto backupFilename =
-      fmt::format("LOOT-backup-{}.zip",
+  auto backupFilename = fmt::format(
+      "LOOT-backup-{}.zip",
       QDateTime::currentDateTime().toString("yyyyMMddThhmmss").toStdString());
 
   auto sourceDir = paths_.getLootDataPath();
@@ -211,9 +211,7 @@ bool LootState::isNoSortingChangesDialogEnabled() const {
   return settings_.isNoSortingChangesDialogEnabled();
 }
 
-const FilterSettings& LootState::getFilters() const {
-  return settings_.getFilters();
-}
+FilterSettings LootState::getFilters() const { return settings_.getFilters(); }
 
 std::optional<WindowPosition> LootState::getMainWindowPosition() const {
   return settings_.getMainWindowPosition();
@@ -228,15 +226,15 @@ std::optional<WindowPosition> LootState::getCompareLoadOrdersWindowPosition()
   return settings_.getCompareLoadOrdersWindowPosition();
 }
 
-const GeneralSettings& LootState::getGeneralSettings() const {
+GeneralSettings LootState::getGeneralSettings() const {
   return settings_.getGeneralSettings();
 }
 
-const std::vector<GameSettings>& LootState::getGameSettings() const {
+std::vector<GameSettings> LootState::getGameSettings() const {
   return settings_.getGameSettings();
 }
 
-const std::vector<Language>& LootState::getLanguages() const {
+std::vector<Language> LootState::getLanguages() const {
   return settings_.getLanguages();
 }
 
@@ -268,7 +266,7 @@ void LootState::recordCurrentGameHiddenMessages() {
       break;
     }
   }
-  settings_.storeGameSettings(gameSettingsList);
+  settings_.storeGameSettings(std::move(gameSettingsList));
 }
 
 void LootState::recordSettings(const GeneralSettings& generalSettings,
@@ -328,8 +326,7 @@ bool LootState::doesCurrentGameSupportMediumPlugins() const {
   return this->getCurrentGame().supportsMediumPlugins();
 }
 
-std::vector<HiddenMessage> LootState::getCurrentGameHiddenMessages()
-    const {
+std::vector<HiddenMessage> LootState::getCurrentGameHiddenMessages() const {
   return this->getCurrentGame().getSettings().getHiddenMessages();
 }
 
@@ -619,7 +616,7 @@ void LootState::enrichAndStoreGameSettings(
 
   updateCurrentGameSettings(allGamesSettings);
 
-  settings_.storeGameSettings(allGamesSettings);
+  settings_.storeGameSettings(std::move(allGamesSettings));
 }
 
 std::vector<std::function<SourcedMessage(void)>> LootState::loadSettings() {
