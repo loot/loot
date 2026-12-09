@@ -11,7 +11,7 @@ use loot_rs::{
 };
 
 use log::{Callback, CallbackLogger, init_logger, set_log_level};
-use wrappers::calculate_graph_layout;
+use wrappers::{calculate_graph_layout, read_file_revision, update_file, update_file_with_data};
 
 /// # Safety
 ///
@@ -55,7 +55,19 @@ pub(crate) mod ffi {
         pub y: f64,
     }
 
+    #[derive(Clone, Debug)]
+    struct MetadataRevision {
+        pub id: String,
+        pub date: String,
+    }
+
     extern "Rust" {
+        fn read_file_revision(path: &str) -> Result<MetadataRevision>;
+
+        fn update_file_with_data(file_path: &str, data: &[u8]) -> Result<bool>;
+
+        fn update_file(source: &str, destination: &str) -> Result<bool>;
+
         fn set_log_level(enable_debug: bool);
 
         // Groups Graph Layout

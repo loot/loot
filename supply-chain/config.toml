@@ -22,6 +22,10 @@ url = "https://raw.githubusercontent.com/mozilla/supply-chain/main/audits.toml"
 [imports.ortham]
 url = "https://raw.githubusercontent.com/Ortham/supply-chain/refs/heads/main/audits.toml"
 
+[[exemptions.block-buffer]]
+version = "0.12.2"
+criteria = "safe-to-deploy"
+
 [[exemptions.cxx]]
 version = "1.0.161"
 criteria = "safe-to-deploy"
@@ -47,13 +51,39 @@ version = "0.14.5"
 criteria = "safe-to-deploy"
 notes = "This crate's source repo is owned by the rust-lang GitHub org."
 
+[[exemptions.hybrid-array]]
+version = "0.4.15"
+criteria = "safe-to-deploy"
+
 [[exemptions.link-cplusplus]]
 version = "1.0.10"
 criteria = "safe-to-deploy"
 
+[[exemptions.linux-raw-sys]]
+version = "0.12.1"
+criteria = "safe-to-run"
+suggest = false
+notes = "At time of review this was only built if targeting WASI, which is not an intended target."
+
 [[exemptions.petgraph]]
 version = "0.8.2"
 criteria = "safe-to-deploy"
+
+[[exemptions.portable-atomic]]
+version = "1.11.0"
+criteria = "safe-to-deploy"
+
+[[exemptions.r-efi]]
+version = "6.0.0"
+criteria = "safe-to-run"
+suggest = false
+notes = "At time of review this was only built if targeting UEFI, which is not an intended target."
+
+[[exemptions.rustix]]
+version = "1.1.5"
+criteria = "safe-to-run"
+suggest = false
+notes = "At time of review this was only built if targeting WASI, which is not an intended target."
 
 [[exemptions.scratch]]
 version = "1.0.8"

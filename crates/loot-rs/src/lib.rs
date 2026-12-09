@@ -3,11 +3,13 @@
 mod encoding;
 mod gettext;
 mod groups_graph;
+mod metadata_revision;
 mod str;
 
 pub use encoding::{from_windows_1252, to_windows_1252};
 pub use gettext::{set_up_translations, translate, translate_with_plural};
 pub use groups_graph::{Edge, NodePosition, NodeSize, calculate_graph_layout};
+pub use metadata_revision::{MetadataRevision, update_file, update_file_with_data};
 pub use str::{
     contains, contains_ignore_ascii_case, ends_with, ends_with_ignore_ascii_case, join,
     replace_all, split, starts_with, starts_with_ignore_ascii_case, to_lowercase, to_uppercase,

@@ -12,8 +12,13 @@ workspace = true
 
 [dependencies]
 encoding_rs = "0.8"
+jiff = "1"
 log = { version = "0.4", features = ["std"] }
 rust-sugiyama = "0.4"
+serde = { version = "1", features = ["derive"] }
+sha1 = { version = "0.11", default-features = false }
+toml = { version = "1", features = ["std", "serde", "parse", "display", "preserve_order"] }
 
 [dev-dependencies]
 formatx = "0.4"
+tempfile = "3"

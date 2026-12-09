@@ -27,6 +27,7 @@
 #include <gtest/gtest.h>
 
 #include "gui/qt/helpers.h"
+#include "rust/cxx.h"
 #include "tests/gui/test_helpers.h"
 
 namespace loot {
@@ -99,14 +100,14 @@ TEST_F(CalculateGitBlobHashTest, shouldReplaceCRLFWithLFBeforeCalculatingHash) {
 TEST_F(GetFileRevisionTest, shouldThrowIfGivenPathIsNotARegularFile) {
   createTestFile();
 
-  EXPECT_THROW(getFileRevision(rootPath_), std::runtime_error);
+  EXPECT_THROW(getFileRevision(rootPath_), ::rust::Error);
 }
 
 TEST_F(GetFileRevisionTest,
        shouldThrowIfGivenPathHasNoCorrespondingMetadataFile) {
   createTestFile();
 
-  EXPECT_THROW(getFileRevision(filePath_), std::runtime_error);
+  EXPECT_THROW(getFileRevision(filePath_), ::rust::Error);
 }
 
 TEST_F(GetFileRevisionTest, shouldThrowIfMetadataIsMissingHashProperty) {
@@ -116,7 +117,7 @@ TEST_F(GetFileRevisionTest, shouldThrowIfMetadataIsMissingHashProperty) {
   out << "update_timestamp = \"2022-01-22\"";
   out.close();
 
-  EXPECT_THROW(getFileRevision(filePath_), std::runtime_error);
+  EXPECT_THROW(getFileRevision(filePath_), ::rust::Error);
 }
 
 TEST_F(GetFileRevisionTest, shouldThrowIfMetadataIsMissingTimestampProperty) {
@@ -126,23 +127,23 @@ TEST_F(GetFileRevisionTest, shouldThrowIfMetadataIsMissingTimestampProperty) {
   out << "blob_sha1 = \"686d51d2991e7359e636720c5cb04446257a42af\"";
   out.close();
 
-  EXPECT_THROW(getFileRevision(filePath_), std::runtime_error);
+  EXPECT_THROW(getFileRevision(filePath_), ::rust::Error);
 }
 
 TEST_F(GetFileRevisionTest,
-       shouldReturnIsModifiedFalseIfFileHashEqualsRecordedHash) {
+       shouldReturnUnsuffixedIfFileHashEqualsRecordedHash) {
   createTestFile();
   createTestMetadataFile();
 
   auto revision = getFileRevision(filePath_);
 
-  EXPECT_EQ("686d51d2991e7359e636720c5cb04446257a42af", revision.id);
+  EXPECT_EQ("686d51d", revision.id);
   EXPECT_EQ("2022-01-22", revision.date);
   EXPECT_FALSE(revision.is_modified);
 }
 
 TEST_F(GetFileRevisionTest,
-       shouldReturnIsModifiedTrueIfFileHashDoesNotEqualRecordedHash) {
+       shouldReturnWithEditedSuffixesIfFileHashDoesNotEqualRecordedHash) {
   createTestMetadataFile();
 
   std::ofstream out(filePath_);
@@ -151,9 +152,9 @@ TEST_F(GetFileRevisionTest,
 
   auto revision = getFileRevision(filePath_);
 
-  EXPECT_EQ("e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", revision.id);
-  EXPECT_EQ("2022-01-22", revision.date);
-  EXPECT_TRUE(revision.is_modified);
+  EXPECT_EQ("e69de29 (edited)", revision.id);
+  EXPECT_EQ("2022-01-22 (edited)", revision.date);
+  EXPECT_FALSE(revision.is_modified);
 }
 
 TEST_F(GetFileRevisionSummaryTest, shouldReturnTheFileRevisionIfItCanBeRead) {
@@ -225,7 +226,7 @@ TEST_F(UpdateFileWithDataTest, shouldWriteMetadataFileIfHashesAreDifferent) {
   createTestFile();
 
   auto data = QByteArray("new data");
-  auto dataHash = calculateGitBlobHash(data);
+  auto dataHash = calculateGitBlobHash(data).substr(0, 7);
 
   auto result = updateFileWithData(filePath_, data);
 
@@ -241,7 +242,7 @@ TEST_F(UpdateFileWithDataTest, shouldWriteMetadataFileIfHashesAreDifferent) {
 
 TEST_F(UpdateFileWithDataTest, shouldWriteMetadataFileEvenIfHashIsUnchanged) {
   auto data = QByteArray("new data");
-  auto dataHash = calculateGitBlobHash(data);
+  auto dataHash = calculateGitBlobHash(data).substr(0, 7);
 
   std::ofstream out(filePath_);
   out << data.data();
@@ -290,7 +291,7 @@ TEST_F(UpdateFileTest, shouldWriteMetadataFileIfHashesAreDifferent) {
   out << "new data";
   out.close();
 
-  auto dataHash = calculateGitBlobHash(sourceFilePath);
+  auto dataHash = calculateGitBlobHash(sourceFilePath).substr(0, 7);
 
   auto result = updateFile(sourceFilePath, filePath_);
 
@@ -313,7 +314,7 @@ TEST_F(UpdateFileTest, shouldWriteMetadataFileEvenIfHashIsUnchanged) {
   out << "new data";
   out.close();
 
-  auto dataHash = calculateGitBlobHash(sourceFilePath);
+  auto dataHash = calculateGitBlobHash(sourceFilePath).substr(0, 7);
 
   std::filesystem::copy_file(sourceFilePath,
                              filePath_,
