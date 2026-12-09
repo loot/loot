@@ -1,15 +1,101 @@
 
 # cargo-vet audits file
 
+[[audits.crypto-common]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "0.1.6 -> 0.2.2"
+
+[[audits.digest]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "0.11.3"
+
 [[audits.formatx]]
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 version = "0.4.2"
 
+[[audits.jiff]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "1.1.0"
+
+[[audits.jiff-core]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "1.1.0"
+
+[[audits.jiff-static]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "1.1.0"
+
+[[audits.jiff-tzdb]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "1.0.0"
+
+[[audits.jiff-tzdb-platform]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "1.0.0"
+
 [[audits.rust-sugiyama]]
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 version = "0.4.0"
+
+[[audits.serde_spanned]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "1.1.1 -> 1.1.3"
+
+[[audits.sha1]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "0.10.6 -> 0.11.0"
+notes = "I can't tell if the aarch64_sha2 implementation is correct, but it doesn't look unsound."
+
+[[audits.thiserror]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "2.0.21"
+
+[[audits.thiserror-impl]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "2.0.21"
+
+[[audits.toml]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "1.2.3+spec-1.1.0"
+
+[[audits.toml_datetime]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "1.1.1+spec-1.1.0 -> 1.1.3+spec-1.1.0"
+
+[[audits.toml_parser]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "1.1.7+spec-1.1.0"
+
+[[audits.toml_writer]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "1.1.1+spec-1.1.0 -> 1.2.0+spec-1.1.0"
+
+[[audits.typenum]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "1.20.1"
+
+[[audits.winnow]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "1.0.5"
 
 [[trusted.cc]]
 criteria = "safe-to-deploy"
@@ -22,6 +108,12 @@ criteria = "safe-to-deploy"
 trusted-publisher = "github:rust-lang/cc-rs"
 start = "2025-09-05"
 end = "2027-12-07"
+
+[[trusted.libc]]
+criteria = "safe-to-deploy"
+trusted-publisher = "github:rust-lang/libc"
+start = "2026-10-02"
+end = "2027-12-08"
 
 [[trusted.windows-link]]
 criteria = "safe-to-deploy"

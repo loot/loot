@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.2\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-09 21:40+0000\n"
+"POT-Creation-Date: 2026-12-10 17:47+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#. translators: this text is displayed if LOOT has detected that the
+#. masterlist has been modified since it was downloaded.
+#: crates/loot-rs/src/metadata_revision.rs:41
+msgid "(edited)"
+msgstr ""
 
 #: src/gui/plugin_item.cpp:48
 #, c++-format
@@ -272,28 +278,22 @@ msgstr ""
 msgid "Total Plugins"
 msgstr ""
 
-#. translators: this text is displayed if LOOT has detected that the
-#. masterlist has been modified since it was downloaded.
-#: src/gui/qt/helpers.cpp:134
-msgid "(edited)"
-msgstr ""
-
-#: src/gui/qt/helpers.cpp:249
+#: src/gui/qt/helpers.cpp:99
 msgid "N/A: No masterlist present"
 msgstr ""
 
 #. translators: N/A is an abbreviation for Not Applicable.
 #. A masterlist is a database that contains information
 #. for various mods.
-#: src/gui/qt/helpers.cpp:254
+#: src/gui/qt/helpers.cpp:104
 msgid "N/A: No masterlist prelude present"
 msgstr ""
 
-#: src/gui/qt/helpers.cpp:262
+#: src/gui/qt/helpers.cpp:112
 msgid "Unknown: No revision metadata found"
 msgstr ""
 
-#: src/gui/qt/helpers.cpp:384
+#: src/gui/qt/helpers.cpp:165
 #, c++-format
 msgid "Invalid regular expression: {0}"
 msgstr ""

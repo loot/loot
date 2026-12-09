@@ -48,8 +48,6 @@ struct FileRevision {
   std::string id;
   std::string date;
   bool is_modified{false};
-
-  FileRevisionSummary toSummary() const;
 };
 
 QString qTranslate(const char* text);

@@ -49,96 +49,9 @@
 
 #include "gui/state/logging.h"
 #include "gui/translate.h"
-
-namespace {
-using loot::getLogger;
-
-static constexpr const char* METADATA_ID_KEY = "blob_sha1";
-static constexpr const char* METADATA_DATE_KEY = "update_timestamp";
-static constexpr int SHORT_HASH_LENGTH = 7;
-
-std::filesystem::path getFileMetadataPath(std::filesystem::path filePath) {
-  static constexpr const char* METADATA_PATH_SUFFIX = ".metadata.toml";
-
-  filePath += METADATA_PATH_SUFFIX;
-  return filePath;
-}
-
-void writeFileRevision(const std::filesystem::path& filePath,
-                       std::string_view id,
-                       std::string_view date) {
-  auto metadataPath = getFileMetadataPath(filePath);
-
-  auto logger = getLogger();
-  if (logger) {
-    logger->info("Writing file revision info for {} with ID {} and date {}",
-                 metadataPath.u8string(),
-                 id,
-                 date);
-  }
-
-  const auto table =
-      toml::table{{METADATA_ID_KEY, id}, {METADATA_DATE_KEY, date}};
-
-  std::ofstream out(metadataPath);
-  if (!out.is_open()) {
-    throw std::runtime_error(metadataPath.u8string() +
-                             " could not be opened for writing");
-  }
-
-  out << table;
-}
-
-bool isFileUpToDate(const std::filesystem::path& filePath,
-                    std::string_view expectedHash) {
-  if (!std::filesystem::exists(filePath)) {
-    return false;
-  }
-
-  auto logger = getLogger();
-
-  try {
-    auto existingFileHash = loot::calculateGitBlobHash(filePath);
-
-    if (logger) {
-      logger->debug("Calculated blob hash for file at {}: {}",
-                    filePath.u8string(),
-                    existingFileHash);
-    }
-
-    return expectedHash == existingFileHash;
-  } catch (const std::exception& e) {
-    if (logger) {
-      logger->error(
-          "Caught exception when getting file revision, assuming file is not "
-          "up to date: {}",
-          e.what());
-    }
-
-    return false;
-  }
-}
-}
+#include "loot-cxx/src/lib.rs.h"
 
 namespace loot {
-FileRevisionSummary FileRevision::toSummary() const {
-  FileRevisionSummary summary;
-  summary.id = id.substr(0, SHORT_HASH_LENGTH);
-  summary.date = date;
-
-  if (is_modified) {
-    auto suffix =
-        " " +
-        /* translators: this text is displayed if LOOT has detected that the
-           masterlist has been modified since it was downloaded. */
-        translate("(edited)");
-    summary.date += suffix;
-    summary.id += suffix;
-  }
-
-  return summary;
-}
-
 QString qTranslate(const char* text) {
   return QString::fromStdString(translate(text));
 }
@@ -195,33 +108,9 @@ std::string calculateGitBlobHash(const std::filesystem::path& filePath) {
 FileRevision getFileRevision(const std::filesystem::path& filePath) {
   FileRevision revision;
 
-  revision.id = calculateGitBlobHash(filePath);
-
-  auto metadataPath = getFileMetadataPath(filePath);
-
-  // Don't use toml::parse_file() as it just uses a std stream,
-  // which don't support UTF-8 paths on Windows.
-  std::ifstream in(metadataPath);
-  if (!in.is_open()) {
-    throw std::runtime_error(metadataPath.u8string() +
-                             " could not be opened for parsing");
-  }
-
-  const auto metadata = toml::parse(in, metadataPath.u8string());
-
-  auto hash = metadata[METADATA_ID_KEY].value<std::string>();
-  auto timestamp = metadata[METADATA_DATE_KEY].value<std::string>();
-
-  if (!hash.has_value()) {
-    throw std::runtime_error("blob_sha1 field is missing");
-  }
-
-  if (!timestamp.has_value()) {
-    throw std::runtime_error("update_timestamp field is missing");
-  }
-
-  revision.is_modified = revision.id != hash.value();
-  revision.date = timestamp.value();
+  auto rev = rust::read_file_revision(filePath.u8string());
+  revision.id = std::string(rev.id);
+  revision.date = std::string(rev.date);
 
   return revision;
 }
@@ -233,7 +122,13 @@ FileRevisionSummary getFileRevisionSummary(
 
   try {
     if (std::filesystem::is_regular_file(filePath)) {
-      return getFileRevision(filePath).toSummary();
+      FileRevisionSummary revision;
+
+      auto rev = rust::read_file_revision(filePath.u8string());
+      revision.id = std::string(rev.id);
+      revision.date = std::string(rev.date);
+
+      return revision;
     }
 
     if (logger) {
@@ -266,84 +161,15 @@ FileRevisionSummary getFileRevisionSummary(
 
 bool updateFileWithData(const std::filesystem::path& filePath,
                         const QByteArray& data) {
-  auto logger = getLogger();
-
-  auto newHash = calculateGitBlobHash(data);
-  auto hasChanged = !isFileUpToDate(filePath, newHash);
-
-  if (hasChanged) {
-    if (filePath.has_parent_path()) {
-      std::filesystem::create_directories(filePath.parent_path());
-    }
-
-    QFile masterlist(QString::fromStdString(filePath.u8string()));
-    if (!masterlist.open(QIODevice::WriteOnly)) {
-      if (logger) {
-        logger->error("Failed to open masterlist at {} due to error {}: {}",
-                      filePath.u8string(),
-                      static_cast<int>(masterlist.error()),
-                      masterlist.errorString().toStdString());
-      }
-      return false;
-    }
-    masterlist.write(data);
-    masterlist.close();
-  }
-
-  if (logger) {
-    auto logMessage = hasChanged ? "Updated file at {}, new blob hash is {}"
-                                 : "{} is already up to date with blob hash {}";
-    logger->debug(logMessage, filePath.u8string(), newHash);
-  }
-
-  // Update the metadata file even if the file is up to date, as the
-  // update timestamp may have changed.
-  auto updateTimestamp =
-      QDate::currentDate().toString(Qt::ISODate).toStdString();
-  writeFileRevision(filePath, newHash, updateTimestamp);
-
-  return hasChanged;
+  return rust::update_file_with_data(
+      filePath.u8string(),
+      ::rust::Slice(reinterpret_cast<const uint8_t*>(data.data()),
+                    static_cast<size_t>(data.size())));
 }
 
 bool updateFile(const std::filesystem::path& source,
                 const std::filesystem::path& destination) {
-  const auto logger = getLogger();
-  if (logger) {
-    logger->info("Updating file at \"{}\" using file at \"{}\"",
-                 destination.u8string(),
-                 source.u8string());
-  }
-
-  if (source.empty()) {
-    throw std::invalid_argument("source path is empty");
-  }
-
-  const auto newHash = calculateGitBlobHash(source);
-  const auto hasChanged = !isFileUpToDate(destination, newHash);
-
-  if (hasChanged) {
-    if (destination.has_parent_path()) {
-      std::filesystem::create_directories(destination.parent_path());
-    }
-
-    std::filesystem::copy_file(
-        source, destination, std::filesystem::copy_options::overwrite_existing);
-  }
-
-  if (logger) {
-    const auto logMessage = hasChanged
-                                ? "Updated file at {}, new blob hash is {}"
-                                : "{} is already up to date with blob hash {}";
-    logger->debug(logMessage, destination.u8string(), newHash);
-  }
-
-  // Update the metadata file even if the file is up to date, as the
-  // update timestamp may have changed.
-  const auto updateTimestamp =
-      QDate::currentDate().toString(Qt::ISODate).toStdString();
-  writeFileRevision(destination, newHash, updateTimestamp);
-
-  return hasChanged;
+  return rust::update_file(source.u8string(), destination.u8string());
 }
 
 bool isValidUrl(std::string_view location) {
