@@ -44,23 +44,11 @@ struct FileRevisionSummary {
   std::string date;
 };
 
-struct FileRevision {
-  std::string id;
-  std::string date;
-  bool is_modified{false};
-};
-
 QString qTranslate(const char* text);
 
 QString fromUtf8(std::string_view text);
 
 void scaleCardHeading(QLabel& label);
-
-std::string calculateGitBlobHash(const QByteArray& data);
-
-std::string calculateGitBlobHash(const std::filesystem::path& filePath);
-
-FileRevision getFileRevision(const std::filesystem::path& filePath);
 
 FileRevisionSummary getFileRevisionSummary(
     const std::filesystem::path& filePath,
