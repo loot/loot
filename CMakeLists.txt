@@ -163,37 +163,6 @@ else()
     FetchContent_MakeAvailable(libloot)
 endif()
 
-
-if(NOT DEFINED ZLIB_REPOSITORY)
-    set(ZLIB_REPOSITORY "https://github.com/madler/zlib")
-endif()
-
-if(NOT DEFINED ZLIB_TAG)
-    set(ZLIB_TAG "99623ef7097352da7993ba614161fd6a311e046e") # v1.4
-endif()
-
-set(ZLIB_BUILD_EXAMPLES OFF)
-set(ZLIB_COMPAT ON)
-
-set(MZ_ZLIB ON)
-set(MZ_BZIP2 OFF)
-set(MZ_LZMA OFF)
-set(MZ_PPMD OFF)
-set(MZ_ZSTD OFF)
-set(MZ_FETCH_LIBS ON)
-set(MZ_PKCRYPT OFF)
-set(MZ_WZAES OFF)
-set(MZ_OPENSSL OFF)
-set(MZ_LIBBSD OFF)
-set(MZ_SANITIZER OFF)
-set(MZ_SIGNING OFF)
-set(MZ_COMPRESS_ONLY ON)
-FetchContent_Declare(
-    MINIZIP
-    URL "https://github.com/zlib-ng/minizip-ng/archive/refs/tags/4.2.2.tar.gz"
-    URL_HASH "SHA256=71af7b9799856d8b03619df3949e9c1be9703f8de0795af71399ba283cb27aac"
-    FIND_PACKAGE_ARGS NAMES MINIZIP minizip-ng)
-
 FetchContent_Declare(
     tomlplusplus
     URL "https://github.com/marzer/tomlplusplus/archive/v3.5.1.tar.gz"
@@ -221,7 +190,7 @@ FetchContent_Declare(
     URL "https://github.com/TinyTinni/ValveFileVDF/archive/refs/tags/v1.1.1.tar.gz"
     URL_HASH "SHA256=de16a199c535c3b49f2aa0bd17e3154e02b32fa7b0949053ba6d981f8c32197f")
 
-FetchContent_MakeAvailable(fmt MINIZIP spdlog tomlplusplus ValveFileVDF)
+FetchContent_MakeAvailable(fmt spdlog tomlplusplus ValveFileVDF)
 
 add_subdirectory("${CMAKE_SOURCE_DIR}/crates/loot-cxx")
 
@@ -230,7 +199,6 @@ add_subdirectory("${CMAKE_SOURCE_DIR}/crates/loot-cxx")
 ##############################
 
 set(LOOT_SRC_GUI_CPP_FILES
-    "${CMAKE_SOURCE_DIR}/src/gui/backup.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/helpers.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/qt/back_up_load_order_dialog.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/qt/card.cpp"
@@ -307,7 +275,6 @@ set(LOOT_SRC_GUI_CPP_FILES
 
 set(LOOT_SRC_GUI_H_FILES
     "${CMAKE_SOURCE_DIR}/src/gui/application_mutex.h"
-    "${CMAKE_SOURCE_DIR}/src/gui/backup.h"
     "${CMAKE_SOURCE_DIR}/src/gui/helpers.h"
     "${CMAKE_SOURCE_DIR}/src/gui/qt/back_up_load_order_dialog.h"
     "${CMAKE_SOURCE_DIR}/src/gui/qt/card.h"
@@ -438,12 +405,6 @@ target_link_libraries(LOOT PRIVATE
 ##############################
 # Set Target-Specific Flags
 ##############################
-
-if(TARGET MINIZIP::minizip)
-    target_link_libraries(LOOT PRIVATE MINIZIP::minizip)
-elseif(TARGET MINIZIP::minizip-ng)
-    target_link_libraries(LOOT PRIVATE MINIZIP::minizip-ng)
-endif()
 
 # Include source and library directories.
 target_include_directories(LOOT PRIVATE "${CMAKE_SOURCE_DIR}/src")
