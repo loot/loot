@@ -38,6 +38,7 @@
 #include "gui/state/logging.h"
 #include "gui/string_algorithms.h"
 #include "gui/translate.h"
+#include "loot-cxx/src/lib.rs.h"
 
 namespace {
 using loot::EdgeType;
@@ -402,149 +403,6 @@ std::optional<std::filesystem::path> resolveGameFilePath(
   return std::nullopt;
 }
 
-void createBackup(const std::vector<std::string>& loadOrder,
-                  const std::filesystem::path& backupDirectory,
-                  std::string_view name,
-                  bool autoDelete) {
-  const auto timestamp = QDateTime::currentDateTimeUtc();
-
-  QJsonArray loadOrderArray;
-  for (const auto& plugin : loadOrder) {
-    loadOrderArray.push_back(QString::fromStdString(plugin));
-  }
-
-  QJsonObject json;
-  json["name"] = std::string(name).c_str();
-  json["creationTimestamp"] = timestamp.toString(Qt::DateFormat::ISODateWithMs);
-  json["autoDelete"] = autoDelete;
-  json["loadOrder"] = loadOrderArray;
-
-  const auto filename =
-      fmt::format("loadorder.{}.json", timestamp.toMSecsSinceEpoch());
-
-  std::filesystem::create_directories(backupDirectory);
-
-  std::ofstream out(backupDirectory / std::filesystem::u8path(filename));
-  out << QJsonDocument(json).toJson().toStdString();
-}
-
-std::optional<LoadOrderBackup> readLoadOrder(const std::filesystem::path& path,
-                                             bool includePlugins) {
-  const auto filename = path.filename().u8string();
-
-  if (!loot::str::startsWith(filename, "loadorder.") ||
-      !loot::str::endsWith(filename, ".json")) {
-    return std::nullopt;
-  }
-  auto file = QFile(QString::fromStdString(path.u8string()));
-
-  if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-    const auto logger = loot::getLogger();
-    if (logger) {
-      logger->error(
-          "Failed to open load order backup file at {} due to error {}: {}",
-          path.u8string(),
-          static_cast<int>(file.error()),
-          file.errorString().toStdString());
-    }
-    return std::nullopt;
-  }
-  const auto content = file.readAll();
-  file.close();
-
-  const auto json = QJsonDocument::fromJson(content).object();
-  const auto name = json.value("name").toString();
-  const auto timestamp = json.value("creationTimestamp").toString();
-  const auto autoDelete = json.value("autoDelete").toBool();
-  const auto loadOrder = json.value("loadOrder").toArray();
-
-  if (name.isEmpty() || timestamp.isEmpty()) {
-    return std::nullopt;
-  }
-
-  LoadOrderBackup backup;
-  backup.path = path;
-  backup.name = name.toStdString();
-  backup.unixTimestampMs =
-      QDateTime::fromString(timestamp, Qt::DateFormat::ISODateWithMs)
-          .toMSecsSinceEpoch();
-  backup.autoDelete = autoDelete;
-
-  if (includePlugins) {
-    for (const auto& entry : loadOrder) {
-      const auto pluginName = entry.toString();
-      if (!pluginName.isEmpty()) {
-        backup.loadOrder.push_back(pluginName.toStdString());
-      }
-    }
-  }
-
-  return backup;
-}
-
-std::vector<LoadOrderBackup> findLoadOrderBackups(
-    const std::filesystem::path& backupDirectory) {
-  std::vector<LoadOrderBackup> backups;
-
-  if (!std::filesystem::exists(backupDirectory)) {
-    return backups;
-  }
-
-  for (const auto& entry :
-       std::filesystem::directory_iterator(backupDirectory)) {
-    const auto loadOrder = readLoadOrder(entry.path(), true);
-
-    if (loadOrder.has_value()) {
-      backups.push_back(loadOrder.value());
-    }
-  }
-
-  return backups;
-}
-
-void removeOldBackups(const std::filesystem::path& backupDirectory) {
-  using std::filesystem::u8path;
-
-  constexpr size_t MAX_BACKUPS = 10;
-
-  if (!std::filesystem::exists(backupDirectory)) {
-    return;
-  }
-
-  std::map<int64_t, std::filesystem::path> backupFiles;
-
-  // Remove backups that use the old naming scheme first.
-  const auto oldBackupDirectory = backupDirectory.parent_path();
-  const auto oldBak0 = oldBackupDirectory / u8path("loadorder.bak.0");
-  const auto oldBak1 = oldBackupDirectory / u8path("loadorder.bak.1");
-  const auto oldBak2 = oldBackupDirectory / u8path("loadorder.bak.2");
-  if (std::filesystem::exists(oldBak2)) {
-    backupFiles.emplace(INT64_MIN, oldBak2);
-  }
-  if (std::filesystem::exists(oldBak1)) {
-    backupFiles.emplace(INT64_MIN + 1, oldBak1);
-  }
-  if (std::filesystem::exists(oldBak0)) {
-    backupFiles.emplace(INT64_MIN + 2, oldBak0);
-  }
-
-  for (const auto& entry :
-       std::filesystem::directory_iterator(backupDirectory)) {
-    const auto loadOrder = readLoadOrder(entry.path(), false);
-
-    if (loadOrder.has_value() && loadOrder.value().autoDelete) {
-      backupFiles.emplace(loadOrder.value().unixTimestampMs, entry.path());
-    }
-  }
-
-  while (backupFiles.size() > MAX_BACKUPS) {
-    const auto node = backupFiles.extract(backupFiles.begin());
-    if (!node.empty()) {
-      std::filesystem::remove(node.mapped());
-    }
-  }
-}
-
 std::string describeEdgeType(const EdgeType edgeType) {
   switch (edgeType) {
     case EdgeType::hardcoded:
@@ -582,23 +440,50 @@ std::string describeEdgeType(const EdgeType edgeType) {
 namespace loot {
 void backupLoadOrder(const std::vector<std::string>& loadOrder,
                      const std::filesystem::path& backupDirectory) {
-  createBackup(loadOrder,
-               backupDirectory,
-               translate("Automatic Load Order Backup"),
-               true);
-  removeOldBackups(backupDirectory);
+  std::vector<::rust::Str> loadOrderStrs;
+  for (const auto& string : loadOrder) {
+    loadOrderStrs.push_back(::rust::Str(string));
+  }
+  rust::create_automatic_load_order_backup(
+      ::rust::Slice<const ::rust::Str>(loadOrderStrs),
+      backupDirectory.u8string());
+
 }
 
 void backupLoadOrder(const std::vector<std::string>& loadOrder,
                      const std::filesystem::path& backupDirectory,
                      std::string_view name) {
-  createBackup(loadOrder, backupDirectory, name, false);
-  removeOldBackups(backupDirectory);
+  std::vector<::rust::Str> loadOrderStrs;
+  for (const auto& string : loadOrder) {
+    loadOrderStrs.push_back(::rust::Str(string));
+  }
+
+  rust::create_named_load_order_backup(
+      ::rust::Slice<const ::rust::Str>(loadOrderStrs),
+      backupDirectory.u8string(),
+      ::rust::Str(name.data(), name.size()));
 }
 
 std::vector<LoadOrderBackup> findLoadOrderBackups(
     const std::filesystem::path& backupDirectory) {
-  return ::findLoadOrderBackups(backupDirectory);
+  auto backups = rust::find_load_order_backups(backupDirectory.u8string());
+
+  std::vector<LoadOrderBackup> results;
+  for (const auto& backup : backups) {
+    LoadOrderBackup result;
+    result.path = std::string(backup.name);
+    result.name = std::string(backup.name);
+    result.unixTimestampMs = backup.unix_timestamp_ms;
+    result.autoDelete = backup.auto_delete;
+
+    for (const auto& str : backup.load_order) {
+      result.loadOrder.push_back(std::string(str));
+    }
+
+    results.push_back(result);
+  }
+
+  return results;
 }
 
 std::string escapeMarkdownASCIIPunctuation(std::string_view text) {

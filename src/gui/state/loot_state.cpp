@@ -27,7 +27,6 @@
 
 #include <QtCore/QDateTime>
 
-#include "gui/backup.h"
 #include "gui/helpers.h"
 #include "gui/qt/helpers.h"
 #include "gui/query/queries.h"
@@ -176,22 +175,14 @@ void LootState::decrementUnappliedChangeCount() {
 }
 
 std::optional<std::filesystem::path> LootState::createLOOTDataBackup() const {
-  auto backupBasename =
-      "LOOT-backup-" +
-      QDateTime::currentDateTime().toString("yyyyMMddThhmmss").toStdString();
+  auto backupFilename =
+      fmt::format("LOOT-backup-{}.zip",
+      QDateTime::currentDateTime().toString("yyyyMMddThhmmss").toStdString());
 
   auto sourceDir = paths_.getLootDataPath();
-  auto destDir = sourceDir / "backups" / backupBasename;
+  auto zipPath = sourceDir / "backups" / backupFilename;
 
-  loot::createBackup(sourceDir, destDir);
-
-  if (!std::filesystem::exists(destDir)) {
-    return std::nullopt;
-  }
-
-  auto zipPath = compressDirectory(destDir);
-
-  std::filesystem::remove_all(destDir);
+  rust::create_backup_zip(sourceDir.u8string(), zipPath.u8string());
 
   return zipPath;
 }

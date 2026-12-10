@@ -1,11 +1,24 @@
-#![cfg_attr(test, allow(clippy::non_ascii_literal, clippy::unwrap_used,))]
+#![cfg_attr(
+    test,
+    allow(
+        clippy::indexing_slicing,
+        clippy::non_ascii_literal,
+        clippy::string_slice,
+        clippy::unwrap_used,
+    )
+)]
 
+mod backups;
 mod encoding;
 mod gettext;
 mod groups_graph;
 mod metadata_revision;
 mod str;
 
+pub use backups::{
+    LoadOrderBackup, create_automatic_load_order_backup, create_backup_zip,
+    create_named_load_order_backup, find_load_order_backups,
+};
 pub use encoding::{from_windows_1252, to_windows_1252};
 pub use gettext::{set_up_translations, translate, translate_with_plural};
 pub use groups_graph::{Edge, NodePosition, NodeSize, calculate_graph_layout};

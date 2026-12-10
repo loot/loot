@@ -1,6 +1,11 @@
 
 # cargo-vet audits file
 
+[[audits.crc32fast]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "1.5.6"
+
 [[audits.crypto-common]]
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
@@ -10,6 +15,16 @@ delta = "0.1.6 -> 0.2.2"
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 version = "0.11.3"
+
+[[audits.fastrand]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "2.3.0 -> 2.5.0"
+
+[[audits.flate2]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "1.1.5 -> 1.1.11"
 
 [[audits.formatx]]
 who = "Oliver Hamlet <git@ortham.net>"
@@ -41,10 +56,45 @@ who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 version = "1.0.0"
 
+[[audits.memchr]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "2.8.3 -> 2.8.4"
+
 [[audits.rust-sugiyama]]
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 version = "0.4.0"
+
+[[audits.rustversion]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "1.0.20 -> 1.0.23"
+
+[[audits.same-file]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "1.0.6"
+
+[[audits.serde]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "1.0.229 -> 1.0.230"
+
+[[audits.serde_core]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "1.0.229 -> 1.0.230"
+
+[[audits.serde_derive]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "1.0.229 -> 1.0.230"
+
+[[audits.serde_json]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "1.0.149"
 
 [[audits.serde_spanned]]
 who = "Oliver Hamlet <git@ortham.net>"
@@ -56,6 +106,16 @@ who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 delta = "0.10.6 -> 0.11.0"
 notes = "I can't tell if the aarch64_sha2 implementation is correct, but it doesn't look unsound."
+
+[[audits.syn]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "2.0.117 -> 2.0.119"
+
+[[audits.tempfile]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "3.3.0"
 
 [[audits.thiserror]]
 who = "Oliver Hamlet <git@ortham.net>"
@@ -87,15 +147,40 @@ who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 delta = "1.1.1+spec-1.1.0 -> 1.2.0+spec-1.1.0"
 
+[[audits.typed-path]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "0.13.0"
+
 [[audits.typenum]]
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 version = "1.20.1"
 
+[[audits.walkdir]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "2.5.1"
+
 [[audits.winnow]]
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 version = "1.0.5"
+
+[[audits.zeroize]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "1.9.1 -> 1.9.2"
+
+[[audits.zeroize_derive]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "1.4.2 -> 1.5.0"
+
+[[audits.zip]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "9.9.0"
 
 [[trusted.cc]]
 criteria = "safe-to-deploy"
