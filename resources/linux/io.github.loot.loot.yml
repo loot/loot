@@ -61,29 +61,6 @@ modules:
         url: https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v2023.2.0.tar.gz
         sha256: 80cb62e62defeee67ea1885a6f72d97ac81404f8fde9cded62fb51524808a30c
 
-  - name: minizip-ng
-    buildsystem: cmake-ninja
-    builddir: true
-    config-opts:
-      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
-      - -DMZ_ZLIB=ON
-      - -DMZ_BZIP2=OFF
-      - -DMZ_LZMA=OFF
-      - -DMZ_PPMD=OFF
-      - -DMZ_ZSTD=OFF
-      - -DMZ_FETCH_LIBS=OFF
-      - -DMZ_PKCRYPT=OFF
-      - -DMZ_WZAES=OFF
-      - -DMZ_OPENSSL=OFF
-      - -DMZ_LIBBSD=OFF
-      - -DMZ_SANITIZER=OFF
-      - -DMZ_SIGNING=OFF
-      - -DMZ_COMPRESS_ONLY=ON
-    sources:
-      - type: archive
-        url: https://github.com/zlib-ng/minizip-ng/archive/refs/tags/4.2.2.tar.gz
-        sha256: 71af7b9799856d8b03619df3949e9c1be9703f8de0795af71399ba283cb27aac
-
   - name: tomlplusplus
     buildsystem: cmake-ninja
     builddir: true

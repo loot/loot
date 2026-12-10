@@ -152,8 +152,6 @@ Parameter | Values | Default |Description
 `LIBLOOT_USE_PREBUILT_MSVC_BINARY` | `ON`, `OFF` | `ON` | Controls whether builds that use MSVC will use prebuilt libloot release binaries (`ON`) or build libloot from source (`OFF`). Is effectively forced `OFF` if not using MSVC to build LOOT, or if Git is installed and a non-default value is provided for `LIBLOOT_GIT_REPOSITORY` or `LIBLOOT_GIT_COMMIT`.
 `LOOT_BUILD_TESTS` | `ON`, `OFF` | `ON` | Whether or not to build LOOT's tests.
 `LOOT_RUN_CLANG_TIDY` | `ON`, `OFF` | `OFF` | Whether or not to run clang-tidy during build. Has no effect when using CMake's MSVC generator.
-`ZLIB_REPOSITORY` | A URL | `https://github.com/madler/zlib` | The URL of the Git repository to clone when building zlib.
-`ZLIB_TAG` | A Git branch, tag or commit hash | The Git commit hash for a release | The Git branch, tag or commit to checkout when building zlib.
 
 The URL parameters can be used to supply a local path if the archive has already been downloaded (e.g. for offline builds).
 

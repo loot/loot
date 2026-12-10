@@ -48,7 +48,6 @@ set(LOOT_SRC_TESTS_GUI_H_FILES
     "${CMAKE_SOURCE_DIR}/src/tests/gui/state/loot_settings_test.h"
     "${CMAKE_SOURCE_DIR}/src/tests/gui/qt/helpers_test.h"
     "${CMAKE_SOURCE_DIR}/src/tests/gui/qt/tasks/tasks_test.h"
-    "${CMAKE_SOURCE_DIR}/src/tests/gui/backup_test.h"
     "${CMAKE_SOURCE_DIR}/src/tests/gui/helpers_test.h"
     "${CMAKE_SOURCE_DIR}/src/tests/gui/sourced_message_test.h"
     "${CMAKE_SOURCE_DIR}/src/tests/gui/test_helpers.h"
@@ -67,7 +66,6 @@ set(LOOT_GUI_TESTS_ALL_SOURCES
     ${LOOT_SRC_TESTS_GUI_CPP_FILES}
     ${LOOT_SRC_TESTS_GUI_H_FILES}
     "${CMAKE_BINARY_DIR}/generated/version.cpp"
-    "${CMAKE_SOURCE_DIR}/src/gui/backup.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/helpers.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/plugin_item.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/sourced_message.cpp"
@@ -98,7 +96,6 @@ set(LOOT_GUI_TESTS_ALL_SOURCES
     "${CMAKE_SOURCE_DIR}/src/gui/state/loot_state.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/string_algorithms.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/translate.cpp"
-    "${CMAKE_SOURCE_DIR}/src/gui/backup.h"
     "${CMAKE_SOURCE_DIR}/src/gui/helpers.h"
     "${CMAKE_SOURCE_DIR}/src/gui/plugin_item.h"
     "${CMAKE_SOURCE_DIR}/src/gui/sourced_message.h"
@@ -151,12 +148,6 @@ target_link_libraries(loot_gui_tests PRIVATE
 ##############################
 # Set Target-Specific Flags
 ##############################
-
-if(TARGET MINIZIP::minizip)
-    target_link_libraries(loot_gui_tests PRIVATE MINIZIP::minizip)
-elseif(TARGET MINIZIP::minizip-ng)
-    target_link_libraries(loot_gui_tests PRIVATE MINIZIP::minizip-ng)
-endif()
 
 target_include_directories(loot_gui_tests PRIVATE "${CMAKE_SOURCE_DIR}/src")
 target_include_directories(loot_gui_tests SYSTEM PRIVATE

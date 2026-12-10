@@ -36,13 +36,6 @@
                 <Source>.*\\include\\QtTest\\.*</Source>
                 <!-- Qt-generated sources -->
                 <Source>.*\\moc_tasks.cpp</Source>
-                <!-- minizip-related sources -->
-                <Source>.*\\mz_[a-z0-9_]+.c</Source>
-                <Source>.*\\third_party\\zlib\\crc32.c</Source>
-                <Source>.*\\third_party\\zlib\\deflate.c</Source>
-                <Source>.*\\third_party\\zlib\\adler32.c</Source>
-                <Source>.*\\third_party\\zlib\\zutil.c</Source>
-                <Source>.*\\third_party\\zlib\\trees.c</Source>
               </Exclude>
             </Sources>
 
