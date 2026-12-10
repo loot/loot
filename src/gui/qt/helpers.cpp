@@ -70,51 +70,6 @@ void scaleCardHeading(QLabel& label) {
   label.setFont(headingFont);
 }
 
-std::string calculateGitBlobHash(const QByteArray& data) {
-  auto sizeString = std::to_string(data.size());
-  auto hasher = QCryptographicHash(QCryptographicHash::Sha1);
-
-  static constexpr QByteArrayView HEADER_PREFIX = QByteArrayView("blob ");
-
-  hasher.addData(HEADER_PREFIX);
-  hasher.addData(QByteArrayView(sizeString.c_str(),
-                                static_cast<qsizetype>(sizeString.size()) + 1));
-
-  hasher.addData(data);
-
-  return QString(hasher.result().toHex()).toStdString();
-}
-
-std::string calculateGitBlobHash(const std::filesystem::path& filePath) {
-  QFile file(QString::fromStdString(filePath.u8string()));
-
-  auto result = file.open(QIODevice::ReadOnly);
-  if (!result) {
-    throw std::runtime_error(filePath.u8string() + " is not a regular file");
-  }
-
-  QByteArray fileContent = file.readAll();
-
-  // Files in LOOT's repositories are committed with LF line endings, but if the
-  // file being read is from the working directory of a local Git repository
-  // that has autocrlf enabled, it will have CRLF line endings, so the
-  // hash won't match the value calculated by Git unless the line endings
-  // are replaced.
-  fileContent.replace(QByteArray("\r\n"), QByteArray("\n"));
-
-  return calculateGitBlobHash(fileContent);
-}
-
-FileRevision getFileRevision(const std::filesystem::path& filePath) {
-  FileRevision revision;
-
-  auto rev = rust::read_file_revision(filePath.u8string());
-  revision.id = std::string(rev.id);
-  revision.date = std::string(rev.date);
-
-  return revision;
-}
-
 FileRevisionSummary getFileRevisionSummary(
     const std::filesystem::path& filePath,
     FileType fileType) {

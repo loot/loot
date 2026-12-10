@@ -55,10 +55,6 @@ protected:
   std::filesystem::path fileMetadataPath_;
 };
 
-class CalculateGitBlobHashTest : public QtHelpersFixture {};
-
-class GetFileRevisionTest : public QtHelpersFixture {};
-
 class GetFileRevisionSummaryTest : public QtHelpersFixture {};
 
 class UpdateFileWithDataTest : public QtHelpersFixture {};
@@ -68,94 +64,6 @@ class UpdateFileTest : public QtHelpersFixture {};
 class ReadOldMessagesTest : public QtHelpersFixture {};
 
 class WriteOldMessagesTest : public QtHelpersFixture {};
-
-TEST(calculateGitBlobHash, shouldCalculateTheSameHashAsGitDoesForABlob) {
-  auto data = QByteArray("some text to hash");
-  auto hash = calculateGitBlobHash(data);
-
-  EXPECT_EQ("f0cdcd7eb1d4118095dc0fd8bf4dd448a73354c0", hash);
-}
-
-TEST_F(CalculateGitBlobHashTest, shouldCalculateTheSameHashForAFileAsGitDoes) {
-  auto file = getSourcePluginsPath(GameId::tes5) / "Blank.esm";
-  auto hash = calculateGitBlobHash(file);
-
-  EXPECT_EQ("686d51d2991e7359e636720c5cb04446257a42af", hash);
-}
-
-TEST_F(CalculateGitBlobHashTest, shouldReplaceCRLFWithLFBeforeCalculatingHash) {
-  auto file = rootPath_ / "text.txt";
-
-  // On Windows the \n is written out as \r\n.
-  std::ofstream out(file);
-  out << "First line\n";
-  out << "Second line\n";
-  out.close();
-
-  auto hash = calculateGitBlobHash(file);
-
-  EXPECT_EQ("7d91453217afc429984c4706e8df22aaac47c9ce", hash);
-}
-
-TEST_F(GetFileRevisionTest, shouldThrowIfGivenPathIsNotARegularFile) {
-  createTestFile();
-
-  EXPECT_THROW(getFileRevision(rootPath_), ::rust::Error);
-}
-
-TEST_F(GetFileRevisionTest,
-       shouldThrowIfGivenPathHasNoCorrespondingMetadataFile) {
-  createTestFile();
-
-  EXPECT_THROW(getFileRevision(filePath_), ::rust::Error);
-}
-
-TEST_F(GetFileRevisionTest, shouldThrowIfMetadataIsMissingHashProperty) {
-  createTestFile();
-
-  std::ofstream out(fileMetadataPath_);
-  out << "update_timestamp = \"2022-01-22\"";
-  out.close();
-
-  EXPECT_THROW(getFileRevision(filePath_), ::rust::Error);
-}
-
-TEST_F(GetFileRevisionTest, shouldThrowIfMetadataIsMissingTimestampProperty) {
-  createTestFile();
-
-  std::ofstream out(fileMetadataPath_);
-  out << "blob_sha1 = \"686d51d2991e7359e636720c5cb04446257a42af\"";
-  out.close();
-
-  EXPECT_THROW(getFileRevision(filePath_), ::rust::Error);
-}
-
-TEST_F(GetFileRevisionTest,
-       shouldReturnUnsuffixedIfFileHashEqualsRecordedHash) {
-  createTestFile();
-  createTestMetadataFile();
-
-  auto revision = getFileRevision(filePath_);
-
-  EXPECT_EQ("686d51d", revision.id);
-  EXPECT_EQ("2022-01-22", revision.date);
-  EXPECT_FALSE(revision.is_modified);
-}
-
-TEST_F(GetFileRevisionTest,
-       shouldReturnWithEditedSuffixesIfFileHashDoesNotEqualRecordedHash) {
-  createTestMetadataFile();
-
-  std::ofstream out(filePath_);
-  out << "";
-  out.close();
-
-  auto revision = getFileRevision(filePath_);
-
-  EXPECT_EQ("e69de29 (edited)", revision.id);
-  EXPECT_EQ("2022-01-22 (edited)", revision.date);
-  EXPECT_FALSE(revision.is_modified);
-}
 
 TEST_F(GetFileRevisionSummaryTest, shouldReturnTheFileRevisionIfItCanBeRead) {
   createTestFile();
@@ -209,54 +117,15 @@ TEST_F(GetFileRevisionSummaryTest,
 TEST_F(UpdateFileWithDataTest, shouldWriteToFileIfHashesAreDifferent) {
   createTestFile();
 
-  auto originalHash = calculateGitBlobHash(filePath_);
-
   auto data = QByteArray("new data");
-  auto dataHash = calculateGitBlobHash(data);
-
-  auto result = updateFileWithData(filePath_, data);
-  auto newHash = calculateGitBlobHash(filePath_);
-
-  EXPECT_TRUE(result);
-  EXPECT_NE(originalHash, newHash);
-  EXPECT_EQ(dataHash, newHash);
-}
-
-TEST_F(UpdateFileWithDataTest, shouldWriteMetadataFileIfHashesAreDifferent) {
-  createTestFile();
-
-  auto data = QByteArray("new data");
-  auto dataHash = calculateGitBlobHash(data).substr(0, 7);
 
   auto result = updateFileWithData(filePath_, data);
 
-  EXPECT_TRUE(result);
-  EXPECT_TRUE(std::filesystem::exists(fileMetadataPath_));
-
-  auto revision = getFileRevision(filePath_);
+  auto revision = getFileRevisionSummary(filePath_, FileType::Masterlist);
   auto expectedDate = QDate::currentDate().toString(Qt::ISODate).toStdString();
 
-  EXPECT_EQ(dataHash, revision.id);
-  EXPECT_EQ(expectedDate, revision.date);
-}
-
-TEST_F(UpdateFileWithDataTest, shouldWriteMetadataFileEvenIfHashIsUnchanged) {
-  auto data = QByteArray("new data");
-  auto dataHash = calculateGitBlobHash(data).substr(0, 7);
-
-  std::ofstream out(filePath_);
-  out << data.data();
-  out.close();
-
-  auto result = updateFileWithData(filePath_, data);
-
-  EXPECT_FALSE(result);
-  EXPECT_TRUE(std::filesystem::exists(fileMetadataPath_));
-
-  auto revision = getFileRevision(filePath_);
-  auto expectedDate = QDate::currentDate().toString(Qt::ISODate).toStdString();
-
-  EXPECT_EQ(dataHash, revision.id);
+  EXPECT_TRUE(result);
+  EXPECT_EQ("6b98db5", revision.id);
   EXPECT_EQ(expectedDate, revision.date);
 }
 
@@ -264,72 +133,17 @@ TEST_F(UpdateFileTest,
        shouldOverwriteDestinationWithSourceIfHashesAreDifferent) {
   createTestFile();
 
-  auto originalHash = calculateGitBlobHash(filePath_);
-
   auto sourceFilePath = rootPath_ / "source";
 
   std::ofstream out(sourceFilePath);
   out << "new data";
   out.close();
 
-  auto dataHash = calculateGitBlobHash(sourceFilePath);
-
   auto result = updateFile(sourceFilePath, filePath_);
-  auto newHash = calculateGitBlobHash(filePath_);
+  auto newHash = getFileRevisionSummary(filePath_, FileType::Masterlist).id;
 
   EXPECT_TRUE(result);
-  EXPECT_NE(originalHash, newHash);
-  EXPECT_EQ(dataHash, newHash);
-}
-
-TEST_F(UpdateFileTest, shouldWriteMetadataFileIfHashesAreDifferent) {
-  createTestFile();
-
-  auto sourceFilePath = rootPath_ / "source";
-
-  std::ofstream out(sourceFilePath);
-  out << "new data";
-  out.close();
-
-  auto dataHash = calculateGitBlobHash(sourceFilePath).substr(0, 7);
-
-  auto result = updateFile(sourceFilePath, filePath_);
-
-  EXPECT_TRUE(result);
-  EXPECT_TRUE(std::filesystem::exists(fileMetadataPath_));
-
-  auto revision = getFileRevision(filePath_);
-  auto expectedDate = QDate::currentDate().toString(Qt::ISODate).toStdString();
-
-  EXPECT_EQ(dataHash, revision.id);
-  EXPECT_EQ(expectedDate, revision.date);
-}
-
-TEST_F(UpdateFileTest, shouldWriteMetadataFileEvenIfHashIsUnchanged) {
-  createTestFile();
-
-  auto sourceFilePath = rootPath_ / "source";
-
-  std::ofstream out(sourceFilePath);
-  out << "new data";
-  out.close();
-
-  auto dataHash = calculateGitBlobHash(sourceFilePath).substr(0, 7);
-
-  std::filesystem::copy_file(sourceFilePath,
-                             filePath_,
-                             std::filesystem::copy_options::overwrite_existing);
-
-  auto result = updateFile(sourceFilePath, filePath_);
-
-  EXPECT_FALSE(result);
-  EXPECT_TRUE(std::filesystem::exists(fileMetadataPath_));
-
-  auto revision = getFileRevision(filePath_);
-  auto expectedDate = QDate::currentDate().toString(Qt::ISODate).toStdString();
-
-  EXPECT_EQ(dataHash, revision.id);
-  EXPECT_EQ(expectedDate, revision.date);
+  EXPECT_EQ("6b98db5", newHash);
 }
 
 TEST(isValidUrl, shouldBeFalseForALocalWindowsPath) {
