@@ -11,7 +11,11 @@ use loot_rs::{
 };
 
 use log::{Callback, CallbackLogger, init_logger, set_log_level};
-use wrappers::{calculate_graph_layout, read_file_revision, update_file, update_file_with_data};
+use wrappers::{
+    calculate_graph_layout, create_automatic_load_order_backup, create_backup_zip,
+    create_named_load_order_backup, find_load_order_backups, read_file_revision, update_file,
+    update_file_with_data,
+};
 
 /// # Safety
 ///
@@ -61,12 +65,44 @@ pub(crate) mod ffi {
         pub date: String,
     }
 
+    pub struct LoadOrderBackup {
+        pub path: String,
+        pub name: String,
+        pub unix_timestamp_ms: i64,
+        pub auto_delete: bool,
+        pub load_order: Vec<String>,
+    }
+
     extern "Rust" {
+        // Backups
+        ////////////
+
+        fn create_named_load_order_backup(
+            load_order: &[&str],
+            backups_directory: &str,
+            backup_name: &str,
+        ) -> Result<String>;
+
+        fn create_automatic_load_order_backup(
+            load_order: &[&str],
+            backups_directory: &str,
+        ) -> Result<String>;
+
+        fn find_load_order_backups(backups_directory: &str) -> Result<Vec<LoadOrderBackup>>;
+
+        fn create_backup_zip(source_dir: &str, zip_file_path: &str) -> Result<()>;
+
+        // Metadata revisions
+        ///////////////////////
+
         fn read_file_revision(path: &str) -> Result<MetadataRevision>;
 
         fn update_file_with_data(file_path: &str, data: &[u8]) -> Result<bool>;
 
         fn update_file(source: &str, destination: &str) -> Result<bool>;
+
+        // Logging
+        ////////////
 
         fn set_log_level(enable_debug: bool);
 

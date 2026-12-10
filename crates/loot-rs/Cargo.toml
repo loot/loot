@@ -16,9 +16,12 @@ jiff = "1"
 log = { version = "0.4", features = ["std"] }
 rust-sugiyama = "0.4"
 serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 sha1 = { version = "0.11", default-features = false }
+tempfile = "3"
 toml = { version = "1", features = ["std", "serde", "parse", "display", "preserve_order"] }
+walkdir = "2"
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 
 [dev-dependencies]
 formatx = "0.4"
-tempfile = "3"
