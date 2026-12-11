@@ -83,9 +83,8 @@ void GeneralTab::initialiseInputs(const GeneralSettings& settings,
   }
 
   for (const auto& language : languages) {
-    languageComboBox->addItem(
-        QString::fromStdString(language.name),
-        QVariant(QString::fromStdString(language.locale)));
+    languageComboBox->addItem(fromUtf8(language.name),
+                              QVariant(fromUtf8(language.locale)));
   }
 
   auto languageIndex = languageComboBox->findData(

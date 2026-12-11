@@ -1224,53 +1224,24 @@ void LootSettings::updateLastVersion() {
 std::optional<std::string> findPreferredLanguage(
     const std::vector<std::string>& preferredUILanguages,
     const std::vector<Language>& supportedLanguages) {
-  const auto findLocale = [&](std::string_view locale) {
-    return std::find_if(supportedLanguages.begin(),
-                        supportedLanguages.end(),
-                        [&](const Language& l) { return l.locale == locale; });
-  };
-
-  for (const auto& preferredLanguage : preferredUILanguages) {
-    // Strip any codeset and modifier, e.g. the .UTF-8 in ru_RU.UTF-8.
-    auto tag =
-        preferredLanguage.substr(0, preferredLanguage.find_first_of(".@"));
-    std::replace(tag.begin(), tag.end(), '-', '_');
-
-    const auto language = tag.substr(0, tag.find('_'));
-    if (language.empty()) {
-      continue;
-    }
-
-    // The tag may also contain a script, e.g. zh_Hans_CN, but LOOT's locale
-    // codes only ever contain a language and a region.
-    std::vector<std::string> candidates{tag};
-    const auto regionPos = tag.rfind('_');
-    if (regionPos != std::string::npos) {
-      candidates.push_back(language + tag.substr(regionPos));
-    }
-    candidates.push_back(language);
-
-    for (const auto& candidate : candidates) {
-      const auto it = findLocale(candidate);
-      if (it != supportedLanguages.end()) {
-        return it->locale;
-      }
-    }
-
-    // Fall back to the first supported regional variant of the language,
-    // e.g. tr_TR for tr or uk_UA for uk.
-    const auto it =
-        std::find_if(supportedLanguages.begin(),
-                     supportedLanguages.end(),
-                     [&](const Language& l) {
-                       return str::startsWith(l.locale, language + "_");
-                     });
-    if (it != supportedLanguages.end()) {
-      return it->locale;
-    }
+  ::rust::Vec<Language> supLangVec;
+  ::rust::Vec<::rust::Str> prefLangVec;
+  for (const auto& lang : preferredUILanguages) {
+    prefLangVec.push_back(::rust::Str(lang));
   }
 
-  return std::nullopt;
+  for (const auto& lang : supportedLanguages) {
+    supLangVec.push_back(lang);
+  }
+
+  auto result = rust::find_preferred_language(
+      ::rust::Slice<const ::rust::Str>(prefLangVec), supLangVec);
+
+  if (result.empty()) {
+    return std::nullopt;
+  }
+
+  return std::string(result);
 }
 
 }

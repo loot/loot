@@ -35,6 +35,7 @@
 #include <vector>
 
 #include "gui/state/game/game_settings.h"
+#include "loot-cxx/src/lib.rs.h"
 
 namespace loot {
 extern const std::string DEFAULT_PRELUDE_SOURCE;
@@ -52,10 +53,7 @@ struct WindowPosition {
   bool maximised{false};
 };
 
-struct Language {
-  std::string locale;
-  std::string name;
-};
+typedef rust::Language Language;
 
 struct FilterSettings {
   bool hideVersionNumbers{false};

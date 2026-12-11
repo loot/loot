@@ -23,6 +23,7 @@ use wrappers::{
     },
     game_settings::{GameSettings, default_game_settings, new_game_settings},
     metadata_revision::{read_file_revision, update_file, update_file_with_data},
+    settings::find_preferred_language,
 };
 
 /// # Safety
@@ -91,6 +92,12 @@ pub(crate) mod ffi {
         pub text: String,
     }
 
+    #[derive(PartialEq)]
+    pub struct Language {
+        pub locale: String,
+        pub name: String,
+    }
+
     #[derive(Debug)]
     pub enum GameId {
         tes3,
@@ -120,6 +127,13 @@ pub(crate) mod ffi {
         pub fn default_masterlist_repo_name(game_id: GameId) -> &'static str;
 
         pub fn data_path(game_id: GameId, game_path: &str) -> String;
+    }
+
+    extern "Rust" {
+        fn find_preferred_language(
+            preferred_ui_languages: &[&str],
+            supported_languages: Vec<Language>,
+        ) -> String;
     }
 
     extern "Rust" {

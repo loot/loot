@@ -381,11 +381,10 @@ MessageContentTableWidget::MessageContentTableWidget(
     const std::vector<Language>& languages) :
     MetadataTableTab(parent) {
   for (const auto& language : languages) {
-    auto name = QString::fromStdString(language.name);
-    this->languages.push_back(
-        std::make_pair(name, QString::fromStdString(language.locale)));
+    auto name = fromUtf8(language.name);
+    this->languages.push_back(std::make_pair(name, fromUtf8(language.locale)));
 
-    languageMap.insert({language.locale, name});
+    languageMap.insert({std::string(language.locale), name});
   }
 }
 
