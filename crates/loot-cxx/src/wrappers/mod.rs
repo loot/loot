@@ -1,6 +1,7 @@
 use crate::ffi;
 
 pub mod backup;
+pub mod game_id;
 pub mod metadata_revision;
 
 pub(crate) fn calculate_graph_layout(

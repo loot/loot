@@ -65,7 +65,7 @@ std::vector<std::string> getGameFolderNames(
 std::string deriveFolderName(
     loot::GameId gameId,
     const std::vector<std::string>& existingFolderNames) {
-  const auto baseName = getDefaultLootFolderName(gameId);
+  const auto baseName = loot::getDefaultLootFolderName(gameId);
   std::string name = baseName;
   int suffixIndex = 1;
   while (std::any_of(existingFolderNames.begin(),

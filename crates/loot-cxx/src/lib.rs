@@ -17,6 +17,10 @@ use wrappers::{
         find_load_order_backups,
     },
     calculate_graph_layout,
+    game_id::{
+        data_path, default_loot_folder_name, default_masterlist_repo_name, game_name,
+        master_filename,
+    },
     metadata_revision::{read_file_revision, update_file, update_file_with_data},
 };
 
@@ -74,6 +78,37 @@ pub(crate) mod ffi {
         pub unix_timestamp_ms: i64,
         pub auto_delete: bool,
         pub load_order: Vec<String>,
+    }
+
+    #[derive(Debug)]
+    pub enum GameId {
+        tes3,
+        tes4,
+        nehrim,
+        tes5,
+        enderal,
+        tes5se,
+        enderalse,
+        tes5vr,
+        fo3,
+        fonv,
+        fo4,
+        fo4vr,
+        starfield,
+        openmw,
+        oblivionRemastered,
+    }
+
+    extern "Rust" {
+        pub fn game_name(game_id: GameId) -> &'static str;
+
+        pub fn master_filename(game_id: GameId) -> &'static str;
+
+        pub fn default_loot_folder_name(game_id: GameId) -> &'static str;
+
+        pub fn default_masterlist_repo_name(game_id: GameId) -> &'static str;
+
+        pub fn data_path(game_id: GameId, game_path: &str) -> String;
     }
 
     extern "Rust" {

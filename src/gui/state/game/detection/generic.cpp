@@ -228,7 +228,8 @@ std::optional<GameInstall> findGameInstallInRegistry(
   const auto path = loot::readPathFromRegistry(registry, registryValue);
 
   if (path.has_value() &&
-      isValidGamePath(gameId, getMasterFilename(gameId), path.value())) {
+      loot::isValidGamePath(
+          gameId, loot::getMasterFilename(gameId), path.value())) {
     // Need to check what source the game is from.
     // The generic registry keys are not written by EGS or the MS Store,
     // so treat anything other than Steam and GOG as unknown.
@@ -269,7 +270,7 @@ std::vector<GameInstall> findGameInstallsInRegistry(
 std::optional<GameInstall> findSiblingGameInstall(const GameId gameId) {
   const auto path = std::filesystem::current_path().parent_path();
 
-  if (!isValidGamePath(gameId, getMasterFilename(gameId), path)) {
+  if (!loot::isValidGamePath(gameId, loot::getMasterFilename(gameId), path)) {
     return std::nullopt;
   }
 

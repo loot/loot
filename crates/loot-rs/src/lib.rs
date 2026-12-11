@@ -10,6 +10,7 @@
 
 mod backups;
 mod encoding;
+mod game;
 mod gettext;
 mod groups_graph;
 mod metadata_revision;
@@ -20,6 +21,7 @@ pub use backups::{
     create_named_load_order_backup, find_load_order_backups,
 };
 pub use encoding::{from_windows_1252, to_windows_1252};
+pub use game::GameId;
 pub use gettext::{set_up_translations, translate, translate_with_plural};
 pub use groups_graph::{Edge, NodePosition, NodeSize, calculate_graph_layout};
 pub use metadata_revision::{MetadataRevision, update_file, update_file_with_data};

@@ -24,28 +24,13 @@
 #ifndef LOOT_GUI_STATE_GAME_GAME_ID
 #define LOOT_GUI_STATE_GAME_GAME_ID
 
-#include <cstdint>
 #include <filesystem>
 #include <string>
 
+#include "loot-cxx/src/lib.rs.h"
+
 namespace loot {
-enum struct GameId : uint8_t {
-  tes3,
-  tes4,
-  nehrim,
-  tes5,
-  enderal,
-  tes5se,
-  enderalse,
-  tes5vr,
-  fo3,
-  fonv,
-  fo4,
-  fo4vr,
-  starfield,
-  openmw,
-  oblivionRemastered,
-};
+typedef rust::GameId GameId;
 
 std::string toString(const GameId gameId);
 
