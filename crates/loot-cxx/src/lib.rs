@@ -12,9 +12,12 @@ use loot_rs::{
 
 use log::{Callback, CallbackLogger, init_logger, set_log_level};
 use wrappers::{
-    calculate_graph_layout, create_automatic_load_order_backup, create_backup_zip,
-    create_named_load_order_backup, find_load_order_backups, read_file_revision, update_file,
-    update_file_with_data,
+    backup::{
+        create_automatic_load_order_backup, create_backup_zip, create_named_load_order_backup,
+        find_load_order_backups,
+    },
+    calculate_graph_layout,
+    metadata_revision::{read_file_revision, update_file, update_file_with_data},
 };
 
 /// # Safety
