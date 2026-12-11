@@ -178,7 +178,8 @@ std::optional<std::string> getOldDefaultRepoUrl(GameId gameId) {
     case GameId::openmw:
       return std::nullopt;
     default:
-      throw std::runtime_error("Unrecognised game ID: " + toString(gameId));
+      throw std::runtime_error("Unrecognised game ID: " +
+                               loot::toString(gameId));
   }
 }
 
@@ -538,35 +539,35 @@ std::string migratePreludeSource(std::string_view source) {
 }
 
 GameId mapGameId(std::string_view gameId) {
-  if (gameId == toString(GameId::tes3)) {
+  if (gameId == loot::toString(GameId::tes3)) {
     return GameId::tes3;
-  } else if (gameId == toString(GameId::tes4)) {
+  } else if (gameId == loot::toString(GameId::tes4)) {
     return GameId::tes4;
-  } else if (gameId == toString(GameId::nehrim)) {
+  } else if (gameId == loot::toString(GameId::nehrim)) {
     return GameId::nehrim;
-  } else if (gameId == toString(GameId::tes5)) {
+  } else if (gameId == loot::toString(GameId::tes5)) {
     return GameId::tes5;
-  } else if (gameId == toString(GameId::enderal)) {
+  } else if (gameId == loot::toString(GameId::enderal)) {
     return GameId::enderal;
-  } else if (gameId == toString(GameId::tes5se)) {
+  } else if (gameId == loot::toString(GameId::tes5se)) {
     return GameId::tes5se;
-  } else if (gameId == toString(GameId::enderalse)) {
+  } else if (gameId == loot::toString(GameId::enderalse)) {
     return GameId::enderalse;
-  } else if (gameId == toString(GameId::tes5vr)) {
+  } else if (gameId == loot::toString(GameId::tes5vr)) {
     return GameId::tes5vr;
-  } else if (gameId == toString(GameId::fo3)) {
+  } else if (gameId == loot::toString(GameId::fo3)) {
     return GameId::fo3;
-  } else if (gameId == toString(GameId::fonv)) {
+  } else if (gameId == loot::toString(GameId::fonv)) {
     return GameId::fonv;
-  } else if (gameId == toString(GameId::fo4)) {
+  } else if (gameId == loot::toString(GameId::fo4)) {
     return GameId::fo4;
-  } else if (gameId == toString(GameId::fo4vr)) {
+  } else if (gameId == loot::toString(GameId::fo4vr)) {
     return GameId::fo4vr;
-  } else if (gameId == toString(GameId::starfield)) {
+  } else if (gameId == loot::toString(GameId::starfield)) {
     return GameId::starfield;
-  } else if (gameId == toString(GameId::openmw)) {
+  } else if (gameId == loot::toString(GameId::openmw)) {
     return GameId::openmw;
-  } else if (gameId == toString(GameId::oblivionRemastered)) {
+  } else if (gameId == loot::toString(GameId::oblivionRemastered)) {
     return GameId::oblivionRemastered;
   } else {
     throw std::runtime_error(

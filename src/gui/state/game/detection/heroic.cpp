@@ -179,8 +179,9 @@ std::optional<GameInstall> findGogGameInstall(
 #endif
     const std::filesystem::path& heroicConfigPath,
     const HeroicGame& game) {
-  if (!isValidGamePath(
-          game.gameId, getMasterFilename(game.gameId), game.installPath)) {
+  if (!loot::isValidGamePath(game.gameId,
+                             loot::getMasterFilename(game.gameId),
+                             game.installPath)) {
     return std::nullopt;
   }
 
