@@ -157,6 +157,11 @@ who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 version = "1.20.1"
 
+[[audits.ucd-trie]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "0.1.7 -> 0.1.8"
+
 [[audits.walkdir]]
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
@@ -182,6 +187,12 @@ who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 version = "9.9.0"
 
+[[trusted.array-parameterized-test]]
+criteria = "safe-to-deploy"
+trusted-publisher = "github:loot/libloot"
+start = "2026-11-27"
+end = "2027-12-12"
+
 [[trusted.cc]]
 criteria = "safe-to-deploy"
 trusted-publisher = "github:rust-lang/cc-rs"
@@ -205,6 +216,27 @@ criteria = "safe-to-deploy"
 user-id = 64539 # Kenny Kerr (kennykerr)
 start = "2024-07-17"
 end = "2027-12-07"
+notes = "kennykerr is on the Windows team at Microsoft."
+
+[[trusted.windows-registry]]
+criteria = "safe-to-deploy"
+user-id = 64539 # Kenny Kerr (kennykerr)
+start = "2024-02-15"
+end = "2027-12-12"
+notes = "kennykerr is on the Windows team at Microsoft."
+
+[[trusted.windows-result]]
+criteria = "safe-to-deploy"
+user-id = 64539 # Kenny Kerr (kennykerr)
+start = "2024-02-02"
+end = "2027-12-12"
+notes = "kennykerr is on the Windows team at Microsoft."
+
+[[trusted.windows-strings]]
+criteria = "safe-to-deploy"
+user-id = 64539 # Kenny Kerr (kennykerr)
+start = "2024-02-02"
+end = "2027-12-12"
 notes = "kennykerr is on the Windows team at Microsoft."
 
 [[trusted.windows-sys]]

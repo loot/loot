@@ -1,8 +1,12 @@
 use std::path::{Path, PathBuf};
 
+#[cfg(test)]
+use array_parameterized_test::test_parameter;
+
 use crate::settings::default_masterlist_url;
 
-pub(crate) static ALL_GAME_IDS: [GameId; 15] = [
+#[cfg_attr(test, test_parameter)]
+pub(crate) const ALL_GAME_IDS: [GameId; 15] = [
     GameId::TES3,
     GameId::TES4,
     GameId::Nehrim,
@@ -59,6 +63,34 @@ impl GameId {
             GameId::Starfield => "Starfield",
             GameId::OpenMW => "OpenMW",
             GameId::OblivionRemastered => "TES IV: Oblivion Remastered",
+        }
+    }
+
+    pub(super) fn executable_name(self) -> &'static str {
+        match self {
+            GameId::TES3 => "Morrowind.exe",
+            GameId::TES4 | GameId::Nehrim => "Oblivion.exe",
+            GameId::TES5 | GameId::Enderal => "TESV.exe",
+            GameId::TES5SE | GameId::EnderalSE => "SkyrimSE.exe",
+            GameId::TES5VR => "SkyrimVR.exe",
+            GameId::FO3 => "Fallout3.exe",
+            GameId::FONV => "FalloutNV.exe",
+            GameId::FO4 => "Fallout4.exe",
+            GameId::FO4VR => "Fallout4VR.exe",
+            GameId::Starfield => "Starfield.exe",
+            GameId::OpenMW => {
+                if cfg!(windows) {
+                    "openmw.exe"
+                } else {
+                    "openmw"
+                }
+            }
+            GameId::OblivionRemastered =>
+            // This is the Steam version's executable, for the Game Pass version it's
+            // OblivionRemastered/Binaries/WinGDK/OblivionRemastered-WinGDK-Shipping.exe
+            {
+                "OblivionRemastered/Binaries/Win64/OblivionRemastered-Win64-Shipping.exe"
+            }
         }
     }
 
@@ -141,6 +173,30 @@ impl GameId {
     #[must_use]
     pub(crate) fn default_masterlist_url(self) -> String {
         default_masterlist_url(self.default_masterlist_repo_name())
+    }
+
+    pub(super) fn executable_exists(self, game_path: &Path) -> bool {
+        if matches!(
+            self,
+            GameId::TES5
+                | GameId::TES5SE
+                | GameId::TES5VR
+                | GameId::Enderal
+                | GameId::EnderalSE
+                | GameId::FO4
+                | GameId::FO4VR
+                // OpenMW's executable is checked because the game paths
+                // /usr/bin and /usr/games may have the same data path, leading
+                // to two installs being recorded when there's actually only
+                // one.
+                | GameId::OpenMW
+        ) {
+            game_path.join(self.executable_name()).exists()
+        } else {
+            // Don't bother checking for the games that don't share their master
+            // plugin name.
+            true
+        }
     }
 
     #[must_use]
@@ -233,26 +289,26 @@ fn openmw_data_path(game_path: &Path) -> PathBuf {
 
 #[cfg(test)]
 mod tests {
+    use array_parameterized_test::parameterized_test;
+
     use super::*;
 
-    #[test]
-    fn default_masterlist_url_should_be_non_empty_for_every_game_id() {
-        for game_id in ALL_GAME_IDS {
-            assert_ne!("", game_id.default_masterlist_url());
-        }
+    #[parameterized_test(ALL_GAME_IDS)]
+    fn default_masterlist_url_should_be_non_empty_for_every_game_id(game_id: GameId) {
+        assert_ne!("", game_id.default_masterlist_url());
     }
 
-    #[test]
-    fn old_default_repo_url_should_be_some_for_games_older_than_starfield_and_openmw() {
-        for game_id in ALL_GAME_IDS {
-            if matches!(
-                game_id,
-                GameId::OpenMW | GameId::Starfield | GameId::OblivionRemastered
-            ) {
-                assert!(game_id.old_default_repo_url().is_none());
-            } else {
-                assert!(game_id.old_default_repo_url().is_some());
-            }
+    #[parameterized_test(ALL_GAME_IDS)]
+    fn old_default_repo_url_should_be_some_for_games_older_than_starfield_and_openmw(
+        game_id: GameId,
+    ) {
+        if matches!(
+            game_id,
+            GameId::OpenMW | GameId::Starfield | GameId::OblivionRemastered
+        ) {
+            assert!(game_id.old_default_repo_url().is_none());
+        } else {
+            assert!(game_id.old_default_repo_url().is_some());
         }
     }
 }

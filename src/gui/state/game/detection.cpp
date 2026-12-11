@@ -23,12 +23,13 @@
 
 #include "gui/state/game/detection.h"
 
-#include <algorithm>
+#include "loot-cxx/src/lib.rs.h"
 
-#include "gui/state/game/detection/common.h"
-#include "gui/state/game/detection/detail.h"
-#include "gui/state/game/detection/heroic.h"
-#include "gui/state/logging.h"
+namespace {
+::rust::Str asStr(std::string_view sv) {
+  return ::rust::Str(sv.data(), sv.size());
+}
+}
 
 using std::filesystem::u8path;
 
@@ -37,34 +38,44 @@ bool isInstalled(GameId gameId,
                  std::string_view gameFolderName,
                  std::string_view masterFilename,
                  const std::filesystem::path& gamePath) {
-  const auto logger = getLogger();
-  if (logger) {
-    logger->trace("Checking if game with folder name \"{}\" is installed.",
-                  gameFolderName);
-  }
-
-  return isValidGamePath(gameId, masterFilename, gamePath);
+  return rust::is_installed(gameId,
+                            asStr(gameFolderName),
+                            asStr(masterFilename),
+                            gamePath.u8string());
 }
 
 std::vector<GameSettings> findInstalledGames(
     const std::vector<GameSettings>& gamesSettings,
-    const std::vector<std::filesystem::path>& xboxGamingRootPaths_,
-    const std::vector<std::string>& preferredUILanguages_) {
-  const auto heroicConfigPaths = heroic::getHeroicGamesLauncherConfigPaths();
+    const std::vector<std::filesystem::path>& xboxGamingRootPaths,
+    const std::vector<std::string>& preferredUILanguages) {
+  std::vector<std::string> pathStrings;
+  std::vector<::rust::Str> pathStrs;
+  std::vector<::rust::Str> languages;
+  ::rust::Vec<::rust::Box<rust::GameSettings>> settings;
 
-  std::vector<GameSettings> gamesSettingsToUpdate = gamesSettings;
-  updateInstalledGamesSettings(gamesSettingsToUpdate,
-                               Registry(),
-                               heroicConfigPaths,
-                               xboxGamingRootPaths_,
-                               preferredUILanguages_);
+  for (const auto& path : xboxGamingRootPaths) {
+    pathStrings.push_back(path.u8string());
+    pathStrs.push_back(pathStrings.back());
+  }
 
-  std::sort(gamesSettingsToUpdate.begin(),
-            gamesSettingsToUpdate.end(),
-            [](const GameSettings& lhs, const GameSettings& rhs) {
-              return lhs.getName() < rhs.getName();
-            });
+  for (const auto& language : preferredUILanguages) {
+    languages.push_back(language);
+  }
 
-  return gamesSettingsToUpdate;
+  for (const auto& game : gamesSettings) {
+    settings.push_back(game.cloneInner());
+  }
+
+  const auto rustResults =
+      rust::find_installed_games(std::move(settings),
+                                 ::rust::Slice<const ::rust::Str>(pathStrs),
+                                 ::rust::Slice<const ::rust::Str>(languages));
+
+  std::vector<GameSettings> results;
+  for (const auto& rustResult : rustResults) {
+    results.push_back(GameSettings(rustResult->boxed_clone()));
+  }
+
+  return results;
 }
 }

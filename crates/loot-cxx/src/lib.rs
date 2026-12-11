@@ -16,12 +16,13 @@ use wrappers::{
         create_automatic_load_order_backup, create_backup_zip, create_named_load_order_backup,
         find_load_order_backups,
     },
-    calculate_graph_layout,
+    calculate_graph_layout, find_installed_games,
     game_id::{
         data_path, default_loot_folder_name, default_masterlist_repo_name, game_name,
         master_filename,
     },
     game_settings::{GameSettings, default_game_settings, new_game_settings},
+    is_installed,
     metadata_revision::{read_file_revision, update_file, update_file_with_data},
     settings::{LootSettings, default_loot_settings, find_preferred_language},
 };
@@ -172,6 +173,21 @@ pub(crate) mod ffi {
         pub fn default_masterlist_repo_name(game_id: GameId) -> &'static str;
 
         pub fn data_path(game_id: GameId, game_path: &str) -> String;
+    }
+
+    extern "Rust" {
+        pub fn find_installed_games(
+            games_settings: Vec<Box<GameSettings>>,
+            xbox_gaming_root_paths: &[&str],
+            preferred_ui_languages: &[&str],
+        ) -> Vec<Box<GameSettings>>;
+
+        pub fn is_installed(
+            game_id: GameId,
+            game_folder_name: &str,
+            master_filename: &str,
+            game_path: &str,
+        ) -> bool;
     }
 
     extern "Rust" {
