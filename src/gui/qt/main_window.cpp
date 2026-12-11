@@ -1831,7 +1831,7 @@ void MainWindow::on_actionUnhideGeneralMessages_triggered() {
   try {
     std::vector<HiddenMessage> hiddenMessages;
     for (const auto& hiddenMessage : state->getCurrentGameHiddenMessages()) {
-      if (hiddenMessage.pluginName.has_value()) {
+      if (!hiddenMessage.pluginName.empty()) {
         hiddenMessages.push_back(hiddenMessage);
       }
     }

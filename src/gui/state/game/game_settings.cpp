@@ -28,75 +28,11 @@
 #include <algorithm>
 
 namespace {
-using loot::GameId;
-
-static constexpr float MORROWIND_MINIMUM_HEADER_VERSION = 1.2f;
-static constexpr float OBLIVION_MINIMUM_HEADER_VERSION = 0.8f;
-static constexpr float SKYRIM_FO3_MINIMUM_HEADER_VERSION = 0.94f;
-static constexpr float SKYRIM_SE_MINIMUM_HEADER_VERSION = 1.7f;
-static constexpr float FONV_MINIMUM_HEADER_VERSION = 1.32f;
-static constexpr float FO4_MINIMUM_HEADER_VERSION = 0.95f;
-static constexpr float STARFIELD_MINIMUM_HEADER_VERSION = 0.96f;
-
-float getMinimumHeaderVersion(const GameId gameId) {
-  switch (gameId) {
-    case GameId::tes3:
-    case GameId::openmw:
-      return MORROWIND_MINIMUM_HEADER_VERSION;
-    case GameId::tes4:
-    case GameId::nehrim:
-    case GameId::oblivionRemastered:
-      return OBLIVION_MINIMUM_HEADER_VERSION;
-    case GameId::tes5:
-    case GameId::enderal:
-      return SKYRIM_FO3_MINIMUM_HEADER_VERSION;
-    case GameId::tes5se:
-    case GameId::tes5vr:
-    case GameId::enderalse:
-      return SKYRIM_SE_MINIMUM_HEADER_VERSION;
-    case GameId::fo3:
-      return SKYRIM_FO3_MINIMUM_HEADER_VERSION;
-    case GameId::fonv:
-      return FONV_MINIMUM_HEADER_VERSION;
-    case GameId::fo4:
-    case GameId::fo4vr:
-      return FO4_MINIMUM_HEADER_VERSION;
-    case GameId::starfield:
-      return STARFIELD_MINIMUM_HEADER_VERSION;
-    default:
-      throw std::logic_error("Unrecognised game ID");
-  }
+::rust::String toRustString(std::string_view str) {
+  return ::rust::String(str.data(), str.size());
 }
-
-std::string getDefaultMasterlistRepositoryName(const GameId gameId) {
-  switch (gameId) {
-    case GameId::tes3:
-    case GameId::openmw:
-      return "morrowind";
-    case GameId::tes4:
-    case GameId::nehrim:
-    case GameId::oblivionRemastered:
-      return "oblivion";
-    case GameId::tes5:
-      return "skyrim";
-    case GameId::enderal:
-    case GameId::enderalse:
-      return "enderal";
-    case GameId::tes5se:
-    case GameId::tes5vr:
-      return "skyrimse";
-    case GameId::fo3:
-      return "fallout3";
-    case GameId::fonv:
-      return "falloutnv";
-    case GameId::fo4:
-    case GameId::fo4vr:
-      return "fallout4";
-    case GameId::starfield:
-      return "starfield";
-    default:
-      throw std::logic_error("Unrecognised game type");
-  }
+::rust::Str toRustStr(std::string_view str) {
+  return ::rust::Str(str.data(), str.size());
 }
 }
 
@@ -109,122 +45,141 @@ std::string getDefaultMasterlistUrl(std::string_view repositoryName) {
 }
 
 std::string getDefaultMasterlistUrl(const GameId gameId) {
-  const auto repoName = getDefaultMasterlistRepositoryName(gameId);
+  const auto repoName = rust::default_masterlist_repo_name(gameId);
 
-  return getDefaultMasterlistUrl(repoName);
+  return getDefaultMasterlistUrl(
+      std::string_view(repoName.data(), repoName.size()));
 }
 
-bool operator==(const HiddenMessage& lhs, const HiddenMessage& rhs) {
-  return lhs.pluginName == rhs.pluginName && lhs.text == rhs.text;
-}
+GameSettings::GameSettings() : settings_(rust::default_game_settings()) {}
+
+GameSettings::GameSettings(::rust::Box<rust::GameSettings>&& settings) :
+    settings_(std::move(settings)) {}
 
 GameSettings::GameSettings(const GameId gameId, std::string_view lootFolder) :
-    id_(gameId),
-    name_(getGameName(gameId)),
-    masterFile_(loot::getMasterFilename(gameId)),
-    minimumHeaderVersion_(::getMinimumHeaderVersion(gameId)),
-    lootFolderName_(lootFolder),
-    masterlistSource_(getDefaultMasterlistUrl(gameId)) {}
+    settings_(rust::new_game_settings(
+        gameId,
+        ::rust::String(lootFolder.data(), lootFolder.size()))) {}
 
-GameId GameSettings::getId() const { return id_; }
+GameSettings::GameSettings(const GameSettings& other) :
+    settings_(other.settings_->boxed_clone()) {}
 
-std::string GameSettings::getName() const { return name_; }
+GameSettings::GameSettings(GameSettings&& other) :
+    settings_(std::move(other.settings_)) {}
 
-std::string GameSettings::getFolderName() const { return lootFolderName_; }
+GameSettings& GameSettings::operator=(const GameSettings& other) {
+  settings_ = other.settings_->boxed_clone();
+  return *this;
+}
 
-std::string GameSettings::getMasterFilename() const { return masterFile_; }
+GameSettings& GameSettings::operator=(GameSettings&& other) {
+  settings_ = std::move(other.settings_);
+  return *this;
+}
+
+::rust::Box<rust::GameSettings> GameSettings::cloneInner() {
+  return settings_->boxed_clone();
+}
+
+GameId GameSettings::getId() const { return settings_->id(); }
+
+std::string GameSettings::getName() const {
+  return std::string(settings_->name());
+}
+
+std::string GameSettings::getFolderName() const {
+  return std::string(settings_->loot_folder_name());
+}
+
+std::string GameSettings::getMasterFilename() const {
+  return std::string(settings_->master_filename());
+}
 
 float GameSettings::getMinimumHeaderVersion() const {
-  return minimumHeaderVersion_;
+  return settings_->minimum_header_version();
 }
 
 std::string GameSettings::getMasterlistSource() const {
-  return masterlistSource_;
+  return std::string(settings_->masterlist_source());
 }
 
-std::filesystem::path GameSettings::getGamePath() const { return gamePath_; }
+std::filesystem::path GameSettings::getGamePath() const {
+  const auto string = settings_->game_path();
+  return std::filesystem::u8path(string.begin(), string.end());
+}
 
 std::filesystem::path GameSettings::getGameLocalPath() const {
-  return gameLocalPath_;
+  const auto string = settings_->game_local_path();
+  return std::filesystem::u8path(string.begin(), string.end());
 }
 
 std::filesystem::path GameSettings::getDataPath() const {
-  return loot::getDataPath(id_, gamePath_);
+  const auto string = settings_->data_path();
+  return std::filesystem::u8path(string.begin(), string.end());
 }
 
-const std::vector<HiddenMessage>& GameSettings::getHiddenMessages() const {
-  return hiddenMessages_;
+std::vector<HiddenMessage> GameSettings::getHiddenMessages() const {
+  std::vector<HiddenMessage> vector;
+  for (auto&& hidden : settings_->hidden_messages()) {
+    vector.push_back(hidden);
+  }
+
+  return vector;
 }
 
 GameSettings& GameSettings::setName(std::string_view name) {
-  name_ = name;
+  settings_->set_name(toRustString(name.data()));
   return *this;
 }
 
 GameSettings& GameSettings::setMaster(std::string_view masterFile) {
-  masterFile_ = masterFile;
+  settings_->set_master_filename(toRustString(masterFile));
   return *this;
 }
 
 GameSettings& GameSettings::setMinimumHeaderVersion(
     float minimumHeaderVersion) {
-  minimumHeaderVersion_ = minimumHeaderVersion;
+  settings_->set_minimum_header_version(minimumHeaderVersion);
   return *this;
 }
 
 GameSettings& GameSettings::setMasterlistSource(std::string_view source) {
-  masterlistSource_ = source;
+  settings_->set_masterlist_source(toRustString(source));
   return *this;
 }
 
 GameSettings& GameSettings::setGamePath(const std::filesystem::path& path) {
-  gamePath_ = path;
+  settings_->set_game_path(toRustString(path.u8string()));
   return *this;
 }
 
 GameSettings& GameSettings::setGameLocalPath(
     const std::filesystem::path& path) {
-  gameLocalPath_ = path;
+  settings_->set_game_local_path(toRustString(path.u8string()));
   return *this;
 }
 
 GameSettings& GameSettings::setHiddenMessages(
     const std::vector<HiddenMessage>& hiddenMessages) {
-  hiddenMessages_ = hiddenMessages;
+  ::rust::Vec<HiddenMessage> vec;
+  for (auto&& hidden : hiddenMessages) {
+    vec.push_back(hidden);
+  }
+
+  settings_->set_hidden_messages(vec);
   return *this;
 }
 
 void GameSettings::hideMessage(std::string_view pluginName,
                                std::string_view messageText) {
-  HiddenMessage message;
-  if (!pluginName.empty()) {
-    message.pluginName = pluginName;
-  }
-  message.text = messageText;
-
-  auto it = std::find(hiddenMessages_.begin(), hiddenMessages_.end(), message);
-  if (it == hiddenMessages_.end()) {
-    hiddenMessages_.push_back(message);
-  }
+  settings_->hide_message(toRustStr(pluginName), toRustStr(messageText));
 }
 
 bool GameSettings::hasHiddenGeneralMessages() const {
-  for (const auto& hiddenMessage : hiddenMessages_) {
-    if (!hiddenMessage.pluginName.has_value()) {
-      return true;
-    }
-  }
-
-  return false;
+  return settings_->has_hidden_general_messages();
 }
 
 bool GameSettings::pluginHasHiddenMessages(std::string_view pluginName) const {
-  for (const auto& hiddenMessage : hiddenMessages_) {
-    if (hiddenMessage.pluginName == pluginName) {
-      return true;
-    }
-  }
-
-  return false;
+  return settings_->plugin_has_hidden_messages(toRustStr(pluginName));
 }
 }

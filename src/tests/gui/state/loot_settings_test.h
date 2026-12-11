@@ -1448,7 +1448,7 @@ TEST_F(LootSettingsTest, loadingShouldReadHiddenMessagesForTheParentGame) {
   settings_.load(settingsFile_, {});
 
   std::vector<HiddenMessage> expectedMessages{
-      HiddenMessage{std::nullopt, "general message"},
+      HiddenMessage{"", "general message"},
       HiddenMessage{"plugin name", "plugin message"}};
   const auto& messages = settings_.getGameSettings().at(0).getHiddenMessages();
 
@@ -1749,7 +1749,7 @@ TEST_F(LootSettingsTest, saveShouldWriteSettingsToPassedTomlFile) {
   compareLoadOrdersWindowPosition.maximised = true;
 
   std::vector<HiddenMessage> hiddenMessages{
-      HiddenMessage{std::nullopt, "general message"},
+      HiddenMessage{"", "general message"},
       HiddenMessage{"plugin name", "plugin message"}};
 
   const std::vector<GameSettings> games({

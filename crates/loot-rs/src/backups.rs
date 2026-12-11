@@ -462,14 +462,9 @@ mod tests {
     }
 
     mod create_automatic_load_order_backup {
-        use super::*;
+        use crate::assert_eq_empty_slice;
 
-        macro_rules! assert_eq_empty_string_slice {
-            ($cond:expr) => {{
-                let empty: [String; 0] = [];
-                assert_eq!($cond, &empty);
-            }};
-        }
+        use super::*;
 
         #[test]
         fn preserves_an_empty_load_order() {
@@ -483,7 +478,7 @@ mod tests {
             assert_ne!("", backups[0].name);
             assert_ne!(0, backups[0].unix_timestamp_ms);
             assert!(backups[0].auto_delete);
-            assert_eq_empty_string_slice!(backups[0].load_order.as_slice());
+            assert_eq_empty_slice!(String, backups[0].load_order.as_slice());
         }
 
         #[test]

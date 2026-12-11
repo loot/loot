@@ -233,7 +233,7 @@ TEST_P(GameSettingsTest, setGamePathShouldStoreGivenValue) {
 
 TEST_P(GameSettingsTest, setHiddenMessagesShouldStoreGivenValue) {
   std::vector<HiddenMessage> messages{
-      HiddenMessage{std::nullopt, "general message"},
+      HiddenMessage{"", "general message"},
       HiddenMessage{"plugin name", "plugin message"}};
 
   settings_.setHiddenMessages(messages);
@@ -243,11 +243,14 @@ TEST_P(GameSettingsTest, setHiddenMessagesShouldStoreGivenValue) {
 
 TEST_P(GameSettingsTest, hideMessageShouldAppendNewHiddenMessage) {
   std::vector<HiddenMessage> messages{
-      HiddenMessage{std::nullopt, "general message"},
+      HiddenMessage{"", "general message"},
       HiddenMessage{"plugin name", "plugin message"}};
 
-  settings_.hideMessage("", messages[0].text);
-  settings_.hideMessage(messages[1].pluginName.value(), messages[1].text);
+  settings_.hideMessage("", std::string_view(messages[0].text.data(), messages[0].text.size()));
+  settings_.hideMessage(
+      std::string_view(messages[1].pluginName.data(),
+                       messages[1].pluginName.size()),
+      std::string_view(messages[1].text.data(), messages[1].text.size()));
 
   EXPECT_EQ(messages, settings_.getHiddenMessages());
 }
@@ -255,13 +258,17 @@ TEST_P(GameSettingsTest, hideMessageShouldAppendNewHiddenMessage) {
 TEST_P(GameSettingsTest,
        hideMessageShouldMakeNoChangesIfMessageIsAlreadyHidden) {
   std::vector<HiddenMessage> messages{
-      HiddenMessage{std::nullopt, "general message"},
+      HiddenMessage{"", "general message"},
       HiddenMessage{"plugin name", "plugin message"}};
 
   settings_.setHiddenMessages(messages);
 
-  settings_.hideMessage("", messages[0].text);
-  settings_.hideMessage(messages[1].pluginName.value(), messages[1].text);
+  settings_.hideMessage(
+      "", std::string_view(messages[0].text.data(), messages[0].text.size()));
+  settings_.hideMessage(
+      std::string_view(messages[1].pluginName.data(),
+                       messages[1].pluginName.size()),
+      std::string_view(messages[1].text.data(), messages[1].text.size()));
 
   EXPECT_EQ(messages, settings_.getHiddenMessages());
 }
@@ -285,7 +292,7 @@ TEST_P(
     GameSettingsTest,
     pluginHasHiddenMessagesShouldBeFalseIfThereAreNoMessagesWithTheGivenPluginName) {
   std::vector<HiddenMessage> messages{
-      HiddenMessage{std::nullopt, "general message"},
+      HiddenMessage{"", "general message"},
       HiddenMessage{"other plugin name", "plugin message"}};
 
   settings_.setHiddenMessages(messages);
@@ -297,7 +304,7 @@ TEST_P(
     GameSettingsTest,
     pluginHasHiddenMessagesShouldBeTrueIfThereIsAMessageWithTheGivenPluginName) {
   std::vector<HiddenMessage> messages{
-      HiddenMessage{std::nullopt, "general message"},
+      HiddenMessage{"", "general message"},
       HiddenMessage{"plugin name", "plugin message"}};
 
   settings_.setHiddenMessages(messages);

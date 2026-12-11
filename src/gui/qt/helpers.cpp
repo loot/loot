@@ -60,6 +60,10 @@ QString fromUtf8(std::string_view text) {
   return QString::fromUtf8(text.data(), static_cast<qsizetype>(text.size()));
 }
 
+QString fromUtf8(::rust::Str text) {
+  return QString::fromUtf8(text.data(), static_cast<qsizetype>(text.size()));
+}
+
 void scaleCardHeading(QLabel& label) {
   // Scale the current font size by a multiplier to respect Windows' font
   // scaling, which setting the font size in QSS doesn't do.
@@ -271,11 +275,11 @@ void writeOldMessages(const std::filesystem::path& filePath,
   QJsonArray messages;
   for (const auto& oldMessage : oldMessages) {
     QJsonObject jsonMessage;
-    if (oldMessage.pluginName.has_value()) {
+    if (!oldMessage.pluginName.empty()) {
       jsonMessage["pluginName"] =
-          QString::fromStdString(oldMessage.pluginName.value());
+          fromUtf8(oldMessage.pluginName);
     }
-    jsonMessage["text"] = QString::fromStdString(oldMessage.text);
+    jsonMessage["text"] = fromUtf8(oldMessage.text);
 
     messages.push_back(jsonMessage);
   }

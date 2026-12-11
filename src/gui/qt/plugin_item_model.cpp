@@ -603,10 +603,11 @@ void PluginItemModel::setHiddenMessages(
   hiddenGeneralMessages.clear();
 
   for (const auto& hiddenMessage : hiddenMessages) {
-    if (hiddenMessage.pluginName.has_value()) {
-      hideMessage(hiddenMessage.pluginName.value(), hiddenMessage.text);
+    if (!hiddenMessage.pluginName.empty()) {
+      (hideMessage(std::string(hiddenMessage.pluginName),
+                   std::string(hiddenMessage.text)));
     } else {
-      hideGeneralMessage(hiddenMessage.text);
+      hideGeneralMessage(std::string(hiddenMessage.text));
     }
   }
 
@@ -661,7 +662,7 @@ std::vector<HiddenMessage> PluginItemModel::getCurrentMessages() const {
   std::vector<HiddenMessage> messages;
 
   for (const auto& message : generalInformation.generalMessages) {
-    messages.push_back(HiddenMessage{std::nullopt, message.text});
+    messages.push_back(HiddenMessage{"", message.text});
   }
 
   for (const auto& plugin : items) {
@@ -682,17 +683,17 @@ void PluginItemModel::setOldMessages(
   oldGeneralMessages.clear();
 
   for (const auto& oldMessage : oldMessages) {
-    if (oldMessage.pluginName.has_value()) {
-      std::string pluginName = oldMessage.pluginName.value();
+    if (!oldMessage.pluginName.empty()) {
+      std::string pluginName(oldMessage.pluginName);
       auto it = oldMessagesByPluginName.find(pluginName);
       if (it == oldMessagesByPluginName.end()) {
-        oldMessagesByPluginName.emplace(pluginName,
-                                        std::unordered_set{oldMessage.text});
+        oldMessagesByPluginName.emplace(
+            pluginName, std::unordered_set{std::string(oldMessage.text)});
       } else {
-        it->second.insert(oldMessage.text);
+        it->second.insert(std::string(oldMessage.text));
       }
     } else {
-      oldGeneralMessages.insert(oldMessage.text);
+      oldGeneralMessages.insert(std::string(oldMessage.text));
     }
   }
 

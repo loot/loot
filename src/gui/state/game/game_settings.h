@@ -30,6 +30,7 @@
 #include <vector>
 
 #include "gui/state/game/game_id.h"
+#include "loot-cxx/src/lib.rs.h"
 
 namespace loot {
 static constexpr const char* MASTERLIST_FILENAME = "masterlist.yaml";
@@ -39,17 +40,22 @@ std::string getDefaultMasterlistUrl(std::string_view repositoryName);
 
 std::string getDefaultMasterlistUrl(const GameId gameId);
 
-struct HiddenMessage {
-  std::optional<std::string> pluginName;
-  std::string text;
-};
-
-bool operator==(const HiddenMessage& lhs, const HiddenMessage& rhs);
+typedef rust::HiddenMessage HiddenMessage;
 
 class GameSettings {
 public:
-  GameSettings() = default;
+  GameSettings();
+  GameSettings(::rust::Box<rust::GameSettings>&& settings);
   GameSettings(const GameId gameId, std::string_view lootFolder);
+
+  GameSettings(const GameSettings& other);
+  GameSettings(GameSettings&& other);
+  ~GameSettings() = default;
+
+  GameSettings& operator=(const GameSettings& other);
+  GameSettings& operator=(GameSettings && other);
+
+  ::rust::Box<rust::GameSettings> cloneInner();
 
   GameId getId() const;
   std::string getName() const;
@@ -61,7 +67,7 @@ public:
   std::filesystem::path getGameLocalPath() const;
   std::filesystem::path getDataPath() const;
 
-  const std::vector<HiddenMessage>& getHiddenMessages() const;
+  std::vector<HiddenMessage> getHiddenMessages() const;
 
   bool pluginHasHiddenMessages(std::string_view pluginName) const;
 
@@ -80,19 +86,7 @@ public:
   bool hasHiddenGeneralMessages() const;
 
 private:
-  GameId id_{GameId::tes4};
-  std::string name_;
-  std::string masterFile_;
-  float minimumHeaderVersion_{0.0f};
-
-  std::string lootFolderName_;
-
-  std::string masterlistSource_;
-
-  std::filesystem::path gamePath_;
-  std::filesystem::path gameLocalPath_;
-
-  std::vector<HiddenMessage> hiddenMessages_;
+  ::rust::Box<rust::GameSettings> settings_;
 };
 }
 

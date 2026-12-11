@@ -102,7 +102,7 @@ public:
   bool doesCurrentGameSupportLightPlugins() const override;
   bool doesCurrentGameSupportMediumPlugins() const override;
 
-  const std::vector<HiddenMessage>& getCurrentGameHiddenMessages()
+  std::vector<HiddenMessage> getCurrentGameHiddenMessages()
       const override;
   bool pluginHasHiddenMessages(std::string_view pluginName) const override;
   bool hasHiddenGeneralMessages() const override;
