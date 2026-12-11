@@ -48,6 +48,8 @@ QString qTranslate(const char* text);
 
 QString fromUtf8(std::string_view text);
 
+QString fromUtf8(::rust::Str text);
+
 void scaleCardHeading(QLabel& label);
 
 FileRevisionSummary getFileRevisionSummary(

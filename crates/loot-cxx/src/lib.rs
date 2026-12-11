@@ -21,6 +21,7 @@ use wrappers::{
         data_path, default_loot_folder_name, default_masterlist_repo_name, game_name,
         master_filename,
     },
+    game_settings::{GameSettings, default_game_settings, new_game_settings},
     metadata_revision::{read_file_revision, update_file, update_file_with_data},
 };
 
@@ -44,7 +45,11 @@ pub unsafe extern "C" fn loot_init_rust_logger(callback: Callback) -> bool {
     init_logger(logger).is_ok()
 }
 
-#[allow(clippy::allow_attributes, clippy::multiple_unsafe_ops_per_block)]
+#[allow(
+    clippy::allow_attributes,
+    clippy::multiple_unsafe_ops_per_block,
+    let_underscore_drop
+)]
 #[cxx::bridge(namespace = "loot::rust")]
 pub(crate) mod ffi {
 
@@ -80,6 +85,12 @@ pub(crate) mod ffi {
         pub load_order: Vec<String>,
     }
 
+    #[derive(Debug, PartialEq)]
+    pub struct HiddenMessage {
+        pub pluginName: String,
+        pub text: String,
+    }
+
     #[derive(Debug)]
     pub enum GameId {
         tes3,
@@ -109,6 +120,56 @@ pub(crate) mod ffi {
         pub fn default_masterlist_repo_name(game_id: GameId) -> &'static str;
 
         pub fn data_path(game_id: GameId, game_path: &str) -> String;
+    }
+
+    extern "Rust" {
+        type GameSettings;
+
+        pub fn default_game_settings() -> Box<GameSettings>;
+
+        pub fn new_game_settings(game_id: GameId, loot_folder_name: String) -> Box<GameSettings>;
+
+        pub fn boxed_clone(&self) -> Box<GameSettings>;
+
+        pub fn id(&self) -> GameId;
+
+        pub fn loot_folder_name(&self) -> &str;
+
+        pub fn name(&self) -> &str;
+
+        pub fn set_name(&mut self, name: String);
+
+        pub fn master_filename(&self) -> &str;
+
+        pub fn set_master_filename(&mut self, master_filename: String);
+
+        pub fn minimum_header_version(&self) -> f32;
+
+        pub fn set_minimum_header_version(&mut self, value: f32);
+
+        pub fn masterlist_source(&self) -> &str;
+
+        pub fn set_masterlist_source(&mut self, masterlist_source: String);
+
+        pub fn game_path(&self) -> String;
+
+        pub fn set_game_path(&mut self, game_path: String);
+
+        pub fn game_local_path(&self) -> String;
+
+        pub fn set_game_local_path(&mut self, game_local_path: String);
+
+        pub fn data_path(&self) -> String;
+
+        pub fn hidden_messages(&self) -> Vec<HiddenMessage>;
+
+        pub fn set_hidden_messages(&mut self, hidden_messages: Vec<HiddenMessage>);
+
+        pub fn hide_message(&mut self, plugin_name: &str, message_text: &str);
+
+        pub fn has_hidden_general_messages(&self) -> bool;
+
+        pub fn plugin_has_hidden_messages(&self, plugin_name: &str) -> bool;
     }
 
     extern "Rust" {

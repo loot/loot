@@ -1,5 +1,7 @@
 use std::path::{Path, PathBuf};
 
+use crate::settings::default_masterlist_url;
+
 #[expect(clippy::exhaustive_enums)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum GameId {
@@ -102,6 +104,11 @@ impl GameId {
     }
 
     #[must_use]
+    pub(crate) fn default_masterlist_url(self) -> String {
+        default_masterlist_url(self.default_masterlist_repo_name())
+    }
+
+    #[must_use]
     pub fn data_path(self, game_path: &Path) -> PathBuf {
         match self {
             GameId::TES3 => game_path.join("Data Files"),
@@ -125,6 +132,19 @@ impl GameId {
                 .join("Dev")
                 .join("ObvData")
                 .join("Data"),
+        }
+    }
+
+    #[must_use]
+    pub(crate) fn minimum_header_version(self) -> f32 {
+        match self {
+            GameId::TES3 | GameId::OpenMW => 1.2,
+            GameId::TES4 | GameId::Nehrim | GameId::OblivionRemastered => 0.8,
+            GameId::TES5 | GameId::Enderal | GameId::FO3 => 0.94,
+            GameId::TES5SE | GameId::EnderalSE | GameId::TES5VR => 1.7,
+            GameId::FONV => 1.32,
+            GameId::FO4 | GameId::FO4VR => 0.95,
+            GameId::Starfield => 0.96,
         }
     }
 }

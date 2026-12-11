@@ -181,7 +181,7 @@ TEST_F(ReadOldMessagesTest, shouldReadOldMessagesFromAJsonFile) {
   out.close();
 
   std::vector<HiddenMessage> expectedMessages{
-      HiddenMessage{std::nullopt, "general message"},
+      HiddenMessage{"", "general message"},
       HiddenMessage{"plugin name", "plugin message"}};
 
   EXPECT_EQ(expectedMessages, readOldMessages(jsonPath));
@@ -191,7 +191,7 @@ TEST_F(WriteOldMessagesTest, shouldWriteOldMessagesToAJsonFile) {
   const auto jsonPath = rootPath_ / "messages.json";
 
   std::vector<HiddenMessage> messages{
-      HiddenMessage{std::nullopt, "general message"},
+      HiddenMessage{"", "general message"},
       HiddenMessage{"plugin name", "plugin message"}};
 
   writeOldMessages(jsonPath, messages);

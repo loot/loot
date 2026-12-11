@@ -328,7 +328,7 @@ bool LootState::doesCurrentGameSupportMediumPlugins() const {
   return this->getCurrentGame().supportsMediumPlugins();
 }
 
-const std::vector<HiddenMessage>& LootState::getCurrentGameHiddenMessages()
+std::vector<HiddenMessage> LootState::getCurrentGameHiddenMessages()
     const {
   return this->getCurrentGame().getSettings().getHiddenMessages();
 }

@@ -1010,9 +1010,9 @@ void LootSettings::save(const std::filesystem::path& file) {
             {"text", hiddenMessage.text},
         };
 
-        if (hiddenMessage.pluginName.has_value()) {
+        if (!hiddenMessage.pluginName.empty()) {
           hiddenMessageToml.insert("pluginName",
-                                   hiddenMessage.pluginName.value());
+                                   std::string(hiddenMessage.pluginName));
         }
 
         hiddenMessages.push_back(hiddenMessageToml);
