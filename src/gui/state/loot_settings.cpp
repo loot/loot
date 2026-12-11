@@ -23,8 +23,6 @@
 
 #include "gui/state/loot_settings.h"
 
-#include <toml++/toml.h>
-
 #include <algorithm>
 #include <array>
 #include <fstream>

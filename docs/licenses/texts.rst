@@ -41,14 +41,6 @@ LOOT Masterlists & Translations
 .. include:: MIT License (spdlog).txt
   :literal:
 
-`toml++`_
-==========
-
-.. _toml++: https://github.com/marzer/tomlplusplus
-
-.. include:: MIT License (toml++).txt
-  :literal:
-
 `ValveFileVDF`_
 ===============
 

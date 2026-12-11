@@ -142,7 +142,6 @@ target_link_libraries(loot_gui_tests PRIVATE
     libloot::libloot
     loot_cxx
     spdlog::spdlog
-    tomlplusplus::tomlplusplus
     ValveFileVDF::ValveFileVDF)
 
 ##############################

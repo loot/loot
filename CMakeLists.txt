@@ -164,12 +164,6 @@ else()
 endif()
 
 FetchContent_Declare(
-    tomlplusplus
-    URL "https://github.com/marzer/tomlplusplus/archive/v3.5.1.tar.gz"
-    URL_HASH "SHA256=4821c769370a6489b6a37814f16f3769eee0f2e733a5c129d5d99e2515a95c2b"
-    FIND_PACKAGE_ARGS)
-
-FetchContent_Declare(
     fmt
     URL "https://github.com/fmtlib/fmt/releases/download/12.2.1/fmt-12.2.1.zip"
     URL_HASH "SHA256=870a49acec5bcdab236aeea834ebd7f0b8548a7d8cea33c996b6873a37f2d50c"
@@ -190,7 +184,7 @@ FetchContent_Declare(
     URL "https://github.com/TinyTinni/ValveFileVDF/archive/refs/tags/v1.1.1.tar.gz"
     URL_HASH "SHA256=de16a199c535c3b49f2aa0bd17e3154e02b32fa7b0949053ba6d981f8c32197f")
 
-FetchContent_MakeAvailable(fmt spdlog tomlplusplus ValveFileVDF)
+FetchContent_MakeAvailable(fmt spdlog ValveFileVDF)
 
 add_subdirectory("${CMAKE_SOURCE_DIR}/crates/loot-cxx")
 
@@ -399,7 +393,6 @@ target_link_libraries(LOOT PRIVATE
     libloot::libloot
     loot_cxx
     spdlog::spdlog
-    tomlplusplus::tomlplusplus
     ValveFileVDF::ValveFileVDF)
 
 ##############################
