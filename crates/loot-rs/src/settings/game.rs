@@ -8,7 +8,8 @@ use crate::{
 
 pub(crate) const DEFAULT_MASTERLIST_BRANCH: &str = "v0.29";
 
-pub(crate) fn default_masterlist_url(repository_name: &str) -> String {
+#[must_use]
+pub fn default_masterlist_url(repository_name: &str) -> String {
     format!(
         "https://raw.githubusercontent.com/loot/{repository_name}/{DEFAULT_MASTERLIST_BRANCH}/masterlist.yaml",
     )

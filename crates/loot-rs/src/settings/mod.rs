@@ -10,8 +10,7 @@ mod metadata;
 mod window_position;
 
 pub use self::filters::FilterSettings;
-pub(crate) use self::game::default_masterlist_url;
-pub use self::game::{GameSettings, HiddenMessage};
+pub use self::game::{GameSettings, HiddenMessage, default_masterlist_url};
 pub use self::general::GeneralSettings;
 pub use self::language::{Language, find_preferred_language};
 pub(crate) use self::metadata::{

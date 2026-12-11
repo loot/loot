@@ -29,7 +29,7 @@ pub use groups_graph::{Edge, NodePosition, NodeSize, calculate_graph_layout};
 pub use metadata_revision::{MetadataRevision, update_file, update_file_with_data};
 pub use settings::{
     FilterSettings, GameSettings, GeneralSettings, HiddenMessage, Language, LootSettings,
-    SettingsMigrationResult, WindowPosition, find_preferred_language,
+    SettingsMigrationResult, WindowPosition, default_masterlist_url, find_preferred_language,
 };
 pub use str::{
     contains, contains_ignore_ascii_case, ends_with, ends_with_ignore_ascii_case, join,

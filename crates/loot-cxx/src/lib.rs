@@ -4,10 +4,10 @@ mod log;
 mod wrappers;
 
 use loot_rs::{
-    contains, contains_ignore_ascii_case, ends_with, ends_with_ignore_ascii_case,
-    from_windows_1252, join, replace_all, set_up_translations, split, starts_with,
-    starts_with_ignore_ascii_case, to_lowercase, to_uppercase, to_windows_1252, translate,
-    translate_with_plural, trim_ascii_whitespace,
+    contains, contains_ignore_ascii_case, default_masterlist_url, ends_with,
+    ends_with_ignore_ascii_case, from_windows_1252, join, replace_all, set_up_translations, split,
+    starts_with, starts_with_ignore_ascii_case, to_lowercase, to_uppercase, to_windows_1252,
+    translate, translate_with_plural, trim_ascii_whitespace,
 };
 
 use log::{Callback, CallbackLogger, init_logger, set_log_level};
@@ -183,6 +183,8 @@ pub(crate) mod ffi {
 
     extern "Rust" {
         type GameSettings;
+
+        pub fn default_masterlist_url(repoName: &str) -> String;
 
         pub fn default_game_settings() -> Box<GameSettings>;
 
