@@ -25,7 +25,6 @@
 #include "gui/qt/helpers.h"
 
 #include <fmt/format.h>
-#include <toml++/toml.h>
 
 #include <QtCore/QCryptographicHash>
 #include <QtCore/QDate>

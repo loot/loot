@@ -61,16 +61,6 @@ modules:
         url: https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v2023.2.0.tar.gz
         sha256: 80cb62e62defeee67ea1885a6f72d97ac81404f8fde9cded62fb51524808a30c
 
-  - name: tomlplusplus
-    buildsystem: cmake-ninja
-    builddir: true
-    config-opts:
-      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
-    sources:
-      - type: archive
-        url: https://github.com/marzer/tomlplusplus/archive/v3.5.1.tar.gz
-        sha256: 4821c769370a6489b6a37814f16f3769eee0f2e733a5c129d5d99e2515a95c2b
-
   - name: spdlog
     buildsystem: cmake-ninja
     builddir: true
@@ -162,4 +152,3 @@ cleanup:
   - /lib/python3.10
   - /lib/x86_64-linux-gnu
   - /share/doc/TBB
-  - /share/tomlplusplus
