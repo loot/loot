@@ -38,10 +38,7 @@ namespace {
 
 namespace loot {
 std::string getDefaultMasterlistUrl(std::string_view repositoryName) {
-  return fmt::format(
-      "https://raw.githubusercontent.com/loot/{}/{}/masterlist.yaml",
-      repositoryName,
-      DEFAULT_MASTERLIST_BRANCH);
+  return std::string(rust::default_masterlist_url(toRustStr(repositoryName)));
 }
 
 std::string getDefaultMasterlistUrl(const GameId gameId) {
