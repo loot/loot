@@ -51,7 +51,7 @@ const fn to_usize(value: u32) -> usize {
 
 #[cfg(test)]
 macro_rules! assert_eq_empty_slice {
-    ($type:ident, $cond:expr) => {{
+    ($type:ty, $cond:expr) => {{
         let empty: [$type; 0] = [];
         assert_eq!($cond, &empty);
     }};
