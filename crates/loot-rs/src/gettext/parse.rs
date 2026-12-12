@@ -234,12 +234,13 @@ mod tests {
 
     use super::*;
 
+    const L10N_PATH: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../resources/l10n");
+
     mod parse_mo_file {
         use super::*;
         #[test]
         fn parse_mo_file_should_succeed_for_all_supported_languages() {
-            let l10n_path = Path::new("../../resources/l10n");
-            let languages = std::fs::read_dir(l10n_path)
+            let languages = std::fs::read_dir(L10N_PATH)
                 .unwrap()
                 .filter_map(Result::ok)
                 .filter(|e| e.file_type().is_ok_and(|t| t.is_dir()))
@@ -247,7 +248,9 @@ mod tests {
                 .filter(|f| f != "en");
 
             for language in languages {
-                let file_path = l10n_path.join(&language).join("LC_MESSAGES/loot.mo");
+                let file_path = Path::new(L10N_PATH)
+                    .join(&language)
+                    .join("LC_MESSAGES/loot.mo");
                 let translations = parse_mo_file(&file_path).unwrap();
 
                 assert!(
@@ -261,9 +264,9 @@ mod tests {
 
         #[test]
         fn parse_mo_file_should_correctly_parse_utf8_translations_and_plural_forms() {
-            let path = Path::new("../../resources/l10n/fr/LC_MESSAGES/loot.mo");
+            let path = Path::new(L10N_PATH).join("fr/LC_MESSAGES/loot.mo");
 
-            let translations = parse_mo_file(path).unwrap();
+            let translations = parse_mo_file(&path).unwrap();
 
             assert_eq!(
                 translations.messages.get("Hide version numbers"),

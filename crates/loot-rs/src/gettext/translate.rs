@@ -90,7 +90,7 @@ pub(super) fn translate_with_plural(
 mod tests {
     use super::*;
 
-    const L10N_PATH: &str = "../../resources/l10n";
+    const L10N_PATH: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../resources/l10n");
 
     fn set_up(locale: &str) -> RwLock<Option<Translations>> {
         let lock = RwLock::new(None);
