@@ -31,7 +31,7 @@ zip = { version = "9", default-features = false, features = ["deflate-flate2-zli
 windows-registry = "0.101.0"
 windows-result = "0.101.0"
 windows-strings = "0.101.0"
-windows-sys = { version = "0.101.0", features = ["Win32_Security", "Win32_Storage_FileSystem", "Win32_System_WindowsProgramming", "Win32_UI_Shell", "Win32_System_Com"] }
+windows-sys = { version = "0.101.0", features = ["Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_LibraryLoader", "Win32_System_WindowsProgramming", "Win32_UI_Shell"] }
 
 [dev-dependencies]
 array-parameterized-test = "1"

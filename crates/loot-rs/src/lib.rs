@@ -17,6 +17,7 @@ mod groups_graph;
 mod metadata_revision;
 mod os;
 mod settings;
+mod sourced_message;
 mod str;
 
 pub use backups::{
@@ -63,3 +64,14 @@ macro_rules! assert_eq_empty_slice {
 
 #[cfg(test)]
 pub(crate) use assert_eq_empty_slice;
+
+#[cfg(test)]
+macro_rules! assert_ne_empty_slice {
+    ($type:ty, $cond:expr) => {{
+        let empty: [$type; 0] = [];
+        assert_ne!($cond, &empty);
+    }};
+}
+
+#[cfg(test)]
+pub(crate) use assert_ne_empty_slice;
