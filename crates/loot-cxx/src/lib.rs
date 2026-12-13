@@ -23,7 +23,7 @@ use wrappers::{
     },
     game_settings::{GameSettings, default_game_settings, new_game_settings},
     groups_graph::{calculate_graph_layout, load_node_positions, save_node_positions},
-    is_installed,
+    is_installed, is_official_plugin,
     metadata_revision::{read_file_revision, update_file, update_file_with_data},
     settings::{LootSettings, default_loot_settings, find_preferred_language},
 };
@@ -180,6 +180,10 @@ pub(crate) mod ffi {
         pub fn default_masterlist_repo_name(game_id: GameId) -> &'static str;
 
         pub fn data_path(game_id: GameId, game_path: &str) -> String;
+    }
+
+    extern "Rust" {
+        pub fn is_official_plugin(game_id: GameId, plugin_name: &str) -> bool;
     }
 
     extern "Rust" {

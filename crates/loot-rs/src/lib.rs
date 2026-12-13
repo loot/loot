@@ -24,7 +24,7 @@ pub use backups::{
     create_named_load_order_backup, find_load_order_backups,
 };
 pub use encoding::{from_windows_1252, to_windows_1252};
-pub use game::{GameId, find_installed_games, is_installed};
+pub use game::{GameId, find_installed_games, is_installed, is_official_plugin};
 pub use gettext::{set_up_translations, translate, translate_with_plural};
 pub use groups_graph::{
     Edge, NamedNodePosition, NodePosition, NodeSize, calculate_graph_layout, load_node_positions,

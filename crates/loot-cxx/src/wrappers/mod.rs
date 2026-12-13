@@ -45,3 +45,7 @@ pub fn is_installed(
         Path::new(game_path),
     )
 }
+
+pub fn is_official_plugin(game_id: ffi::GameId, plugin_name: &str) -> bool {
+    loot_rs::is_official_plugin(game_id.into(), plugin_name)
+}
