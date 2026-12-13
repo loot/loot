@@ -16,12 +16,13 @@ use wrappers::{
         create_automatic_load_order_backup, create_backup_zip, create_named_load_order_backup,
         find_load_order_backups,
     },
-    calculate_graph_layout, find_installed_games,
+    find_installed_games,
     game_id::{
         data_path, default_loot_folder_name, default_masterlist_repo_name, game_name,
         master_filename,
     },
     game_settings::{GameSettings, default_game_settings, new_game_settings},
+    groups_graph::{calculate_graph_layout, load_node_positions, save_node_positions},
     is_installed,
     metadata_revision::{read_file_revision, update_file, update_file_with_data},
     settings::{LootSettings, default_loot_settings, find_preferred_language},
@@ -70,6 +71,12 @@ pub(crate) mod ffi {
 
     #[derive(Copy, Clone, Debug)]
     pub struct NodePosition {
+        pub x: f64,
+        pub y: f64,
+    }
+
+    pub struct NamedNodePosition {
+        pub group_name: String,
         pub x: f64,
         pub y: f64,
     }
@@ -173,6 +180,12 @@ pub(crate) mod ffi {
         pub fn default_masterlist_repo_name(game_id: GameId) -> &'static str;
 
         pub fn data_path(game_id: GameId, game_path: &str) -> String;
+    }
+
+    extern "Rust" {
+        pub fn load_node_positions(path: &str) -> Result<Vec<NamedNodePosition>>;
+
+        pub fn save_node_positions(path: &str, positions: Vec<NamedNodePosition>) -> Result<()>;
     }
 
     extern "Rust" {

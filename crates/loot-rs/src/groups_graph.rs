@@ -1,6 +1,14 @@
+use std::{
+    io::{BufReader, BufWriter, ErrorKind, Read, Write},
+    path::Path,
+};
+
 use rust_sugiyama::configure::{Config, CrossingMinimization};
 
 use crate::Error;
+
+const LGNP_MAGIC_NUMBER: [u8; 4] = *b"LGNP";
+const LGNP_FORMAT_VERSION: u8 = 1;
 
 #[derive(Copy, Clone, Debug)]
 pub struct NodeSize {
@@ -16,6 +24,13 @@ pub struct Edge {
 
 #[derive(Copy, Clone, Debug, PartialEq)]
 pub struct NodePosition {
+    pub x: f64,
+    pub y: f64,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct NamedNodePosition {
+    pub group_name: String,
     pub x: f64,
     pub y: f64,
 }
@@ -60,8 +75,88 @@ pub fn calculate_graph_layout(
     Ok(positions.into_iter().map(|(_, p)| p).collect())
 }
 
+pub fn load_node_positions(path: &Path) -> Result<Vec<NamedNodePosition>, Error> {
+    if !path.exists() {
+        return Ok(Vec::new());
+    }
+
+    let mut reader = BufReader::new(std::fs::File::open(path)?);
+
+    let mut magic_number = [0u8; 4];
+    reader.read_exact(&mut magic_number)?;
+
+    if magic_number != LGNP_MAGIC_NUMBER {
+        log::error!("Failed to parse {}: wrong magic number", path.display());
+        return Err(format!("Failed to parse {}: wrong magic number", path.display()).into());
+    }
+
+    let mut format_version = [0u8; 1];
+    reader.read_exact(&mut format_version)?;
+    let format_version = format_version[0];
+
+    if format_version != LGNP_FORMAT_VERSION {
+        log::error!(
+            "Failed to parse {}: unrecognised format version",
+            path.display()
+        );
+        return Err(format!(
+            "Failed to parse {}: unrecognised format version",
+            path.display()
+        )
+        .into());
+    }
+
+    let mut node_positions = Vec::new();
+    let mut string_length = [0u8; 2];
+    let mut double = [0u8; 8];
+    loop {
+        if let Err(e) = reader.read_exact(&mut string_length)
+            && e.kind() == ErrorKind::UnexpectedEof
+        {
+            break;
+        }
+        let string_length = u16::from_le_bytes(string_length);
+
+        let mut group_name: Vec<u8> = vec![0; usize::from(string_length)];
+        reader.read_exact(&mut group_name)?;
+        let group_name = String::from_utf8(group_name)?;
+
+        reader.read_exact(&mut double)?;
+        let x = f64::from_le_bytes(double);
+
+        reader.read_exact(&mut double)?;
+        let y = f64::from_le_bytes(double);
+
+        node_positions.push(NamedNodePosition { group_name, x, y });
+    }
+
+    Ok(node_positions)
+}
+
+pub fn save_node_positions(path: &Path, positions: &[NamedNodePosition]) -> Result<(), Error> {
+    let mut writer = BufWriter::new(std::fs::File::create(path)?);
+
+    writer.write_all(&LGNP_MAGIC_NUMBER)?;
+    writer.write_all(&LGNP_FORMAT_VERSION.to_le_bytes())?;
+
+    for position in positions {
+        writer.write_all(&u16::try_from(position.group_name.len())?.to_le_bytes())?;
+        writer.write_all(position.group_name.as_bytes())?;
+        writer.write_all(&position.x.to_le_bytes())?;
+        writer.write_all(&position.y.to_le_bytes())?;
+    }
+
+    writer.flush()?;
+
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
+    use tempfile::tempdir;
+
+    use crate::assert_eq_empty_slice;
+
     use super::*;
 
     #[test]
@@ -223,5 +318,83 @@ mod tests {
         let positions = calculate_graph_layout(&nodes, &edges).unwrap();
 
         assert_eq!(expected_positions, positions.as_slice());
+    }
+
+    mod load_node_positions {
+        use super::*;
+        #[test]
+        fn should_return_empty_vec_if_file_does_not_exist() {
+            let tempdir = tempdir().unwrap();
+            let file_path = tempdir.path().join("missing");
+
+            let loaded_positions = load_node_positions(&file_path).unwrap();
+
+            assert_eq_empty_slice!(NamedNodePosition, loaded_positions);
+        }
+
+        #[test]
+        fn should_error_if_file_magic_bytes_are_wrong() {
+            let tempdir = tempdir().unwrap();
+            let file_path = tempdir.path().join("group_node_positions.bin");
+            std::fs::write(&file_path, "ABCD").unwrap();
+
+            assert_eq!(
+                format!(
+                    "Failed to parse {}: wrong magic number",
+                    file_path.display()
+                ),
+                load_node_positions(&file_path).unwrap_err().to_string()
+            );
+        }
+
+        #[test]
+        fn should_error_if_file_version_is_unrecognised() {
+            let tempdir = tempdir().unwrap();
+            let file_path = tempdir.path().join("group_node_positions.bin");
+            std::fs::write(&file_path, b"LGNP2").unwrap();
+
+            assert_eq!(
+                format!(
+                    "Failed to parse {}: unrecognised format version",
+                    file_path.display()
+                ),
+                load_node_positions(&file_path).unwrap_err().to_string()
+            );
+        }
+    }
+
+    #[test]
+    fn load_node_positions_and_load_node_positions_should_round_trip() {
+        let tempdir = tempdir().unwrap();
+        let file_path = tempdir.path().join("group_node_positions.bin");
+
+        let positions = [
+            NamedNodePosition {
+                group_name: "A".to_owned(),
+                x: 5588.0,
+                y: 35.5,
+            },
+            NamedNodePosition {
+                group_name: String::new(),
+                x: 5465.0,
+                y: 36.5,
+            },
+            NamedNodePosition {
+                group_name: "B\0C".to_owned(),
+                x: 5333.0,
+                y: 37.5,
+            },
+            NamedNodePosition {
+                group_name: "DE".to_owned(),
+                x: 5226.5,
+                y: 38.5,
+            },
+        ];
+
+        save_node_positions(&file_path, positions.as_slice()).unwrap();
+
+        let loaded_positions = load_node_positions(&file_path).unwrap();
+
+        assert_eq!(positions, loaded_positions.as_slice());
     }
 }

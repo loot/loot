@@ -68,7 +68,7 @@ TEST_F(LoadGroupNodePositionsTest, shouldThrowIfFileCannotBeOpened) {
 
   std::filesystem::create_directory(path);
 
-  EXPECT_THROW(loadGroupNodePositions(path), std::runtime_error);
+  EXPECT_THROW(loadGroupNodePositions(path), ::rust::Error);
 }
 
 TEST_F(LoadGroupNodePositionsTest, shouldThrowIfFileIsTooShort) {
@@ -76,7 +76,7 @@ TEST_F(LoadGroupNodePositionsTest, shouldThrowIfFileIsTooShort) {
 
   touch(path);
 
-  EXPECT_THROW(loadGroupNodePositions(path), std::runtime_error);
+  EXPECT_THROW(loadGroupNodePositions(path), ::rust::Error);
 }
 
 TEST_F(LoadGroupNodePositionsTest, shouldThrowIfFileMagicNumberIsUnexpected) {
@@ -84,7 +84,7 @@ TEST_F(LoadGroupNodePositionsTest, shouldThrowIfFileMagicNumberIsUnexpected) {
 
   writeBytes(path, {'\xDE', '\xAD', '\xBE', '\xEF'});
 
-  EXPECT_THROW(loadGroupNodePositions(path), std::runtime_error);
+  EXPECT_THROW(loadGroupNodePositions(path), ::rust::Error);
 }
 
 TEST_F(LoadGroupNodePositionsTest,
@@ -93,7 +93,7 @@ TEST_F(LoadGroupNodePositionsTest,
 
   writeBytes(path, {'\x4C', '\x47', '\x4E', '\x50', '\x0'});
 
-  EXPECT_THROW(loadGroupNodePositions(path), std::runtime_error);
+  EXPECT_THROW(loadGroupNodePositions(path), ::rust::Error);
 }
 
 TEST_F(LoadGroupNodePositionsTest,
@@ -134,7 +134,7 @@ TEST_F(SaveGroupNodePositionsTest, shouldThrowIfFileCannotBeOpened) {
 
   std::filesystem::create_directory(path);
 
-  EXPECT_THROW(saveGroupNodePositions(path, {}), std::runtime_error);
+  EXPECT_THROW(saveGroupNodePositions(path, {}), ::rust::Error);
 }
 
 TEST_F(SaveGroupNodePositionsTest, shouldWriteMagicNumberAndFormatVersion) {

@@ -26,7 +26,10 @@ pub use backups::{
 pub use encoding::{from_windows_1252, to_windows_1252};
 pub use game::{GameId, find_installed_games, is_installed};
 pub use gettext::{set_up_translations, translate, translate_with_plural};
-pub use groups_graph::{Edge, NodePosition, NodeSize, calculate_graph_layout};
+pub use groups_graph::{
+    Edge, NamedNodePosition, NodePosition, NodeSize, calculate_graph_layout, load_node_positions,
+    save_node_positions,
+};
 pub use metadata_revision::{MetadataRevision, update_file, update_file_with_data};
 pub use settings::{
     FilterSettings, GameSettings, GeneralSettings, HiddenMessage, Language, LootSettings,
