@@ -3,12 +3,41 @@ use std::{
     path::{Path, PathBuf},
 };
 
+use libloot::Vertex;
+
 use crate::game::has_plugin_file_extension;
 
 use super::GameId;
 
 const GHOST_EXTENSION: &str = "ghost";
 const DOT_GHOST_EXTENSION: &str = ".ghost";
+
+fn describe_cycle(cycle: &[Vertex]) -> String {
+    use std::fmt::Write;
+
+    let mut text = "\n\n".to_owned();
+
+    #[expect(
+        clippy::expect_used,
+        clippy::write_with_newline,
+        reason = "The newline is escaped, including it makes that clearer."
+    )]
+    for vertex in cycle {
+        if let Some(edge_type) = vertex.out_edge_type() {
+            write!(text, "{}\\\n&emsp;[{}]\\\n", vertex.name(), edge_type)
+                .expect("writing to a string should be infallible");
+        } else {
+            write!(text, "{}\\\n", vertex.name())
+                .expect("writing to a string should be infallible");
+        }
+    }
+
+    if let Some(first) = cycle.first() {
+        text += first.name();
+    }
+
+    text
+}
 
 #[must_use]
 pub fn find_removed_plugin_names<'a>(

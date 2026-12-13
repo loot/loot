@@ -2,6 +2,7 @@ mod detection;
 mod game_id;
 mod helpers;
 mod official_plugins;
+mod validation;
 
 use std::path::{Path, PathBuf};
 
