@@ -39,6 +39,23 @@
 
 namespace loot {
 namespace test {
+static constexpr std::array<GameId, 15> ALL_GAME_IDS = {
+    {GameId::tes3,
+     GameId::tes4,
+     GameId::nehrim,
+     GameId::tes5,
+     GameId::enderal,
+     GameId::tes5se,
+     GameId::enderalse,
+     GameId::tes5vr,
+     GameId::fo3,
+     GameId::fonv,
+     GameId::fo4,
+     GameId::fo4vr,
+     GameId::starfield,
+     GameId::openmw,
+     GameId::oblivionRemastered}};
+
 inline constexpr const char* MISSING_ESP{"Blank.missing.esp"};
 inline constexpr const char* BLANK_ESM{"Blank.esm"};
 inline constexpr const char* BLANK_DIFFERENT_ESM{"Blank - Different.esm"};

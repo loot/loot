@@ -28,7 +28,6 @@
 #include "gui/helpers.h"
 #include "gui/state/game/detection.h"
 #include "tests/common_game_test_fixture.h"
-#include "tests/gui/state/game/detection/test_registry.h"
 
 namespace loot::test {
 
