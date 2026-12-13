@@ -44,7 +44,9 @@ pub use settings::{
     FilterSettings, GameSettings, GeneralSettings, HiddenMessage, Language, LootSettings,
     SettingsMigrationResult, WindowPosition, default_masterlist_url, find_preferred_language,
 };
-pub use sourced_message::escape_markdown_ascii_punctuation;
+pub use sourced_message::{
+    MessageSource, SourcedMessage, escape_markdown_ascii_punctuation, to_sourced_messages,
+};
 pub use str::{
     contains, contains_ignore_ascii_case, ends_with, ends_with_ignore_ascii_case, join,
     replace_all, split, starts_with, starts_with_ignore_ascii_case, to_lowercase, to_uppercase,

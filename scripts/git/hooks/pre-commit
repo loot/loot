@@ -21,8 +21,10 @@ xgettext \
   --keyword="qTranslate:1,1t" \
   --keyword="translate:1,1t" \
   --keyword="translate:1,2,3t" \
+  --keyword="translate_with_plural:1,2,3t" \
   --add-comments=translators: \
   crates/loot-rs/src/*.rs \
+  crates/loot-rs/src/game/validation/*.rs \
   src/gui/*.cpp \
   src/gui/qt/*.cpp \
   src/gui/qt/groups_editor/*.cpp \

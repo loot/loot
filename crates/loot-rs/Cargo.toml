@@ -13,6 +13,7 @@ workspace = true
 [dependencies]
 dirs = "7"
 encoding_rs = "0.8"
+formatx = "0.4.1"
 jiff = "1"
 keyvalues-parser = "0.2.3"
 libloot = "0.29"
@@ -36,4 +37,3 @@ windows-sys = { version = "0.101.0", features = ["Win32_Security", "Win32_Storag
 
 [dev-dependencies]
 array-parameterized-test = "1"
-formatx = "0.4.1"
