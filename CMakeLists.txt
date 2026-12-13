@@ -179,12 +179,7 @@ FetchContent_Declare(
     URL_HASH "SHA256=d8862955c6d74e5846b3f580b1605d2428b11d97a410d86e2fb13e857cd3a744"
     FIND_PACKAGE_ARGS)
 
-FetchContent_Declare(
-    ValveFileVDF
-    URL "https://github.com/TinyTinni/ValveFileVDF/archive/refs/tags/v1.1.1.tar.gz"
-    URL_HASH "SHA256=de16a199c535c3b49f2aa0bd17e3154e02b32fa7b0949053ba6d981f8c32197f")
-
-FetchContent_MakeAvailable(fmt spdlog ValveFileVDF)
+FetchContent_MakeAvailable(fmt spdlog)
 
 add_subdirectory("${CMAKE_SOURCE_DIR}/crates/loot-cxx")
 
@@ -373,8 +368,7 @@ target_link_libraries(LOOT PRIVATE
     fmt::fmt
     libloot::libloot
     loot_cxx
-    spdlog::spdlog
-    ValveFileVDF::ValveFileVDF)
+    spdlog::spdlog)
 
 ##############################
 # Set Target-Specific Flags

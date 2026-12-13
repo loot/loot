@@ -18,8 +18,6 @@
                 <Function>^fmt::.*</Function>
                 <Function>^loot::test::.*</Function>
                 <Function>^spdlog::.*</Function>
-                <Function>^toml::.*</Function>
-                <Function>^tyti::vdf::.*</Function>
                 <!-- Google Test -->
                 <Function>^testing::.*</Function>
                 <Function>^RUN_ALL_TESTS$</Function>

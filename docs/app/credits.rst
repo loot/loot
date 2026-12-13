@@ -4,7 +4,7 @@ Credits
 
 LOOT is developed on `GitHub`_, and a full list of GitHub contributors may be found `here`_.
 
-LOOT's masterlists have gotten many additions, improvements, refinements and translations over the years, and so credit is due to the very large number of people and sources (particularly BOSS's masterlists) who have contributed to them.
+LOOT's masterlists have gotten many additions, improvements, refinements and translations over the years, and so credit is due to the very large number of people and sources (particularly `BOSS`_'s masterlists) who have contributed to them.
 
 In addition, the following are credited with application-related support:
 
@@ -33,11 +33,11 @@ In addition, the following are credited with application-related support:
 
 * Testing: Too many to list, thank you all!
 
-LOOT uses the `spdlog`_ and `ValveFileVDF`_ libraries and the `Qt`_ framework.
+LOOT uses the `fmt`_ and `spdlog`_ libraries and the `Qt`_ framework.
 
 .. _GitHub: https://github.com/loot/
 .. _here: https://loot.github.io/credits/
 .. _BOSS: https://boss-developers.github.io/
+.. _fmt: https://fmt.dev/
 .. _spdlog: https://github.com/gabime/spdlog
-.. _ValveFileVDF: https://github.com/TinyTinni/ValveFileVDF
 .. _Qt: https://www.qt.io/

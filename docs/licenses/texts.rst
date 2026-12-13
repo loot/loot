@@ -40,11 +40,3 @@ LOOT Masterlists & Translations
 
 .. include:: MIT License (spdlog).txt
   :literal:
-
-`ValveFileVDF`_
-===============
-
-.. _ValveFileVDF: https://github.com/TinyTinni/ValveFileVDF
-
-.. include:: MIT License (ValveFileVDF).txt
-  :literal:

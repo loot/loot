@@ -106,15 +106,13 @@ set(LOOT_GUI_TESTS_ALL_SOURCES
 
 # Build application tests.
 add_executable(loot_gui_tests ${LOOT_GUI_TESTS_ALL_SOURCES})
-add_dependencies(loot_gui_tests ValveFileVDF)
 target_link_libraries(loot_gui_tests PRIVATE
     Qt::Widgets Qt::Network Qt::Concurrent Qt::Test
     GTest::gtest_main
     fmt::fmt
     libloot::libloot
     loot_cxx
-    spdlog::spdlog
-    ValveFileVDF::ValveFileVDF)
+    spdlog::spdlog)
 
 ##############################
 # Set Target-Specific Flags
