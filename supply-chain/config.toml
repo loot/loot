@@ -36,8 +36,28 @@ criteria = "safe-to-deploy"
 suggest = false
 notes = "At time of review this was only built if targeting macOS, FreeBSD, NetBSD or DragonflyOS, which are not intended targets."
 
+[[exemptions.const-random]]
+version = "0.1.18"
+criteria = "safe-to-deploy"
+
+[[exemptions.const-random-macro]]
+version = "0.1.16"
+criteria = "safe-to-deploy"
+
 [[exemptions.constant_time_eq]]
 version = "0.6.2"
+criteria = "safe-to-deploy"
+
+[[exemptions.crossbeam-deque]]
+version = "0.8.6"
+criteria = "safe-to-deploy"
+
+[[exemptions.crossbeam-epoch]]
+version = "0.9.18"
+criteria = "safe-to-deploy"
+
+[[exemptions.crossbeam-utils]]
+version = "0.8.21"
 criteria = "safe-to-deploy"
 
 [[exemptions.cxx]]
@@ -64,6 +84,10 @@ criteria = "safe-to-deploy"
 version = "0.5.0"
 criteria = "safe-to-deploy"
 
+[[exemptions.dlv-list]]
+version = "0.5.2"
+criteria = "safe-to-deploy"
+
 [[exemptions.fixedbitset]]
 version = "0.5.7"
 criteria = "safe-to-deploy"
@@ -76,6 +100,10 @@ criteria = "safe-to-deploy"
 version = "0.14.5"
 criteria = "safe-to-deploy"
 notes = "This crate's source repo is owned by the rust-lang GitHub org."
+
+[[exemptions.hashlink]]
+version = "0.10.0"
+criteria = "safe-to-deploy"
 
 [[exemptions.hybrid-array]]
 version = "0.4.15"
@@ -117,8 +145,20 @@ criteria = "safe-to-deploy"
 suggest = false
 notes = "At time of review this was only built if targeting macOS, FreeBSD, NetBSD or DragonflyOS, which are not intended targets."
 
+[[exemptions.nom]]
+version = "8.0.0"
+criteria = "safe-to-deploy"
+
 [[exemptions.once_cell]]
 version = "1.21.3"
+criteria = "safe-to-deploy"
+
+[[exemptions.ordered-float]]
+version = "5.0.0"
+criteria = "safe-to-deploy"
+
+[[exemptions.ordered-multimap]]
+version = "0.7.3"
 criteria = "safe-to-deploy"
 
 [[exemptions.pest]]
@@ -155,11 +195,27 @@ version = "0.4.9"
 criteria = "safe-to-deploy"
 notes = "This crate's source repo is owned by the rust-lang GitHub org."
 
+[[exemptions.regress]]
+version = "0.10.4"
+criteria = "safe-to-deploy"
+
+[[exemptions.rust-ini]]
+version = "0.21.1"
+criteria = "safe-to-deploy"
+
 [[exemptions.rustix]]
 version = "1.1.5"
 criteria = "safe-to-deploy"
 suggest = false
 notes = "At time of review this was only built if targeting WASI, which is not an intended target."
+
+[[exemptions.saphyr]]
+version = "0.0.6"
+criteria = "safe-to-deploy"
+
+[[exemptions.saphyr-parser]]
+version = "0.0.6"
+criteria = "safe-to-deploy"
 
 [[exemptions.scratch]]
 version = "1.0.8"
@@ -171,6 +227,10 @@ criteria = "safe-to-deploy"
 
 [[exemptions.termcolor]]
 version = "1.4.1"
+criteria = "safe-to-deploy"
+
+[[exemptions.tiny-keccak]]
+version = "2.0.2"
 criteria = "safe-to-deploy"
 
 [[exemptions.ucd-trie]]

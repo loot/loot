@@ -15,6 +15,7 @@ dirs = "7"
 encoding_rs = "0.8"
 jiff = "1"
 keyvalues-parser = "0.2.3"
+libloot = "0.29"
 log = { version = "0.4.21", features = ["std"] }
 regex = "1"
 rust-sugiyama = "0.4"
