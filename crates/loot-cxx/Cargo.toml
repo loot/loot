@@ -8,12 +8,12 @@ rust-version.workspace = true
 publish.workspace = true
 
 [dependencies]
-cxx = { version = "1.0.205", features = ["c++17"] }
-log = { version = "0.4", features = ["std"] }
+cxx = { version = "1.0.192", features = ["c++17"] }
+log = { version = "0.4.21", features = ["std"] }
 loot-rs = { path = "../loot-rs" }
 
 [build-dependencies]
-cxx-build = "1.0.205"
+cxx-build = "1.0.192"
 
 [lib]
 crate-type = ["staticlib"]
