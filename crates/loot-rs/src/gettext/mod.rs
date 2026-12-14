@@ -1,12 +1,12 @@
+mod parse;
+mod plural_forms;
+mod translate;
+
 use std::sync::RwLock;
 
 use crate::Error;
 
 use self::parse::Translations;
-
-mod parse;
-mod plural_forms;
-mod translate;
 
 static TRANSLATIONS: RwLock<Option<Translations>> = RwLock::new(None);
 

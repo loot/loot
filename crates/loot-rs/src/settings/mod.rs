@@ -1,13 +1,13 @@
-use std::path::Path;
-
-use crate::Error;
-
 mod filters;
 mod game;
 mod general;
 mod language;
 mod metadata;
 mod window_position;
+
+use std::path::Path;
+
+use crate::Error;
 
 pub use self::filters::FilterSettings;
 pub use self::game::{GameSettings, HiddenMessage, default_masterlist_url};
