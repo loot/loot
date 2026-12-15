@@ -319,12 +319,12 @@ bool LootState::hasHiddenGeneralMessages() const {
 
 void LootState::setCurrentGameHiddenMessages(
     const std::vector<HiddenMessage>& hiddenMessages) {
-  this->getCurrentGame().getSettings().setHiddenMessages(hiddenMessages);
+  this->getCurrentGame().setHiddenMessages(hiddenMessages);
 }
 
 void LootState::hideCurrentGameMessage(std::string_view pluginName,
                                        std::string_view messageText) {
-  this->getCurrentGame().getSettings().hideMessage(pluginName, messageText);
+  this->getCurrentGame().hideMessage(pluginName, messageText);
 }
 
 bool LootState::isCurrentGameLoadOrderAmbiguous() const {
@@ -430,7 +430,7 @@ std::optional<PluginMetadata> LootState::getCurrentGameNonUserMetadata(
 
 std::string LootState::getMetadataAsBBCodeYaml(
     std::string_view pluginName) const {
-  return loot::getMetadataAsBBCodeYaml(this->getCurrentGame(), pluginName);
+  return this->getCurrentGame().getMetadataAsBBCodeYaml(pluginName);
 }
 
 void LootState::loadCurrentGameMetadata() {

@@ -141,8 +141,7 @@ PluginItem::PluginItem(GameId gameId,
     isLightPlugin(plugin.IsLightPlugin()),
     isMediumPlugin(plugin.IsMediumPlugin()),
     loadsArchive(plugin.LoadsArchive()),
-    isCreationClubPlugin(
-        game.getCreationClubPlugins().isCreationClubPlugin(plugin.GetName())) {
+    isCreationClubPlugin(game.isCreationClubPlugin(plugin.GetName())) {
   auto userMetadata = game.getUserMetadata(plugin.GetName());
   if (userMetadata.has_value()) {
     hasUserMetadata = !userMetadata.value().HasNameOnly();

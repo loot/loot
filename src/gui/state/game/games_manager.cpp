@@ -64,11 +64,12 @@ void GamesManager::updateCurrentGameSettings(
                           gameSettings.getFolderName());
           }
 
-          getCurrentGame()
-              .getSettings()
-              .setName(gameSettings.getName())
-              .setMinimumHeaderVersion(gameSettings.getMinimumHeaderVersion())
-              .setMasterlistSource(gameSettings.getMasterlistSource());
+          auto& currentGame = getCurrentGame();
+
+          currentGame.setName(gameSettings.getName());
+          currentGame.setMinimumHeaderVersion(
+              gameSettings.getMinimumHeaderVersion());
+          currentGame.setMasterlistSource(gameSettings.getMasterlistSource());
         }
       }
     } else if (logger) {

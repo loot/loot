@@ -595,6 +595,46 @@ std::unordered_map<std::string, std::string> recoverRemovedGroups(
 
   return namesToChange;
 }
+
+std::set<Filename> loadCreationClubPlugins(
+    GameId gameId,
+    const std::filesystem::path& gamePath) {
+  const auto logger = getLogger();
+
+  if (!loot::hadCreationClub(gameId)) {
+    if (logger) {
+      logger->debug(
+          "The current game was not part of the Creation Club while it was "
+          "active, skipping loading Creation Club plugin names.");
+    }
+    return {};
+  }
+
+  const auto cccFilename = getCCCFilename(gameId);
+
+  if (!cccFilename.has_value()) {
+    if (logger) {
+      logger->debug(
+          "The current game does not have a CCC file, the Creation Club filter "
+          "will have no effect.");
+    }
+    return {};
+  }
+
+  const auto cccFilePath = gamePath / cccFilename.value();
+
+  if (!fs::exists(cccFilePath)) {
+    if (logger) {
+      logger->debug(
+          "The CCC file at {} does not exist, the Creation Club filter "
+          "will have no effect.",
+          cccFilePath.u8string());
+    }
+    return {};
+  }
+
+  return readFilenamesInFile(cccFilePath);
+}
 }
 
 namespace loot {
@@ -608,76 +648,6 @@ std::filesystem::path getMasterlistPath(
 void initLootGameFolder(const std::filesystem::path& lootDataPath,
                         const GameSettings& settings) {
   rust::init_loot_game_folder(lootDataPath.u8string(), *settings.innerRef());
-}
-
-std::string getMetadataAsBBCodeYaml(const gui::Game& game,
-                                    std::string_view pluginName) {
-  auto logger = getLogger();
-  if (logger) {
-    logger->debug("Copying metadata for plugin {}", pluginName);
-  }
-
-  // Get metadata from masterlist and userlist.
-  PluginMetadata metadata(pluginName);
-
-  auto masterlistMetadata = game.getMasterlistMetadata(pluginName);
-  auto userMetadata = game.getUserMetadata(pluginName);
-
-  if (userMetadata.has_value()) {
-    if (masterlistMetadata.has_value()) {
-      userMetadata.value().MergeMetadata(masterlistMetadata.value());
-    }
-    metadata = userMetadata.value();
-  } else if (masterlistMetadata.has_value()) {
-    metadata = masterlistMetadata.value();
-  }
-
-  return "[spoiler][code]\n" + metadata.AsYaml() + "\n[/code][/spoiler]";
-}
-
-void CreationClubPlugins::load(GameId gameId,
-                               const std::filesystem::path& gamePath) {
-  const auto logger = getLogger();
-
-  creationClubPlugins_.clear();
-
-  if (!hadCreationClub(gameId)) {
-    if (logger) {
-      logger->debug(
-          "The current game was not part of the Creation Club while it was "
-          "active, skipping loading Creation Club plugin names.");
-    }
-    return;
-  }
-
-  const auto cccFilename = getCCCFilename(gameId);
-
-  if (!cccFilename.has_value()) {
-    if (logger) {
-      logger->debug(
-          "The current game does not have a CCC file, the Creation Club filter "
-          "will have no effect.");
-    }
-    return;
-  }
-
-  const auto cccFilePath = gamePath / cccFilename.value();
-
-  if (!fs::exists(cccFilePath)) {
-    if (logger) {
-      logger->debug(
-          "The CCC file at {} does not exist, the Creation Club filter "
-          "will have no effect.",
-          cccFilePath.u8string());
-    }
-    return;
-  }
-
-  creationClubPlugins_ = readFilenamesInFile(cccFilePath);
-}
-
-bool CreationClubPlugins::isCreationClubPlugin(std::string_view name) const {
-  return creationClubPlugins_.count(Filename(name)) != 0;
 }
 
 namespace gui {
@@ -719,14 +689,32 @@ Game& Game::operator=(Game&& game) noexcept {
 
 const GameSettings& Game::getSettings() const { return settings_; }
 
-GameSettings& Game::getSettings() { return settings_; }
+void Game::setName(std::string_view name) { settings_.setName(name); }
 
-const CreationClubPlugins& Game::getCreationClubPlugins() const {
-  return creationClubPlugins_;
+void Game::setMinimumHeaderVersion(float minimumHeaderVersion) {
+  settings_.setMinimumHeaderVersion(minimumHeaderVersion);
 }
 
-CreationClubPlugins& Game::getCreationClubPlugins() {
-  return creationClubPlugins_;
+void Game::setMasterlistSource(std::string_view source) {
+  settings_.setMasterlistSource(source);
+}
+
+void Game::setHiddenMessages(const std::vector<HiddenMessage>& hiddenMessages) {
+  settings_.setHiddenMessages(hiddenMessages);
+}
+
+void Game::hideMessage(std::string_view pluginName,
+                       std::string_view messageText) {
+  settings_.hideMessage(pluginName, messageText);
+}
+
+void Game::loadCreationClubPlugins() {
+  creationClubPlugins_ =
+      ::loadCreationClubPlugins(settings_.getId(), settings_.getGamePath());
+}
+
+bool Game::isCreationClubPlugin(std::string_view pluginName) const {
+  return creationClubPlugins_.count(Filename(pluginName)) != 0;
 }
 
 std::unique_ptr<const PluginInterface> Game::getPlugin(
@@ -974,7 +962,9 @@ std::vector<std::string> Game::sortPlugins() {
   return {};
 }
 
-ChangeCount& Game::getSortCount() { return sortCount_; }
+void Game::incrementSortCount() { sortCount_.increment(); }
+
+void Game::decrementSortCount() { sortCount_.decrement(); }
 
 std::vector<SourcedMessage> Game::getMessages(
     std::string_view language,
@@ -1343,6 +1333,30 @@ std::optional<std::filesystem::path> Game::resolveGameFilePath(
 
 bool Game::fileExists(std::string_view filePath) const {
   return resolveGameFilePath(filePath).has_value();
+}
+
+std::string Game::getMetadataAsBBCodeYaml(std::string_view pluginName) const {
+  auto logger = getLogger();
+  if (logger) {
+    logger->debug("Copying metadata for plugin {}", pluginName);
+  }
+
+  // Get metadata from masterlist and userlist.
+  PluginMetadata metadata(pluginName);
+
+  auto masterlistMetadata = getMasterlistMetadata(pluginName);
+  auto userMetadata = getUserMetadata(pluginName);
+
+  if (userMetadata.has_value()) {
+    if (masterlistMetadata.has_value()) {
+      userMetadata.value().MergeMetadata(masterlistMetadata.value());
+    }
+    metadata = userMetadata.value();
+  } else if (masterlistMetadata.has_value()) {
+    metadata = masterlistMetadata.value();
+  }
+
+  return "[spoiler][code]\n" + metadata.AsYaml() + "\n[/code][/spoiler]";
 }
 
 void Game::appendMessage(const SourcedMessage& message) {

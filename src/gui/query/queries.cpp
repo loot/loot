@@ -56,7 +56,7 @@ std::vector<std::pair<std::string, std::optional<short>>> cancelSort(
   }
 
   counter.decrement();
-  game.getSortCount().decrement();
+  game.decrementSortCount();
 
   const std::function<std::pair<std::string, std::optional<short>>(
       std::shared_ptr<const PluginInterface>, std::optional<short>, bool)>
@@ -179,8 +179,7 @@ QueryResult GetGameDataQuery::executeLogic() {
 
   threads.push_back(std::thread([&]() {
     try {
-      game_->getCreationClubPlugins().load(game_->getSettings().getId(),
-                                           game_->getSettings().getGamePath());
+      game_->loadCreationClubPlugins();
     } catch (...) {
       std::lock_guard<std::mutex> lock(exceptionMutex);
       if (exceptionPointer == nullptr) {
@@ -300,7 +299,7 @@ QueryResult SortPluginsQuery::executeLogic() {
 
   // plugins will be empty if there was a sorting error.
   if (!plugins.empty()) {
-    game_->getSortCount().increment();
+    game_->incrementSortCount();
     unappliedChangeCount_->increment();
   }
 

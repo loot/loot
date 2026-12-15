@@ -39,48 +39,6 @@
 #include "tests/gui/test_helpers.h"
 
 namespace loot::test {
-class CreationClubPluginsTest : public FilesystemTest {
-protected:
-  static constexpr std::string_view CC_PLUGIN_NAME{"ccPlugin.esp"};
-
-  std::filesystem::path cccPath{rootPath_ / "Skyrim.ccc"};
-};
-
-TEST_F(CreationClubPluginsTest,
-       loadShouldClearCCPluginSetIfCCCFileDoesNotExist) {
-  std::ofstream out(cccPath);
-  out << CC_PLUGIN_NAME;
-  out.close();
-
-  CreationClubPlugins ccPlugins;
-
-  ccPlugins.load(GameId::tes5se, rootPath_);
-
-  EXPECT_TRUE(ccPlugins.isCreationClubPlugin(CC_PLUGIN_NAME));
-
-  ccPlugins.load(GameId::tes5se, rootPath_);
-
-  std::filesystem::remove(cccPath);
-
-  ccPlugins.load(GameId::tes5se, rootPath_);
-
-  EXPECT_FALSE(ccPlugins.isCreationClubPlugin(CC_PLUGIN_NAME));
-}
-
-TEST_F(CreationClubPluginsTest, loadShouldTrimCRLFLineEndingsFromCCCFileLines) {
-  CreationClubPlugins ccPlugins;
-
-  std::ofstream out(cccPath, std::ios::out | std::ios::binary);
-  out << CC_PLUGIN_NAME << "\r\n";
-  out.close();
-
-  ccPlugins.load(GameId::tes5se, rootPath_);
-
-  EXPECT_TRUE(ccPlugins.isCreationClubPlugin(CC_PLUGIN_NAME));
-}
-}
-
-namespace loot::test {
 using ::loot::gui::Game;
 
 std::vector<std::string> readBackedUpLoadOrder(
@@ -786,7 +744,7 @@ TEST_P(
   copyPlugin(BLANK_ESM);
 
   Game game = createInitialisedGame();
-  game.getSettings().setMinimumHeaderVersion(5.1f);
+  game.setMinimumHeaderVersion(5.1f);
   game.loadAllInstalledPlugins(false);
 
   auto messages = game.checkInstallValidity(
@@ -1579,7 +1537,7 @@ TEST_P(GameTest, sortPluginsShouldReplaceExistingMissingPluginErrorMessages) {
 TEST_P(GameTest,
        incrementLoadOrderSortCountShouldSupressTheDefaultCachedMessage) {
   Game game = createInitialisedGame();
-  game.getSortCount().increment();
+  game.incrementSortCount();
 
   const auto messages =
       game.getMessages(MessageContent::DEFAULT_LANGUAGE, false);
@@ -1592,8 +1550,8 @@ TEST_P(GameTest,
   Game game = createInitialisedGame();
   auto expectedMessages =
       game.getMessages(MessageContent::DEFAULT_LANGUAGE, false);
-  game.getSortCount().increment();
-  game.getSortCount().decrement();
+  game.incrementSortCount();
+  game.decrementSortCount();
 
   EXPECT_EQ(expectedMessages,
             game.getMessages(MessageContent::DEFAULT_LANGUAGE, false));
@@ -1605,7 +1563,7 @@ TEST_P(
   Game game = createInitialisedGame();
   auto expectedMessages =
       game.getMessages(MessageContent::DEFAULT_LANGUAGE, false);
-  game.getSortCount().decrement();
+  game.decrementSortCount();
 
   EXPECT_EQ(expectedMessages,
             game.getMessages(MessageContent::DEFAULT_LANGUAGE, false));
@@ -1615,9 +1573,9 @@ TEST_P(
     GameTest,
     decrementingLoadOrderSortCountToANonZeroValueShouldSupressTheDefaultCachedMessage) {
   Game game = createInitialisedGame();
-  game.getSortCount().increment();
-  game.getSortCount().increment();
-  game.getSortCount().decrement();
+  game.incrementSortCount();
+  game.incrementSortCount();
+  game.decrementSortCount();
 
   const auto messages =
       game.getMessages(MessageContent::DEFAULT_LANGUAGE, false);
@@ -1849,6 +1807,51 @@ TEST_P(GameTest,
   ASSERT_EQ(2, messages.size());
   EXPECT_EQ(MessageSource::parsingMetadataFailed, messages[0].source);
   EXPECT_EQ(MessageSource::unsortedLoadOrderCheck, messages[1].source);
+}
+
+TEST_P(GameTest, loadShouldClearCCPluginSetIfCCCFileDoesNotExist) {
+if (GetParam() != GameId::tes5se) {
+  return;
+}
+  static constexpr std::string_view CC_PLUGIN_NAME{"ccPlugin.esp"};
+  Game game = createInitialisedGame();
+
+  std::filesystem::path cccPath{game.getSettings().getGamePath() / "Skyrim.ccc"};
+  std::ofstream out(cccPath);
+  out << CC_PLUGIN_NAME;
+  out.close();
+
+  game.loadCreationClubPlugins();
+
+  EXPECT_TRUE(game.isCreationClubPlugin(CC_PLUGIN_NAME));
+
+  game.loadCreationClubPlugins();
+
+  std::filesystem::remove(cccPath);
+
+  game.loadCreationClubPlugins();
+
+  EXPECT_FALSE(game.isCreationClubPlugin(CC_PLUGIN_NAME));
+}
+
+TEST_P(GameTest, loadShouldTrimCRLFLineEndingsFromCCCFileLines) {
+  if (GetParam() != GameId::tes5se) {
+    return;
+  }
+  static constexpr std::string_view CC_PLUGIN_NAME{"ccPlugin.esp"};
+
+  Game game = createInitialisedGame();
+
+  std::filesystem::path cccPath{game.getSettings().getGamePath() /
+                                "Skyrim.ccc"};
+
+  std::ofstream out(cccPath, std::ios::out | std::ios::binary);
+  out << CC_PLUGIN_NAME << "\r\n";
+  out.close();
+
+  game.loadCreationClubPlugins();
+
+  EXPECT_TRUE(game.isCreationClubPlugin(CC_PLUGIN_NAME));
 }
 }
 

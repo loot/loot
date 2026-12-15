@@ -42,17 +42,6 @@ std::filesystem::path getMasterlistPath(
 void initLootGameFolder(const std::filesystem::path& lootDataPath_,
                         const GameSettings& settings);
 
-class CreationClubPlugins {
-public:
-  void load(GameId gameId, const std::filesystem::path& gamePath);
-
-  bool isCreationClubPlugin(std::string_view name) const;
-
-private:
-  // Use Filename to benefit from libloot's case-insensitive comparisons.
-  std::set<Filename> creationClubPlugins_;
-};
-
 namespace gui {
 class Game {
 public:
@@ -65,10 +54,14 @@ public:
   Game& operator=(Game&& game) noexcept;
 
   const GameSettings& getSettings() const;
-  GameSettings& getSettings();
+  void setName(std::string_view name);
+  void setMinimumHeaderVersion(float minimumHeaderVersion);
+  void setMasterlistSource(std::string_view source);
+  void setHiddenMessages(const std::vector<HiddenMessage>& hiddenMessages);
+  void hideMessage(std::string_view pluginName, std::string_view messageText);
 
-  const CreationClubPlugins& getCreationClubPlugins() const;
-  CreationClubPlugins& getCreationClubPlugins();
+  void loadCreationClubPlugins();
+  bool isCreationClubPlugin(std::string_view pluginName) const;
 
   std::unique_ptr<const PluginInterface> getPlugin(std::string_view name) const;
   std::vector<std::unique_ptr<const PluginInterface>> getPlugins() const;
@@ -106,7 +99,9 @@ public:
   bool isLoadOrderAmbiguous() const;
 
   std::vector<std::string> sortPlugins();
-  ChangeCount& getSortCount();
+
+  void incrementSortCount();
+  void decrementSortCount();
 
   std::vector<SourcedMessage> getMessages(std::string_view language,
                                           bool warnOnCaseSensitivePaths) const;
@@ -143,6 +138,8 @@ public:
 
   bool fileExists(std::string_view file) const;
 
+  std::string getMetadataAsBBCodeYaml(std::string_view pluginName) const;
+
 private:
   std::filesystem::path getLOOTGamePath() const;
   std::filesystem::path getBackupsPath() const;
@@ -156,7 +153,8 @@ private:
   void loadCurrentLoadOrderState();
 
   GameSettings settings_;
-  CreationClubPlugins creationClubPlugins_;
+  // Use Filename to benefit from libloot's case-insensitive comparisons.
+  std::set<Filename> creationClubPlugins_;
   std::unique_ptr<GameInterface> gameHandle_;
   std::vector<SourcedMessage> messages_;
   std::filesystem::path lootDataPath_;
@@ -166,8 +164,6 @@ private:
 };
 }
 
-std::string getMetadataAsBBCodeYaml(const gui::Game& game,
-                                    std::string_view pluginName);
 }
 
 #endif

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.2\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-16 23:47+0000\n"
+"POT-Creation-Date: 2026-12-16 23:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33,11 +33,11 @@ msgstr ""
 msgid "\"{0}\" contains a condition that could not be evaluated. Details: {1}"
 msgstr ""
 
-#: src/gui/plugin_item.cpp:200
+#: src/gui/plugin_item.cpp:199
 msgid "Location"
 msgstr ""
 
-#: src/gui/plugin_item.cpp:204
+#: src/gui/plugin_item.cpp:203
 #, c++-format
 msgid "Location {0}"
 msgstr ""
@@ -1225,7 +1225,7 @@ msgstr ""
 msgid "Parsing, merging and evaluating metadata…"
 msgstr ""
 
-#: src/gui/query/queries.cpp:296
+#: src/gui/query/queries.cpp:295
 msgid "Sorting load order…"
 msgstr ""
 
@@ -1292,17 +1292,17 @@ msgstr ""
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr ""
 
-#: src/gui/state/game/game.cpp:965
+#: src/gui/state/game/game.cpp:953
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
 "on at least one plugin that is not installed."
 msgstr ""
 
-#: src/gui/state/game/game.cpp:993
+#: src/gui/state/game/game.cpp:983
 msgid "You have not sorted your load order this session."
 msgstr ""
 
-#: src/gui/state/game/game.cpp:1058
+#: src/gui/state/game/game.cpp:1048
 #, c++-format
 msgid ""
 "An error occurred while parsing the metadata list(s): {0}.\n"
@@ -1310,7 +1310,7 @@ msgid ""
 "Try updating your masterlist to resolve the error."
 msgstr ""
 
-#: src/gui/state/game/game.cpp:1091
+#: src/gui/state/game/game.cpp:1081
 #, c++-format
 msgid ""
 "An error occurred while parsing your userlist: {0}.\n"
@@ -1324,7 +1324,7 @@ msgid ""
 "({1})."
 msgstr ""
 
-#: src/gui/state/game/game.cpp:1132
+#: src/gui/state/game/game.cpp:1122
 #, c++-format
 msgid ""
 "The group \"{0}\" has been removed from the masterlist but was referenced by "
@@ -1332,7 +1332,7 @@ msgid ""
 "group."
 msgstr ""
 
-#: src/gui/state/game/game.cpp:1175
+#: src/gui/state/game/game.cpp:1165
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -1340,7 +1340,7 @@ msgid ""
 "include the \"(Recovered)\" suffix in their names."
 msgstr ""
 
-#: src/gui/state/game/game.cpp:1365
+#: src/gui/state/game/game.cpp:1379
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
