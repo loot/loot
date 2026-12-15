@@ -1,4 +1,4 @@
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use crate::{ffi, wrappers::libloot::TransparentWrapper};
 
@@ -60,6 +60,16 @@ pub fn describe_cycle(cycle: Vec<Box<libloot::Vertex>>) -> String {
     loot_rs::describe_cycle(&vertexes)
 }
 
+pub fn find_removed_plugin_names<'a>(
+    plugin_names_before: &[&'a str],
+    plugin_names_after: &[&str],
+) -> Vec<&'a str> {
+    loot_rs::find_removed_plugin_names(plugin_names_before, plugin_names_after)
+        .into_iter()
+        .copied()
+        .collect()
+}
+
 pub fn read_bash_tags_file(
     data_path: &str,
     plugin_name: &str,
@@ -102,10 +112,10 @@ pub fn resolve_game_file_path(
     data_path: &str,
     filename: &str,
 ) -> String {
-    let external_data_paths: Vec<_> = external_data_paths.iter().map(Path::new).collect();
+    let external_data_paths: Vec<_> = external_data_paths.iter().map(PathBuf::from).collect();
     loot_rs::resolve_game_file_path(
         game_id.into(),
-        &external_data_paths,
+        external_data_paths.as_slice(),
         Path::new(data_path),
         filename,
     )

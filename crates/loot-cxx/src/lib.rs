@@ -5,10 +5,10 @@ mod wrappers;
 
 use loot_rs::{
     contains, contains_ignore_ascii_case, default_masterlist_url, ends_with,
-    ends_with_ignore_ascii_case, escape_markdown_ascii_punctuation, find_removed_plugin_names,
-    from_windows_1252, get_preferred_ui_languages, is_dll_loaded, join, replace_all,
-    set_up_translations, split, starts_with, starts_with_ignore_ascii_case, to_lowercase,
-    to_uppercase, to_windows_1252, translate, translate_with_plural, trim_ascii_whitespace,
+    ends_with_ignore_ascii_case, escape_markdown_ascii_punctuation, from_windows_1252,
+    get_preferred_ui_languages, is_dll_loaded, join, replace_all, set_up_translations, split,
+    starts_with, starts_with_ignore_ascii_case, to_lowercase, to_uppercase, to_windows_1252,
+    translate, translate_with_plural, trim_ascii_whitespace,
 };
 
 use log::{Callback, CallbackLogger, init_logger, set_log_level};
@@ -17,7 +17,7 @@ use wrappers::{
         create_automatic_load_order_backup, create_backup_zip, create_named_load_order_backup,
         find_load_order_backups,
     },
-    create_dirty_edits_warning, describe_cycle, find_installed_games,
+    create_dirty_edits_warning, describe_cycle, find_installed_games, find_removed_plugin_names,
     game_id::{
         data_path, default_loot_folder_name, default_masterlist_repo_name, game_name,
         master_filename,
@@ -40,8 +40,6 @@ use wrappers::{
     settings::{LootSettings, default_loot_settings, find_preferred_language},
     to_sourced_messages,
 };
-
-use crate::ffi::OptionalMessageContentRef;
 
 /// # Safety
 ///
@@ -73,35 +71,6 @@ impl std::fmt::Display for EmptyOptionalError {
 }
 
 impl std::error::Error for EmptyOptionalError {}
-
-impl OptionalMessageContentRef {
-    pub fn is_some(&self) -> bool {
-        !self.pointer.is_null()
-    }
-
-    /// # Safety
-    ///
-    /// This is safe as long as the pointer in the `OptionalRef` is still valid.
-    pub unsafe fn as_ref(&self) -> Result<&MessageContent, EmptyOptionalError> {
-        if self.pointer.is_null() {
-            Err(EmptyOptionalError)
-        } else {
-            // SAFETY: This is safe as long as self.0 is still valid.
-            unsafe { Ok(&*self.pointer) }
-        }
-    }
-}
-
-impl From<Option<&MessageContent>> for OptionalMessageContentRef {
-    fn from(value: Option<&MessageContent>) -> Self {
-        match value {
-            Some(p) => OptionalMessageContentRef { pointer: p },
-            None => OptionalMessageContentRef {
-                pointer: std::ptr::null(),
-            },
-        }
-    }
-}
 
 #[allow(
     let_underscore_drop,
@@ -601,11 +570,6 @@ pub(crate) mod ffi {
         BlueprintMaster,
         /// A special value that indicates that there is no edge.
         None,
-    }
-
-    #[derive(Debug)]
-    struct OptionalMessageContentRef {
-        pointer: *const MessageContent,
     }
 
     extern "Rust" {

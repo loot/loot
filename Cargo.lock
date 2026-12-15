@@ -667,6 +667,7 @@ dependencies = [
  "keyvalues-parser",
  "libloot",
  "log",
+ "rayon",
  "regex",
  "rust-sugiyama",
  "serde",

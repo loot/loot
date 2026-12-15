@@ -92,6 +92,56 @@ impl PluginInspector for TestPlugin {
     }
 }
 
+impl<T: PluginInspector> PluginInspector for &T {
+    fn name(&self) -> &str {
+        T::name(self)
+    }
+
+    fn masters(&self) -> Result<Vec<String>, Error> {
+        T::masters(self)
+    }
+
+    fn bash_tags(&self) -> &[String] {
+        T::bash_tags(self)
+    }
+
+    fn is_master(&self) -> bool {
+        T::is_master(self)
+    }
+
+    fn is_light_plugin(&self) -> bool {
+        T::is_light_plugin(self)
+    }
+
+    fn is_valid_as_light_plugin(&self) -> Result<bool, Error> {
+        T::is_valid_as_light_plugin(self)
+    }
+
+    fn is_medium_plugin(&self) -> bool {
+        T::is_medium_plugin(self)
+    }
+
+    fn is_valid_as_medium_plugin(&self) -> Result<bool, Error> {
+        T::is_valid_as_medium_plugin(self)
+    }
+
+    fn is_update_plugin(&self) -> bool {
+        T::is_update_plugin(self)
+    }
+
+    fn is_valid_as_update_plugin(&self) -> Result<bool, Error> {
+        T::is_valid_as_update_plugin(self)
+    }
+
+    fn is_blueprint_plugin(&self) -> bool {
+        T::is_blueprint_plugin(self)
+    }
+
+    fn header_version(&self) -> Option<f32> {
+        T::header_version(self)
+    }
+}
+
 struct TestGame {
     game_id: GameId,
     active_plugins: HashSet<String>,
@@ -150,8 +200,8 @@ impl GameInspector for TestGame {
         })
     }
 
-    fn evaluate_constraint(&self, constraint: &str) -> bool {
-        self.constraints.get(constraint).copied().unwrap_or(true)
+    fn evaluate_constraint(&self, constraint: &str) -> Result<bool, Error> {
+        Ok(self.constraints.get(constraint).copied().unwrap_or(true))
     }
 
     fn supports_light_plugins(&self) -> bool {
@@ -174,11 +224,10 @@ impl GameInspector for TestGame {
         Ok(self.bash_tags.get(plugin_name).cloned().unwrap_or_default())
     }
 
-    fn get_plugin(&self, plugin_name: &str) -> Option<&dyn PluginInspector> {
+    fn get_plugin(&self, plugin_name: &str) -> Option<impl PluginInspector> {
         self.plugins
             .values()
             .find(|plugin| unicase::eq(plugin.name.as_str(), plugin_name))
-            .map(|plugin| -> &dyn PluginInspector { plugin })
     }
 }
 
@@ -191,7 +240,7 @@ fn validate(
     plugin: &TestPlugin,
     metadata: &PluginMetadata,
 ) -> Vec<SourcedMessage> {
-    check_install_validity(game, plugin, metadata, "en").unwrap()
+    check_install_validity(game, &plugin, metadata, "en").unwrap()
 }
 
 fn expected_plain(message_type: MessageType, source: MessageSource, text: &str) -> SourcedMessage {
@@ -1132,7 +1181,7 @@ mod validate_game_paths {
 
         let mut messages = Vec::new();
 
-        validate_game_paths(&mut messages, "Test Game", &data_path, Path::new(""), true).unwrap();
+        validate_game_paths(&mut messages, "Test Game", &data_path, None, true).unwrap();
 
         let expected = vec![expected_plain(
             MessageType::Warn,
@@ -1155,7 +1204,7 @@ mod validate_game_paths {
             &mut messages,
             "Test Game",
             &data_path,
-            &game_local_path,
+            Some(&game_local_path),
             true,
         )
         .unwrap();
@@ -1175,7 +1224,7 @@ mod validate_game_paths {
             &mut messages,
             "Test Game",
             &data_path,
-            &game_local_path,
+            Some(&game_local_path),
             false,
         )
         .unwrap();
@@ -1200,7 +1249,7 @@ mod validate_game_paths {
             &mut messages,
             "Test Game",
             &data_path,
-            &game_local_path,
+            Some(&game_local_path),
             true,
         )
         .unwrap();
@@ -1225,7 +1274,7 @@ mod validate_game_paths {
             &mut messages,
             "Test Game",
             &data_path,
-            &game_local_path,
+            Some(&game_local_path),
             true,
         )
         .unwrap();
@@ -1264,7 +1313,7 @@ mod validate_game_paths {
             &mut messages,
             "Test Game",
             &data_path,
-            &game_local_path,
+            Some(&game_local_path),
             false,
         )
         .unwrap();

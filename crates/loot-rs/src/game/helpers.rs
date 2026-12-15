@@ -41,19 +41,18 @@ pub fn describe_cycle(cycle: &[Vertex]) -> String {
 }
 
 #[must_use]
-pub fn find_removed_plugin_names<'a>(
-    plugin_names_before: &[&'a str],
-    plugin_names_after: &[&str],
-) -> Vec<&'a str> {
-    let after_set: HashSet<&str> = plugin_names_after
+pub fn find_removed_plugin_names<'a, T1: AsRef<str>, T2: AsRef<str>>(
+    plugin_names_before: &'a [T1],
+    plugin_names_after: &[T2],
+) -> Vec<&'a T1> {
+    let after_set: HashSet<_> = plugin_names_after
         .iter()
-        .map(|n| trim_suffix(n, DOT_GHOST_EXTENSION))
+        .map(|n| trim_suffix(n.as_ref(), DOT_GHOST_EXTENSION))
         .collect();
 
     plugin_names_before
         .iter()
-        .filter(|n| !after_set.contains(trim_suffix(n, DOT_GHOST_EXTENSION)))
-        .copied()
+        .filter(|n| !after_set.contains(trim_suffix(n.as_ref(), DOT_GHOST_EXTENSION)))
         .collect()
 }
 
@@ -66,16 +65,14 @@ fn trim_suffix<'a>(string: &'a str, suffix: &str) -> &'a str {
 #[must_use]
 pub fn resolve_game_file_path(
     game_id: GameId,
-    external_data_paths: &[&Path],
+    external_data_paths: &[PathBuf],
     data_path: &Path,
     filename: &str,
 ) -> Option<PathBuf> {
     let external_path = match game_id {
-        GameId::OpenMW => resolve_external_game_file_path(
-            game_id,
-            filename,
-            external_data_paths.iter().rev().copied(),
-        ),
+        GameId::OpenMW => {
+            resolve_external_game_file_path(game_id, filename, external_data_paths.iter().rev())
+        }
         GameId::TES3
         | GameId::TES4
         | GameId::Nehrim
@@ -90,7 +87,7 @@ pub fn resolve_game_file_path(
         | GameId::FO4VR
         | GameId::Starfield
         | GameId::OblivionRemastered => {
-            resolve_external_game_file_path(game_id, filename, external_data_paths.iter().copied())
+            resolve_external_game_file_path(game_id, filename, external_data_paths.iter())
         }
     };
 
@@ -104,7 +101,7 @@ pub fn resolve_game_file_path(
 fn resolve_external_game_file_path<'a>(
     game_id: GameId,
     filename: &str,
-    mut data_paths_iter: impl Iterator<Item = &'a Path>,
+    mut data_paths_iter: impl Iterator<Item = &'a PathBuf>,
 ) -> Option<PathBuf> {
     data_paths_iter.find_map(|p| resolve_file_path(game_id, p, filename))
 }
@@ -135,7 +132,7 @@ mod tests {
             &["test1.esp", "test3.esp"],
         );
 
-        assert_eq!(vec!["test2.esp"], removed_plugins);
+        assert_eq!(vec![&"test2.esp"], removed_plugins);
     }
 
     mod resolve_game_file_path {
@@ -183,7 +180,7 @@ mod tests {
 
             let plugin_path = resolve_game_file_path(
                 game_id,
-                &[paths.external_data_path.as_path()],
+                &[paths.external_data_path],
                 &paths.data_path,
                 BLANK_ESM,
             );
@@ -202,10 +199,7 @@ mod tests {
 
             let plugin_path = resolve_game_file_path(
                 game_id,
-                &[
-                    paths.external_data_path.as_path(),
-                    other_data_path.as_path(),
-                ],
+                &[paths.external_data_path, other_data_path],
                 &paths.data_path,
                 BLANK_ESM,
             );
@@ -230,7 +224,7 @@ mod tests {
 
             let plugin_path = resolve_game_file_path(
                 game_id,
-                &[paths.external_data_path.as_path()],
+                &[paths.external_data_path],
                 &paths.data_path,
                 filename,
             );
@@ -247,7 +241,7 @@ mod tests {
 
             let plugin_path = resolve_game_file_path(
                 game_id,
-                &[paths.external_data_path.as_path()],
+                &[paths.external_data_path],
                 &paths.data_path,
                 BLANK_ESM,
             );
@@ -265,7 +259,7 @@ mod tests {
 
             let plugin_path = resolve_game_file_path(
                 game_id,
-                &[paths.external_data_path.as_path()],
+                &[paths.external_data_path],
                 &paths.data_path,
                 BLANK_ESM,
             );
@@ -280,7 +274,7 @@ mod tests {
 
             let plugin_path = resolve_game_file_path(
                 game_id,
-                &[paths.external_data_path.as_path()],
+                &[paths.external_data_path],
                 &paths.data_path,
                 "missing.esp",
             );

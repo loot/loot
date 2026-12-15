@@ -3,7 +3,7 @@ use loot_rs::libloot;
 use delegate::delegate;
 
 use crate::{
-    ffi::{MessageType, OptionalMessageContentRef, TagSuggestion},
+    ffi::{MessageType, TagSuggestion},
     wrappers::libloot::{UnsupportedEnumValueError, VerboseError},
 };
 
@@ -13,18 +13,6 @@ use crate::{
 /// single field.
 pub unsafe trait TransparentWrapper {
     type Wrapped;
-
-    fn wrap_ref(value: &Self::Wrapped) -> &Self
-    where
-        Self: Sized,
-    {
-        let v: *const Self::Wrapped = value;
-        // SAFETY: Reinterpreting the pointer of a transparent wrapper to the type it wraps is safe.
-        unsafe {
-            let v: *const Self = v.cast();
-            &*v
-        }
-    }
 
     fn unwrap_ref(value: &Self) -> &Self::Wrapped
     where
@@ -38,27 +26,7 @@ pub unsafe trait TransparentWrapper {
         }
     }
 
-    fn wrap_mut_ref(value: &mut Self::Wrapped) -> &mut Self
-    where
-        Self: Sized,
-    {
-        let v: *mut Self::Wrapped = value;
-        // SAFETY: Reinterpreting the pointer of a transparent wrapper to the type it wraps is safe.
-        unsafe {
-            let v: *mut Self = v.cast();
-            &mut *v
-        }
-    }
-
     fn wrap_slice(slice: &[Self::Wrapped]) -> &[Self]
-    where
-        Self: Sized,
-    {
-        // SAFETY: This is safe because a transparent wrapper is the same in memory as the type it wraps.
-        unsafe { std::slice::from_raw_parts(slice.as_ptr().cast(), slice.len()) }
-    }
-
-    fn unwrap_slice(slice: &[Self]) -> &[Self::Wrapped]
     where
         Self: Sized,
     {
@@ -141,16 +109,6 @@ impl From<Box<MessageContent>> for libloot::metadata::MessageContent {
     fn from(value: Box<MessageContent>) -> Self {
         value.0
     }
-}
-
-pub fn select_message_content(
-    contents: &[MessageContent],
-    language: &str,
-) -> OptionalMessageContentRef {
-    let option =
-        libloot::metadata::select_message_content(MessageContent::unwrap_slice(contents), language);
-
-    option.map(MessageContent::wrap_ref).into()
 }
 
 #[derive(Clone, Debug)]

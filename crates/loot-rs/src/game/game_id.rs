@@ -2,6 +2,7 @@ use std::path::{Path, PathBuf};
 
 #[cfg(test)]
 use array_parameterized_test::test_parameter;
+use libloot::GameType;
 
 use crate::settings::default_masterlist_url;
 
@@ -238,6 +239,44 @@ impl GameId {
             GameId::Starfield => 0.96,
         }
     }
+
+    pub(super) fn had_creation_club(self) -> bool {
+        matches!(self, GameId::TES5SE | GameId::FO4)
+    }
+
+    pub(super) fn get_ccc_filename(self) -> Option<&'static str> {
+        match self {
+            // Enderal SE ships with a CCC file that it uses to load a few
+            // plugins, though they're not Creation Club plugins.
+            GameId::TES5SE | GameId::EnderalSE => Some("Skyrim.ccc"),
+            GameId::FO4 => Some("Fallout4.ccc"),
+            // Starfield doesn't ship with or create a CCC file, but recognises
+            // it if it's manually created.
+            GameId::Starfield => Some("Starfield.ccc"),
+            GameId::TES3
+            | GameId::TES4
+            | GameId::Nehrim
+            | GameId::TES5
+            | GameId::Enderal
+            | GameId::TES5VR
+            | GameId::FO3
+            | GameId::FONV
+            | GameId::FO4VR
+            | GameId::OpenMW
+            | GameId::OblivionRemastered => None,
+        }
+    }
+
+    pub(super) fn should_allow_redating(self) -> bool {
+        matches!(
+            self,
+            GameId::TES5
+                | GameId::Enderal
+                | GameId::TES5SE
+                | GameId::EnderalSE
+                | GameId::OblivionRemastered
+        )
+    }
 }
 
 impl std::fmt::Display for GameId {
@@ -246,9 +285,28 @@ impl std::fmt::Display for GameId {
     }
 }
 
+impl From<GameId> for GameType {
+    fn from(value: GameId) -> Self {
+        match value {
+            GameId::TES3 => GameType::Morrowind,
+            GameId::TES4 | GameId::Nehrim => GameType::Oblivion,
+            GameId::TES5 | GameId::Enderal => GameType::Skyrim,
+            GameId::TES5SE | GameId::EnderalSE => GameType::SkyrimSE,
+            GameId::TES5VR => GameType::SkyrimVR,
+            GameId::FO3 => GameType::Fallout3,
+            GameId::FONV => GameType::FalloutNV,
+            GameId::FO4 => GameType::Fallout4,
+            GameId::FO4VR => GameType::Fallout4VR,
+            GameId::Starfield => GameType::Starfield,
+            GameId::OpenMW => GameType::OpenMW,
+            GameId::OblivionRemastered => GameType::OblivionRemastered,
+        }
+    }
+}
+
 #[cfg(windows)]
 fn openmw_data_path(game_path: &Path) -> PathBuf {
-    game_path.join("resources\\vfs")
+    game_path.join("resources").join("vfs")
 }
 
 #[cfg(not(windows))]
@@ -289,7 +347,10 @@ fn openmw_data_path(game_path: &Path) -> PathBuf {
 
 #[cfg(test)]
 mod tests {
+    use std::fs;
+
     use array_parameterized_test::parameterized_test;
+    use tempfile::tempdir;
 
     use super::*;
 
@@ -310,5 +371,93 @@ mod tests {
         } else {
             assert!(game_id.old_default_repo_url().is_some());
         }
+    }
+
+    #[parameterized_test(ALL_GAME_IDS)]
+    fn had_creation_club_should_only_be_true_for_skyrimse_and_fallout4(game_id: GameId) {
+        assert_eq!(
+            matches!(game_id, GameId::TES5SE | GameId::FO4),
+            game_id.had_creation_club()
+        );
+    }
+
+    #[parameterized_test(ALL_GAME_IDS)]
+    fn should_allow_redating_should_be_true_for_skyrim_enderal_and_se_versions_and_oblivion_remastered(
+        game_id: GameId,
+    ) {
+        let expected = matches!(
+            game_id,
+            GameId::TES5
+                | GameId::Enderal
+                | GameId::TES5SE
+                | GameId::EnderalSE
+                | GameId::OblivionRemastered
+        );
+
+        assert_eq!(expected, game_id.should_allow_redating());
+    }
+
+    #[parameterized_test(ALL_GAME_IDS)]
+    fn executable_exists_should_only_require_fs_check_for_tes5_enderal_fo4_versions_and_openmw(
+        game_id: GameId,
+    ) {
+        let fs_check_needed = matches!(
+            game_id,
+            GameId::TES5
+                | GameId::TES5SE
+                | GameId::TES5VR
+                | GameId::Enderal
+                | GameId::EnderalSE
+                | GameId::FO4
+                | GameId::FO4VR
+                | GameId::OpenMW
+        );
+
+        if fs_check_needed {
+            let temp = tempdir().unwrap();
+            assert!(!game_id.executable_exists(temp.path()));
+
+            let executable_path = temp.path().join(game_id.executable_name());
+
+            fs::create_dir_all(executable_path.parent().unwrap()).unwrap();
+            fs::write(&executable_path, "").unwrap();
+
+            assert!(game_id.executable_exists(temp.path()));
+        } else {
+            assert!(game_id.executable_exists(Path::new("")));
+        }
+    }
+
+    #[cfg(not(windows))]
+    #[test]
+    fn openmw_data_path_should_handle_known_install_locations_on_linux() {
+        // This doesn't test all paths because that would require writing to /usr/share.
+        let openmw_vfs = Path::new("/usr/share/games/openmw/resources/vfs");
+        let flatpak_openmw_vfs = Path::new("/run/host/usr/share/games/openmw/resources/vfs");
+
+        assert_eq!(openmw_vfs, openmw_data_path(Path::new("/usr/games")));
+        assert_eq!(
+            flatpak_openmw_vfs,
+            openmw_data_path(Path::new("/run/host/usr/games"))
+        );
+        assert_eq!(
+            Path::new(
+                "/app/org.openmw.OpenMW/current/active/files/bin/../share/games/openmw/resources/vfs"
+            ),
+            openmw_data_path(Path::new("/app/org.openmw.OpenMW/current/active/files/bin"))
+        );
+        assert_eq!(
+            Path::new("game/resources/vfs"),
+            openmw_data_path(Path::new("game"))
+        );
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn openmw_data_path_should_use_its_vfs_directory_on_windows() {
+        assert_eq!(
+            Path::new("game/resources/vfs"),
+            openmw_data_path(Path::new("game"))
+        );
     }
 }

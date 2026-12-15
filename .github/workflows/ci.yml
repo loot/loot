@@ -106,8 +106,17 @@ jobs:
           echo "$PWD/gettext/bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
         if: runner.os == 'Windows'
 
+      - name: Download testing plugins
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.3 -sSfLO https://github.com/Ortham/testing-plugins/archive/refs/tags/1.6.2.tar.gz
+          sha256sum -c <<< "f6e5b55e2669993ab650ba470424b725d1fab71ace979134a77de3373bd55620 1.6.2.tar.gz"
+
+          mkdir build
+          tar -xzf 1.6.2.tar.gz --strip=1 --one-top-level=testing-plugins -C build
+
       - name: Run cargo test with Rust stable
-        run:  |
+        run: |
           python scripts/po_to_mo.py
           cargo test
 

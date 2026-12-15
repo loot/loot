@@ -6,6 +6,7 @@ mod tests;
 
 use std::collections::HashSet;
 use std::path::Path;
+use std::sync::Arc;
 
 use libloot::Plugin;
 use libloot::metadata::{File, MessageType, PluginMetadata, Tag};
@@ -22,22 +23,22 @@ use self::messages::{
     create_active_light_plugins_warning, create_active_medium_plugins_warning,
     create_blueprint_master_message, create_blueprint_ships_wrong_file_extension_message,
     create_case_sensitive_game_local_path_warning, create_case_sensitive_game_path_warning,
-    create_inactive_master_message,
-    create_invalid_header_version_message, create_invalid_light_plugin_message,
-    create_invalid_medium_plugin_message, create_invalid_update_plugin_message,
-    create_light_master_with_non_master_master_message, create_light_plugin_slot_warning,
-    create_medium_plugin_slot_warning, create_missing_master_message,
-    create_missing_requirement_message, create_mwse_active_full_plugins_warning,
-    create_overridden_bash_tags_message, create_present_incompatibility_message,
-    create_self_master_message, create_undefined_group_message,
-    create_unsupported_blueprint_plugin_message, create_unsupported_blueprint_ships_plugin_message,
-    create_unsupported_light_plugin_message,
+    create_inactive_master_message, create_invalid_header_version_message,
+    create_invalid_light_plugin_message, create_invalid_medium_plugin_message,
+    create_invalid_update_plugin_message, create_light_master_with_non_master_master_message,
+    create_light_plugin_slot_warning, create_medium_plugin_slot_warning,
+    create_missing_master_message, create_missing_requirement_message,
+    create_mwse_active_full_plugins_warning, create_overridden_bash_tags_message,
+    create_present_incompatibility_message, create_self_master_message,
+    create_undefined_group_message, create_unsupported_blueprint_plugin_message,
+    create_unsupported_blueprint_ships_plugin_message, create_unsupported_light_plugin_message,
 };
 
 pub use bash_tags::{get_tag_conflicts, read_bash_tags_file};
 pub use messages::create_dirty_edits_warning;
 
 // OpenMW can theoretically support up to i32::MAX - 1 active plugins.
+#[derive(Default)]
 pub(super) struct ActivePluginCounts {
     pub full: u32,
     pub light: u32,
@@ -49,7 +50,7 @@ pub(super) trait GameInspector {
 
     fn file_exists(&self, file_name: &str) -> bool;
 
-    fn evaluate_constraint(&self, constraint: &str) -> bool;
+    fn evaluate_constraint(&self, constraint: &str) -> Result<bool, Error>;
 
     fn supports_light_plugins(&self) -> bool;
 
@@ -57,12 +58,11 @@ pub(super) trait GameInspector {
 
     fn minimum_header_version(&self) -> f32;
 
-    // TODO: This should check if there's a group in the metadata database with the given name. I.e. game.database().groups(MergeMode::WithUserMetadata).iter().any(g => g.name() == group_name)
     fn is_group_defined(&self, group_name: &str) -> bool;
 
     fn read_bash_tags_file(&self, plugin_name: &str) -> Result<Vec<Tag>, Error>;
 
-    fn get_plugin(&self, plugin_name: &str) -> Option<&dyn PluginInspector>;
+    fn get_plugin(&self, plugin_name: &str) -> Option<impl PluginInspector>;
 }
 
 pub(super) trait PluginInspector {
@@ -141,6 +141,56 @@ impl PluginInspector for Plugin {
     }
 }
 
+impl<T: PluginInspector> PluginInspector for Arc<T> {
+    fn name(&self) -> &str {
+        T::name(self)
+    }
+
+    fn masters(&self) -> Result<Vec<String>, Error> {
+        T::masters(self)
+    }
+
+    fn bash_tags(&self) -> &[String] {
+        T::bash_tags(self)
+    }
+
+    fn is_master(&self) -> bool {
+        T::is_master(self)
+    }
+
+    fn is_light_plugin(&self) -> bool {
+        T::is_light_plugin(self)
+    }
+
+    fn is_valid_as_light_plugin(&self) -> Result<bool, Error> {
+        T::is_valid_as_light_plugin(self)
+    }
+
+    fn is_medium_plugin(&self) -> bool {
+        T::is_medium_plugin(self)
+    }
+
+    fn is_valid_as_medium_plugin(&self) -> Result<bool, Error> {
+        T::is_valid_as_medium_plugin(self)
+    }
+
+    fn is_update_plugin(&self) -> bool {
+        T::is_update_plugin(self)
+    }
+
+    fn is_valid_as_update_plugin(&self) -> Result<bool, Error> {
+        T::is_valid_as_update_plugin(self)
+    }
+
+    fn is_blueprint_plugin(&self) -> bool {
+        T::is_blueprint_plugin(self)
+    }
+
+    fn header_version(&self) -> Option<f32> {
+        T::header_version(self)
+    }
+}
+
 pub(super) fn check_install_validity(
     game: &impl GameInspector,
     plugin: &impl PluginInspector,
@@ -161,10 +211,13 @@ pub(super) fn check_install_validity(
             metadata.requirements(),
             language,
             |file| {
-                !(game.file_exists(file.name().as_str())
-                    && file
-                        .constraint()
-                        .is_none_or(|c| game.evaluate_constraint(c)))
+                if !game.file_exists(file.name().as_str()) {
+                    Ok(true)
+                } else if let Some(constraint) = file.constraint() {
+                    game.evaluate_constraint(constraint).map(|b| !b)
+                } else {
+                    Ok(false)
+                }
             },
             create_missing_requirement_message,
         )?;
@@ -175,9 +228,9 @@ pub(super) fn check_install_validity(
             metadata.incompatibilities(),
             language,
             |file| {
-                game.file_exists(file.name().as_str())
+                Ok(game.file_exists(file.name().as_str())
                     && (!has_plugin_file_extension(game.game_id(), file.name().as_str())
-                        || game.is_plugin_active(file.name().as_str()))
+                        || game.is_plugin_active(file.name().as_str())))
             },
             create_present_incompatibility_message,
         )?;
@@ -317,7 +370,7 @@ pub(super) fn validate_game_paths(
     messages: &mut Vec<SourcedMessage>,
     game_name: &str,
     data_path: &Path,
-    game_local_path: &Path,
+    game_local_path: Option<&Path>,
     warn_on_case_sensitive_paths: bool,
 ) -> Result<(), Error> {
     if let Ok(true) = is_path_case_sensitive(data_path) {
@@ -331,11 +384,7 @@ pub(super) fn validate_game_paths(
         }
     }
 
-    if game_local_path.is_empty() {
-        log::debug!(
-            "The game's configured local data path is empty, so the path cannot be checked for case-sensitivity."
-        );
-    } else {
+    if let Some(game_local_path) = game_local_path {
         if !game_local_path.exists() {
             // The directory does not exist. It might be because the parent
             // directory is case-sensitive and LOOT's configuration uses the
@@ -359,6 +408,10 @@ pub(super) fn validate_game_paths(
                 messages.push(create_case_sensitive_game_local_path_warning(game_name)?);
             }
         }
+    } else {
+        log::debug!(
+            "The game's configured local data path is empty, so the path cannot be checked for case-sensitivity."
+        );
     }
 
     Ok(())
@@ -369,13 +422,13 @@ fn validate_files(
     plugin_name: &str,
     files: &[File],
     language: &str,
-    is_invalid: impl Fn(&File) -> bool,
+    is_invalid: impl Fn(&File) -> Result<bool, Error>,
     create_message: impl Fn(&str, &File, &str) -> Result<(SourcedMessage, String), Error>,
 ) -> Result<(), Error> {
     let mut names_with_messages = HashSet::new();
 
     for file in files {
-        if is_invalid(file) {
+        if is_invalid(file)? {
             let (message, name_used) = create_message(plugin_name, file, language)?;
 
             if names_with_messages.contains(&name_used) {

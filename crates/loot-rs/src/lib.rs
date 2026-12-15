@@ -19,6 +19,7 @@ mod os;
 mod settings;
 mod sourced_message;
 mod str;
+mod version;
 
 pub use backups::{
     LoadOrderBackup, create_automatic_load_order_backup, create_backup_zip,
@@ -26,7 +27,7 @@ pub use backups::{
 };
 pub use encoding::{from_windows_1252, to_windows_1252};
 pub use game::{
-    GameId, create_dirty_edits_warning, describe_cycle, find_installed_games,
+    Game, GameId, create_dirty_edits_warning, describe_cycle, find_installed_games,
     find_removed_plugin_names, get_loot_game_path, get_tag_conflicts, has_plugin_file_extension,
     init_loot_game_folder, is_installed, is_official_plugin, read_bash_tags_file,
     resolve_game_file_path,
