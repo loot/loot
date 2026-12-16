@@ -95,8 +95,8 @@ protected:
   }
 
   Game createInitialisedGame() const {
+    initLootGameFolder(lootDataPath, defaultGameSettings);
     Game game(GameSettings(defaultGameSettings), lootDataPath);
-    initLootGameFolder(lootDataPath, game.getSettings());
     return game;
   }
 

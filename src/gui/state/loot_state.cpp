@@ -770,8 +770,8 @@ gui::Game LootState::createGameObject(GameSettings&& gameSettings) {
     gameSettings.setGamePath(newGamePath);
   }
 
+  initLootGameFolder(paths_.getLootDataPath(), gameSettings);
   gui::Game game(std::move(gameSettings), paths_.getLootDataPath());
-  initLootGameFolder(paths_.getLootDataPath(), game.getSettings());
 
   return game;
 }
