@@ -91,48 +91,15 @@ GameType getGameType(const GameId gameId) {
   }
 }
 
-std::filesystem::path getLOOTGamePath(const std::filesystem::path& lootDataPath,
-                                      std::string_view folderName) {
-  return lootDataPath / "games" / std::filesystem::u8path(folderName);
+::rust::Str asStr(std::string_view sv) {
+  return ::rust::Str(sv.data(), sv.size());
 }
 
-void copyMasterlistFromDefaultGameFolder(
-    const std::filesystem::path& masterlistPath,
-    const std::filesystem::path& gamesPath,
-    const loot::GameId gameId) {
-  const auto defaultLootGamePath =
-      gamesPath / loot::getDefaultLootFolderName(gameId);
-  const auto defaultMasterlistPath =
-      defaultLootGamePath / loot::MASTERLIST_FILENAME;
-
-  if (fs::exists(defaultMasterlistPath)) {
-    const auto logger = loot::getLogger();
-    if (logger) {
-      logger->debug("Copying masterlist from {} to {}",
-                    defaultMasterlistPath.u8string(),
-                    masterlistPath.u8string());
-    }
-    fs::copy(defaultMasterlistPath, masterlistPath);
-
-    static constexpr const char* METADATA_FILENAME =
-        "masterlist.yaml.metadata.toml";
-
-    // Also remove any existing masterlist.yaml.metadata.toml as it will now
-    // be incorrect.
-    const auto defaultMetadataPath = defaultLootGamePath / METADATA_FILENAME;
-    const auto metadataPath = masterlistPath.parent_path() / METADATA_FILENAME;
-    fs::remove(metadataPath);
-
-    // If the source directory has a metadata file, also copy it across.
-    if (fs::exists(defaultMetadataPath)) {
-      if (logger) {
-        logger->debug("Copying masterlist metadata from {} to {}",
-                      defaultMetadataPath.u8string(),
-                      metadataPath.u8string());
-      }
-      fs::copy(defaultMetadataPath, metadataPath);
-    }
-  }
+std::filesystem::path getLOOTGamePath(const std::filesystem::path& lootDataPath,
+                                      std::string_view folderName) {
+  auto string = loot::rust::get_loot_game_path(lootDataPath.u8string(),
+                                               asStr(folderName));
+  return lootDataPath / "games" / std::filesystem::u8path(folderName);
 }
 
 std::optional<std::filesystem::path> getCCCFilename(const GameId gameId) {
@@ -640,67 +607,7 @@ std::filesystem::path getMasterlistPath(
 
 void initLootGameFolder(const std::filesystem::path& lootDataPath,
                         const GameSettings& settings) {
-  const auto logger = getLogger();
-  if (logger) {
-    logger->info(
-        "Initialising filesystem-related data for game with folder name: {}",
-        settings.getFolderName());
-  }
-
-  if (lootDataPath.empty()) {
-    throw std::runtime_error("LOOT data path cannot be empty");
-  }
-
-  // Make sure that the LOOT game path exists.
-  const auto lootGamePath =
-      getLOOTGamePath(lootDataPath, settings.getFolderName());
-  if (!fs::is_directory(lootGamePath)) {
-    if (fs::exists(lootGamePath)) {
-      throw std::runtime_error(
-          "Could not create LOOT folder for game, the path exists but is not "
-          "a directory");
-    }
-
-    if (lootGamePath.has_parent_path()) {
-      fs::create_directories(lootGamePath.parent_path());
-    }
-
-    std::vector<fs::path> legacyGamePaths{lootDataPath /
-                                          u8path(settings.getFolderName())};
-
-    if (settings.getId() == GameId::tes5se) {
-      // LOOT v0.10.0 used SkyrimSE as its folder name for Skyrim SE, so
-      // migrate from that if it's present.
-      legacyGamePaths.insert(legacyGamePaths.begin(),
-                             lootDataPath / "SkyrimSE");
-    }
-
-    for (const auto& legacyGamePath : legacyGamePaths) {
-      if (fs::is_directory(legacyGamePath)) {
-        if (logger) {
-          logger->info(
-              "Found a folder for this game in the LOOT data folder, "
-              "assuming "
-              "that it's a legacy game folder and moving into the correct "
-              "subdirectory...");
-        }
-
-        fs::rename(legacyGamePath, lootGamePath);
-        break;
-      }
-    }
-
-    fs::create_directory(lootGamePath);
-  }
-
-  const auto masterlistPath = getMasterlistPath(lootDataPath, settings);
-  if (!fs::exists(masterlistPath)) {
-    // The masterlist does not exist, LOOT may already have a copy of it
-    // in the default game folder for this game's ID, so try copying it from
-    // there.
-    copyMasterlistFromDefaultGameFolder(
-        masterlistPath, lootGamePath.parent_path(), settings.getId());
-  }
+  rust::init_loot_game_folder(lootDataPath.u8string(), *settings.innerRef());
 }
 
 std::string getMetadataAsBBCodeYaml(const gui::Game& game,

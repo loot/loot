@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 
 pub use detection::{find_installed_games, is_installed};
 pub use game_id::GameId;
+pub use helpers::{find_removed_plugin_names, resolve_game_file_path};
 pub use official_plugins::is_official_plugin;
 
 pub(crate) use game_id::ALL_GAME_IDS;
@@ -15,7 +16,8 @@ use crate::{Error, GameSettings};
 
 const MASTERLIST_FILENAME: &str = "masterlist.yaml";
 
-fn has_plugin_file_extension(game_id: GameId, filename: &str) -> bool {
+#[must_use]
+pub fn has_plugin_file_extension(game_id: GameId, filename: &str) -> bool {
     if let Some((_, ext)) = filename.rsplit_once('.') {
         ext.eq_ignore_ascii_case("esp")
             || ext.eq_ignore_ascii_case("esm")
@@ -29,7 +31,7 @@ fn has_plugin_file_extension(game_id: GameId, filename: &str) -> bool {
     }
 }
 
-fn init_loot_game_folder(loot_data_path: &Path, settings: &GameSettings) -> Result<(), Error> {
+pub fn init_loot_game_folder(loot_data_path: &Path, settings: &GameSettings) -> Result<(), Error> {
     log::info!(
         "Initialising filesystem-related data for game with folder name: {}",
         settings.loot_folder_name()
@@ -88,7 +90,8 @@ fn init_loot_game_folder(loot_data_path: &Path, settings: &GameSettings) -> Resu
     Ok(())
 }
 
-fn get_loot_game_path(loot_data_path: &Path, game_loot_folder_name: &str) -> PathBuf {
+#[must_use]
+pub fn get_loot_game_path(loot_data_path: &Path, game_loot_folder_name: &str) -> PathBuf {
     loot_data_path.join("games").join(game_loot_folder_name)
 }
 

@@ -279,7 +279,7 @@ TEST_P(GameTest, initLootGameFolderShouldThrowIfTheLootDataPathIsEmpty) {
   auto lootGamePath =
       lootDataPath / "games" / u8path(defaultGameSettings.getFolderName());
   ASSERT_FALSE(std::filesystem::exists(lootGamePath));
-  EXPECT_THROW(initLootGameFolder("", defaultGameSettings), std::runtime_error);
+  EXPECT_THROW(initLootGameFolder("", defaultGameSettings), ::rust::Error);
 
   EXPECT_FALSE(std::filesystem::exists(lootGamePath));
 }

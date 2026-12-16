@@ -28,18 +28,7 @@
 #include <vector>
 
 namespace loot {
-#ifdef _WIN32
-std::wstring toWinWide(std::string_view str);
-
-std::string fromWinWide(std::wstring_view wstr);
-#endif
-
 std::vector<std::string> getPreferredUILanguages();
-
-std::vector<std::filesystem::path> getDriveRootPaths();
-
-std::optional<std::filesystem::path> findXboxGamingRootPath(
-    const std::filesystem::path& driveRootPath);
 
 // Compare strings as if they're filenames, respecting filesystem case
 // insensitivity on Windows. Returns -1 if lhs < rhs, 0 if lhs == rhs, and 1 if

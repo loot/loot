@@ -1,9 +1,8 @@
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 
-use windows_sys::Win32::Foundation::{ERROR_INSUFFICIENT_BUFFER, HANDLE, MAX_PATH};
+use windows_sys::Win32::Foundation::HANDLE;
 use windows_sys::Win32::Storage::FileSystem::BY_HANDLE_FILE_INFORMATION;
-use windows_sys::Win32::System::LibraryLoader::GetModuleFileNameW;
 
 use crate::{Error, to_usize};
 
@@ -202,7 +201,8 @@ pub(crate) fn program_data_path() -> Result<PathBuf, Error> {
     Ok(program_data_path)
 }
 
-pub(crate) fn is_dll_loaded(dll_filename: &str) -> bool {
+#[must_use]
+pub fn is_dll_loaded(dll_filename: &str) -> bool {
     use std::ffi::OsStr;
     use std::os::windows::ffi::OsStrExt;
     use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
@@ -285,7 +285,8 @@ fn get_preferred_ui_languages_for_source(source: UILanguagesSource) -> Result<Ve
     Ok(languages)
 }
 
-pub(crate) fn get_preferred_ui_languages() -> Vec<String> {
+#[must_use]
+pub fn get_preferred_ui_languages() -> Vec<String> {
     let system_preferred_languages =
         get_preferred_ui_languages_for_source(UILanguagesSource::System).unwrap_or_default();
 
@@ -441,7 +442,8 @@ fn find_xbox_gaming_root_path(drive_root_path: &Path) -> Option<PathBuf> {
     Some(drive_root_path.join(relative_path))
 }
 
-pub(crate) fn find_xbox_gaming_root_paths() -> Vec<PathBuf> {
+#[must_use]
+pub fn find_xbox_gaming_root_paths() -> Vec<PathBuf> {
     match get_drive_root_paths() {
         Ok(drive_root_paths) => drive_root_paths
             .iter()

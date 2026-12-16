@@ -51,37 +51,15 @@ loot::SourcedMessage createInitErrorMessage(std::string_view text) {
 }
 
 std::vector<std::filesystem::path> findXboxGamingRootPaths() {
-#ifdef _WIN32
-  std::vector<std::filesystem::path> xboxGamingRootPaths;
+  const auto pathStrings = loot::rust::find_xbox_gaming_root_paths();
 
-  try {
-    for (const auto& driveRootPath : loot::getDriveRootPaths()) {
-      const auto xboxGamingRootPath =
-          loot::findXboxGamingRootPath(driveRootPath);
-      if (xboxGamingRootPath.has_value()) {
-        xboxGamingRootPaths.push_back(xboxGamingRootPath.value());
-      }
-    }
-  } catch (const exception& e) {
-    const auto logger = loot::getLogger();
-    if (logger) {
-      logger->error("Failed to find Xbox gaming root paths: {}", e.what());
-    }
+  std::vector<std::filesystem::path> paths;
+  for (const auto& pathString : pathStrings) {
+    paths.push_back(
+        std::filesystem::u8path(pathString.begin(), pathString.end()));
   }
 
-  return xboxGamingRootPaths;
-#else
-  // Games cannot be installed from the Microsoft Store on non-Windows
-  // platforms. While the logic above would be able to detect Xbox Gaming root
-  // paths on mounted Windows drives, game install detection would not work
-  // correctly as it would be unable to find/choose the appropriate local app
-  // data directory to use for each game, as there's no way of knowing which
-  // Windows user is intended. As such, it's better to just avoid MS Store game
-  // detection entirely. There is still legacy install detection logic, but that
-  // will do nothing as it relies on Registry interactions that similarly find
-  // no matches.
-  return {};
-#endif
+  return paths;
 }
 
 void setUpTranslations(std::string_view language,

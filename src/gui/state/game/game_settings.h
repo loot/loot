@@ -53,9 +53,10 @@ public:
   ~GameSettings() = default;
 
   GameSettings& operator=(const GameSettings& other);
-  GameSettings& operator=(GameSettings && other);
+  GameSettings& operator=(GameSettings&& other);
 
   ::rust::Box<rust::GameSettings> cloneInner() const;
+  const ::rust::Box<rust::GameSettings>& innerRef() const;
 
   GameId getId() const;
   std::string getName() const;

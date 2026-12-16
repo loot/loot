@@ -36,17 +36,16 @@
 #include "gui/state/logging.h"
 #include "gui/state/loot_state.h"
 #include "gui/version.h"
+#include "loot-cxx/src/lib.rs.h"
 
 namespace {
 bool isRunningThroughModOrganiser() {
 #ifdef _WIN32
-  const std::array<const char*, 3> dlls = {
+  const std::array<std::string_view, 3> dlls = {
       "hook.dll", "usvfs_x86.dll", "usvfs_x64.dll"};
 
   for (const auto dll : dlls) {
-    const bool isDllLoaded =
-        GetModuleHandle(loot::toWinWide(dll).c_str()) != nullptr;
-    if (isDllLoaded) {
+    if (loot::rust::is_dll_loaded(rust::Str(dll.data(), dll.size()))) {
       return true;
     }
   }

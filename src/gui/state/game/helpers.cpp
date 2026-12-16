@@ -24,66 +24,20 @@
 #include "gui/state/game/helpers.h"
 
 #include <fmt/format.h>
-#include <loot/api.h>
+#include <loot/enum/edge_type.h>
 
-#include <QtCore/QDateTime>
-#include <QtCore/QFile>
-#include <QtCore/QJsonArray>
-#include <QtCore/QJsonDocument>
-#include <QtCore/QJsonObject>
-#include <QtCore/QString>
 #include <fstream>
-#include <regex>
+#include <set>
 
 #include "gui/state/logging.h"
 #include "gui/string_algorithms.h"
-#include "gui/translate.h"
 #include "loot-cxx/src/lib.rs.h"
 
 namespace {
 using loot::EdgeType;
-using loot::GameId;
-using loot::LoadOrderBackup;
-
-constexpr std::string_view GHOST_EXTENSION = ".ghost";
 
 ::rust::Str asStr(std::string_view sv) {
   return ::rust::Str(sv.data(), sv.size());
-}
-
-std::optional<std::filesystem::path> getPathThatExists(
-    GameId gameId,
-    std::filesystem::path&& path) {
-  if (std::filesystem::exists(path)) {
-    return path;
-  }
-
-  if (gameId != GameId::openmw &&
-      loot::hasPluginFileExtension(path.filename().u8string())) {
-    path += GHOST_EXTENSION;
-
-    if (std::filesystem::exists(path)) {
-      return path;
-    }
-  }
-
-  return std::nullopt;
-}
-
-template<typename I>
-std::optional<std::filesystem::path> resolveGameFilePath(
-    GameId gameId,
-    const std::filesystem::path& filePath,
-    const I begin,
-    const I end) {
-  for (auto it = begin; it != end; ++it) {
-    const auto path = getPathThatExists(gameId, *it / filePath);
-    if (path.has_value()) {
-      return path;
-    }
-  }
-
-  return std::nullopt;
 }
 
 std::string describeEdgeType(const EdgeType edgeType) {
@@ -130,7 +84,6 @@ void backupLoadOrder(const std::vector<std::string>& loadOrder,
   rust::create_automatic_load_order_backup(
       ::rust::Slice<const ::rust::Str>(loadOrderStrs),
       backupDirectory.u8string());
-
 }
 
 void backupLoadOrder(const std::vector<std::string>& loadOrder,
@@ -170,16 +123,7 @@ std::vector<LoadOrderBackup> findLoadOrderBackups(
 }
 
 std::string escapeMarkdownASCIIPunctuation(std::string_view text) {
-  // As defined by <https://github.github.com/gfm/#ascii-punctuation-character>.
-  static const std::regex ASCII_PUNCTUATION_CHARACTERS(
-      "([!\"#$%&'()*+,\\-./:;<=>?@\\[\\\\\\]^_`{|}~])");
-  std::string result;
-  std::regex_replace(std::back_inserter(result),
-                     text.begin(),
-                     text.end(),
-                     ASCII_PUNCTUATION_CHARACTERS,
-                     "\\$1");
-  return result;
+  return std::string(rust::escape_markdown_ascii_punctuation(asStr(text)));
 }
 
 std::string describeCycle(const std::vector<Vertex>& cycle) {
@@ -202,21 +146,23 @@ std::string describeCycle(const std::vector<Vertex>& cycle) {
 std::vector<std::string> checkForRemovedPlugins(
     const std::vector<std::string>& pluginNamesBefore,
     const std::vector<std::string>& pluginNamesAfter) {
-  // Plugin name case won't change, so can compare strings
-  // without normalising case.
-  std::set<std::string> pluginsSet(pluginNamesAfter.cbegin(),
-                                   pluginNamesAfter.cend());
+  std::vector<::rust::Str> beforeStrs;
+  std::vector<::rust::Str> afterStrs;
+
+  for (const auto& string : pluginNamesBefore) {
+    beforeStrs.push_back(::rust::Str(string));
+  }
+  for (const auto& string : pluginNamesAfter) {
+    afterStrs.push_back(::rust::Str(string));
+  }
+
+  auto result = rust::find_removed_plugin_names(
+      ::rust::Slice<const ::rust::Str>(beforeStrs),
+      ::rust::Slice<const ::rust::Str>(afterStrs));
 
   std::vector<std::string> removedPlugins;
-  for (std::string pluginName : pluginNamesBefore) {
-    if (str::aciEndsWith(pluginName, GHOST_EXTENSION)) {
-      pluginName =
-          pluginName.substr(0, pluginName.size() - GHOST_EXTENSION.size());
-    }
-
-    if (pluginsSet.count(pluginName) == 0) {
-      removedPlugins.push_back(pluginName);
-    }
+  for (const auto& string : result) {
+    removedPlugins.push_back(std::string(string));
   }
 
   return removedPlugins;
@@ -309,13 +255,8 @@ std::vector<std::string> getTagConflicts(const std::vector<Tag>& tags1,
   return conflicts;
 }
 
-bool hasPluginFileExtension(std::string_view filename) {
-  return str::aciEndsWith(filename, ".esp") ||
-         str::aciEndsWith(filename, ".esm") ||
-         str::aciEndsWith(filename, ".esl") ||
-         str::aciEndsWith(filename, ".omwaddon") ||
-         str::aciEndsWith(filename, ".omwgame") ||
-         str::aciEndsWith(filename, ".omwscripts");
+bool hasPluginFileExtension(GameId gameId, std::string_view filename) {
+  return rust::has_plugin_file_extension(gameId, asStr(filename));
 }
 
 std::optional<std::filesystem::path> resolveGameFilePath(
@@ -323,24 +264,25 @@ std::optional<std::filesystem::path> resolveGameFilePath(
     const std::vector<std::filesystem::path>& externalDataPaths,
     const std::filesystem::path& dataPath,
     std::string_view filename) {
-  const auto filePath = std::filesystem::u8path(filename);
+  std::vector<std::string> externalStrings;
+  std::vector<::rust::Str> externalStrs;
 
-  const auto externalPath =
-      gameId == GameId::openmw
-          ? ::resolveGameFilePath(gameId,
-                                  filePath,
-                                  externalDataPaths.rbegin(),
-                                  externalDataPaths.rend())
-          : ::resolveGameFilePath(gameId,
-                                  filePath,
-                                  externalDataPaths.begin(),
-                                  externalDataPaths.end());
-
-  if (externalPath.has_value()) {
-    return externalPath;
+  for (const auto& path : externalDataPaths) {
+    externalStrings.push_back(path.u8string());
+    externalStrs.push_back(::rust::Str(externalStrings.back()));
   }
 
-  return getPathThatExists(gameId, dataPath / filePath);
+  auto result = rust::resolve_game_file_path(
+      gameId,
+      ::rust::Slice<const ::rust::Str>(externalStrs),
+      dataPath.u8string(),
+      asStr(filename));
+
+  if (result.empty()) {
+    return std::nullopt;
+  }
+
+  return std::filesystem::u8path(result.begin(), result.end());
 }
 
 bool isOfficialPlugin(const GameId gameId, const std::string& pluginName) {

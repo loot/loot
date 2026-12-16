@@ -10,7 +10,8 @@ use super::GameId;
 const GHOST_EXTENSION: &str = "ghost";
 const DOT_GHOST_EXTENSION: &str = ".ghost";
 
-fn find_removed_plugin_names<'a>(
+#[must_use]
+pub fn find_removed_plugin_names<'a>(
     plugin_names_before: &[&'a str],
     plugin_names_after: &[&str],
 ) -> Vec<&'a str> {
@@ -32,7 +33,8 @@ fn trim_suffix<'a>(string: &'a str, suffix: &str) -> &'a str {
     string.strip_suffix(suffix).unwrap_or(string)
 }
 
-fn resolve_game_file_path(
+#[must_use]
+pub fn resolve_game_file_path(
     game_id: GameId,
     external_data_paths: &[&Path],
     data_path: &Path,

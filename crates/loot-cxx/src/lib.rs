@@ -5,9 +5,10 @@ mod wrappers;
 
 use loot_rs::{
     contains, contains_ignore_ascii_case, default_masterlist_url, ends_with,
-    ends_with_ignore_ascii_case, from_windows_1252, join, replace_all, set_up_translations, split,
-    starts_with, starts_with_ignore_ascii_case, to_lowercase, to_uppercase, to_windows_1252,
-    translate, translate_with_plural, trim_ascii_whitespace,
+    ends_with_ignore_ascii_case, escape_markdown_ascii_punctuation, find_removed_plugin_names,
+    from_windows_1252, get_preferred_ui_languages, is_dll_loaded, join, replace_all,
+    set_up_translations, split, starts_with, starts_with_ignore_ascii_case, to_lowercase,
+    to_uppercase, to_windows_1252, translate, translate_with_plural, trim_ascii_whitespace,
 };
 
 use log::{Callback, CallbackLogger, init_logger, set_log_level};
@@ -22,9 +23,15 @@ use wrappers::{
         master_filename,
     },
     game_settings::{GameSettings, default_game_settings, new_game_settings},
+    get_loot_game_path,
     groups_graph::{calculate_graph_layout, load_node_positions, save_node_positions},
-    is_installed, is_official_plugin,
+    has_plugin_file_extension, init_loot_game_folder, is_installed, is_official_plugin,
     metadata_revision::{read_file_revision, update_file, update_file_with_data},
+    os::{
+        compare_filenames, find_xbox_gaming_root_paths, get_executable_directory,
+        get_local_app_data, get_user_profile_path,
+    },
+    resolve_game_file_path,
     settings::{LootSettings, default_loot_settings, find_preferred_language},
 };
 
@@ -183,6 +190,42 @@ pub(crate) mod ffi {
     }
 
     extern "Rust" {
+        pub fn get_preferred_ui_languages() -> Vec<String>;
+
+        pub fn is_dll_loaded(dll_filename: &str) -> bool;
+
+        pub fn get_executable_directory() -> Result<String>;
+
+        pub fn compare_filenames(lhs: &str, rhs: &str) -> i32;
+
+        pub fn get_user_profile_path() -> String;
+
+        pub fn get_local_app_data() -> String;
+
+        pub fn find_xbox_gaming_root_paths() -> Vec<String>;
+    }
+
+    extern "Rust" {
+        pub fn get_loot_game_path(loot_data_path: &str, game_loot_folder_name: &str) -> String;
+
+        pub fn init_loot_game_folder(loot_data_path: &str, settings: &GameSettings) -> Result<()>;
+
+        pub fn escape_markdown_ascii_punctuation(text: &str) -> String;
+
+        pub unsafe fn find_removed_plugin_names<'a>(
+            plugin_names_before: &[&'a str],
+            plugin_names_after: &[&str],
+        ) -> Vec<&'a str>;
+
+        pub fn has_plugin_file_extension(game_id: GameId, filename: &str) -> bool;
+
+        pub fn resolve_game_file_path(
+            game_id: GameId,
+            external_data_paths: &[&str],
+            data_path: &str,
+            filename: &str,
+        ) -> String;
+
         pub fn is_official_plugin(game_id: GameId, plugin_name: &str) -> bool;
     }
 

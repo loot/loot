@@ -36,6 +36,12 @@ impl From<loot_rs::GameSettings> for GameSettings {
     }
 }
 
+impl AsRef<loot_rs::GameSettings> for GameSettings {
+    fn as_ref(&self) -> &loot_rs::GameSettings {
+        &self.0
+    }
+}
+
 #[derive(Debug)]
 pub struct GameSettings(loot_rs::GameSettings);
 

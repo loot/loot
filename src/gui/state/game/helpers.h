@@ -63,7 +63,7 @@ std::vector<Tag> readBashTagsFile(const std::filesystem::path& dataPath,
 std::vector<std::string> getTagConflicts(const std::vector<Tag>& tags1,
                                          const std::vector<Tag>& tags2);
 
-bool hasPluginFileExtension(std::string_view filename);
+bool hasPluginFileExtension(GameId gameId, std::string_view filename);
 
 std::optional<std::filesystem::path> resolveGameFilePath(
     GameId gameId,

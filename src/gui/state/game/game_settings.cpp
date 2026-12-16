@@ -78,6 +78,10 @@ GameSettings& GameSettings::operator=(GameSettings&& other) {
   return settings_->boxed_clone();
 }
 
+const ::rust::Box<rust::GameSettings>& GameSettings::innerRef() const {
+  return settings_;
+}
+
 GameId GameSettings::getId() const { return settings_->id(); }
 
 std::string GameSettings::getName() const {

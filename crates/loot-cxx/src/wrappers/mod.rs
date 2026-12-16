@@ -7,6 +7,7 @@ pub mod game_id;
 pub mod game_settings;
 pub mod groups_graph;
 pub mod metadata_revision;
+pub mod os;
 pub mod settings;
 
 #[expect(
@@ -46,6 +47,39 @@ pub fn is_installed(
     )
 }
 
+pub fn has_plugin_file_extension(game_id: ffi::GameId, filename: &str) -> bool {
+    loot_rs::has_plugin_file_extension(game_id.into(), filename)
+}
+
+pub fn resolve_game_file_path(
+    game_id: ffi::GameId,
+    external_data_paths: &[&str],
+    data_path: &str,
+    filename: &str,
+) -> String {
+    let external_data_paths: Vec<_> = external_data_paths.iter().map(Path::new).collect();
+    loot_rs::resolve_game_file_path(
+        game_id.into(),
+        &external_data_paths,
+        Path::new(data_path),
+        filename,
+    )
+    .map_or_default(|p| p.to_string_lossy().into_owned())
+}
+
 pub fn is_official_plugin(game_id: ffi::GameId, plugin_name: &str) -> bool {
     loot_rs::is_official_plugin(game_id.into(), plugin_name)
+}
+
+pub fn init_loot_game_folder(
+    loot_data_path: &str,
+    settings: &game_settings::GameSettings,
+) -> Result<(), loot_rs::Error> {
+    loot_rs::init_loot_game_folder(Path::new(loot_data_path), settings.as_ref())
+}
+
+pub fn get_loot_game_path(loot_data_path: &str, game_loot_folder_name: &str) -> String {
+    loot_rs::get_loot_game_path(Path::new(loot_data_path), game_loot_folder_name)
+        .to_string_lossy()
+        .into_owned()
 }

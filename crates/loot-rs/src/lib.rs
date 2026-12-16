@@ -25,17 +25,26 @@ pub use backups::{
     create_named_load_order_backup, find_load_order_backups,
 };
 pub use encoding::{from_windows_1252, to_windows_1252};
-pub use game::{GameId, find_installed_games, is_installed, is_official_plugin};
+pub use game::{
+    GameId, find_installed_games, find_removed_plugin_names, get_loot_game_path,
+    has_plugin_file_extension, init_loot_game_folder, is_installed, is_official_plugin,
+    resolve_game_file_path,
+};
 pub use gettext::{set_up_translations, translate, translate_with_plural};
 pub use groups_graph::{
     Edge, NamedNodePosition, NodePosition, NodeSize, calculate_graph_layout, load_node_positions,
     save_node_positions,
 };
 pub use metadata_revision::{MetadataRevision, update_file, update_file_with_data};
+pub use os::{
+    compare_filenames, find_xbox_gaming_root_paths, get_executable_directory, get_local_app_data,
+    get_preferred_ui_languages, get_user_profile_path, is_dll_loaded,
+};
 pub use settings::{
     FilterSettings, GameSettings, GeneralSettings, HiddenMessage, Language, LootSettings,
     SettingsMigrationResult, WindowPosition, default_masterlist_url, find_preferred_language,
 };
+pub use sourced_message::escape_markdown_ascii_punctuation;
 pub use str::{
     contains, contains_ignore_ascii_case, ends_with, ends_with_ignore_ascii_case, join,
     replace_all, split, starts_with, starts_with_ignore_ascii_case, to_lowercase, to_uppercase,

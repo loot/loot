@@ -237,9 +237,8 @@ SourcedMessage createInvalidUpdatePluginMessage(const PluginInterface& plugin) {
           "this plugin may cause irreversible damage to your game saves."));
 }
 
-SourcedMessage createUnsupportedLightPluginMessage(
-    std::string_view pluginName,
-    GameId gameId) {
+SourcedMessage createUnsupportedLightPluginMessage(std::string_view pluginName,
+                                                   GameId gameId) {
   auto logger = getLogger();
   if (logger) {
     logger->error(
@@ -802,7 +801,8 @@ std::vector<SourcedMessage> checkInstallValidity(const gui::Game& game,
         [&game](auto file) {
           const auto filename = std::string(file.GetName());
           return game.fileExists(filename) &&
-                 (!hasPluginFileExtension(filename) ||
+                 (!hasPluginFileExtension(game.getSettings().getId(),
+                                          filename) ||
                   game.isPluginActive(filename));
         },
         createPresentIncompatibilityMessage);

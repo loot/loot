@@ -18,7 +18,8 @@ pub(crate) fn are_paths_equivalent(lhs: &Path, rhs: &Path) -> bool {
     lhs_metadata.dev() == rhs_metadata.dev() && lhs_metadata.ino() == rhs_metadata.ino()
 }
 
-pub(crate) fn get_preferred_ui_languages() -> Vec<String> {
+#[must_use]
+pub fn get_preferred_ui_languages() -> Vec<String> {
     let languages = if let Ok(language) = std::env::var("LANGUAGE") {
         language.split(':').map(str::to_owned).collect()
     } else if let Ok(lc_all) = std::env::var("LC_ALL") {
@@ -37,7 +38,8 @@ pub(crate) fn get_preferred_ui_languages() -> Vec<String> {
     languages
 }
 
-pub(crate) fn find_xbox_gaming_root_paths() -> Vec<PathBuf> {
+#[must_use]
+pub fn find_xbox_gaming_root_paths() -> Vec<PathBuf> {
     // Games cannot be installed from the Microsoft Store on non-Windows
     // platforms. While the logic for Windows would be able to detect Xbox
     // Gaming root paths on mounted Windows drives, game install detection would
@@ -48,4 +50,9 @@ pub(crate) fn find_xbox_gaming_root_paths() -> Vec<PathBuf> {
     // detection logic, but that will do nothing as it relies on Registry
     // interactions that similarly find no matches.
     Vec::new()
+}
+
+#[must_use]
+pub fn is_dll_loaded(_: &str) -> bool {
+    false
 }

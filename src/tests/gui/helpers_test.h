@@ -34,65 +34,6 @@ TEST(GetPreferredUILanguages, shouldReturnAtLeastOneLanguage) {
   EXPECT_FALSE(getPreferredUILanguages().empty());
 }
 
-class FindXboxGamingRootPathTest : public FilesystemTest {};
-
-TEST(GetDriveRootPaths, shouldReturnNonEmptyVector) {
-  EXPECT_FALSE(getDriveRootPaths().empty());
-}
-
-TEST_F(FindXboxGamingRootPathTest,
-       shouldReturnNulloptIfTheDotGamingRootFileDoesNotExist) {
-  EXPECT_FALSE(findXboxGamingRootPath(rootPath_).has_value());
-}
-
-TEST_F(FindXboxGamingRootPathTest,
-       shouldReturnNulloptIfDotGamingRootIsADirectory) {
-  std::filesystem::create_directory(rootPath_ / ".GamingRoot");
-
-  EXPECT_FALSE(findXboxGamingRootPath(rootPath_).has_value());
-}
-
-TEST_F(FindXboxGamingRootPathTest,
-       shouldReturnNulloptIfDotGamingRootContainsAnOddNumberOfBytes) {
-  std::ofstream out(rootPath_ / ".GamingRoot", std::ios::binary);
-  out << "12345678901";
-  out.close();
-
-  EXPECT_FALSE(findXboxGamingRootPath(rootPath_).has_value());
-}
-
-TEST_F(FindXboxGamingRootPathTest,
-       shouldReturnNulloptIfDotGamingRootIsTooShort) {
-  std::ofstream out(rootPath_ / ".GamingRoot", std::ios::binary);
-  out << "12";
-  out.close();
-
-  EXPECT_FALSE(findXboxGamingRootPath(rootPath_).has_value());
-}
-
-TEST_F(FindXboxGamingRootPathTest,
-       shouldInterpretTheNinthAndFollowingBytesAsANullTerminatedUtf16LeString) {
-  std::ofstream out(rootPath_ / ".GamingRoot", std::ios::binary);
-  const char* data = "12345678t\0e\0s\0t\0 \0p\0a\0t\0h\0\0\0";
-  out.write(data, 28);
-  out.close();
-
-  const auto gamingRootPath = findXboxGamingRootPath(rootPath_);
-  const auto expectedPath = rootPath_ / "test path";
-
-  EXPECT_EQ(expectedPath, gamingRootPath);
-}
-
-TEST_F(FindXboxGamingRootPathTest,
-       shouldReturnNulloptIfDotGamingRootPathContainsNul) {
-  std::ofstream out(rootPath_ / ".GamingRoot", std::ios::binary);
-  const char* data = "12345678t\0e\0s\0t\0\0\0p\0a\0t\0h\0\0\0";
-  out.write(data, 28);
-  out.close();
-
-  EXPECT_FALSE(findXboxGamingRootPath(rootPath_).has_value());
-}
-
 // MSVC interprets source files in the default code page, so
 // for me u8"\xC3\x9C" != u8"\u00DC", which is a lot of fun.
 // To avoid insanity, write non-ASCII characters as \uXXXX escapes.
@@ -112,13 +53,8 @@ TEST(CompareFilenames, shouldBeCaseInsensitiveAndLocaleInvariant) {
   EXPECT_EQ(-1, compareFilenames("I", u8"\u0130"));
   EXPECT_EQ(-1, compareFilenames("I", u8"\u0131"));
   EXPECT_EQ(-1, compareFilenames(u8"\u0130", u8"\u0131"));
-#ifdef _WIN32
-  EXPECT_EQ(1, compareFilenames(u8"\u03f1", u8"\u03a1"));
-  EXPECT_EQ(1, compareFilenames(u8"\u03f1", u8"\u03c1"));
-#else
   EXPECT_EQ(0, compareFilenames(u8"\u03f1", u8"\u03a1"));
   EXPECT_EQ(0, compareFilenames(u8"\u03f1", u8"\u03c1"));
-#endif
   EXPECT_EQ(0, compareFilenames(u8"\u03a1", u8"\u03c1"));
 
   // Set locale to Turkish.
@@ -130,13 +66,8 @@ TEST(CompareFilenames, shouldBeCaseInsensitiveAndLocaleInvariant) {
   EXPECT_EQ(-1, compareFilenames("I", u8"\u0130"));
   EXPECT_EQ(-1, compareFilenames("I", u8"\u0131"));
   EXPECT_EQ(-1, compareFilenames(u8"\u0130", u8"\u0131"));
-#ifdef _WIN32
-  EXPECT_EQ(1, compareFilenames(u8"\u03f1", u8"\u03a1"));
-  EXPECT_EQ(1, compareFilenames(u8"\u03f1", u8"\u03c1"));
-#else
   EXPECT_EQ(0, compareFilenames(u8"\u03f1", u8"\u03a1"));
   EXPECT_EQ(0, compareFilenames(u8"\u03f1", u8"\u03c1"));
-#endif
   EXPECT_EQ(0, compareFilenames(u8"\u03a1", u8"\u03c1"));
 
   // Set locale to Greek.
@@ -148,13 +79,8 @@ TEST(CompareFilenames, shouldBeCaseInsensitiveAndLocaleInvariant) {
   EXPECT_EQ(-1, compareFilenames("I", u8"\u0130"));
   EXPECT_EQ(-1, compareFilenames("I", u8"\u0131"));
   EXPECT_EQ(-1, compareFilenames(u8"\u0130", u8"\u0131"));
-#ifdef _WIN32
-  EXPECT_EQ(1, compareFilenames(u8"\u03f1", u8"\u03a1"));
-  EXPECT_EQ(1, compareFilenames(u8"\u03f1", u8"\u03c1"));
-#else
   EXPECT_EQ(0, compareFilenames(u8"\u03f1", u8"\u03a1"));
   EXPECT_EQ(0, compareFilenames(u8"\u03f1", u8"\u03c1"));
-#endif
   EXPECT_EQ(0, compareFilenames(u8"\u03a1", u8"\u03c1"));
 
   // Reset locale.

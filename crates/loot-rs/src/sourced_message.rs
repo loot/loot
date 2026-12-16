@@ -9,7 +9,7 @@ static ASCII_PUNCTUATION_CHARACTERS: LazyLock<Regex> = LazyLock::new(|| {
         .expect("hardcoded regex should be valid")
 });
 
-fn escape_markdown_ascii_punctuation(text: &str) -> String {
+pub fn escape_markdown_ascii_punctuation(text: &str) -> String {
     ASCII_PUNCTUATION_CHARACTERS
         .replace_all(text, "\\$1")
         .into_owned()
