@@ -96,73 +96,6 @@ if(NOT DEFINED EP_PREFIX)
     set_directory_properties(PROPERTIES "EP_PREFIX" "external")
 endif()
 
-find_package(libloot CONFIG)
-if(NOT libloot_FOUND)
-    set(LIBLOOT_GIT_REPOSITORY_DEFAULT "https://github.com/loot/libloot.git")
-    set(LIBLOOT_GIT_COMMIT_DEFAULT "56bafaead362b06aa63e02f8917ffde0777d36ae")
-    if(NOT DEFINED LIBLOOT_GIT_REPOSITORY)
-        set(LIBLOOT_GIT_REPOSITORY "${LIBLOOT_GIT_REPOSITORY_DEFAULT}")
-    endif()
-    if(NOT DEFINED LIBLOOT_GIT_COMMIT)
-        set(LIBLOOT_GIT_COMMIT "${LIBLOOT_GIT_COMMIT_DEFAULT}")
-    endif()
-
-    if(NOT MSVC OR (GIT_FOUND AND (NOT LIBLOOT_GIT_REPOSITORY STREQUAL LIBLOOT_GIT_REPOSITORY_DEFAULT OR NOT LIBLOOT_GIT_COMMIT STREQUAL LIBLOOT_GIT_COMMIT_DEFAULT)))
-        set(LIBLOOT_USE_PREBUILT_MSVC_BINARY FALSE)
-    elseif(NOT DEFINED LIBLOOT_USE_PREBUILT_MSVC_BINARY)
-        set(LIBLOOT_USE_PREBUILT_MSVC_BINARY TRUE)
-    endif()
-
-    # If a URL is set and a Git source is not, prefer the URL over the Git or default source.
-    if(LIBLOOT_USE_PREBUILT_MSVC_BINARY)
-        if(DEFINED LIBLOOT_URL)
-            cmake_path(CONVERT "${LIBLOOT_URL}" TO_CMAKE_PATH_LIST LIBLOOT_URL)
-        else()
-            set(LIBLOOT_URL "https://github.com/loot/libloot/releases/download/0.29.8/libloot-0.29.8-win64.7z")
-            set(LIBLOOT_HASH "SHA256=f64cbec57f1a942312b952c38c3d77b120d41eb61a1f1c555664ec2c263dc4d8")
-        endif()
-        set(LIBLOOT_DOWNLOAD_ARGS
-            URL "${LIBLOOT_URL}"
-            URL_HASH "${LIBLOOT_HASH}")
-    elseif(GIT_FOUND)
-        set(LIBLOOT_DOWNLOAD_ARGS
-            GIT_REPOSITORY "${LIBLOOT_GIT_REPOSITORY}"
-            GIT_TAG "${LIBLOOT_GIT_COMMIT}")
-    else()
-        message(WARNING "Git not found: building libloot from a source archive")
-        set(LIBLOOT_DOWNLOAD_ARGS
-            URL "https://github.com/loot/libloot/archive/refs/tags/0.29.8.tar.gz"
-            URL_HASH "SHA256=34c17c7606200b69df242f05fc4ea9446dc4c34ef813f84ae0c76c21cf631b7d")
-    endif()
-
-    message(DEBUG "LIBLOOT_USE_PREBUILT_MSVC_BINARY: ${LIBLOOT_USE_PREBUILT_MSVC_BINARY}")
-    message(DEBUG "LIBLOOT_DOWNLOAD_ARGS: ${LIBLOOT_DOWNLOAD_ARGS}")
-endif()
-
-if(MSVC AND LIBLOOT_USE_PREBUILT_MSVC_BINARY AND NOT libloot_FOUND)
-    # Download a prebuilt binary and use it.
-    # For some reason if we use FetchContent's OVERRIDE_FIND_PACKAGE with find_package, find_package will find libloot but not import its target, so instead explicitly make it available and give an explicit search path to find_package.
-    FetchContent_Declare(
-        libloot
-        ${LIBLOOT_DOWNLOAD_ARGS})
-
-    FetchContent_MakeAvailable(libloot)
-
-    find_package(libloot REQUIRED CONFIG
-        PATHS "${FETCHCONTENT_BASE_DIR}/libloot-src/lib/cmake/libloot")
-else()
-    set(LIBLOOT_BUILD_SHARED ON)
-    set(LIBLOOT_BUILD_TESTS OFF)
-    set(LIBLOOT_INSTALL_DOCS OFF)
-    FetchContent_Declare(
-        libloot
-        ${LIBLOOT_DOWNLOAD_ARGS}
-        SOURCE_SUBDIR "cpp"
-        FIND_PACKAGE_ARGS)
-
-    FetchContent_MakeAvailable(libloot)
-endif()
-
 FetchContent_Declare(
     fmt
     URL "https://github.com/fmtlib/fmt/releases/download/12.2.1/fmt-12.2.1.zip"
@@ -327,7 +260,31 @@ set(LOOT_SRC_GUI_H_FILES
 
 set(LIBLOOT_FILES
     "${PROJECT_SOURCE_DIR}/src/libloot/convert.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/loot_version.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/file.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/filename.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/group.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/location.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/message.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/message_content.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/plugin_cleaning_data.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/plugin_metadata.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/tag.cpp"
     "${PROJECT_SOURCE_DIR}/src/libloot/plugin.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/api_decorator.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/enum/log_level.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/enum/message_type.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/loot_version.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/file.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/filename.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/group.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/location.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/message.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/message_content.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/plugin_cleaning_data.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/plugin_metadata.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/tag.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/plugin_interface.h"
     "${PROJECT_SOURCE_DIR}/src/libloot/convert.h"
     "${PROJECT_SOURCE_DIR}/src/libloot/plugin.h")
 
@@ -377,7 +334,6 @@ add_executable(LOOT ${LOOT_ALL_SOURCES})
 target_link_libraries(LOOT PRIVATE
     Qt::Widgets Qt::Network Qt::Concurrent
     fmt::fmt
-    libloot::libloot
     loot_cxx
     spdlog::spdlog)
 
@@ -386,7 +342,9 @@ target_link_libraries(LOOT PRIVATE
 ##############################
 
 # Include source and library directories.
-target_include_directories(LOOT PRIVATE "${CMAKE_SOURCE_DIR}/src")
+target_include_directories(LOOT PRIVATE
+    "${CMAKE_SOURCE_DIR}/src"
+    "${CMAKE_SOURCE_DIR}/src/libloot/include")
 
 set_target_properties(LOOT PROPERTIES
         CXX_STANDARD 17
@@ -396,7 +354,7 @@ set_target_properties(LOOT PROPERTIES
         AUTOUIC ON)
 
 if(WIN32)
-    target_compile_definitions(LOOT PRIVATE UNICODE _UNICODE NOMINMAX)
+    target_compile_definitions(LOOT PRIVATE UNICODE _UNICODE NOMINMAX LOOT_STATIC)
 
     if(CMAKE_HOST_LINUX)
         target_compile_definitions(LOOT PRIVATE LOOT_STATIC)
@@ -531,21 +489,6 @@ if(WIN32)
             COMMAND "${CMAKE_SOURCE_DIR}/scripts/replace_mingw_dlls.sh" "${CMAKE_BINARY_DIR}"
             VERBATIM)
     endif()
-endif()
-
-# Copy the API binary to the build directory.
-add_custom_command(TARGET LOOT POST_BUILD
-   COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-       "$<TARGET_FILE:libloot::libloot>"
-       "$<TARGET_FILE_DIR:LOOT>/$<TARGET_FILE_NAME:libloot::libloot>"
-    VERBATIM)
-
-if(LINUX)
-    add_custom_command(TARGET LOOT POST_BUILD
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-            "$<TARGET_SONAME_FILE:libloot::libloot>"
-            "$<TARGET_FILE_DIR:LOOT>/$<TARGET_SONAME_FILE_NAME:libloot::libloot>"
-        VERBATIM)
 endif()
 
 if(LOOT_BUILD_TESTS)

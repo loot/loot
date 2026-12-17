@@ -9,21 +9,6 @@ READ_RUNTIME_PY="import yaml; content = yaml.safe_load(open('$APP_MANIFEST', 'r'
 YAML_TO_JSON_PY="import yaml; import json; print(json.dumps(yaml.safe_load(open('$APP_MANIFEST', 'r'))))"
 PYYAML_SPECIFIER="pyyaml==6.0.3"
 
-generate_libloot_cargo_manifest() {
-    echo "Generating manifest for libloot..."
-    APP_MANIFEST_JSON="$(echo "$YAML_TO_JSON_PY" | uv run --with "$PYYAML_SPECIFIER" -- -)"
-
-    COMMIT_HASH="$(echo "$APP_MANIFEST_JSON" | jq -r '.modules[] | select(.name == "libloot") | .sources[] | objects | select(.type == "git") | .commit')"
-
-    CARGO_LOCK_URL="https://raw.githubusercontent.com/loot/libloot/${COMMIT_HASH}/Cargo.lock"
-
-    echo "Downloading and extracting $CARGO_LOCK_URL..."
-    curl --proto '=https' --tlsv1.3 -sSfLO "$CARGO_LOCK_URL"
-
-    echo "Generating manifest for libloot commit $COMMIT_HASH..."
-    uv run --locked -- ./flatpak-cargo-generator.py "Cargo.lock" -o "libloot.json"
-}
-
 generate_loot_rs_cargo_manifest() {
     echo "Generating manifest for LOOT's Cargo dependencies..."
     uv run --locked -- ./flatpak-cargo-generator.py "../../Cargo.lock" -o "loot.json"
@@ -64,5 +49,4 @@ fi
 echo "Generating manifest for docs..."
 uv run --locked -- ./flatpak-pip-generator.py --runtime="$RUNTIME" --pyproject-file ../../docs/pyproject.toml --output docs --cleanup=all
 
-generate_libloot_cargo_manifest
 generate_loot_rs_cargo_manifest

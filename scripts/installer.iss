@@ -82,8 +82,6 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "{#ArtifactsDir}\LOOT.exe"; \
 DestDir: "{app}"; Flags: ignoreversion
-Source: "{#ArtifactsDir}\libloot.dll"; \
-DestDir: "{app}"; Flags: ignoreversion
 
 #if FileExists(AddBackslash(SourcePath) + '..\' + AddBackslash(ArtifactsDir) + 'Qt6Core.dll')
 

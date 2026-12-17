@@ -118,7 +118,7 @@ def compress(target, source_path, destination_path):
     shutil.move(os.path.join(source_path, filename), destination_path)
 
 def prepare_windows_archive(root_path, release_path, temp_path):
-    binaries = ['LOOT.exe', 'libloot.dll']
+    binaries = ['LOOT.exe']
 
     for binary in binaries:
         shutil.copy2(
@@ -155,15 +155,6 @@ def prepare_linux_archive(root_path, release_path, temp_path):
         os.path.join(release_path, 'LOOT'),
         os.path.join(bin_path, 'LOOT')
     )
-
-    # libloot
-    lib_path = os.path.join(temp_path, 'lib')
-    os.makedirs(lib_path)
-    for libloot_path in glob.glob(os.path.join(release_path, 'libloot.so.*')):
-        shutil.copy2(
-            libloot_path,
-            os.path.join(lib_path, os.path.basename(libloot_path))
-        )
 
     # Appstream metainfo file
     metainfo_path = os.path.join(temp_path, 'share', 'metainfo')

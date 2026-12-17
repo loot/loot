@@ -29,6 +29,7 @@
 #include "gui/translate.h"
 #include "loot-cxx/src/lib.rs.h"
 #include "rust/cxx.h"
+#include "loot/metadata/tag.h"
 
 namespace {
 ::rust::Str asStr(std::string_view sv) {

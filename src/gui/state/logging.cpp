@@ -23,7 +23,7 @@
 
 #include "gui/state/logging.h"
 
-#include <loot/api.h>
+#include "loot/enum/log_level.h"
 #include <spdlog/sinks/basic_file_sink.h>
 #include <spdlog/sinks/stdout_sinks.h>
 
@@ -198,7 +198,6 @@ void setUpLogging(const std::filesystem::path& logFilePath) {
 
   std::filesystem::remove(logFilePath);
   setLogPath(logFilePath);
-  SetLoggingCallback(apiLogCallback);
 
   if (!::loot_init_rust_logger(lootRustLogCallback)) {
     const auto logger = getLogger();

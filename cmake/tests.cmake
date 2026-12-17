@@ -57,7 +57,31 @@ source_group(TREE "${CMAKE_SOURCE_DIR}/src/tests/gui"
 
 set(LIBLOOT_FILES
     "${PROJECT_SOURCE_DIR}/src/libloot/convert.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/loot_version.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/file.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/filename.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/group.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/location.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/message.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/message_content.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/plugin_cleaning_data.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/plugin_metadata.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/metadata/tag.cpp"
     "${PROJECT_SOURCE_DIR}/src/libloot/plugin.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/api_decorator.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/enum/log_level.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/enum/message_type.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/loot_version.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/file.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/filename.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/group.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/location.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/message.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/message_content.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/plugin_cleaning_data.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/plugin_metadata.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/tag.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/plugin_interface.h"
     "${PROJECT_SOURCE_DIR}/src/libloot/convert.h"
     "${PROJECT_SOURCE_DIR}/src/libloot/plugin.h")
 
@@ -119,7 +143,6 @@ target_link_libraries(loot_gui_tests PRIVATE
     Qt::Widgets Qt::Network Qt::Concurrent Qt::Test
     GTest::gtest_main
     fmt::fmt
-    libloot::libloot
     loot_cxx
     spdlog::spdlog)
 
@@ -127,9 +150,9 @@ target_link_libraries(loot_gui_tests PRIVATE
 # Set Target-Specific Flags
 ##############################
 
-target_include_directories(loot_gui_tests PRIVATE "${CMAKE_SOURCE_DIR}/src")
-target_include_directories(loot_gui_tests SYSTEM PRIVATE
-    ${VALVE_FILE_VDF_INCLUDE_DIRS})
+target_include_directories(loot_gui_tests PRIVATE
+    "${CMAKE_SOURCE_DIR}/src"
+    "${CMAKE_SOURCE_DIR}/src/libloot/include")
 
 set_target_properties(loot_gui_tests PROPERTIES
         CXX_STANDARD 17
@@ -139,7 +162,8 @@ set_target_properties(loot_gui_tests PROPERTIES
         AUTOUIC ON)
 
 if(WIN32)
-    target_compile_definitions(loot_gui_tests PRIVATE UNICODE _UNICODE NOMINMAX)
+    target_compile_definitions(loot_gui_tests PRIVATE
+        UNICODE _UNICODE NOMINMAX LOOT_STATIC)
 
     if(CMAKE_HOST_LINUX)
         target_compile_definitions(loot_gui_tests PRIVATE LOOT_STATIC)
@@ -199,21 +223,6 @@ if(WIN32)
             COMMAND "${CMAKE_SOURCE_DIR}/scripts/replace_mingw_dlls.sh" "${CMAKE_BINARY_DIR}"
             VERBATIM)
     endif()
-endif()
-
-# Copy the API binary to the build directory.
-add_custom_command(TARGET loot_gui_tests POST_BUILD
-   COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-       "$<TARGET_FILE:libloot::libloot>"
-       "$<TARGET_FILE_DIR:loot_gui_tests>/$<TARGET_FILE_NAME:libloot::libloot>"
-    VERBATIM)
-
-if(LINUX)
-    add_custom_command(TARGET loot_gui_tests POST_BUILD
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-            "$<TARGET_SONAME_FILE:libloot::libloot>"
-            "$<TARGET_FILE_DIR:loot_gui_tests>/$<TARGET_SONAME_FILE_NAME:libloot::libloot>"
-        VERBATIM)
 endif()
 
 # Copy testing plugins

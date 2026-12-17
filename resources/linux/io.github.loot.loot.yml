@@ -74,27 +74,6 @@ modules:
         url: https://github.com/gabime/spdlog/archive/refs/tags/v1.17.0.tar.gz
         sha256: d8862955c6d74e5846b3f580b1605d2428b11d97a410d86e2fb13e857cd3a744
 
-  - name: libloot
-    buildsystem: cmake-ninja
-    builddir: true
-    subdir: cpp
-    build-options:
-      append-path: /usr/lib/sdk/rust-stable/bin
-      env:
-        CARGO_HOME: /run/build/libloot/cargo
-    config-opts:
-      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
-      - -DLIBLOOT_BUILD_TESTS=OFF
-      - -DLIBLOOT_INSTALL_DOCS=OFF
-    sources:
-      # Use the Git repository so that libloot's commit hash gets embedded in the build.
-      - type: git
-        url: https://github.com/loot/libloot.git
-        tag: 0.29.8
-        commit: d0cda3f8eea61899e86aadc8be8627c6c8e2a69d
-      # Generated using scripts/generate_manifests.sh
-      - ../../build/flatpak-manifests/libloot.json
-
   - name: svg_to_ico
     buildsystem: simple
     build-commands:

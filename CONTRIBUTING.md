@@ -156,12 +156,7 @@ Some strings to be translated may contain special characters. Different types of
 
 It's occasionally useful to build LOOT using different version of libloot, e.g. when integrating unreleased libloot changes.
 
-To use a different version of libloot in CI builds:
-
-- change the value of the `LIBLOOT_VERSION` environment variable in `.github/workflows/CI.yml` to the relevant Git tag, branch or commit hash. If you're using a Git repository other than [loot/libloot](https://github.com/loot/libloot) then you'll also need to replace the two instances of `loot/libloot` with the relevant GitHub owner and repository names.
-- Update the `type: git` source for libloot in `resources/linux/io.github.loot.loot.yml` to have the relevant `url`, `commit` and/or `tag`.
-
-For local builds, pass the relevant `LIBLOOT_*` parameter(s) documented in the [README.md](./README.md) when running `cmake` for LOOT.
+To use a different version of libloot, update its entry in the `[dependencies]` section of `crates/loot-rs/Cargo.toml`. It doesn't need to be a version that's published to crates.io: see the Cargo book's [Specifying Dependencies](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html) page for how to use Git repositories and local folders.
 
 ## Code Style
 
