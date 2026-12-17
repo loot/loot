@@ -12,7 +12,8 @@ use super::GameId;
 const GHOST_EXTENSION: &str = "ghost";
 const DOT_GHOST_EXTENSION: &str = ".ghost";
 
-fn describe_cycle(cycle: &[Vertex]) -> String {
+#[must_use]
+pub fn describe_cycle(cycle: &[Vertex]) -> String {
     use std::fmt::Write;
 
     let mut text = "\n\n".to_owned();

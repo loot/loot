@@ -93,9 +93,15 @@ TEST(CheckForRemovedPlugins, shouldCompareFilenamesBeforeAndAfter) {
 }
 
 TEST(ReadBashTagsFile, shouldCorrectlyReadTheExampleFileContent) {
+  const auto dataPath = getTempPath();
+  const auto bashTagsDir = dataPath / "BashTags";
+
+  std::filesystem::create_directories(bashTagsDir);
+
+  std::ofstream out(bashTagsDir / "Blank.txt");
   // From the Wrye Bash Advanced Readme
   // <https://wrye-bash.github.io/docs/Wrye%20Bash%20Advanced%20Readme.html#patch-tags>
-  const auto fileContent = R"(
+  out << R"(
 # Everything after a '#' is a comment
 # Every line that is not a comment
 # or empty will add or remove tags
@@ -114,10 +120,9 @@ C.Location, -C.LockList
 # The result of this file would be:
 # Added: C.Location, Delev, Relev
 # Removed: C.LockList, C.Water)";
+  out.close();
 
-  std::stringstream in(fileContent);
-
-  const auto tags = readBashTagsFile(in);
+  const auto tags = readBashTagsFile(dataPath, "Blank.esp");
   const std::vector<Tag> expectedTags{Tag("Delev"),
                                       Tag("Relev"),
                                       Tag("C.Water", false),

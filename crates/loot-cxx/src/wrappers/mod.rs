@@ -6,6 +6,7 @@ pub mod backup;
 pub mod game_id;
 pub mod game_settings;
 pub mod groups_graph;
+pub mod libloot;
 pub mod metadata_revision;
 pub mod os;
 pub mod settings;
@@ -45,6 +46,50 @@ pub fn is_installed(
         master_filename,
         Path::new(game_path),
     )
+}
+
+#[expect(
+    clippy::vec_box,
+    reason = "The Vertex objects are only available boxed, and C++ can't store &Vertex in Vec."
+)]
+pub fn describe_cycle(cycle: Vec<Box<libloot::Vertex>>) -> String {
+    let vertexes: Vec<_> = cycle
+        .into_iter()
+        .map(loot_rs::libloot::Vertex::from)
+        .collect();
+    loot_rs::describe_cycle(&vertexes)
+}
+
+pub fn read_bash_tags_file(
+    data_path: &str,
+    plugin_name: &str,
+) -> Result<Vec<libloot::Tag>, loot_rs::Error> {
+    Ok(
+        loot_rs::read_bash_tags_file(Path::new(data_path), plugin_name)?
+            .into_iter()
+            .map(libloot::Tag::from)
+            .collect(),
+    )
+}
+
+#[expect(
+    clippy::vec_box,
+    reason = "The Tag objects are only available boxed, and C++ can't store &Tag in Vec."
+)]
+pub fn get_tag_conflicts(
+    tags1: Vec<Box<libloot::Tag>>,
+    tags2: Vec<Box<libloot::Tag>>,
+) -> Vec<String> {
+    let tags1: Vec<_> = tags1
+        .into_iter()
+        .map(loot_rs::libloot::metadata::Tag::from)
+        .collect();
+    let tags2: Vec<_> = tags2
+        .into_iter()
+        .map(loot_rs::libloot::metadata::Tag::from)
+        .collect();
+
+    loot_rs::get_tag_conflicts(&tags1, &tags2)
 }
 
 pub fn has_plugin_file_extension(game_id: ffi::GameId, filename: &str) -> bool {

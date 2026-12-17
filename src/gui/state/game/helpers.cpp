@@ -23,54 +23,29 @@
 
 #include "gui/state/game/helpers.h"
 
-#include <fmt/format.h>
-#include <loot/enum/edge_type.h>
-
-#include <fstream>
-#include <set>
-
 #include "gui/state/logging.h"
-#include "gui/string_algorithms.h"
 #include "loot-cxx/src/lib.rs.h"
 
 namespace {
-using loot::EdgeType;
-
 ::rust::Str asStr(std::string_view sv) {
   return ::rust::Str(sv.data(), sv.size());
 }
 
-std::string describeEdgeType(const EdgeType edgeType) {
-  switch (edgeType) {
-    case EdgeType::hardcoded:
-      return "Hardcoded";
-    case EdgeType::masterFlag:
-      return "Master Flag";
-    case EdgeType::master:
-      return "Master";
-    case EdgeType::masterlistRequirement:
-      return "Masterlist Requirement";
-    case EdgeType::userRequirement:
-      return "User Requirement";
-    case EdgeType::masterlistLoadAfter:
-      return "Masterlist Load After";
-    case EdgeType::userLoadAfter:
-      return "User Load After";
-    case EdgeType::masterlistGroup:
-      return "Masterlist Group";
-    case EdgeType::userGroup:
-      return "User Group";
-    case EdgeType::recordOverlap:
-      return "Record Overlap";
-    case EdgeType::assetOverlap:
-      return "Asset Overlap";
-    case EdgeType::tieBreak:
-      return "Tie Break";
-    case EdgeType::blueprintMaster:
-      return "Blueprint Master";
-    default:
-      return "Unknown";
+std::string_view asStringView(::rust::Str str) {
+  return std::string_view(str.data(), str.size());
+}
+
+::rust::Vec<::rust::Box<loot::rust::Tag>> convertTags(
+    const std::vector<loot::Tag>& tags) {
+  ::rust::Vec<::rust::Box<loot::rust::Tag>> output;
+  for (const auto& tag : tags) {
+    auto suggestion = tag.IsAddition() ? loot::rust::TagSuggestion::Addition
+                                       : loot::rust::TagSuggestion::Removal;
+    output.push_back(
+        loot::rust::new_tag(tag.GetName(), suggestion, tag.GetCondition()));
   }
+
+  return output;
 }
 }
 
@@ -127,20 +102,19 @@ std::string escapeMarkdownASCIIPunctuation(std::string_view text) {
 }
 
 std::string describeCycle(const std::vector<Vertex>& cycle) {
-  std::string text = "\n\n";
+  ::rust::Vec<::rust::Box<rust::Vertex>> vertexes;
   for (const auto& vertex : cycle) {
-    text += vertex.GetName() + "\\\n";
-    if (vertex.GetTypeOfEdgeToNextVertex().has_value()) {
-      text += "&emsp;[" +
-              describeEdgeType(vertex.GetTypeOfEdgeToNextVertex().value()) +
-              "]\\\n";
-    }
-  }
-  if (!cycle.empty()) {
-    text += cycle[0].GetName();
+    auto optional = vertex.GetTypeOfEdgeToNextVertex();
+    // This static cast is a bad idea, as it relies on the two EdgeType enums
+    // having the same values in the same order.
+    // It's only temporary while there are two libloots.
+    rust::EdgeType edgeType =
+        optional.has_value() ? static_cast<rust::EdgeType>(optional.value())
+                             : rust::EdgeType::None;
+    vertexes.push_back(rust::new_vertex(vertex.GetName(), edgeType));
   }
 
-  return text;
+  return std::string(rust::describe_cycle(std::move(vertexes)));
 }
 
 std::vector<std::string> checkForRemovedPlugins(
@@ -168,89 +142,28 @@ std::vector<std::string> checkForRemovedPlugins(
   return removedPlugins;
 }
 
-std::vector<Tag> readBashTagsFile(std::istream& in) {
-  std::vector<Tag> tags;
-  for (std::string line; std::getline(in, line);) {
-    if (line.empty() || line[0] == '#') {
-      continue;
-    }
-
-    line = line.substr(0, line.find('#'));
-
-    const auto entries = str::split(line, ',');
-
-    for (const auto& entry : entries) {
-      const auto trimmed = str::trimAsciiWhitespace(entry);
-
-      if (trimmed.empty()) {
-        continue;
-      }
-
-      if (trimmed[0] == '-') {
-        tags.push_back(Tag(trimmed.substr(1), false));
-      } else {
-        tags.push_back(Tag(trimmed));
-      }
-    }
-  }
-
-  return tags;
-}
-
 std::vector<Tag> readBashTagsFile(const std::filesystem::path& dataPath,
                                   std::string_view pluginName) {
-  static constexpr size_t PLUGIN_EXTENSION_LENGTH = 4;
-  pluginName.remove_suffix(PLUGIN_EXTENSION_LENGTH);
-  const auto filePath =
-      dataPath / "BashTags" / fmt::format("{}.txt", pluginName);
+  auto tags = rust::read_bash_tags_file(dataPath.u8string(), asStr(pluginName));
 
-  if (!std::filesystem::exists(filePath)) {
-    return {};
+  std::vector<Tag> output;
+  for (const auto& tag : tags) {
+    output.push_back(Tag(asStringView(tag.name()),
+                         tag.is_addition(),
+                         asStringView(tag.condition())));
   }
 
-  std::ifstream in(filePath);
-
-  return readBashTagsFile(in);
+  return output;
 }
 
 std::vector<std::string> getTagConflicts(const std::vector<Tag>& tags1,
                                          const std::vector<Tag>& tags2) {
-  std::set<std::string> additions1;
-  std::set<std::string> additions2;
-  std::set<std::string> removals1;
-  std::set<std::string> removals2;
-
-  for (const auto& tag : tags1) {
-    if (tag.IsAddition()) {
-      additions1.insert(tag.GetName());
-    } else {
-      removals1.insert(tag.GetName());
-    }
-  }
-
-  for (const auto& tag : tags2) {
-    if (tag.IsAddition()) {
-      additions2.insert(tag.GetName());
-    } else {
-      removals2.insert(tag.GetName());
-    }
-  }
+  auto result = rust::get_tag_conflicts(convertTags(tags1), convertTags(tags2));
 
   std::vector<std::string> conflicts;
-
-  std::set_intersection(additions1.begin(),
-                        additions1.end(),
-                        removals2.begin(),
-                        removals2.end(),
-                        std::back_inserter(conflicts));
-
-  std::set_intersection(additions2.begin(),
-                        additions2.end(),
-                        removals1.begin(),
-                        removals1.end(),
-                        std::back_inserter(conflicts));
-
-  std::sort(conflicts.begin(), conflicts.end());
+  for (const auto& string : result) {
+    conflicts.push_back(std::string(string));
+  }
 
   return conflicts;
 }

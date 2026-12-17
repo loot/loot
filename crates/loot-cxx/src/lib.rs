@@ -17,21 +17,22 @@ use wrappers::{
         create_automatic_load_order_backup, create_backup_zip, create_named_load_order_backup,
         find_load_order_backups,
     },
-    find_installed_games,
+    describe_cycle, find_installed_games,
     game_id::{
         data_path, default_loot_folder_name, default_masterlist_repo_name, game_name,
         master_filename,
     },
     game_settings::{GameSettings, default_game_settings, new_game_settings},
-    get_loot_game_path,
+    get_loot_game_path, get_tag_conflicts,
     groups_graph::{calculate_graph_layout, load_node_positions, save_node_positions},
     has_plugin_file_extension, init_loot_game_folder, is_installed, is_official_plugin,
+    libloot::{Tag, Vertex, new_tag, new_vertex},
     metadata_revision::{read_file_revision, update_file, update_file_with_data},
     os::{
         compare_filenames, find_xbox_gaming_root_paths, get_executable_directory,
         get_local_app_data, get_user_profile_path,
     },
-    resolve_game_file_path,
+    read_bash_tags_file, resolve_game_file_path,
     settings::{LootSettings, default_loot_settings, find_preferred_language},
 };
 
@@ -212,10 +213,16 @@ pub(crate) mod ffi {
 
         pub fn escape_markdown_ascii_punctuation(text: &str) -> String;
 
+        pub fn describe_cycle(cycle: Vec<Box<Vertex>>) -> String;
+
         pub unsafe fn find_removed_plugin_names<'a>(
             plugin_names_before: &[&'a str],
             plugin_names_after: &[&str],
         ) -> Vec<&'a str>;
+
+        pub fn read_bash_tags_file(data_path: &str, plugin_name: &str) -> Result<Vec<Tag>>;
+
+        pub fn get_tag_conflicts(tags1: Vec<Box<Tag>>, tags2: Vec<Box<Tag>>) -> Vec<String>;
 
         pub fn has_plugin_file_extension(game_id: GameId, filename: &str) -> bool;
 
@@ -458,5 +465,54 @@ pub(crate) mod ffi {
         fn translate(untranslated: &str) -> String;
 
         fn translate_with_plural(singular: &str, plural: &str, count: u32) -> String;
+    }
+
+    #[derive(Debug)]
+    pub enum TagSuggestion {
+        Addition,
+        Removal,
+    }
+
+    #[derive(Debug)]
+    pub enum EdgeType {
+        Hardcoded,
+        MasterFlag,
+        Master,
+        MasterlistRequirement,
+        UserRequirement,
+        MasterlistLoadAfter,
+        UserLoadAfter,
+        MasterlistGroup,
+        UserGroup,
+        RecordOverlap,
+        AssetOverlap,
+        TieBreak,
+        BlueprintMaster,
+        /// A special value that indicates that there is no edge.
+        None,
+    }
+
+    extern "Rust" {
+        type Tag;
+
+        pub fn new_tag(
+            name: String,
+            suggestion: TagSuggestion,
+            condition: &str,
+        ) -> Result<Box<Tag>>;
+
+        pub fn name(&self) -> &str;
+
+        pub fn is_addition(&self) -> bool;
+
+        pub fn condition(&self) -> &str;
+
+        pub fn boxed_clone(&self) -> Box<Tag>;
+    }
+
+    extern "Rust" {
+        type Vertex;
+
+        pub fn new_vertex(name: String, out_edge_type: EdgeType) -> Result<Box<Vertex>>;
     }
 }

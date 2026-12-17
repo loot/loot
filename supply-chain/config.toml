@@ -76,6 +76,10 @@ criteria = "safe-to-deploy"
 version = "1.0.161"
 criteria = "safe-to-deploy"
 
+[[exemptions.delegate]]
+version = "0.13.4"
+criteria = "safe-to-deploy"
+
 [[exemptions.dirs]]
 version = "6.0.0"
 criteria = "safe-to-deploy"

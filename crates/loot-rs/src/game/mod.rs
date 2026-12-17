@@ -8,8 +8,9 @@ use std::path::{Path, PathBuf};
 
 pub use detection::{find_installed_games, is_installed};
 pub use game_id::GameId;
-pub use helpers::{find_removed_plugin_names, resolve_game_file_path};
+pub use helpers::{describe_cycle, find_removed_plugin_names, resolve_game_file_path};
 pub use official_plugins::is_official_plugin;
+pub use validation::{get_tag_conflicts, read_bash_tags_file};
 
 pub(crate) use game_id::ALL_GAME_IDS;
 

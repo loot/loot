@@ -53,8 +53,6 @@ std::vector<std::string> checkForRemovedPlugins(
     const std::vector<std::string>& pluginNamesBefore,
     const std::vector<std::string>& pluginNamesAfter);
 
-std::vector<Tag> readBashTagsFile(std::istream& in);
-
 std::vector<Tag> readBashTagsFile(const std::filesystem::path& dataPath,
                                   std::string_view pluginName);
 
