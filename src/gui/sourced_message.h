@@ -28,42 +28,10 @@
 
 #include "loot/metadata/message.h"
 #include "loot/metadata/plugin_cleaning_data.h"
+#include "loot-cxx/src/lib.rs.h"
 
 namespace loot {
-enum struct MessageSource : unsigned int {
-  messageMetadata,
-  requirementMetadata,
-  incompatibilityMetadata,
-  cleaningMetadata,
-  missingMaster,
-  inactiveMaster,
-  lightPluginRequiresNonMaster,
-  invalidLightPlugin,
-  invalidUpdatePlugin,
-  invalidHeaderVersion,
-  missingGroup,
-  bashTagsOverride,
-  init,
-  autoSortCancellation,
-  updateCheck,
-  loadLoadOrderStateFailed,
-  unsortedLoadOrderCheck,
-  activePluginsCountCheck,
-  removedPluginsCheck,
-  caseSensitivePathCheck,
-  selfMaster,
-  lightPluginNotSupported,
-  invalidMediumPlugin,
-  blueprintMasterMaster,
-  blueprintNonMaster,
-  blueprintShipsNonEsm,
-  blueprintShipsNonBlueprint,
-  recoveredGroup,
-  recoveredGroupDetected,
-  cyclicInteraction,
-  conditionEvalFailed,
-  parsingMetadataFailed,
-};
+typedef rust::MessageSource MessageSource;
 
 struct SourcedMessage {
   MessageType type{MessageType::say};

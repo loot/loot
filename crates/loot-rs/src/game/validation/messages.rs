@@ -5,7 +5,7 @@ use crate::Error;
 use crate::gettext::{translate, translate_with_plural};
 use crate::sourced_message::{MessageSource, SourcedMessage};
 
-pub(super) fn create_dirty_edits_warning(
+pub fn create_dirty_edits_warning(
     cleaning_data: &PluginCleaningData,
     language: &str,
 ) -> Result<SourcedMessage, Error> {

@@ -2,7 +2,11 @@ mod database;
 mod metadata;
 
 pub use database::{Vertex, new_vertex};
-pub use metadata::{Tag, new_tag};
+pub use metadata::{
+    Message, MessageContent, PluginCleaningData, Tag, TransparentWrapper,
+    message_content_default_language, multilingual_message, new_message, new_message_content,
+    new_plugin_cleaning_data, new_tag,
+};
 
 type VerboseError = Box<dyn std::error::Error>;
 

@@ -26,9 +26,10 @@ pub use backups::{
 };
 pub use encoding::{from_windows_1252, to_windows_1252};
 pub use game::{
-    GameId, describe_cycle, find_installed_games, find_removed_plugin_names, get_loot_game_path,
-    get_tag_conflicts, has_plugin_file_extension, init_loot_game_folder, is_installed,
-    is_official_plugin, read_bash_tags_file, resolve_game_file_path,
+    GameId, create_dirty_edits_warning, describe_cycle, find_installed_games,
+    find_removed_plugin_names, get_loot_game_path, get_tag_conflicts, has_plugin_file_extension,
+    init_loot_game_folder, is_installed, is_official_plugin, read_bash_tags_file,
+    resolve_game_file_path,
 };
 pub use gettext::{set_up_translations, translate, translate_with_plural};
 pub use groups_graph::{
@@ -57,7 +58,10 @@ pub type Error = Box<dyn std::error::Error>;
 
 pub mod libloot {
     pub mod metadata {
-        pub use ::libloot::metadata::{Tag, TagSuggestion};
+        pub use ::libloot::metadata::{
+            Message, MessageContent, MessageType, PluginCleaningData, Tag, TagSuggestion,
+            select_message_content,
+        };
     }
     pub use ::libloot::{EdgeType, Vertex};
 }

@@ -27,6 +27,115 @@
 
 #include "gui/state/game/helpers.h"
 #include "gui/translate.h"
+#include "loot-cxx/src/lib.rs.h"
+#include "rust/cxx.h"
+
+namespace {
+::rust::Str asStr(std::string_view sv) {
+  return ::rust::Str(sv.data(), sv.size());
+}
+
+loot::SourcedMessage toSourcedMessage(
+    const loot::rust::SourcedMessage& message) {
+  loot::SourcedMessage output;
+  output.source = message.source;
+  // This static cast is a bad idea, as it relies on the two MessageType enums
+  // having the same values in the same order.
+  // It's only temporary while there are two libloots.
+  output.type = static_cast<loot::MessageType>(message.message_type);
+  output.text = std::string(message.text);
+  return output;
+}
+
+loot::rust::SourcedMessage toSourcedMessage(
+    const loot::SourcedMessage& message) {
+  loot::rust::SourcedMessage output;
+  output.source = message.source;
+  // This static cast is a bad idea, as it relies on the two MessageType enums
+  // having the same values in the same order.
+  // It's only temporary while there are two libloots.
+  output.message_type = static_cast<loot::rust::MessageType>(message.type);
+  output.text = std::string(message.text);
+  return output;
+}
+
+loot::rust::MessageType convert(loot::MessageType messageType) {
+  switch (messageType) {
+    case loot::MessageType::say:
+      return loot::rust::MessageType::Say;
+    case loot::MessageType::warn:
+      return loot::rust::MessageType::Warn;
+    case loot::MessageType::error:
+      return loot::rust::MessageType::Error;
+    default:
+      throw std::logic_error("Unsupported MessageType value");
+  }
+}
+
+::rust::Box<loot::rust::MessageContent> convert(
+    const loot::MessageContent& content) {
+  return loot::rust::new_message_content(content.GetText(),
+                                         content.GetLanguage());
+}
+
+const ::rust::Vec<::rust::Box<loot::rust::MessageContent>> convert(
+    const std::vector<loot::MessageContent>& vec) {
+  ::rust::Vec<::rust::Box<loot::rust::MessageContent>> output;
+  for (const auto& element : vec) {
+    output.push_back(convert(element));
+  }
+
+  return output;
+}
+
+::rust::Box<loot::rust::Message> convert(const loot::Message& message) {
+  try {
+    return loot::rust::multilingual_message(
+        convert(message.GetType()),
+        convert(message.GetContent()),
+        message.GetCondition());
+  } catch (const ::rust::Error& e) {
+    throw std::runtime_error(e.what());
+  }
+}
+
+const ::rust::Vec<::rust::Box<loot::rust::Message>> convert(
+    const std::vector<loot::Message>& vec) {
+  ::rust::Vec<::rust::Box<loot::rust::Message>> output;
+  for (const auto& element : vec) {
+    output.push_back(convert(element));
+  }
+
+  return output;
+}
+
+::rust::Box<loot::rust::Tag> convert(const loot::Tag& tag) {
+  try {
+    const auto suggestion = tag.IsAddition()
+                                ? loot::rust::TagSuggestion::Addition
+                                : loot::rust::TagSuggestion::Removal;
+    return loot::rust::new_tag(tag.GetName(), suggestion, tag.GetCondition());
+  } catch (const ::rust::Error& e) {
+    throw std::runtime_error(e.what());
+  }
+}
+
+::rust::Box<loot::rust::PluginCleaningData> convert(
+    const loot::PluginCleaningData& data) {
+  try {
+    return loot::rust::new_plugin_cleaning_data(
+        data.GetCRC(),
+        data.GetCleaningUtility(),
+        convert(data.GetDetail()),
+        data.GetITMCount(),
+        data.GetDeletedReferenceCount(),
+        data.GetDeletedNavmeshCount(),
+        data.GetCondition());
+  } catch (const ::rust::Error& e) {
+    throw std::runtime_error(e.what());
+  }
+}
+}
 
 namespace loot {
 bool operator==(const SourcedMessage& lhs, const SourcedMessage& rhs) {
@@ -70,80 +179,8 @@ std::string messagesAsMarkdown(const std::vector<SourcedMessage>& messages) {
 
 SourcedMessage toSourcedMessage(const PluginCleaningData& cleaningData,
                                 const std::string_view language) {
-  using fmt::format;
-
-  const std::string itmRecords = format(
-      translate(
-          "{0} ITM record", "{0} ITM records", cleaningData.GetITMCount()),
-      cleaningData.GetITMCount());
-  const std::string deletedReferences =
-      format(translate("{0} deleted reference",
-                       "{0} deleted references",
-                       cleaningData.GetDeletedReferenceCount()),
-             cleaningData.GetDeletedReferenceCount());
-  const std::string deletedNavmeshes =
-      format(translate("{0} deleted navmesh",
-                       "{0} deleted navmeshes",
-                       cleaningData.GetDeletedNavmeshCount()),
-             cleaningData.GetDeletedNavmeshCount());
-
-  std::string message;
-  if (cleaningData.GetITMCount() > 0 &&
-      cleaningData.GetDeletedReferenceCount() > 0 &&
-      cleaningData.GetDeletedNavmeshCount() > 0) {
-    message = format(translate("{0} found {1}, {2} and {3}."),
-                     cleaningData.GetCleaningUtility(),
-                     itmRecords,
-                     deletedReferences,
-                     deletedNavmeshes);
-  } else if (cleaningData.GetITMCount() == 0 &&
-             cleaningData.GetDeletedReferenceCount() == 0 &&
-             cleaningData.GetDeletedNavmeshCount() == 0) {
-    message = format(translate("{0} found dirty edits."),
-                     cleaningData.GetCleaningUtility());
-  } else if (cleaningData.GetITMCount() == 0 &&
-             cleaningData.GetDeletedReferenceCount() > 0 &&
-             cleaningData.GetDeletedNavmeshCount() > 0) {
-    message = format(translate("{0} found {1} and {2}."),
-                     cleaningData.GetCleaningUtility(),
-                     deletedReferences,
-                     deletedNavmeshes);
-  } else if (cleaningData.GetITMCount() > 0 &&
-             cleaningData.GetDeletedReferenceCount() == 0 &&
-             cleaningData.GetDeletedNavmeshCount() > 0) {
-    message = format(translate("{0} found {1} and {2}."),
-                     cleaningData.GetCleaningUtility(),
-                     itmRecords,
-                     deletedNavmeshes);
-  } else if (cleaningData.GetITMCount() > 0 &&
-             cleaningData.GetDeletedReferenceCount() > 0 &&
-             cleaningData.GetDeletedNavmeshCount() == 0) {
-    message = format(translate("{0} found {1} and {2}."),
-                     cleaningData.GetCleaningUtility(),
-                     itmRecords,
-                     deletedReferences);
-  } else if (cleaningData.GetITMCount() > 0)
-    message = format(translate("{0} found {1}."),
-                     cleaningData.GetCleaningUtility(),
-                     itmRecords);
-  else if (cleaningData.GetDeletedReferenceCount() > 0)
-    message = format(translate("{0} found {1}."),
-                     cleaningData.GetCleaningUtility(),
-                     deletedReferences);
-  else if (cleaningData.GetDeletedNavmeshCount() > 0)
-    message = format(translate("{0} found {1}."),
-                     cleaningData.GetCleaningUtility(),
-                     deletedNavmeshes);
-
-  const auto selectedDetail =
-      SelectMessageContent(cleaningData.GetDetail(), language);
-
-  if (selectedDetail.has_value()) {
-    message += " " + selectedDetail.value().GetText();
-  }
-
-  return SourcedMessage{
-      MessageType::warn, MessageSource::cleaningMetadata, message};
+  return ::toSourcedMessage(rust::create_dirty_edits_warning(
+      *convert(cleaningData), asStr(language)));
 }
 
 std::vector<SourcedMessage> toSourcedMessages(
@@ -152,12 +189,11 @@ std::vector<SourcedMessage> toSourcedMessages(
     std::string_view language) {
   std::vector<SourcedMessage> pluginMessages;
 
-  for (const auto& message : messages) {
-    const auto content = SelectMessageContent(message.GetContent(), language);
-    if (content.has_value()) {
-      pluginMessages.push_back(
-          SourcedMessage{message.GetType(), source, content.value().GetText()});
-    }
+  auto result = rust::to_sourced_messages(
+      convert(messages), source, asStr(language));
+
+  for (const auto& message : result) {
+    pluginMessages.push_back(::toSourcedMessage(message));
   }
 
   return pluginMessages;

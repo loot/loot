@@ -17,7 +17,7 @@ use wrappers::{
         create_automatic_load_order_backup, create_backup_zip, create_named_load_order_backup,
         find_load_order_backups,
     },
-    describe_cycle, find_installed_games,
+    create_dirty_edits_warning, describe_cycle, find_installed_games,
     game_id::{
         data_path, default_loot_folder_name, default_masterlist_repo_name, game_name,
         master_filename,
@@ -26,7 +26,11 @@ use wrappers::{
     get_loot_game_path, get_tag_conflicts,
     groups_graph::{calculate_graph_layout, load_node_positions, save_node_positions},
     has_plugin_file_extension, init_loot_game_folder, is_installed, is_official_plugin,
-    libloot::{Tag, Vertex, new_tag, new_vertex},
+    libloot::{
+        Message, MessageContent, PluginCleaningData, Tag, Vertex, message_content_default_language,
+        multilingual_message, new_message, new_message_content, new_plugin_cleaning_data, new_tag,
+        new_vertex,
+    },
     metadata_revision::{read_file_revision, update_file, update_file_with_data},
     os::{
         compare_filenames, find_xbox_gaming_root_paths, get_executable_directory,
@@ -34,7 +38,10 @@ use wrappers::{
     },
     read_bash_tags_file, resolve_game_file_path,
     settings::{LootSettings, default_loot_settings, find_preferred_language},
+    to_sourced_messages,
 };
+
+use crate::ffi::OptionalMessageContentRef;
 
 /// # Safety
 ///
@@ -56,11 +63,52 @@ pub unsafe extern "C" fn loot_init_rust_logger(callback: Callback) -> bool {
     init_logger(logger).is_ok()
 }
 
+#[derive(Clone, Copy, Debug)]
+pub struct EmptyOptionalError;
+
+impl std::fmt::Display for EmptyOptionalError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "optional is empty")
+    }
+}
+
+impl std::error::Error for EmptyOptionalError {}
+
+impl OptionalMessageContentRef {
+    pub fn is_some(&self) -> bool {
+        !self.pointer.is_null()
+    }
+
+    /// # Safety
+    ///
+    /// This is safe as long as the pointer in the `OptionalRef` is still valid.
+    pub unsafe fn as_ref(&self) -> Result<&MessageContent, EmptyOptionalError> {
+        if self.pointer.is_null() {
+            Err(EmptyOptionalError)
+        } else {
+            // SAFETY: This is safe as long as self.0 is still valid.
+            unsafe { Ok(&*self.pointer) }
+        }
+    }
+}
+
+impl From<Option<&MessageContent>> for OptionalMessageContentRef {
+    fn from(value: Option<&MessageContent>) -> Self {
+        match value {
+            Some(p) => OptionalMessageContentRef { pointer: p },
+            None => OptionalMessageContentRef {
+                pointer: std::ptr::null(),
+            },
+        }
+    }
+}
+
 #[allow(
     let_underscore_drop,
     clippy::allow_attributes,
     clippy::multiple_unsafe_ops_per_block,
-    clippy::vec_box
+    clippy::vec_box,
+    clippy::unnecessary_box_returns
 )]
 #[cxx::bridge(namespace = "loot::rust")]
 pub(crate) mod ffi {
@@ -158,6 +206,47 @@ pub(crate) mod ffi {
         pub preludeSource: String,
         pub theme: String,
     }
+    pub struct SourcedMessage {
+        pub message_type: MessageType,
+        pub source: MessageSource,
+        pub text: String,
+    }
+
+    #[derive(Clone, Copy, Debug, PartialEq)]
+    pub enum MessageSource {
+        messageMetadata,
+        requirementMetadata,
+        incompatibilityMetadata,
+        cleaningMetadata,
+        missingMaster,
+        inactiveMaster,
+        lightPluginRequiresNonMaster,
+        invalidLightPlugin,
+        invalidUpdatePlugin,
+        invalidHeaderVersion,
+        missingGroup,
+        bashTagsOverride,
+        init,
+        autoSortCancellation,
+        updateCheck,
+        loadLoadOrderStateFailed,
+        unsortedLoadOrderCheck,
+        activePluginsCountCheck,
+        removedPluginsCheck,
+        caseSensitivePathCheck,
+        selfMaster,
+        lightPluginNotSupported,
+        invalidMediumPlugin,
+        blueprintMasterMaster,
+        blueprintNonMaster,
+        blueprintShipsNonEsm,
+        blueprintShipsNonBlueprint,
+        recoveredGroup,
+        recoveredGroupDetected,
+        cyclicInteraction,
+        conditionEvalFailed,
+        parsingMetadataFailed,
+    }
 
     #[derive(Debug)]
     pub enum GameId {
@@ -210,7 +299,22 @@ pub(crate) mod ffi {
         pub fn get_loot_game_path(loot_data_path: &str, game_loot_folder_name: &str) -> String;
 
         pub fn init_loot_game_folder(loot_data_path: &str, settings: &GameSettings) -> Result<()>;
+    }
 
+    extern "Rust" {
+        pub fn to_sourced_messages(
+            messages: Vec<Box<Message>>,
+            source: MessageSource,
+            language: &str,
+        ) -> Vec<SourcedMessage>;
+
+        pub fn create_dirty_edits_warning(
+            cleaning_data: &PluginCleaningData,
+            language: &str,
+        ) -> Result<SourcedMessage>;
+    }
+
+    extern "Rust" {
         pub fn escape_markdown_ascii_punctuation(text: &str) -> String;
 
         pub fn describe_cycle(cycle: Vec<Box<Vertex>>) -> String;
@@ -468,6 +572,13 @@ pub(crate) mod ffi {
     }
 
     #[derive(Debug)]
+    pub enum MessageType {
+        Say,
+        Warn,
+        Error,
+    }
+
+    #[derive(Debug)]
     pub enum TagSuggestion {
         Addition,
         Removal,
@@ -492,6 +603,55 @@ pub(crate) mod ffi {
         None,
     }
 
+    #[derive(Debug)]
+    struct OptionalMessageContentRef {
+        pointer: *const MessageContent,
+    }
+
+    extern "Rust" {
+        type Message;
+
+        pub fn new_message(
+            message_type: MessageType,
+            content: String,
+            condition: &str,
+        ) -> Result<Box<Message>>;
+
+        pub fn multilingual_message(
+            message_type: MessageType,
+            contents: Vec<Box<MessageContent>>,
+            condition: &str,
+        ) -> Result<Box<Message>>;
+
+        pub fn message_type(&self) -> MessageType;
+
+        pub fn content(&self) -> &[MessageContent];
+
+        pub fn condition(&self) -> &str;
+
+        pub fn boxed_clone(&self) -> Box<Message>;
+    }
+
+    extern "Rust" {
+        type MessageContent;
+
+        pub fn message_content_default_language() -> &'static str;
+
+        pub fn new_message_content(text: String, language: &str) -> Box<MessageContent>;
+
+        pub fn text(&self) -> &str;
+
+        pub fn language(&self) -> &str;
+
+        pub fn boxed_clone(&self) -> Box<MessageContent>;
+    }
+
+    extern "Rust" {
+        type Vertex;
+
+        pub fn new_vertex(name: String, out_edge_type: EdgeType) -> Result<Box<Vertex>>;
+    }
+
     extern "Rust" {
         type Tag;
 
@@ -511,8 +671,32 @@ pub(crate) mod ffi {
     }
 
     extern "Rust" {
-        type Vertex;
+        type PluginCleaningData;
 
-        pub fn new_vertex(name: String, out_edge_type: EdgeType) -> Result<Box<Vertex>>;
+        pub fn new_plugin_cleaning_data(
+            crc: u32,
+            cleaning_utility: String,
+            detail: Vec<Box<MessageContent>>,
+            itm_count: u32,
+            deleted_reference_count: u32,
+            deleted_navmesh_count: u32,
+            condition: String,
+        ) -> Result<Box<PluginCleaningData>>;
+
+        pub fn crc(&self) -> u32;
+
+        pub fn itm_count(&self) -> u32;
+
+        pub fn deleted_reference_count(&self) -> u32;
+
+        pub fn deleted_navmesh_count(&self) -> u32;
+
+        pub fn cleaning_utility(&self) -> &str;
+
+        pub fn detail(&self) -> &[MessageContent];
+
+        pub fn condition(&self) -> &str;
+
+        pub fn boxed_clone(&self) -> Box<PluginCleaningData>;
     }
 }

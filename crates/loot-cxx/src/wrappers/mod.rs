@@ -1,6 +1,6 @@
 use std::path::Path;
 
-use crate::ffi;
+use crate::{ffi, wrappers::libloot::TransparentWrapper};
 
 pub mod backup;
 pub mod game_id;
@@ -127,4 +127,127 @@ pub fn get_loot_game_path(loot_data_path: &str, game_loot_folder_name: &str) -> 
     loot_rs::get_loot_game_path(Path::new(loot_data_path), game_loot_folder_name)
         .to_string_lossy()
         .into_owned()
+}
+
+impl From<loot_rs::SourcedMessage> for ffi::SourcedMessage {
+    fn from(value: loot_rs::SourcedMessage) -> Self {
+        ffi::SourcedMessage {
+            message_type: value.message_type.into(),
+            source: value.source.into(),
+            text: value.text.clone(),
+        }
+    }
+}
+
+impl From<loot_rs::MessageSource> for ffi::MessageSource {
+    fn from(value: loot_rs::MessageSource) -> Self {
+        use loot_rs::MessageSource;
+
+        match value {
+            MessageSource::MessageMetadata => Self::messageMetadata,
+            MessageSource::RequirementMetadata => Self::requirementMetadata,
+            MessageSource::IncompatibilityMetadata => Self::incompatibilityMetadata,
+            MessageSource::CleaningMetadata => Self::cleaningMetadata,
+            MessageSource::MissingMaster => Self::missingMaster,
+            MessageSource::InactiveMaster => Self::inactiveMaster,
+            MessageSource::LightPluginRequiresNonMaster => Self::lightPluginRequiresNonMaster,
+            MessageSource::InvalidLightPlugin => Self::invalidLightPlugin,
+            MessageSource::InvalidUpdatePlugin => Self::invalidUpdatePlugin,
+            MessageSource::InvalidHeaderVersion => Self::invalidHeaderVersion,
+            MessageSource::MissingGroup => Self::missingGroup,
+            MessageSource::BashTagsOverride => Self::bashTagsOverride,
+            MessageSource::Init => Self::init,
+            MessageSource::AutoSortCancellation => Self::autoSortCancellation,
+            MessageSource::UpdateCheck => Self::updateCheck,
+            MessageSource::LoadLoadOrderStateFailed => Self::loadLoadOrderStateFailed,
+            MessageSource::UnsortedLoadOrderCheck => Self::unsortedLoadOrderCheck,
+            MessageSource::ActivePluginsCountCheck => Self::activePluginsCountCheck,
+            MessageSource::RemovedPluginsCheck => Self::removedPluginsCheck,
+            MessageSource::CaseSensitivePathCheck => Self::caseSensitivePathCheck,
+            MessageSource::SelfMaster => Self::selfMaster,
+            MessageSource::LightPluginNotSupported => Self::lightPluginNotSupported,
+            MessageSource::InvalidMediumPlugin => Self::invalidMediumPlugin,
+            MessageSource::BlueprintMasterMaster => Self::blueprintMasterMaster,
+            MessageSource::BlueprintNonMaster => Self::blueprintNonMaster,
+            MessageSource::BlueprintShipsNonEsm => Self::blueprintShipsNonEsm,
+            MessageSource::BlueprintShipsNonBlueprint => Self::blueprintShipsNonBlueprint,
+            MessageSource::RecoveredGroup => Self::recoveredGroup,
+            MessageSource::RecoveredGroupDetected => Self::recoveredGroupDetected,
+            MessageSource::CyclicInteraction => Self::cyclicInteraction,
+            MessageSource::ConditionEvalFailed => Self::conditionEvalFailed,
+            MessageSource::ParsingMetadataFailed => Self::parsingMetadataFailed,
+        }
+    }
+}
+
+impl From<ffi::MessageSource> for loot_rs::MessageSource {
+    fn from(value: ffi::MessageSource) -> Self {
+        match value {
+            ffi::MessageSource::messageMetadata => Self::MessageMetadata,
+            ffi::MessageSource::requirementMetadata => Self::RequirementMetadata,
+            ffi::MessageSource::incompatibilityMetadata => Self::IncompatibilityMetadata,
+            ffi::MessageSource::cleaningMetadata => Self::CleaningMetadata,
+            ffi::MessageSource::missingMaster => Self::MissingMaster,
+            ffi::MessageSource::inactiveMaster => Self::InactiveMaster,
+            ffi::MessageSource::lightPluginRequiresNonMaster => Self::LightPluginRequiresNonMaster,
+            ffi::MessageSource::invalidLightPlugin => Self::InvalidLightPlugin,
+            ffi::MessageSource::invalidUpdatePlugin => Self::InvalidUpdatePlugin,
+            ffi::MessageSource::invalidHeaderVersion => Self::InvalidHeaderVersion,
+            ffi::MessageSource::missingGroup => Self::MissingGroup,
+            ffi::MessageSource::bashTagsOverride => Self::BashTagsOverride,
+            ffi::MessageSource::init => Self::Init,
+            ffi::MessageSource::autoSortCancellation => Self::AutoSortCancellation,
+            ffi::MessageSource::updateCheck => Self::UpdateCheck,
+            ffi::MessageSource::loadLoadOrderStateFailed => Self::LoadLoadOrderStateFailed,
+            ffi::MessageSource::unsortedLoadOrderCheck => Self::UnsortedLoadOrderCheck,
+            ffi::MessageSource::activePluginsCountCheck => Self::ActivePluginsCountCheck,
+            ffi::MessageSource::removedPluginsCheck => Self::RemovedPluginsCheck,
+            ffi::MessageSource::caseSensitivePathCheck => Self::CaseSensitivePathCheck,
+            ffi::MessageSource::selfMaster => Self::SelfMaster,
+            ffi::MessageSource::lightPluginNotSupported => Self::LightPluginNotSupported,
+            ffi::MessageSource::invalidMediumPlugin => Self::InvalidMediumPlugin,
+            ffi::MessageSource::blueprintMasterMaster => Self::BlueprintMasterMaster,
+            ffi::MessageSource::blueprintNonMaster => Self::BlueprintNonMaster,
+            ffi::MessageSource::blueprintShipsNonEsm => Self::BlueprintShipsNonEsm,
+            ffi::MessageSource::blueprintShipsNonBlueprint => Self::BlueprintShipsNonBlueprint,
+            ffi::MessageSource::recoveredGroup => Self::RecoveredGroup,
+            ffi::MessageSource::recoveredGroupDetected => Self::RecoveredGroupDetected,
+            ffi::MessageSource::cyclicInteraction => Self::CyclicInteraction,
+            ffi::MessageSource::conditionEvalFailed => Self::ConditionEvalFailed,
+            ffi::MessageSource::parsingMetadataFailed => Self::ParsingMetadataFailed,
+            #[expect(
+                clippy::unreachable,
+                reason = "The codebase should be in sync with itself."
+            )]
+            _ => unreachable!("invalid CXX MessageSource value"),
+        }
+    }
+}
+
+#[expect(
+    clippy::vec_box,
+    reason = "The Message objects are only available boxed, and C++ can't store &Message in Vec."
+)]
+pub fn to_sourced_messages(
+    messages: Vec<Box<libloot::Message>>,
+    source: ffi::MessageSource,
+    language: &str,
+) -> Vec<ffi::SourcedMessage> {
+    let messages: Vec<_> = messages
+        .into_iter()
+        .map(loot_rs::libloot::metadata::Message::from)
+        .collect();
+
+    loot_rs::to_sourced_messages(&messages, source.into(), language)
+        .into_iter()
+        .map(ffi::SourcedMessage::from)
+        .collect()
+}
+
+pub fn create_dirty_edits_warning(
+    cleaning_data: &libloot::PluginCleaningData,
+    language: &str,
+) -> Result<ffi::SourcedMessage, loot_rs::Error> {
+    let cleaning_data = TransparentWrapper::unwrap_ref(cleaning_data);
+    loot_rs::create_dirty_edits_warning(cleaning_data, language).map(ffi::SourcedMessage::from)
 }
