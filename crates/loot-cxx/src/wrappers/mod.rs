@@ -3,6 +3,7 @@ use std::path::{Path, PathBuf};
 use crate::{ffi, wrappers::libloot::TransparentWrapper};
 
 pub mod backup;
+pub mod game;
 pub mod game_id;
 pub mod game_settings;
 pub mod groups_graph;
@@ -143,6 +144,20 @@ impl From<loot_rs::SourcedMessage> for ffi::SourcedMessage {
     fn from(value: loot_rs::SourcedMessage) -> Self {
         ffi::SourcedMessage {
             message_type: value.message_type.into(),
+            source: value.source.into(),
+            text: value.text.clone(),
+        }
+    }
+}
+
+impl From<ffi::SourcedMessage> for loot_rs::SourcedMessage {
+    fn from(value: ffi::SourcedMessage) -> Self {
+        #[expect(clippy::expect_used)]
+        loot_rs::SourcedMessage {
+            message_type: value
+                .message_type
+                .try_into()
+                .expect("there should be no mismatch between message type enums"),
             source: value.source.into(),
             text: value.text.clone(),
         }

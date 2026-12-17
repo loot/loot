@@ -60,11 +60,11 @@ pub type Error = Box<dyn std::error::Error>;
 pub mod libloot {
     pub mod metadata {
         pub use ::libloot::metadata::{
-            Message, MessageContent, MessageType, PluginCleaningData, Tag, TagSuggestion,
-            select_message_content,
+            File, Filename, Group, Location, Message, MessageContent, MessageType,
+            PluginCleaningData, PluginMetadata, Tag, TagSuggestion, select_message_content,
         };
     }
-    pub use ::libloot::{EdgeType, Vertex};
+    pub use ::libloot::{EdgeType, Plugin, Vertex, libloot_revision, libloot_version};
 }
 
 #[expect(

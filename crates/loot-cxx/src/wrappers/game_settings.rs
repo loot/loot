@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use crate::ffi;
+use crate::{ffi, wrappers::libloot::TransparentWrapper};
 
 impl From<ffi::HiddenMessage> for loot_rs::HiddenMessage {
     fn from(value: ffi::HiddenMessage) -> Self {
@@ -161,4 +161,9 @@ impl GameSettings {
     pub fn plugin_has_hidden_messages(&self, plugin_name: &str) -> bool {
         self.0.plugin_has_hidden_messages(plugin_name)
     }
+}
+
+// SAFETY: MessageContent has #[repr(transparent)]
+unsafe impl TransparentWrapper for GameSettings {
+    type Wrapped = loot_rs::GameSettings;
 }

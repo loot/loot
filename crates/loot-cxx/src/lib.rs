@@ -1,4 +1,8 @@
 #![allow(unsafe_code, unreachable_pub)]
+#![allow(
+    clippy::unnecessary_box_returns,
+    reason = "CXX requires many returns to be boxed"
+)]
 
 mod log;
 mod wrappers;
@@ -18,6 +22,7 @@ use wrappers::{
         find_load_order_backups,
     },
     create_dirty_edits_warning, describe_cycle, find_installed_games, find_removed_plugin_names,
+    game::{Game, new_game},
     game_id::{
         data_path, default_loot_folder_name, default_masterlist_repo_name, game_name,
         master_filename,
@@ -27,9 +32,12 @@ use wrappers::{
     groups_graph::{calculate_graph_layout, load_node_positions, save_node_positions},
     has_plugin_file_extension, init_loot_game_folder, is_installed, is_official_plugin,
     libloot::{
-        Message, MessageContent, PluginCleaningData, Tag, Vertex, message_content_default_language,
-        multilingual_message, new_message, new_message_content, new_plugin_cleaning_data, new_tag,
-        new_vertex,
+        File, Filename, Group, Location, Message, MessageContent, OptionalCrc, OptionalPlugin,
+        OptionalPluginMetadata, Plugin, PluginCleaningData, PluginMetadata, Tag, Vertex,
+        group_default_name, libloot_revision, libloot_version, message_content_default_language,
+        multilingual_message, new_file, new_filename, new_group, new_location, new_message,
+        new_message_content, new_plugin_cleaning_data, new_plugin_metadata, new_tag, new_vertex,
+        select_message_content,
     },
     metadata_revision::{read_file_revision, update_file, update_file_with_data},
     os::{
@@ -40,6 +48,8 @@ use wrappers::{
     settings::{LootSettings, default_loot_settings, find_preferred_language},
     to_sourced_messages,
 };
+
+use crate::ffi::OptionalMessageContentRef;
 
 /// # Safety
 ///
@@ -72,10 +82,41 @@ impl std::fmt::Display for EmptyOptionalError {
 
 impl std::error::Error for EmptyOptionalError {}
 
+impl OptionalMessageContentRef {
+    pub fn is_some(&self) -> bool {
+        !self.pointer.is_null()
+    }
+
+    /// # Safety
+    ///
+    /// This is safe as long as the pointer in the `OptionalRef` is still valid.
+    pub unsafe fn as_ref(&self) -> Result<&MessageContent, EmptyOptionalError> {
+        if self.pointer.is_null() {
+            Err(EmptyOptionalError)
+        } else {
+            // SAFETY: This is safe as long as self.0 is still valid.
+            unsafe { Ok(&*self.pointer) }
+        }
+    }
+}
+
+impl From<Option<&MessageContent>> for OptionalMessageContentRef {
+    fn from(value: Option<&MessageContent>) -> Self {
+        match value {
+            Some(p) => OptionalMessageContentRef { pointer: p },
+            None => OptionalMessageContentRef {
+                pointer: std::ptr::null(),
+            },
+        }
+    }
+}
+
 #[allow(
     let_underscore_drop,
+    missing_debug_implementations,
     clippy::allow_attributes,
     clippy::multiple_unsafe_ops_per_block,
+    clippy::needless_lifetimes,
     clippy::vec_box,
     clippy::unnecessary_box_returns
 )]
@@ -175,10 +216,16 @@ pub(crate) mod ffi {
         pub preludeSource: String,
         pub theme: String,
     }
+
     pub struct SourcedMessage {
         pub message_type: MessageType,
         pub source: MessageSource,
         pub text: String,
+    }
+
+    pub struct OptionalU32 {
+        pub isSome: bool,
+        pub value: u32,
     }
 
     #[derive(Clone, Copy, Debug, PartialEq)]
@@ -305,7 +352,122 @@ pub(crate) mod ffi {
             data_path: &str,
             filename: &str,
         ) -> String;
+    }
 
+    extern "Rust" {
+        type Game;
+
+        pub fn new_game(settings: Box<GameSettings>, loot_data_path: &str) -> Result<Box<Game>>;
+
+        pub fn settings_mut(&mut self) -> &mut GameSettings;
+
+        pub fn load_creation_club_plugins(&mut self) -> Result<()>;
+
+        pub fn is_creation_club_plugin(&self, plugin_name: String) -> bool;
+
+        pub fn plugin(&self, plugin_name: &str) -> Box<OptionalPlugin>;
+
+        pub fn plugins(&self) -> Vec<Box<Plugin>>;
+
+        pub fn check_install_validity(
+            &self,
+            plugin: &Plugin,
+            metadata: &PluginMetadata,
+            language: &str,
+        ) -> Result<Vec<SourcedMessage>>;
+
+        pub fn redate_plugins(&mut self) -> Result<()>;
+
+        pub fn create_load_order_backup(&self, name: &str) -> Result<()>;
+
+        pub fn find_load_order_backups(&self) -> Result<Vec<LoadOrderBackup>>;
+
+        pub fn load_all_installed_plugins(&mut self, headers_only: bool) -> Result<()>;
+
+        pub fn are_plugins_fully_loaded(&self) -> bool;
+
+        pub fn supports_light_plugins(&self) -> bool;
+
+        pub fn supports_medium_plugins(&self) -> bool;
+
+        pub fn masterlist_path(&self) -> String;
+
+        pub fn userlist_path(&self) -> String;
+
+        pub fn group_node_positions_path(&self) -> String;
+
+        pub fn active_plugins_file_path(&self) -> String;
+
+        pub fn old_messages_path(&self) -> String;
+
+        pub fn load_order(&self) -> Vec<String>;
+
+        pub fn set_load_order(&mut self, load_order: &[&str]) -> Result<()>;
+
+        pub fn is_plugin_active(&self, plugin_name: &str) -> bool;
+
+        pub fn active_load_order_index(&self, plugin: &Plugin, load_order: &[&str]) -> OptionalU32;
+
+        pub fn is_load_order_ambiguous(&self) -> Result<bool>;
+
+        pub fn sort_plugins(&mut self) -> Result<Vec<String>>;
+
+        pub fn increment_sort_count(&mut self);
+
+        pub fn decrement_sort_count(&mut self);
+
+        pub fn messages(
+            &self,
+            language: &str,
+            warn_on_case_sensitive_paths: bool,
+        ) -> Result<Vec<SourcedMessage>>;
+
+        pub fn append_message(&mut self, message: SourcedMessage);
+
+        pub fn load_metadata(&mut self, prelude_path: &str) -> Result<()>;
+
+        pub fn check_for_recovered_groups(&mut self);
+
+        pub fn known_bash_tags(&self) -> Vec<String>;
+
+        pub fn groups(&self) -> Vec<Box<Group>>;
+
+        pub fn masterlist_groups(&self) -> Vec<Box<Group>>;
+
+        pub fn user_groups(&self) -> Vec<Box<Group>>;
+
+        pub fn masterlist_metadata(
+            &self,
+            plugin_name: &str,
+            evaluate_conditions: bool,
+        ) -> Result<Box<OptionalPluginMetadata>>;
+
+        pub fn user_metadata(
+            &self,
+            plugin_name: &str,
+            evaluate_conditions: bool,
+        ) -> Result<Box<OptionalPluginMetadata>>;
+
+        pub fn non_user_metadata(&self, plugin: &Plugin) -> Result<Box<OptionalPluginMetadata>>;
+
+        pub fn set_user_groups(&mut self, groups: Vec<Box<Group>>);
+
+        pub fn add_user_metadata(&mut self, metadata: Box<PluginMetadata>);
+
+        pub fn clear_user_metadata(&mut self, plugin_name: &str);
+
+        pub fn clear_all_user_metadata(&mut self);
+
+        pub fn save_user_metadata(&self) -> Result<()>;
+
+        pub fn load_order_as_text_table(&self, load_order: &[&str]) -> String;
+
+        pub fn file_exists(&self, file: &str) -> bool;
+
+        pub fn metadata_as_bbcode_yaml(&self, plugin_name: &str) -> Result<String>;
+    }
+
+    extern "Rust" {
         pub fn is_official_plugin(game_id: GameId, plugin_name: &str) -> bool;
     }
 
@@ -540,6 +702,21 @@ pub(crate) mod ffi {
         fn translate_with_plural(singular: &str, plural: &str, count: u32) -> String;
     }
 
+    pub enum GameType {
+        Oblivion,
+        Skyrim,
+        Fallout3,
+        FalloutNV,
+        Fallout4,
+        SkyrimSE,
+        Fallout4VR,
+        SkyrimVR,
+        Morrowind,
+        Starfield,
+        OpenMW,
+        OblivionRemastered,
+    }
+
     #[derive(Debug)]
     pub enum MessageType {
         Say,
@@ -570,6 +747,36 @@ pub(crate) mod ffi {
         BlueprintMaster,
         /// A special value that indicates that there is no edge.
         None,
+    }
+
+    pub enum LogLevel {
+        Trace,
+        Debug,
+        Info,
+        Warning,
+        Error,
+    }
+
+    #[derive(Debug)]
+    struct OptionalMessageContentRef {
+        pointer: *const MessageContent,
+    }
+
+    extern "Rust" {
+        pub fn is_some(self: &OptionalMessageContentRef) -> bool;
+
+        pub unsafe fn as_ref<'a>(self: &'a OptionalMessageContentRef)
+        -> Result<&'a MessageContent>;
+    }
+
+    extern "Rust" {
+        fn libloot_version() -> String;
+        fn libloot_revision() -> String;
+
+        fn select_message_content(
+            contents: &[MessageContent],
+            language: &str,
+        ) -> OptionalMessageContentRef;
     }
 
     extern "Rust" {
@@ -611,9 +818,196 @@ pub(crate) mod ffi {
     }
 
     extern "Rust" {
+        type Group;
+
+        pub fn new_group(name: String, description: &str, after_groups: Vec<String>) -> Box<Group>;
+
+        pub fn group_default_name() -> &'static str;
+
+        pub fn boxed_clone(&self) -> Box<Group>;
+
+        pub fn name(&self) -> &str;
+
+        pub fn description(&self) -> &str;
+
+        pub fn after_groups(&self) -> &[String];
+    }
+
+    extern "Rust" {
+        type Plugin;
+
+        pub fn name(&self) -> &str;
+
+        /// NaN is used to indicate that the header version was not found.
+        pub fn header_version(&self) -> f32;
+
+        /// An empty string is used to indicate that no version was found.
+        pub fn version(&self) -> &str;
+
+        pub fn masters(&self) -> Result<Vec<String>>;
+
+        pub fn bash_tags(&self) -> &[String];
+
+        pub fn crc(&self) -> Box<OptionalCrc>;
+
+        pub fn is_master(&self) -> bool;
+
+        pub fn is_light_plugin(&self) -> bool;
+
+        pub fn is_medium_plugin(&self) -> bool;
+
+        pub fn is_update_plugin(&self) -> bool;
+
+        pub fn is_blueprint_plugin(&self) -> bool;
+
+        pub fn is_valid_as_light_plugin(&self) -> Result<bool>;
+
+        pub fn is_valid_as_medium_plugin(&self) -> Result<bool>;
+
+        pub fn is_valid_as_update_plugin(&self) -> Result<bool>;
+
+        pub fn is_empty(&self) -> bool;
+
+        pub fn loads_archive(&self) -> bool;
+
+        pub fn do_records_overlap(&self, plugin: &Plugin) -> Result<bool>;
+
+        pub fn boxed_clone(&self) -> Box<Plugin>;
+    }
+
+    extern "Rust" {
+        type OptionalPlugin;
+
+        pub fn is_some(&self) -> bool;
+
+        pub unsafe fn as_ref<'a>(&'a self) -> Result<&'a Plugin>;
+    }
+
+    extern "Rust" {
+        type OptionalCrc;
+
+        pub fn is_some(&self) -> bool;
+
+        pub unsafe fn as_ref<'a>(&'a self) -> Result<&'a u32>;
+    }
+
+    extern "Rust" {
         type Vertex;
 
         pub fn new_vertex(name: String, out_edge_type: EdgeType) -> Result<Box<Vertex>>;
+    }
+
+    extern "Rust" {
+        type OptionalPluginMetadata;
+
+        pub fn is_some(&self) -> bool;
+
+        pub unsafe fn as_ref<'a>(&'a self) -> Result<&'a PluginMetadata>;
+    }
+
+    extern "Rust" {
+        type PluginMetadata;
+
+        pub fn new_plugin_metadata(name: &str) -> Result<Box<PluginMetadata>>;
+
+        pub fn name(&self) -> &str;
+
+        /// An empty string is used to indicate that no group is set.
+        pub fn group(&self) -> &str;
+
+        pub fn load_after_files(&self) -> &[File];
+
+        pub fn requirements(&self) -> &[File];
+
+        pub fn incompatibilities(&self) -> &[File];
+
+        pub fn messages(&self) -> &[Message];
+
+        pub fn tags(&self) -> &[Tag];
+
+        pub fn dirty_info(&self) -> &[PluginCleaningData];
+
+        pub fn clean_info(&self) -> &[PluginCleaningData];
+
+        pub fn locations(&self) -> &[Location];
+
+        pub fn set_group(&mut self, group: String);
+
+        pub fn unset_group(&mut self);
+
+        pub fn set_load_after_files(&mut self, files: Vec<Box<File>>);
+
+        pub fn set_requirements(&mut self, files: Vec<Box<File>>);
+
+        pub fn set_incompatibilities(&mut self, files: Vec<Box<File>>);
+
+        pub fn set_messages(&mut self, messages: Vec<Box<Message>>);
+
+        pub fn set_tags(&mut self, tags: Vec<Box<Tag>>);
+
+        pub fn set_dirty_info(&mut self, info: Vec<Box<PluginCleaningData>>);
+
+        pub fn set_clean_info(&mut self, info: Vec<Box<PluginCleaningData>>);
+
+        pub fn set_locations(&mut self, locations: Vec<Box<Location>>);
+
+        pub fn merge_metadata(&mut self, plugin: &PluginMetadata);
+
+        pub fn has_name_only(&self) -> bool;
+
+        pub fn is_regex_plugin(&self) -> bool;
+
+        pub fn name_matches(&self, other_name: &str) -> bool;
+
+        pub fn as_yaml(&self) -> String;
+
+        pub fn boxed_clone(&self) -> Box<PluginMetadata>;
+    }
+
+    extern "Rust" {
+        type File;
+
+        pub fn new_file(
+            name: String,
+            display_name: &str,
+            condition: &str,
+            detail: Vec<Box<MessageContent>>,
+            constraint: &str,
+        ) -> Result<Box<File>>;
+
+        pub fn filename(&self) -> &Filename;
+
+        pub fn display_name(&self) -> &str;
+
+        pub fn detail(&self) -> &[MessageContent];
+
+        pub fn condition(&self) -> &str;
+
+        pub fn constraint(&self) -> &str;
+
+        pub fn boxed_clone(&self) -> Box<File>;
+    }
+
+    extern "Rust" {
+        type Filename;
+
+        pub fn new_filename(name: String) -> Box<Filename>;
+
+        pub fn as_str(&self) -> &str;
+
+        pub fn boxed_clone(&self) -> Box<Filename>;
+
+        pub fn eq(&self, other: &Filename) -> bool;
+
+        pub fn ne(&self, other: &Filename) -> bool;
+
+        pub fn lt(&self, other: &Filename) -> bool;
+
+        pub fn le(&self, other: &Filename) -> bool;
+
+        pub fn gt(&self, other: &Filename) -> bool;
+
+        pub fn ge(&self, other: &Filename) -> bool;
     }
 
     extern "Rust" {
@@ -662,5 +1056,17 @@ pub(crate) mod ffi {
         pub fn condition(&self) -> &str;
 
         pub fn boxed_clone(&self) -> Box<PluginCleaningData>;
+    }
+
+    extern "Rust" {
+        type Location;
+
+        pub fn new_location(url: String, name: &str) -> Box<Location>;
+
+        pub fn url(&self) -> &str;
+
+        pub fn name(&self) -> &str;
+
+        pub fn boxed_clone(&self) -> Box<Location>;
     }
 }
