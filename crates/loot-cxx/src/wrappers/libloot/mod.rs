@@ -1,8 +1,6 @@
-mod database;
 mod metadata;
 mod plugin;
 
-pub use database::{Vertex, new_vertex};
 pub(crate) use loot_rs::libloot::{libloot_revision, libloot_version};
 pub(crate) use metadata::{
     File, Filename, Group, Location, Message, MessageContent, PluginCleaningData, PluginMetadata,

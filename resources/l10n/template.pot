@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.2\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-17 22:12+0000\n"
+"POT-Creation-Date: 2026-12-17 22:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -99,55 +99,46 @@ msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:31
 #: crates/loot-rs/src/game/validation/messages.rs:83
-#: src/gui/state/game/validation.cpp:86 src/gui/state/game/validation.cpp:115
-#, c++-format, rust-format
+#, rust-format
 msgid "This plugin requires \"{0}\" to be installed, but it is missing."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:49
-#: src/gui/state/game/validation.cpp:103
-#, c++-format, rust-format
+#, rust-format
 msgid "This plugin requires \"{0}\" to be active, but it is inactive."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:76
-#: src/gui/state/game/validation.cpp:120
-#, c++-format, rust-format
+#, rust-format
 msgid "This plugin requires {0} to be installed, but it is missing."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:122
-#: src/gui/state/game/validation.cpp:145
-#, c++-format, rust-format
+#, rust-format
 msgid "This plugin is incompatible with {0}, but both are present."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:129
-#: src/gui/state/game/validation.cpp:140
-#, c++-format, rust-format
+#, rust-format
 msgid "This plugin is incompatible with \"{0}\", but both are present."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:160
-#: src/gui/state/game/validation.cpp:173
 msgid "small master"
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:162
-#: src/gui/state/game/validation.cpp:174
 msgid "light master"
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:167
-#: src/gui/state/game/validation.cpp:180
-#, c++-format, rust-format
+#, rust-format
 msgid ""
 "This plugin is a {0} and requires the non-master plugin \"{1}\". This can "
 "cause issues in-game, and sorting will fail while this plugin is installed."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:189
-#: src/gui/state/game/validation.cpp:200
 msgid ""
 "This plugin contains records that have FormIDs outside the valid range for "
 "an ESL plugin. Using this plugin will cause irreversible damage to your game "
@@ -155,7 +146,6 @@ msgid ""
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:203
-#: src/gui/state/game/validation.cpp:218
 msgid ""
 "This plugin contains records that have FormIDs outside the valid range for a "
 "medium plugin. Using this plugin will cause irreversible damage to your game "
@@ -163,61 +153,49 @@ msgid ""
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:217
-#: src/gui/state/game/validation.cpp:236
 msgid ""
 "This plugin is an update plugin but adds new records. Using this plugin may "
 "cause irreversible damage to your game saves."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:230
-#: src/gui/state/game/validation.cpp:251
 msgid "plugin"
 msgstr ""
 
 #. translators: "master" here refers to a plugin that is loaded as if
 #. its master flag is set.
-#. translators: master as in a plugin that is
-#. loaded as if its master flag is set.
 #: crates/loot-rs/src/game/validation/messages.rs:234
-#: src/gui/state/game/validation.cpp:254
 msgid "master"
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:242
-#: src/gui/state/game/validation.cpp:264
-#, c++-format, rust-format
+#, rust-format
 msgid ""
 "\"{0}\" is a light {1}, but {2} seems to be missing. Please ensure you have "
 "correctly installed {2} and all its requirements."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:259
-#: src/gui/state/game/validation.cpp:278
-#, c++-format, rust-format
+#, rust-format
 msgid ""
 "\"{0}\" is a .esl plugin, but the game does not support such plugins, and "
 "will not load it."
 msgstr ""
 
-#. translators: {1} in this message can be "master" or "plugin".
-#.
 #: crates/loot-rs/src/game/validation/messages.rs:274
-#: src/gui/state/game/validation.cpp:290
-#, c++-format, rust-format
+#, rust-format
 msgid ""
 "\"{0}\" is flagged as a light {1}, but the game does not support such "
 "plugins, and will load it as a full {1}."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:296
-#: src/gui/state/game/validation.cpp:311
 msgid ""
 "This plugin is a blueprint plugin but not a master. Blueprint non-masters "
 "are unsupported as they cannot be reliably activated."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:312
-#: src/gui/state/game/validation.cpp:333
 msgid ""
 "This plugin's name starts with \"BlueprintShips-\" but it does not use the "
 "\".esm\" file extension. This is unsupported as it means that this plugin "
@@ -225,7 +203,6 @@ msgid ""
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:328
-#: src/gui/state/game/validation.cpp:356
 msgid ""
 "This plugin's name starts with \"BlueprintShips-\" but it is not a blueprint "
 "plugin. This is unsupported as it means that this plugin may not be given a "
@@ -233,107 +210,87 @@ msgid ""
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:343
-#: src/gui/state/game/validation.cpp:376
-#, c++-format, rust-format
+#, rust-format
 msgid ""
 "This plugin is not a blueprint master and requires the blueprint master "
 "\"{0}\". This can cause issues in-game, as this plugin will always load "
 "before \"{0}\"."
 msgstr ""
 
-#. translators: A header is the part of a file that stores data
-#. like file name and version.
 #: crates/loot-rs/src/game/validation/messages.rs:368
-#: src/gui/state/game/validation.cpp:402
-#, c++-format, rust-format
+#, rust-format
 msgid ""
 "This plugin has a header version of {0}, which is less than the game's "
 "minimum supported header version of {1}."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:387
-#: src/gui/state/game/validation.cpp:417
 msgid "This plugin has itself as a master."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:395
-#: src/gui/state/game/validation.cpp:424
-#, c++-format, rust-format
+#, rust-format
 msgid "This plugin belongs to the group \"{0}\", which does not exist."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:418
-#: src/gui/state/game/validation.cpp:448
-#, c++-format, rust-format
+#, rust-format
 msgid ""
 "This plugin has a BashTags file that will override the suggestions made by "
 "LOOT for the following Bash Tags: {0}."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:442
-#: src/gui/state/game/validation.cpp:610
-#, c++-format, rust-format
+#, rust-format
 msgid "You have {0} active full plugins but the game only supports up to {1}."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:448
-#: src/gui/state/game/validation.cpp:618
-#, c++-format, rust-format
+#, rust-format
 msgid "You have {0} active plugins but the game only supports up to {1}."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:472
-#: src/gui/state/game/validation.cpp:639
 msgid ""
 "Do not launch Morrowind without the use of MWSE or it will cause severe "
 "damage to your game."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:486
-#: src/gui/state/game/validation.cpp:657
-#, c++-format, rust-format
+#, rust-format
 msgid "You have {0} active {1} but the game only supports up to {2}."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:510
-#: src/gui/state/game/validation.cpp:678
-#, c++-format, rust-format
+#, rust-format
 msgid ""
 "You have a full plugin and {0} {1} sharing the FE load order index. "
 "Deactivate a full plugin or your {1} to avoid potential issues."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:531
-#: src/gui/state/game/validation.cpp:698
-#, c++-format, rust-format
+#, rust-format
 msgid ""
 "You have {0} active medium plugins but the game only supports up to {1}."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:552
-#: src/gui/state/game/validation.cpp:716
 msgid ""
 "You have a full plugin and at least one medium plugin sharing the FD load "
 "order index. Deactivate a full plugin or all your medium plugins to avoid "
 "potential issues."
 msgstr ""
 
-#. translators: The placeholder is for the current game's name.
-#.
 #: crates/loot-rs/src/game/validation/messages.rs:563
-#: src/gui/state/game/validation.cpp:729
-#, c++-format, rust-format
+#, rust-format
 msgid ""
 "{0} is installed in a case-sensitive location. This may cause issues as the "
 "game, mods and LOOT may assume that filesystem paths are not case-sensitive, "
 "which is the default on Windows."
 msgstr ""
 
-#. translators: The placeholder is for the current game's
-#. name.
 #: crates/loot-rs/src/game/validation/messages.rs:581
-#: src/gui/state/game/validation.cpp:745
-#, c++-format, rust-format
+#, rust-format
 msgid ""
 "{0}'s local application data is stored in a case-sensitive location. This "
 "may cause issues as the game, mods and LOOT may assume that filesystem paths "
@@ -386,14 +343,12 @@ msgid "{0} found {1}."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/mod.rs:339
-#: src/gui/state/game/validation.cpp:791
 msgid "small plugin"
 msgid_plural "small plugins"
 msgstr[0] ""
 msgstr[1] ""
 
 #: crates/loot-rs/src/game/validation/mod.rs:341
-#: src/gui/state/game/validation.cpp:793
 msgid "light plugin"
 msgid_plural "light plugins"
 msgstr[0] ""

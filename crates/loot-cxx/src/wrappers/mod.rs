@@ -1,6 +1,6 @@
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
-use crate::{ffi, wrappers::libloot::TransparentWrapper};
+use crate::ffi;
 
 pub mod backup;
 pub mod game;
@@ -47,80 +47,6 @@ pub fn is_installed(
         master_filename,
         Path::new(game_path),
     )
-}
-
-#[expect(
-    clippy::vec_box,
-    reason = "The Vertex objects are only available boxed, and C++ can't store &Vertex in Vec."
-)]
-pub fn describe_cycle(cycle: Vec<Box<libloot::Vertex>>) -> String {
-    let vertexes: Vec<_> = cycle
-        .into_iter()
-        .map(loot_rs::libloot::Vertex::from)
-        .collect();
-    loot_rs::describe_cycle(&vertexes)
-}
-
-pub fn find_removed_plugin_names<'a>(
-    plugin_names_before: &[&'a str],
-    plugin_names_after: &[&str],
-) -> Vec<&'a str> {
-    loot_rs::find_removed_plugin_names(plugin_names_before, plugin_names_after)
-        .into_iter()
-        .copied()
-        .collect()
-}
-
-pub fn read_bash_tags_file(
-    data_path: &str,
-    plugin_name: &str,
-) -> Result<Vec<libloot::Tag>, loot_rs::Error> {
-    Ok(
-        loot_rs::read_bash_tags_file(Path::new(data_path), plugin_name)?
-            .into_iter()
-            .map(libloot::Tag::from)
-            .collect(),
-    )
-}
-
-#[expect(
-    clippy::vec_box,
-    reason = "The Tag objects are only available boxed, and C++ can't store &Tag in Vec."
-)]
-pub fn get_tag_conflicts(
-    tags1: Vec<Box<libloot::Tag>>,
-    tags2: Vec<Box<libloot::Tag>>,
-) -> Vec<String> {
-    let tags1: Vec<_> = tags1
-        .into_iter()
-        .map(loot_rs::libloot::metadata::Tag::from)
-        .collect();
-    let tags2: Vec<_> = tags2
-        .into_iter()
-        .map(loot_rs::libloot::metadata::Tag::from)
-        .collect();
-
-    loot_rs::get_tag_conflicts(&tags1, &tags2)
-}
-
-pub fn has_plugin_file_extension(game_id: ffi::GameId, filename: &str) -> bool {
-    loot_rs::has_plugin_file_extension(game_id.into(), filename)
-}
-
-pub fn resolve_game_file_path(
-    game_id: ffi::GameId,
-    external_data_paths: &[&str],
-    data_path: &str,
-    filename: &str,
-) -> String {
-    let external_data_paths: Vec<_> = external_data_paths.iter().map(PathBuf::from).collect();
-    loot_rs::resolve_game_file_path(
-        game_id.into(),
-        external_data_paths.as_slice(),
-        Path::new(data_path),
-        filename,
-    )
-    .map_or_default(|p| p.to_string_lossy().into_owned())
 }
 
 pub fn is_official_plugin(game_id: ffi::GameId, plugin_name: &str) -> bool {
@@ -267,12 +193,4 @@ pub fn to_sourced_messages(
         .into_iter()
         .map(ffi::SourcedMessage::from)
         .collect()
-}
-
-pub fn create_dirty_edits_warning(
-    cleaning_data: &libloot::PluginCleaningData,
-    language: &str,
-) -> Result<ffi::SourcedMessage, loot_rs::Error> {
-    let cleaning_data = TransparentWrapper::unwrap_ref(cleaning_data);
-    loot_rs::create_dirty_edits_warning(cleaning_data, language).map(ffi::SourcedMessage::from)
 }

@@ -17,26 +17,20 @@ use loot_rs::{
 
 use log::{Callback, CallbackLogger, init_logger, set_log_level};
 use wrappers::{
-    backup::{
-        create_automatic_load_order_backup, create_backup_zip, create_named_load_order_backup,
-        find_load_order_backups,
-    },
-    create_dirty_edits_warning, describe_cycle, find_installed_games, find_removed_plugin_names,
+    backup::create_backup_zip,
+    find_installed_games,
     game::{Game, new_game},
-    game_id::{
-        data_path, default_loot_folder_name, default_masterlist_repo_name, game_name,
-        master_filename,
-    },
+    game_id::{default_loot_folder_name, default_masterlist_repo_name, master_filename},
     game_settings::{GameSettings, default_game_settings, new_game_settings},
-    get_loot_game_path, get_tag_conflicts,
+    get_loot_game_path,
     groups_graph::{calculate_graph_layout, load_node_positions, save_node_positions},
-    has_plugin_file_extension, init_loot_game_folder, is_installed, is_official_plugin,
+    init_loot_game_folder, is_installed, is_official_plugin,
     libloot::{
         File, Filename, Group, Location, Message, MessageContent, OptionalCrc, OptionalPlugin,
-        OptionalPluginMetadata, Plugin, PluginCleaningData, PluginMetadata, Tag, Vertex,
+        OptionalPluginMetadata, Plugin, PluginCleaningData, PluginMetadata, Tag,
         group_default_name, libloot_revision, libloot_version, message_content_default_language,
         multilingual_message, new_file, new_filename, new_group, new_location, new_message,
-        new_message_content, new_plugin_cleaning_data, new_plugin_metadata, new_tag, new_vertex,
+        new_message_content, new_plugin_cleaning_data, new_plugin_metadata, new_tag,
         select_message_content,
     },
     metadata_revision::{read_file_revision, update_file, update_file_with_data},
@@ -44,7 +38,6 @@ use wrappers::{
         compare_filenames, find_xbox_gaming_root_paths, get_executable_directory,
         get_local_app_data, get_user_profile_path,
     },
-    read_bash_tags_file, resolve_game_file_path,
     settings::{LootSettings, default_loot_settings, find_preferred_language},
     to_sourced_messages,
 };
@@ -284,15 +277,11 @@ pub(crate) mod ffi {
     }
 
     extern "Rust" {
-        pub fn game_name(game_id: GameId) -> &'static str;
-
         pub fn master_filename(game_id: GameId) -> &'static str;
 
         pub fn default_loot_folder_name(game_id: GameId) -> &'static str;
 
         pub fn default_masterlist_repo_name(game_id: GameId) -> &'static str;
-
-        pub fn data_path(game_id: GameId, game_path: &str) -> String;
     }
 
     extern "Rust" {
@@ -323,35 +312,10 @@ pub(crate) mod ffi {
             source: MessageSource,
             language: &str,
         ) -> Vec<SourcedMessage>;
-
-        pub fn create_dirty_edits_warning(
-            cleaning_data: &PluginCleaningData,
-            language: &str,
-        ) -> Result<SourcedMessage>;
     }
 
     extern "Rust" {
         pub fn escape_markdown_ascii_punctuation(text: &str) -> String;
-
-        pub fn describe_cycle(cycle: Vec<Box<Vertex>>) -> String;
-
-        pub unsafe fn find_removed_plugin_names<'a>(
-            plugin_names_before: &[&'a str],
-            plugin_names_after: &[&str],
-        ) -> Vec<&'a str>;
-
-        pub fn read_bash_tags_file(data_path: &str, plugin_name: &str) -> Result<Vec<Tag>>;
-
-        pub fn get_tag_conflicts(tags1: Vec<Box<Tag>>, tags2: Vec<Box<Tag>>) -> Vec<String>;
-
-        pub fn has_plugin_file_extension(game_id: GameId, filename: &str) -> bool;
-
-        pub fn resolve_game_file_path(
-            game_id: GameId,
-            external_data_paths: &[&str],
-            data_path: &str,
-            filename: &str,
-        ) -> String;
     }
 
     extern "Rust" {
@@ -621,19 +585,6 @@ pub(crate) mod ffi {
         // Backups
         ////////////
 
-        fn create_named_load_order_backup(
-            load_order: &[&str],
-            backups_directory: &str,
-            backup_name: &str,
-        ) -> Result<String>;
-
-        fn create_automatic_load_order_backup(
-            load_order: &[&str],
-            backups_directory: &str,
-        ) -> Result<String>;
-
-        fn find_load_order_backups(backups_directory: &str) -> Result<Vec<LoadOrderBackup>>;
-
         fn create_backup_zip(source_dir: &str, zip_file_path: &str) -> Result<()>;
 
         // Metadata revisions
@@ -702,21 +653,6 @@ pub(crate) mod ffi {
         fn translate_with_plural(singular: &str, plural: &str, count: u32) -> String;
     }
 
-    pub enum GameType {
-        Oblivion,
-        Skyrim,
-        Fallout3,
-        FalloutNV,
-        Fallout4,
-        SkyrimSE,
-        Fallout4VR,
-        SkyrimVR,
-        Morrowind,
-        Starfield,
-        OpenMW,
-        OblivionRemastered,
-    }
-
     #[derive(Debug)]
     pub enum MessageType {
         Say,
@@ -728,25 +664,6 @@ pub(crate) mod ffi {
     pub enum TagSuggestion {
         Addition,
         Removal,
-    }
-
-    #[derive(Debug)]
-    pub enum EdgeType {
-        Hardcoded,
-        MasterFlag,
-        Master,
-        MasterlistRequirement,
-        UserRequirement,
-        MasterlistLoadAfter,
-        UserLoadAfter,
-        MasterlistGroup,
-        UserGroup,
-        RecordOverlap,
-        AssetOverlap,
-        TieBreak,
-        BlueprintMaster,
-        /// A special value that indicates that there is no edge.
-        None,
     }
 
     pub enum LogLevel {
@@ -889,12 +806,6 @@ pub(crate) mod ffi {
         pub fn is_some(&self) -> bool;
 
         pub unsafe fn as_ref<'a>(&'a self) -> Result<&'a u32>;
-    }
-
-    extern "Rust" {
-        type Vertex;
-
-        pub fn new_vertex(name: String, out_edge_type: EdgeType) -> Result<Box<Vertex>>;
     }
 
     extern "Rust" {

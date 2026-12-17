@@ -24,52 +24,12 @@
 #ifndef LOOT_GUI_STATE_GAME_HELPERS
 #define LOOT_GUI_STATE_GAME_HELPERS
 
-#include <loot/metadata/tag.h>
-#include <loot/vertex.h>
-
-#include <filesystem>
-#include <vector>
+#include <string_view>
 
 #include "gui/state/game/game_id.h"
-#include "gui/state/game/load_order_backup.h"
 
 namespace loot {
-void backupLoadOrder(const std::vector<std::string>& loadOrder,
-                     const std::filesystem::path& backupDirectory);
-
-void backupLoadOrder(const std::vector<std::string>& loadOrder,
-                     const std::filesystem::path& backupDirectory,
-                     std::string_view name);
-
-std::vector<LoadOrderBackup> findLoadOrderBackups(
-    const std::filesystem::path& backupDirectory);
-
-// Escape any Markdown special characters in the input text.
-std::string escapeMarkdownASCIIPunctuation(std::string_view text);
-
-std::string describeCycle(const std::vector<Vertex>& cycle);
-
-std::vector<std::string> checkForRemovedPlugins(
-    const std::vector<std::string>& pluginNamesBefore,
-    const std::vector<std::string>& pluginNamesAfter);
-
-std::vector<Tag> readBashTagsFile(const std::filesystem::path& dataPath,
-                                  std::string_view pluginName);
-
-// Return a list of tag names that are added by one source but removed by the
-// other.
-std::vector<std::string> getTagConflicts(const std::vector<Tag>& tags1,
-                                         const std::vector<Tag>& tags2);
-
-bool hasPluginFileExtension(GameId gameId, std::string_view filename);
-
-std::optional<std::filesystem::path> resolveGameFilePath(
-    GameId gameId,
-    const std::vector<std::filesystem::path>& externalDataPaths,
-    const std::filesystem::path& dataPath,
-    std::string_view filename);
-
-bool isOfficialPlugin(const GameId gameId, const std::string& pluginName);
+bool isOfficialPlugin(const GameId gameId, std::string_view pluginName);
 }
 
 #endif

@@ -385,9 +385,8 @@ TEST_P(GameTest, checkInstallValidityShouldCheckThatRequirementsArePresent) {
   EXPECT_EQ(std::vector<SourcedMessage>({
                 SourcedMessage{MessageType::error,
                                MessageSource::requirementMetadata,
-                               "This plugin requires \"" +
-                                   escapeMarkdownASCIIPunctuation(MISSING_ESP) +
-                                   "\" to be installed, but it is missing."},
+                               "This plugin requires \"Blank\\.missing\\.esp\" "
+                               "to be installed, but it is missing."},
             }),
             messages);
 }
@@ -489,9 +488,8 @@ TEST_P(GameTest,
   EXPECT_EQ(std::vector<SourcedMessage>({
                 SourcedMessage{MessageType::error,
                                MessageSource::incompatibilityMetadata,
-                               "This plugin is incompatible with \"" +
-                                   escapeMarkdownASCIIPunctuation(BLANK_ESP) +
-                                   "\", but both are present."},
+                               "This plugin is incompatible with "
+                               "\"Blank\\.esp\", but both are present."},
             }),
             messages);
 }
@@ -520,9 +518,8 @@ TEST_P(
                 SourcedMessage{
                     MessageType::error,
                     MessageSource::incompatibilityMetadata,
-                    "This plugin is incompatible with \"" +
-                        escapeMarkdownASCIIPunctuation(incompatibleFilename) +
-                        "\", but both are present."},
+                    "This plugin is incompatible with \"incompatible\\.txt\", "
+                    "but both are present."},
             }),
             messages);
 }
@@ -604,12 +601,15 @@ TEST_P(GameTest, checkInstallValidityShouldGenerateMessagesFromDirtyInfo) {
 
   auto messages =
       game.checkInstallValidity(*game.getPlugin(BLANK_ESM), metadata, "en");
-  EXPECT_EQ(std::vector<SourcedMessage>({
-                toSourcedMessage(metadata.GetDirtyInfo()[0],
-                                 MessageContent::DEFAULT_LANGUAGE),
-                toSourcedMessage(metadata.GetDirtyInfo()[1],
-                                 MessageContent::DEFAULT_LANGUAGE),
-            }),
+  EXPECT_EQ(std::vector<SourcedMessage>(
+                {SourcedMessage{MessageType::warn,
+                                MessageSource::cleaningMetadata,
+                                "utility1 found 1 deleted reference and 2 "
+                                "deleted navmeshes. detail"},
+                 SourcedMessage{MessageType::warn,
+                                MessageSource::cleaningMetadata,
+                                "utility2 found 5 deleted references and "
+                                "10 deleted navmeshes. detail"}}),
             messages);
 }
 
@@ -631,9 +631,8 @@ TEST_P(
                 SourcedMessage{
                     MessageType::error,
                     MessageSource::inactiveMaster,
-                    "This plugin requires \\\"" +
-                        escapeMarkdownASCIIPunctuation(BLANK_DIFFERENT_ESM) +
-                        "\\\" to be active\\, but it is inactive\\."},
+                    "This plugin requires \\\"Blank \\- Different\\.esm\\\" "
+                    "to be active\\, but it is inactive\\."},
             }),
             messages);
 }
@@ -1810,13 +1809,14 @@ TEST_P(GameTest,
 }
 
 TEST_P(GameTest, loadShouldClearCCPluginSetIfCCCFileDoesNotExist) {
-if (GetParam() != GameId::tes5se) {
-  return;
-}
+  if (GetParam() != GameId::tes5se) {
+    return;
+  }
   static constexpr std::string_view CC_PLUGIN_NAME{"ccPlugin.esp"};
   Game game = createInitialisedGame();
 
-  std::filesystem::path cccPath{game.getSettings().getGamePath() / "Skyrim.ccc"};
+  std::filesystem::path cccPath{game.getSettings().getGamePath() /
+                                "Skyrim.ccc"};
   std::ofstream out(cccPath);
   out << CC_PLUGIN_NAME;
   out.close();

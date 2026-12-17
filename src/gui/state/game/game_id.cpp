@@ -23,38 +23,18 @@
 
 #include "gui/state/game/game_id.h"
 
-#include <stdexcept>
-
 namespace loot {
-std::string toString(const GameId gameId) {
-  return getDefaultLootFolderName(gameId);
-}
-
 bool shouldAllowRedating(const GameId gameId) {
   return gameId == GameId::tes5 || gameId == GameId::enderal ||
          gameId == GameId::tes5se || gameId == GameId::enderalse ||
          gameId == GameId::oblivionRemastered;
 }
 
-std::string getMasterFilename(const GameId gameId) {
-  return std::string(rust::master_filename(gameId));
-}
-
 bool hadCreationClub(GameId gameId) {
   return gameId == GameId::tes5se || gameId == GameId::fo4;
 }
 
-std::string getGameName(const GameId gameId) {
-  return std::string(rust::game_name(gameId));
-}
-
 std::string getDefaultLootFolderName(const GameId gameId) {
   return std::string(rust::default_loot_folder_name(gameId));
-}
-
-std::filesystem::path getDataPath(const GameId gameId,
-                                  const std::filesystem::path& gamePath) {
-  const auto path = rust::data_path(gameId, gamePath.u8string());
-  return std::filesystem::u8path(path.begin(), path.end());
 }
 }

@@ -65,21 +65,21 @@ void FolderPicker::on_browseButton_clicked() {
 }
 
 const std::map<std::string, GameId> GameTab::GAME_IDS_BY_STRING({
-    {toString(GameId::tes3), GameId::tes3},
-    {toString(GameId::tes4), GameId::tes4},
-    {toString(GameId::nehrim), GameId::nehrim},
-    {toString(GameId::tes5), GameId::tes5},
-    {toString(GameId::enderal), GameId::enderal},
-    {toString(GameId::tes5se), GameId::tes5se},
-    {toString(GameId::enderalse), GameId::enderalse},
-    {toString(GameId::tes5vr), GameId::tes5vr},
-    {toString(GameId::fo3), GameId::fo3},
-    {toString(GameId::fonv), GameId::fonv},
-    {toString(GameId::fo4), GameId::fo4},
-    {toString(GameId::fo4vr), GameId::fo4vr},
-    {toString(GameId::starfield), GameId::starfield},
-    {toString(GameId::openmw), GameId::openmw},
-    {toString(GameId::oblivionRemastered), GameId::oblivionRemastered},
+    {getDefaultLootFolderName(GameId::tes3), GameId::tes3},
+    {getDefaultLootFolderName(GameId::tes4), GameId::tes4},
+    {getDefaultLootFolderName(GameId::nehrim), GameId::nehrim},
+    {getDefaultLootFolderName(GameId::tes5), GameId::tes5},
+    {getDefaultLootFolderName(GameId::enderal), GameId::enderal},
+    {getDefaultLootFolderName(GameId::tes5se), GameId::tes5se},
+    {getDefaultLootFolderName(GameId::enderalse), GameId::enderalse},
+    {getDefaultLootFolderName(GameId::tes5vr), GameId::tes5vr},
+    {getDefaultLootFolderName(GameId::fo3), GameId::fo3},
+    {getDefaultLootFolderName(GameId::fonv), GameId::fonv},
+    {getDefaultLootFolderName(GameId::fo4), GameId::fo4},
+    {getDefaultLootFolderName(GameId::fo4vr), GameId::fo4vr},
+    {getDefaultLootFolderName(GameId::starfield), GameId::starfield},
+    {getDefaultLootFolderName(GameId::openmw), GameId::openmw},
+    {getDefaultLootFolderName(GameId::oblivionRemastered), GameId::oblivionRemastered},
 });
 
 GameTab::GameTab(const GameSettings& settings,
@@ -182,7 +182,7 @@ void GameTab::initialiseInputs(const GameSettings& settings,
   }
 
   auto baseGameIndex = baseGameComboBox->findText(
-      QString::fromStdString(toString(settings.getId())));
+      QString::fromStdString(getDefaultLootFolderName(settings.getId())));
   baseGameComboBox->setCurrentIndex(baseGameIndex);
 
   baseGameComboBox->setEnabled(false);

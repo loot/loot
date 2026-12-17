@@ -49,9 +49,6 @@ SourcedMessage createPlainTextSourcedMessage(const MessageType type,
 
 std::string messagesAsMarkdown(const std::vector<SourcedMessage>& messages);
 
-SourcedMessage toSourcedMessage(const PluginCleaningData& cleaningData,
-                                std::string_view language);
-
 std::vector<SourcedMessage> toSourcedMessages(
     const std::vector<Message>& messages,
     const MessageSource source,

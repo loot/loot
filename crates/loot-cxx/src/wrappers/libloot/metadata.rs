@@ -26,18 +26,6 @@ pub unsafe trait TransparentWrapper {
         }
     }
 
-    fn unwrap_ref(value: &Self) -> &Self::Wrapped
-    where
-        Self: Sized,
-    {
-        let v: *const Self = value;
-        // SAFETY: Reinterpreting the pointer of a transparent wrapper to the type it wraps is safe.
-        unsafe {
-            let v: *const Self::Wrapped = v.cast();
-            &*v
-        }
-    }
-
     fn wrap_mut_ref(value: &mut Self::Wrapped) -> &mut Self
     where
         Self: Sized,

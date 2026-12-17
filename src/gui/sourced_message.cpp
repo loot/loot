@@ -48,18 +48,6 @@ loot::SourcedMessage toSourcedMessage(
   return output;
 }
 
-loot::rust::SourcedMessage toSourcedMessage(
-    const loot::SourcedMessage& message) {
-  loot::rust::SourcedMessage output;
-  output.source = message.source;
-  // This static cast is a bad idea, as it relies on the two MessageType enums
-  // having the same values in the same order.
-  // It's only temporary while there are two libloots.
-  output.message_type = static_cast<loot::rust::MessageType>(message.type);
-  output.text = std::string(message.text);
-  return output;
-}
-
 loot::rust::MessageType convert(loot::MessageType messageType) {
   switch (messageType) {
     case loot::MessageType::say:
@@ -110,31 +98,8 @@ const ::rust::Vec<::rust::Box<loot::rust::Message>> convert(
   return output;
 }
 
-::rust::Box<loot::rust::Tag> convert(const loot::Tag& tag) {
-  try {
-    const auto suggestion = tag.IsAddition()
-                                ? loot::rust::TagSuggestion::Addition
-                                : loot::rust::TagSuggestion::Removal;
-    return loot::rust::new_tag(tag.GetName(), suggestion, tag.GetCondition());
-  } catch (const ::rust::Error& e) {
-    throw std::runtime_error(e.what());
-  }
-}
-
-::rust::Box<loot::rust::PluginCleaningData> convert(
-    const loot::PluginCleaningData& data) {
-  try {
-    return loot::rust::new_plugin_cleaning_data(
-        data.GetCRC(),
-        data.GetCleaningUtility(),
-        convert(data.GetDetail()),
-        data.GetITMCount(),
-        data.GetDeletedReferenceCount(),
-        data.GetDeletedNavmeshCount(),
-        data.GetCondition());
-  } catch (const ::rust::Error& e) {
-    throw std::runtime_error(e.what());
-  }
+std::string escapeMarkdownASCIIPunctuation(std::string_view text) {
+  return std::string(loot::rust::escape_markdown_ascii_punctuation(asStr(text)));
 }
 }
 
@@ -176,12 +141,6 @@ std::string messagesAsMarkdown(const std::vector<SourcedMessage>& messages) {
   }
 
   return content;
-}
-
-SourcedMessage toSourcedMessage(const PluginCleaningData& cleaningData,
-                                const std::string_view language) {
-  return ::toSourcedMessage(rust::create_dirty_edits_warning(
-      *convert(cleaningData), asStr(language)));
 }
 
 std::vector<SourcedMessage> toSourcedMessages(
