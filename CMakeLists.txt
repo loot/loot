@@ -325,6 +325,12 @@ set(LOOT_SRC_GUI_H_FILES
     "${CMAKE_SOURCE_DIR}/src/gui/translate.h"
     "${CMAKE_SOURCE_DIR}/src/gui/version.h")
 
+set(LIBLOOT_FILES
+    "${PROJECT_SOURCE_DIR}/src/libloot/convert.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/plugin.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/convert.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/plugin.h")
+
 source_group(TREE "${CMAKE_SOURCE_DIR}/src/gui"
     PREFIX "Header Files"
     FILES ${LOOT_SRC_GUI_H_FILES})
@@ -333,9 +339,14 @@ source_group(TREE "${CMAKE_SOURCE_DIR}/src/gui"
     PREFIX "Source Files"
     FILES ${LOOT_SRC_GUI_CPP_FILES})
 
+source_group(TREE "${CMAKE_SOURCE_DIR}/src/libloot"
+    PREFIX "All Files (libloot)"
+    FILES ${LIBLOOT_FILES})
+
 set(LOOT_ALL_SOURCES
     ${LOOT_SRC_GUI_CPP_FILES}
     ${LOOT_SRC_GUI_H_FILES}
+    ${LIBLOOT_FILES}
     "${CMAKE_BINARY_DIR}/generated/version.cpp"
     "${CMAKE_SOURCE_DIR}/resources/resources.qrc")
 

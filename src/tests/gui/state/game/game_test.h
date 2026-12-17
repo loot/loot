@@ -203,7 +203,7 @@ TEST_P(GameTest, constructingFromGameSettingsShouldUseTheirValues) {
 TEST_P(GameTest, constructorShouldThrowIfGamePathWasNotGiven) {
   GameSettings settings =
       GameSettings(GetParam(), "").setGameLocalPath(localPath);
-  EXPECT_THROW(Game(std::move(settings), ""), std::invalid_argument);
+  EXPECT_THROW(Game(std::move(settings), ""), ::rust::Error);
 }
 
 #ifndef _WIN32
@@ -216,7 +216,7 @@ TEST_P(
   if (GetParam() == GameId::tes3) {
     EXPECT_NO_THROW(Game(std::move(settings), lootDataPath));
   } else {
-    EXPECT_THROW(Game(std::move(settings), lootDataPath), std::runtime_error);
+    EXPECT_THROW(Game(std::move(settings), lootDataPath), ::rust::Error);
   }
 }
 #else

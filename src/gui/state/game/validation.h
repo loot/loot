@@ -36,11 +36,6 @@ struct Counters {
   size_t activeMediumPlugins{0};
 };
 
-std::vector<SourcedMessage> checkInstallValidity(const gui::Game& game,
-                                                 const PluginInterface& plugin,
-                                                 const PluginMetadata& metadata,
-                                                 std::string_view language);
-
 void validateActivePluginCounts(std::vector<SourcedMessage>& output,
                                 GameId gameId,
                                 const Counters& counters,

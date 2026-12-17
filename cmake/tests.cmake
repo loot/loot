@@ -53,9 +53,18 @@ source_group(TREE "${CMAKE_SOURCE_DIR}/src/tests/gui"
     PREFIX "Source Files"
     FILES ${LOOT_SRC_TESTS_GUI_CPP_FILES})
 
+
+
+set(LIBLOOT_FILES
+    "${PROJECT_SOURCE_DIR}/src/libloot/convert.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/plugin.cpp"
+    "${PROJECT_SOURCE_DIR}/src/libloot/convert.h"
+    "${PROJECT_SOURCE_DIR}/src/libloot/plugin.h")
+
 set(LOOT_GUI_TESTS_ALL_SOURCES
     ${LOOT_SRC_TESTS_GUI_CPP_FILES}
     ${LOOT_SRC_TESTS_GUI_H_FILES}
+    ${LIBLOOT_FILES}
     "${CMAKE_BINARY_DIR}/generated/version.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/helpers.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/plugin_item.cpp"

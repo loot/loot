@@ -37,6 +37,7 @@
 #include "gui/state/loot_state.h"
 #include "gui/version.h"
 #include "loot-cxx/src/lib.rs.h"
+#include "loot/api.h"
 
 namespace {
 bool isRunningThroughModOrganiser() {

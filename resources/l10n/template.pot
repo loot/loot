@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.2\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-17 21:11+0000\n"
+"POT-Creation-Date: 2026-12-17 22:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -28,26 +28,26 @@ msgstr ""
 msgid "(edited)"
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:329 src/gui/state/game/game.cpp:953
+#: crates/loot-rs/src/game/mod.rs:329
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
 "on at least one plugin that is not installed."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:407 src/gui/state/game/game.cpp:983
+#: crates/loot-rs/src/game/mod.rs:407
 msgid "You have not sorted your load order this session."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:478 src/gui/state/game/game.cpp:1048
-#, c++-format, rust-format
+#: crates/loot-rs/src/game/mod.rs:478
+#, rust-format
 msgid ""
 "An error occurred while parsing the metadata list(s): {0}.\n"
 "\n"
 "Try updating your masterlist to resolve the error."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:508 src/gui/state/game/game.cpp:1081
-#, c++-format, rust-format
+#: crates/loot-rs/src/game/mod.rs:508
+#, rust-format
 msgid ""
 "An error occurred while parsing your userlist: {0}.\n"
 "\n"
@@ -60,15 +60,15 @@ msgid ""
 "({1})."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:544 src/gui/state/game/game.cpp:1122
-#, c++-format, rust-format
+#: crates/loot-rs/src/game/mod.rs:544
+#, rust-format
 msgid ""
 "The group \"{0}\" has been removed from the masterlist but was referenced by "
 "user metadata. It has been renamed to \"{1}\" and reintroduced as a user "
 "group."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:577 src/gui/state/game/game.cpp:1165
+#: crates/loot-rs/src/game/mod.rs:577
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -76,24 +76,24 @@ msgid ""
 "include the \"(Recovered)\" suffix in their names."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:897 src/gui/state/game/game.cpp:1379
+#: crates/loot-rs/src/game/mod.rs:897
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1046 src/gui/state/game/game.cpp:295
-#, c++-format, rust-format
+#: crates/loot-rs/src/game/mod.rs:1046
+#, rust-format
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1073 src/gui/state/game/game.cpp:159
-#, c++-format, rust-format
+#: crates/loot-rs/src/game/mod.rs:1073
+#, rust-format
 msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1085 src/gui/state/game/game.cpp:175
-#, c++-format, rust-format
+#: crates/loot-rs/src/game/mod.rs:1085
+#, rust-format
 msgid "The group \"{0}\" does not exist."
 msgstr ""
 
@@ -386,14 +386,14 @@ msgid "{0} found {1}."
 msgstr ""
 
 #: crates/loot-rs/src/game/validation/mod.rs:339
-#: src/gui/state/game/validation.cpp:905
+#: src/gui/state/game/validation.cpp:791
 msgid "small plugin"
 msgid_plural "small plugins"
 msgstr[0] ""
 msgstr[1] ""
 
 #: crates/loot-rs/src/game/validation/mod.rs:341
-#: src/gui/state/game/validation.cpp:907
+#: src/gui/state/game/validation.cpp:793
 msgid "light plugin"
 msgid_plural "light plugins"
 msgstr[0] ""

@@ -29,10 +29,12 @@
 #include <string>
 
 #include "gui/sourced_message.h"
-#include "gui/state/change_count.h"
 #include "gui/state/game/game_settings.h"
 #include "gui/state/game/load_order_backup.h"
-#include "loot/api.h"
+#include "loot/metadata/group.h"
+#include "loot/metadata/message.h"
+#include "loot/metadata/plugin_metadata.h"
+#include "loot/plugin_interface.h"
 
 namespace loot {
 std::filesystem::path getMasterlistPath(
@@ -124,8 +126,6 @@ public:
   std::optional<PluginMetadata> getNonUserMetadata(
       const PluginInterface& plugin) const;
 
-  bool evaluateConstraint(const File& file) const;
-
   void setUserGroups(const std::vector<Group>& groups);
   void addUserMetadata(const PluginMetadata& metadata);
   void clearUserMetadata(std::string_view pluginName);
@@ -141,26 +141,10 @@ public:
   std::string getMetadataAsBBCodeYaml(std::string_view pluginName) const;
 
 private:
-  std::filesystem::path getLOOTGamePath() const;
-  std::filesystem::path getBackupsPath() const;
-  std::vector<std::filesystem::path> getInstalledPluginPaths() const;
-  std::optional<std::filesystem::path> resolveGameFilePath(
-      std::string_view pluginName) const;
-
-  void appendMessages(const std::vector<SourcedMessage>& messages);
-  void removeMessagesFrom(const std::set<MessageSource>& sources);
-
-  void loadCurrentLoadOrderState();
-
+  ::rust::Box<rust::Game> game_;
+  // A copy of the settings so that this class can hand out references to it.
+  // Kept in sync with game_'s settings internally.
   GameSettings settings_;
-  // Use Filename to benefit from libloot's case-insensitive comparisons.
-  std::set<Filename> creationClubPlugins_;
-  std::unique_ptr<GameInterface> gameHandle_;
-  std::vector<SourcedMessage> messages_;
-  std::filesystem::path lootDataPath_;
-  ChangeCount sortCount_;
-  bool pluginsFullyLoaded_{false};
-  bool supportsLightPlugins_{false};
 };
 }
 
