@@ -24,7 +24,7 @@ impl Game {
         crate::GameSettings::wrap_mut_ref(self.0.settings_mut())
     }
 
-    pub fn load_creation_club_plugins(&mut self) -> Result<(), loot_rs::Error> {
+    pub fn load_creation_club_plugins(&self) -> Result<(), loot_rs::Error> {
         self.0.load_creation_club_plugins()
     }
 
@@ -83,7 +83,7 @@ impl Game {
         })
     }
 
-    pub fn load_all_installed_plugins(&mut self, headers_only: bool) -> Result<(), loot_rs::Error> {
+    pub fn load_all_installed_plugins(&self, headers_only: bool) -> Result<(), loot_rs::Error> {
         self.0.load_all_installed_plugins(headers_only)
     }
 
@@ -126,7 +126,7 @@ impl Game {
     }
 
     pub fn load_order(&self) -> Vec<String> {
-        self.0.load_order().into_iter().map(str::to_owned).collect()
+        self.0.load_order()
     }
 
     pub fn set_load_order(&mut self, load_order: &[&str]) -> Result<(), loot_rs::Error> {
@@ -179,7 +179,7 @@ impl Game {
         self.0.append_message(message.into());
     }
 
-    pub fn load_metadata(&mut self, prelude_path: &str) -> Result<(), loot_rs::Error> {
+    pub fn load_metadata(&self, prelude_path: &str) -> Result<(), loot_rs::Error> {
         self.0.load_metadata(Path::new(prelude_path))
     }
 

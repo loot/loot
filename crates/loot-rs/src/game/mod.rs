@@ -10,7 +10,8 @@ mod tests;
 use std::collections::{HashMap, HashSet};
 use std::fs::FileTimes;
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex, RwLock};
 use std::time::{Duration, SystemTime};
 
 use libloot::error::{LoadPluginsError, SortPluginsError};
@@ -43,16 +44,21 @@ use crate::{
 
 const MASTERLIST_FILENAME: &str = "masterlist.yaml";
 const RECOVERED_GROUP_SUFFIX: &str = " (Recovered)";
+const GAME_LOCK_POISONED: &str = "game lock should not be poisoned";
+const CC_PLUGINS_LOCK_POISONED: &str = "Creation Club plugin lock should not be poisoned";
+const MESSAGE_LOCK_POISONED: &str = "message lock should not be poisoned";
+const DB_LOCK_POISONED: &str = "database lock should not be poisoned";
 
 #[derive(Debug)]
 pub struct Game {
     settings: GameSettings,
-    creation_club_plugins: HashSet<UniCase<String>>,
-    inner: libloot::Game,
-    messages: Vec<SourcedMessage>,
+    creation_club_plugins: RwLock<HashSet<UniCase<String>>>,
+    inner: RwLock<libloot::Game>,
+    database: Arc<RwLock<libloot::Database>>,
+    messages: Mutex<Vec<SourcedMessage>>,
     loot_data_path: PathBuf,
     sort_count: usize,
-    plugins_fully_loaded: bool,
+    plugins_fully_loaded: AtomicBool,
 }
 
 impl Game {
@@ -62,15 +68,17 @@ impl Game {
         } else {
             libloot::Game::new(settings.id().into(), settings.game_path())?
         };
+        let database = inner.database();
 
         Ok(Self {
             settings,
-            creation_club_plugins: HashSet::new(),
-            inner,
-            messages: Vec::new(),
+            creation_club_plugins: RwLock::new(HashSet::new()),
+            inner: RwLock::new(inner),
+            database,
+            messages: Mutex::new(Vec::new()),
             loot_data_path,
             sort_count: 0,
-            plugins_fully_loaded: false,
+            plugins_fully_loaded: AtomicBool::new(false),
         })
     }
 
@@ -84,26 +92,49 @@ impl Game {
         &mut self.settings
     }
 
-    pub fn load_creation_club_plugins(&mut self) -> Result<(), Error> {
-        self.creation_club_plugins =
-            load_creation_club_plugins(self.settings.id(), self.settings.game_path())?;
+    pub fn load_creation_club_plugins(&self) -> Result<(), Error> {
+        let plugins = load_creation_club_plugins(self.settings.id(), self.settings.game_path())?;
+        *self
+            .creation_club_plugins
+            .write()
+            .map_err(|_e| CC_PLUGINS_LOCK_POISONED)? = plugins;
         Ok(())
     }
 
     #[must_use]
     pub fn is_creation_club_plugin(&self, plugin_name: String) -> bool {
+        #[expect(
+            clippy::expect_used,
+            reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
+        )]
         self.creation_club_plugins
+            .read()
+            .expect(CC_PLUGINS_LOCK_POISONED)
             .contains(&UniCase::new(plugin_name))
     }
 
     #[must_use]
     pub fn plugin(&self, plugin_name: &str) -> Option<Arc<Plugin>> {
-        self.inner.plugin(plugin_name)
+        #[expect(
+            clippy::expect_used,
+            reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
+        )]
+        self.inner
+            .read()
+            .expect(GAME_LOCK_POISONED)
+            .plugin(plugin_name)
     }
 
     #[must_use]
     pub fn plugins(&self) -> Vec<Arc<Plugin>> {
-        self.inner.loaded_plugins()
+        #[expect(
+            clippy::expect_used,
+            reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
+        )]
+        self.inner
+            .read()
+            .expect(GAME_LOCK_POISONED)
+            .loaded_plugins()
     }
 
     pub fn check_install_validity(
@@ -128,7 +159,7 @@ impl Game {
 
         let mut last_time: Option<SystemTime> = None;
         for plugin_name in self.load_order() {
-            let Some(file_path) = self.resolve_game_file_path(plugin_name) else {
+            let Some(file_path) = self.resolve_game_file_path(&plugin_name) else {
                 continue;
             };
 
@@ -164,21 +195,22 @@ impl Game {
         find_load_order_backups(&self.backups_path())
     }
 
-    pub fn load_all_installed_plugins(&mut self, headers_only: bool) -> Result<(), Error> {
-        self.load_current_load_order_state();
+    pub fn load_all_installed_plugins(&self, headers_only: bool) -> Result<(), Error> {
+        let mut inner = self.inner.write().map_err(|_e| GAME_LOCK_POISONED)?;
+        self.load_current_load_order_state(&mut inner);
 
-        let installed_plugin_paths = self.find_installed_plugin_paths()?;
+        let installed_plugin_paths = self.find_installed_plugin_paths(&inner)?;
         // TODO: Remove this inefficiency by updating libloot to accept a slice as P: AsRef<Path>.
         let installed_plugin_paths: Vec<_> = installed_plugin_paths
             .iter()
             .map(PathBuf::as_path)
             .collect();
-        self.inner.clear_loaded_plugins();
+        inner.clear_loaded_plugins();
 
         if headers_only {
-            self.inner.load_plugin_headers(&installed_plugin_paths)?;
+            inner.load_plugin_headers(&installed_plugin_paths)?;
         } else {
-            self.inner.load_plugins(&installed_plugin_paths)?;
+            inner.load_plugins(&installed_plugin_paths)?;
         }
 
         // Check if any plugins were removed.
@@ -190,7 +222,7 @@ impl Game {
             .iter()
             .map(|p| p.file_name().unwrap_or_default().to_string_lossy())
             .collect();
-        let loaded_plugins = self.inner.loaded_plugins();
+        let loaded_plugins = inner.loaded_plugins();
 
         #[expect(clippy::redundant_closure_for_method_calls)]
         let loaded_plugin_names: Vec<_> = loaded_plugins.iter().map(|p| p.name()).collect();
@@ -200,14 +232,15 @@ impl Game {
 
         self.append_messages(create_messages_for_removed_plugins(&removed_plugins)?);
 
-        self.plugins_fully_loaded = !headers_only;
+        self.plugins_fully_loaded
+            .store(!headers_only, Ordering::Relaxed);
 
         Ok(())
     }
 
     #[must_use]
     pub fn are_plugins_fully_loaded(&self) -> bool {
-        self.plugins_fully_loaded
+        self.plugins_fully_loaded.load(Ordering::Relaxed)
     }
 
     #[must_use]
@@ -236,8 +269,16 @@ impl Game {
     }
 
     #[must_use]
-    pub fn active_plugins_file_path(&self) -> &PathBuf {
-        self.inner.active_plugins_file_path()
+    pub fn active_plugins_file_path(&self) -> PathBuf {
+        #[expect(
+            clippy::expect_used,
+            reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
+        )]
+        self.inner
+            .read()
+            .expect(GAME_LOCK_POISONED)
+            .active_plugins_file_path()
+            .to_owned()
     }
 
     #[must_use]
@@ -246,23 +287,48 @@ impl Game {
     }
 
     #[must_use]
-    pub fn load_order(&self) -> Vec<&str> {
-        self.inner.load_order()
+    pub fn load_order(&self) -> Vec<String> {
+        #[expect(
+            clippy::expect_used,
+            reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
+        )]
+        self.inner
+            .read()
+            .expect(GAME_LOCK_POISONED)
+            .load_order()
+            .into_iter()
+            .map(str::to_owned)
+            .collect()
     }
 
     pub fn set_load_order(&mut self, load_order: &[&str]) -> Result<(), Error> {
         create_automatic_load_order_backup(&self.load_order(), &self.backups_path())?;
 
-        Ok(self.inner.set_load_order(load_order)?)
+        Ok(self
+            .inner
+            .write()
+            .map_err(|_e| GAME_LOCK_POISONED)?
+            .set_load_order(load_order)?)
     }
 
     #[must_use]
     pub fn is_plugin_active(&self, plugin_name: &str) -> bool {
-        self.inner.is_plugin_active(plugin_name)
+        #[expect(
+            clippy::expect_used,
+            reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
+        )]
+        self.inner
+            .read()
+            .expect(GAME_LOCK_POISONED)
+            .is_plugin_active(plugin_name)
     }
 
     #[must_use]
-    pub fn active_load_order_index(&self, plugin: &Plugin, load_order: &[&str]) -> Option<u32> {
+    pub fn active_load_order_index<S: AsRef<str>>(
+        &self,
+        plugin: &Plugin,
+        load_order: &[S],
+    ) -> Option<u32> {
         // Get the full load order, then count the number of active plugins until the
         // given plugin is encountered. If the plugin isn't active or in the load
         // order, return None.
@@ -273,14 +339,14 @@ impl Game {
 
         let mut active_plugin_count = 0;
         for other_plugin_name in load_order {
-            if unicase::eq(plugin.name(), *other_plugin_name) {
+            if unicase::eq(plugin.name(), other_plugin_name.as_ref()) {
                 return Some(active_plugin_count);
             }
 
-            if let Some(other_plugin) = self.plugin(other_plugin_name)
+            if let Some(other_plugin) = self.plugin(other_plugin_name.as_ref())
                 && plugin.is_light_plugin() == other_plugin.is_light_plugin()
                 && plugin.is_medium_plugin() == other_plugin.is_medium_plugin()
-                && self.is_plugin_active(other_plugin_name)
+                && self.is_plugin_active(other_plugin_name.as_ref())
             {
                 active_plugin_count += 1;
             }
@@ -290,11 +356,16 @@ impl Game {
     }
 
     pub fn is_load_order_ambiguous(&self) -> Result<bool, Error> {
-        Ok(self.inner.is_load_order_ambiguous()?)
+        Ok(self
+            .inner
+            .read()
+            .map_err(|_e| GAME_LOCK_POISONED)?
+            .is_load_order_ambiguous()?)
     }
 
     pub fn sort_plugins(&mut self) -> Result<Vec<String>, Error> {
-        self.load_current_load_order_state();
+        let mut inner = self.inner.write().map_err(|_e| GAME_LOCK_POISONED)?;
+        self.load_current_load_order_state(&mut inner);
 
         self.remove_messages_from(&[
             MessageSource::CyclicInteraction,
@@ -302,11 +373,21 @@ impl Game {
             MessageSource::MissingMaster,
         ]);
 
+        let load_order = inner
+            .load_order()
+            .into_iter()
+            .map(str::to_owned)
+            .collect::<Vec<_>>();
         let mut plugin_paths = Vec::new();
-        for plugin_name in self.load_order() {
+        for plugin_name in &load_order {
             if (plugin_name != self.settings.master_filename()
                 || (self.settings.id() == GameId::OpenMW && plugin_name == "Morrowind.esm"))
-                && let Some(resolved_path) = self.resolve_game_file_path(plugin_name)
+                && let Some(resolved_path) = resolve_game_file_path(
+                    self.settings.id(),
+                    inner.additional_data_paths(),
+                    &self.settings.data_path(),
+                    plugin_name,
+                )
             {
                 plugin_paths.push(resolved_path);
             }
@@ -316,13 +397,9 @@ impl Game {
         let plugin_paths: Vec<_> = plugin_paths.iter().map(PathBuf::as_path).collect();
 
         // TODO: Return the errors, and push the mapping to an empty return value up to SortPluginsQuery.
-        #[expect(
-            clippy::ref_patterns,
-            reason = "I don't think there's a better way to express this combination of patterns."
-        )]
-        match self.inner.load_plugins(&plugin_paths) {
+        match inner.load_plugins(&plugin_paths) {
             Ok(()) => {}
-            Err(ref e @ LoadPluginsError::PluginNotLoaded(_)) => {
+            Err(e @ LoadPluginsError::PluginNotLoaded(_)) => {
                 log::error!("Failed to sort plugins. Details: {e}");
 
                 // TODO: This message can be changed to include the plugin name.
@@ -337,11 +414,13 @@ impl Game {
         }
 
         // TODO: Return the errors, and push the mapping to an empty return value up to SortPluginsQuery.
+        // TODO: Update libloot's sort_plugins() to accept a slice of T: AsRef<str> to remove this inefficiency.
+        let load_order_refs: Vec<_> = load_order.iter().map(String::as_str).collect();
         #[expect(
             clippy::ref_patterns,
             reason = "I don't think there's a better way to express this combination of patterns."
         )]
-        let sorted_plugins = match self.inner.sort_plugins(&self.load_order()) {
+        let sorted_plugins = match inner.sort_plugins(&load_order_refs) {
             Ok(x) => x,
             Err(ref e @ SortPluginsError::CycleFound(ref cycle)) => {
                 log::error!("Failed to sort plugins. Details: {e}");
@@ -365,7 +444,6 @@ impl Game {
         // duplication.
         self.remove_messages_from(&[MessageSource::RemovedPluginsCheck]);
 
-        let load_order = self.load_order();
         let removed_plugins = find_removed_plugin_names(&load_order, &sorted_plugins);
 
         self.append_messages(create_messages_for_removed_plugins(&removed_plugins)?);
@@ -389,16 +467,20 @@ impl Game {
         warn_on_case_sensitive_paths: bool,
     ) -> Result<Vec<SourcedMessage>, Error> {
         let metadata_messages = self
-            .inner
-            .database()
+            .database
             .read()
-            .map_err(|_e| "database lock is poisoned")?
+            .map_err(|_e| DB_LOCK_POISONED)?
             .general_messages(MergeMode::WithUserMetadata, EvalMode::Evaluate)?;
 
         let mut messages =
             to_sourced_messages(&metadata_messages, MessageSource::MessageMetadata, language);
 
-        messages.extend(self.messages.clone());
+        messages.extend(
+            self.messages
+                .lock()
+                .map_err(|_e| MESSAGE_LOCK_POISONED)?
+                .clone(),
+        );
 
         if self.sort_count == 0 {
             messages.push(SourcedMessage::from_plain_text(
@@ -443,20 +525,30 @@ impl Game {
         Ok(messages)
     }
 
-    pub fn append_message(&mut self, message: SourcedMessage) {
-        self.messages.push(message);
+    pub fn append_message(&self, message: SourcedMessage) {
+        #[expect(
+            clippy::expect_used,
+            reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
+        )]
+        self.messages
+            .lock()
+            .expect(MESSAGE_LOCK_POISONED)
+            .push(message);
     }
 
-    pub fn load_metadata(&mut self, prelude_path: &Path) -> Result<(), Error> {
+    pub fn load_metadata(&self, prelude_path: &Path) -> Result<(), Error> {
         self.remove_messages_from(&[MessageSource::ParsingMetadataFailed]);
 
-        let old_masterlist_groups = self.masterlist_groups();
+        let old_masterlist_groups = self
+            .database
+            .read()
+            .map_err(|_e| DB_LOCK_POISONED)?
+            .groups(MergeMode::WithoutUserMetadata);
 
         let masterlist_path = self.masterlist_path();
 
         if masterlist_path.exists() {
-            let db = self.inner.database();
-            let mut db = db.write().map_err(|_e| "database lock is poisoned")?;
+            let mut db = self.database.write().map_err(|_e| DB_LOCK_POISONED)?;
 
             let result = if prelude_path.exists() {
                 log::debug!("Parsing the prelude and masterlist.");
@@ -488,10 +580,9 @@ impl Game {
             log::debug!("Parsing the userlist.");
 
             let result = self
-                .inner
-                .database()
+                .database
                 .write()
-                .map_err(|_e| "database lock is poisoned")?
+                .map_err(|_e| DB_LOCK_POISONED)?
                 .load_userlist(&userlist_path);
 
             if let Err(e) = result {
@@ -513,7 +604,11 @@ impl Game {
             }
         }
 
-        let new_masterlist_groups = self.masterlist_groups();
+        let new_masterlist_groups = self
+            .database
+            .read()
+            .map_err(|_e| DB_LOCK_POISONED)?
+            .groups(MergeMode::WithoutUserMetadata);
 
         let removed_group_names =
             get_removed_groups(&old_masterlist_groups, &new_masterlist_groups);
@@ -521,8 +616,9 @@ impl Game {
         if !removed_group_names.is_empty() {
             let userlist_path = self.userlist_path();
 
+            let mut inner = self.inner.write().map_err(|_e| GAME_LOCK_POISONED)?;
             let recovered = recover_removed_groups(
-                &mut self.inner,
+                &mut inner,
                 &old_masterlist_groups,
                 &removed_group_names,
                 &userlist_path,
@@ -553,7 +649,7 @@ impl Game {
         Ok(())
     }
 
-    pub fn check_for_recovered_groups(&mut self) {
+    pub fn check_for_recovered_groups(&self) {
         let user_groups = self.user_groups();
         let recovered_group_names: Vec<_> = user_groups
             .iter()
@@ -561,12 +657,19 @@ impl Game {
             .map(Group::name)
             .collect();
 
-        self.messages.retain(|m| {
-            m.source != MessageSource::RecoveredGroup
-                || recovered_group_names
-                    .iter()
-                    .any(|r| m.text.contains(&format!("\"{r}\"")))
-        });
+        #[expect(
+            clippy::expect_used,
+            reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
+        )]
+        self.messages
+            .lock()
+            .expect(MESSAGE_LOCK_POISONED)
+            .retain(|m| {
+                m.source != MessageSource::RecoveredGroup
+                    || recovered_group_names
+                        .iter()
+                        .any(|r| m.text.contains(&format!("\"{r}\"")))
+            });
 
         self.remove_messages_from(&[MessageSource::RecoveredGroupDetected]);
 
@@ -585,10 +688,9 @@ impl Game {
             clippy::expect_used,
             reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
         )]
-        self.inner
-            .database()
+        self.database
             .read()
-            .expect("database lock should not be poisoned")
+            .expect(DB_LOCK_POISONED)
             .known_bash_tags(MergeMode::WithUserMetadata)
     }
 
@@ -598,10 +700,9 @@ impl Game {
             clippy::expect_used,
             reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
         )]
-        self.inner
-            .database()
+        self.database
             .read()
-            .expect("database lock should not be poisoned")
+            .expect(DB_LOCK_POISONED)
             .groups(MergeMode::WithUserMetadata)
     }
 
@@ -611,10 +712,9 @@ impl Game {
             clippy::expect_used,
             reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
         )]
-        self.inner
-            .database()
+        self.database
             .read()
-            .expect("database lock should not be poisoned")
+            .expect(DB_LOCK_POISONED)
             .groups(MergeMode::WithoutUserMetadata)
     }
 
@@ -624,10 +724,9 @@ impl Game {
             clippy::expect_used,
             reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
         )]
-        self.inner
-            .database()
+        self.database
             .read()
-            .expect("database lock should not be poisoned")
+            .expect(DB_LOCK_POISONED)
             .user_groups()
             .to_vec()
     }
@@ -643,10 +742,9 @@ impl Game {
             EvalMode::DoNotEvaluate
         };
         let metadata = self
-            .inner
-            .database()
+            .database
             .read()
-            .map_err(|_e| "database lock is poisoned")?
+            .map_err(|_e| DB_LOCK_POISONED)?
             .plugin_metadata(plugin_name, MergeMode::WithoutUserMetadata, eval)?;
 
         Ok(metadata)
@@ -663,10 +761,9 @@ impl Game {
             EvalMode::DoNotEvaluate
         };
         let metadata = self
-            .inner
-            .database()
+            .database
             .read()
-            .map_err(|_e| "database lock is poisoned")?
+            .map_err(|_e| DB_LOCK_POISONED)?
             .plugin_user_metadata(plugin_name, eval)?;
 
         Ok(metadata)
@@ -701,10 +798,9 @@ impl Game {
             clippy::expect_used,
             reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
         )]
-        self.inner
-            .database()
+        self.database
             .write()
-            .expect("database lock should not be poisoned")
+            .expect(DB_LOCK_POISONED)
             .set_user_groups(groups);
     }
 
@@ -713,10 +809,9 @@ impl Game {
             clippy::expect_used,
             reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
         )]
-        self.inner
-            .database()
+        self.database
             .write()
-            .expect("database lock should not be poisoned")
+            .expect(DB_LOCK_POISONED)
             .set_plugin_user_metadata(metadata);
     }
 
@@ -725,10 +820,9 @@ impl Game {
             clippy::expect_used,
             reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
         )]
-        self.inner
-            .database()
+        self.database
             .write()
-            .expect("database lock should not be poisoned")
+            .expect(DB_LOCK_POISONED)
             .discard_plugin_user_metadata(plugin_name);
     }
 
@@ -737,10 +831,9 @@ impl Game {
             clippy::expect_used,
             reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
         )]
-        self.inner
-            .database()
+        self.database
             .write()
-            .expect("database lock should not be poisoned")
+            .expect(DB_LOCK_POISONED)
             .discard_all_user_metadata();
     }
 
@@ -748,10 +841,9 @@ impl Game {
         let mut options = MetadataWriteOptions::new();
         options.set_truncate(true);
 
-        self.inner
-            .database()
+        self.database
             .read()
-            .map_err(|_e| "database lock is poisoned")?
+            .map_err(|_e| DB_LOCK_POISONED)?
             .write_user_metadata(&self.userlist_path(), &options)?;
         Ok(())
     }
@@ -809,7 +901,7 @@ impl Game {
         self.loot_game_path().join("backups")
     }
 
-    fn find_installed_plugin_paths(&self) -> Result<Vec<PathBuf>, Error> {
+    fn find_installed_plugin_paths(&self, inner: &libloot::Game) -> Result<Vec<PathBuf>, Error> {
         let mut found_file_paths = Vec::new();
         let mut found_filenames = HashSet::new();
 
@@ -835,11 +927,11 @@ impl Game {
         };
 
         if self.settings.id() == GameId::OpenMW {
-            for data_path in self.inner.additional_data_paths().iter().rev() {
+            for data_path in inner.additional_data_paths().iter().rev() {
                 process_directory(data_path)?;
             }
         } else {
-            for data_path in self.inner.additional_data_paths() {
+            for data_path in inner.additional_data_paths() {
                 process_directory(data_path)?;
             }
         }
@@ -861,7 +953,7 @@ impl Game {
         let found_plugin_paths = filter_for_plugins(
             found_file_paths,
             self.settings.id(),
-            &self.inner,
+            inner,
             &data_path_filenames,
         );
 
@@ -869,26 +961,45 @@ impl Game {
     }
 
     fn resolve_game_file_path(&self, plugin_name: &str) -> Option<PathBuf> {
+        #[expect(
+            clippy::expect_used,
+            reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
+        )]
+        let inner = self.inner.read().expect(GAME_LOCK_POISONED);
         resolve_game_file_path(
             self.settings.id(),
-            self.inner.additional_data_paths(),
+            inner.additional_data_paths(),
             &self.settings.data_path(),
             plugin_name,
         )
     }
 
-    fn append_messages(&mut self, messages: Vec<SourcedMessage>) {
-        self.messages.extend(messages);
+    fn append_messages(&self, messages: Vec<SourcedMessage>) {
+        #[expect(
+            clippy::expect_used,
+            reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
+        )]
+        self.messages
+            .lock()
+            .expect(MESSAGE_LOCK_POISONED)
+            .extend(messages);
     }
 
-    fn remove_messages_from(&mut self, sources: &[MessageSource]) {
-        self.messages.retain(|m| !sources.contains(&m.source));
+    fn remove_messages_from(&self, sources: &[MessageSource]) {
+        #[expect(
+            clippy::expect_used,
+            reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
+        )]
+        self.messages
+            .lock()
+            .expect(MESSAGE_LOCK_POISONED)
+            .retain(|m| !sources.contains(&m.source));
     }
 
-    fn load_current_load_order_state(&mut self) {
+    fn load_current_load_order_state(&self, inner: &mut libloot::Game) {
         self.remove_messages_from(&[MessageSource::LoadLoadOrderStateFailed]);
 
-        if let Err(e) = self.inner.load_current_load_order_state() {
+        if let Err(e) = inner.load_current_load_order_state() {
             log::error!("Failed to load current load order. Details: {e}");
 
             self.append_message(SourcedMessage::from_plain_text(
@@ -932,8 +1043,7 @@ impl GameInspector for Game {
     }
 
     fn evaluate_constraint(&self, constraint: &str) -> Result<bool, Error> {
-        let db = self.inner.database();
-        let db = db.read().map_err(|_e| "database lock is poisoned")?;
+        let db = self.database.read().map_err(|_e| DB_LOCK_POISONED)?;
         Ok(db.evaluate(constraint)?)
     }
 
@@ -950,7 +1060,7 @@ impl GameInspector for Game {
     }
 
     fn is_group_defined(&self, group_name: &str) -> bool {
-        self.inner.database().read().is_ok_and(|db| {
+        self.database.read().is_ok_and(|db| {
             db.groups(MergeMode::WithUserMetadata)
                 .iter()
                 .any(|g| g.name() == group_name)
@@ -1109,7 +1219,7 @@ fn recover_removed_groups(
     let mut names_to_keep: HashSet<String> = HashSet::new();
 
     let db = game.database();
-    let mut db = db.write().map_err(|_e| "database lock is poisoned")?;
+    let mut db = db.write().map_err(|_e| DB_LOCK_POISONED)?;
 
     // Get references in user groups.
     let mut user_groups = db.user_groups().to_vec();

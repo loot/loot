@@ -325,7 +325,7 @@ pub(crate) mod ffi {
 
         pub fn settings_mut(&mut self) -> &mut GameSettings;
 
-        pub fn load_creation_club_plugins(&mut self) -> Result<()>;
+        pub fn load_creation_club_plugins(&self) -> Result<()>;
 
         pub fn is_creation_club_plugin(&self, plugin_name: String) -> bool;
 
@@ -346,7 +346,7 @@ pub(crate) mod ffi {
 
         pub fn find_load_order_backups(&self) -> Result<Vec<LoadOrderBackup>>;
 
-        pub fn load_all_installed_plugins(&mut self, headers_only: bool) -> Result<()>;
+        pub fn load_all_installed_plugins(&self, headers_only: bool) -> Result<()>;
 
         pub fn are_plugins_fully_loaded(&self) -> bool;
 
@@ -388,7 +388,7 @@ pub(crate) mod ffi {
 
         pub fn append_message(&mut self, message: SourcedMessage);
 
-        pub fn load_metadata(&mut self, prelude_path: &str) -> Result<()>;
+        pub fn load_metadata(&self, prelude_path: &str) -> Result<()>;
 
         pub fn check_for_recovered_groups(&mut self);
 

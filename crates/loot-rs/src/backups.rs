@@ -46,8 +46,8 @@ fn deserialize_timestamp<'de, D: Deserializer<'de>>(deserializer: D) -> Result<i
     Ok(timestamp.as_millisecond())
 }
 
-pub fn create_named_load_order_backup(
-    load_order: &[&str],
+pub fn create_named_load_order_backup<S: AsRef<str> + Serialize>(
+    load_order: &[S],
     backups_directory: &Path,
     backup_name: &str,
 ) -> Result<PathBuf, Error> {
@@ -58,8 +58,8 @@ pub fn create_named_load_order_backup(
     Ok(path)
 }
 
-pub fn create_automatic_load_order_backup(
-    load_order: &[&str],
+pub fn create_automatic_load_order_backup<S: AsRef<str> + Serialize>(
+    load_order: &[S],
     backups_directory: &Path,
 ) -> Result<PathBuf, Error> {
     let name = translate("Automatic Load Order Backup");
@@ -70,8 +70,8 @@ pub fn create_automatic_load_order_backup(
     Ok(path)
 }
 
-fn create_load_order_backup(
-    load_order: &[&str],
+fn create_load_order_backup<S: AsRef<str> + Serialize>(
+    load_order: &[S],
     backups_directory: &Path,
     backup_name: &str,
     auto_delete: bool,
@@ -470,7 +470,7 @@ mod tests {
         fn preserves_an_empty_load_order() {
             let tempdir = tempdir().unwrap();
 
-            create_automatic_load_order_backup(&[], tempdir.path()).unwrap();
+            create_automatic_load_order_backup::<&str>(&[], tempdir.path()).unwrap();
 
             let backups = find_load_order_backups(tempdir.path()).unwrap();
             assert_eq!(1, backups.len());
@@ -770,7 +770,7 @@ mod tests {
             fs::write(tempdir.path().join("loadorder.invalid.json"), "{").unwrap();
 
             let backup_name = "manual";
-            create_named_load_order_backup(&[], tempdir.path(), backup_name).unwrap();
+            create_named_load_order_backup::<&str>(&[], tempdir.path(), backup_name).unwrap();
 
             let backups = find_load_order_backups(tempdir.path()).unwrap();
             assert_eq!(1, backups.len());

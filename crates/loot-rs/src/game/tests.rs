@@ -459,10 +459,7 @@ mod game {
                 .unwrap()
                 .join(game.settings.id().default_loot_folder_name());
 
-            assert_eq!(
-                expected,
-                game.inner.active_plugins_file_path().parent().unwrap()
-            );
+            assert_eq!(expected, game.active_plugins_file_path().parent().unwrap());
         }
     }
 
@@ -549,7 +546,7 @@ mod game {
 
         #[parameterized_test(PARAMETERIZED_GAME_IDS)]
         fn should_load_plugin_headers_if_passed_true(game_id: GameId) {
-            let mut fixture = create_game(game_id);
+            let fixture = create_game(game_id);
             fixture.copy_plugin(BLANK_ESM);
             fixture.copy_plugin(BLANK_ESP);
 
@@ -565,7 +562,7 @@ mod game {
 
         #[parameterized_test(PARAMETERIZED_GAME_IDS)]
         fn should_fully_load_plugins_if_passed_false(game_id: GameId) {
-            let mut fixture = create_game(game_id);
+            let fixture = create_game(game_id);
             fixture.copy_plugin(BLANK_ESM);
             fixture.copy_plugin(BLANK_ESP);
 
@@ -581,7 +578,7 @@ mod game {
 
         #[parameterized_test(ALL_GAME_IDS)]
         fn should_not_add_invalid_plugin_warnings_for_ghosted_plugins(game_id: GameId) {
-            let mut fixture = create_game(game_id);
+            let fixture = create_game(game_id);
             fixture.copy_plugin_as(BLANK_ESM, "Blank.esm.ghost");
 
             fixture.game.load_all_installed_plugins(false).unwrap();
@@ -617,7 +614,7 @@ mod game {
             )
             .unwrap();
 
-            let mut fixture = create_game_at(temp, GameId::FO4, game_path);
+            let fixture = create_game_at(temp, GameId::FO4, game_path);
 
             fixture.game.load_all_installed_plugins(false).unwrap();
 
@@ -629,7 +626,7 @@ mod game {
         #[cfg(windows)]
         #[parameterized_test(PARAMETERIZED_GAME_IDS)]
         fn should_ignore_symlinks_for_parameterized_games(game_id: GameId) {
-            let mut fixture = create_game(game_id);
+            let fixture = create_game(game_id);
             let source_path = fixture.copy_plugin(BLANK_ESM);
             let symlink_path = fixture.game.settings.data_path().join("Blank.symlink.esm");
 
@@ -643,7 +640,7 @@ mod game {
         #[cfg(unix)]
         #[parameterized_test(PARAMETERIZED_GAME_IDS)]
         fn should_follow_plugin_file_symlinks(game_id: GameId) {
-            let mut fixture = create_game(game_id);
+            let fixture = create_game(game_id);
             let source_path = fixture.copy_plugin(BLANK_ESM);
             let symlink_path = fixture.game.settings.data_path().join("Blank.symlink.esm");
 
@@ -656,7 +653,7 @@ mod game {
 
         #[parameterized_test(PARAMETERIZED_GAME_IDS)]
         fn should_replace_previous_removed_plugin_warnings(game_id: GameId) {
-            let mut fixture = create_game(game_id);
+            let fixture = create_game(game_id);
 
             let path = fixture.copy_plugin_as(BLANK_ESM, "invalid.esm");
             fs::OpenOptions::new()
@@ -713,7 +710,7 @@ mod game {
 
         #[test]
         fn should_be_false_after_loading_headers_only() {
-            let mut fixture = create_game(GameId::TES5SE);
+            let fixture = create_game(GameId::TES5SE);
 
             fixture.game.load_all_installed_plugins(true).unwrap();
 
@@ -722,12 +719,47 @@ mod game {
 
         #[test]
         fn should_be_true_after_fully_loading_plugins() {
-            let mut fixture = create_game(GameId::TES5SE);
+            let fixture = create_game(GameId::TES5SE);
 
             fixture.game.load_all_installed_plugins(false).unwrap();
 
             assert!(fixture.game.are_plugins_fully_loaded());
         }
+    }
+
+    #[test]
+    fn should_support_load_creation_club_plugins_installed_plugins_and_metadata_concurrently() {
+        let fixture = create_game(GameId::TES5SE);
+        fixture.copy_plugin(BLANK_ESP);
+        let masterlist_path = fixture.game.masterlist_path();
+        fs::create_dir_all(masterlist_path.parent().unwrap()).unwrap();
+        fs::write(masterlist_path, "groups: [{name: A}]\n").unwrap();
+
+        let barrier = std::sync::Barrier::new(3);
+        let game = &fixture.game;
+        let barrier = &barrier;
+        std::thread::scope(|scope| {
+            scope.spawn(move || {
+                barrier.wait();
+                game.load_creation_club_plugins().unwrap();
+            });
+
+            scope.spawn(move || {
+                barrier.wait();
+                game.load_all_installed_plugins(true).unwrap();
+            });
+
+            scope.spawn(move || {
+                barrier.wait();
+                game.load_metadata(Path::new("")).unwrap();
+            });
+        });
+
+        assert!(fixture.game.plugin(BLANK_ESP).is_some());
+        assert_eq!(
+            vec![Group::new("default".to_owned()), Group::new("A".to_owned())],
+            fixture.game.masterlist_groups()
+        );
     }
 
     #[parameterized_test(ALL_GAME_IDS)]
@@ -760,7 +792,7 @@ mod game {
 
         #[test]
         fn should_return_none_for_inactive_plugins() {
-            let mut fixture = create_game(GameId::TES5SE);
+            let fixture = create_game(GameId::TES5SE);
             fixture.copy_plugin(BLANK_ESP);
 
             fixture.game.load_all_installed_plugins(true).unwrap();
@@ -776,7 +808,7 @@ mod game {
 
         #[test]
         fn should_ignore_inactive_plugins() {
-            let mut fixture = create_game(GameId::TES5SE);
+            let fixture = create_game(GameId::TES5SE);
             for filename in [
                 BLANK_ESM,
                 BLANK_DIFFERENT_ESM,
@@ -814,7 +846,7 @@ mod game {
 
         #[test]
         fn should_compare_non_ascii_names_case_insensitively() {
-            let mut fixture = create_game(GameId::TES5SE);
+            let fixture = create_game(GameId::TES5SE);
             fixture.copy_plugin_as(BLANK_ESP, NON_ASCII_ESP);
             fixture.write_load_order(&[(NON_ASCII_ESP, true)]);
             fixture.game.load_all_installed_plugins(true).unwrap();
@@ -876,12 +908,7 @@ mod game {
             fixture.write_load_order(&initial_order);
             fixture.game.load_all_installed_plugins(true).unwrap();
 
-            let current_order: Vec<_> = fixture
-                .game
-                .load_order()
-                .into_iter()
-                .map(str::to_owned)
-                .collect();
+            let current_order = fixture.game.load_order();
 
             fixture
                 .game
@@ -1202,7 +1229,7 @@ mod game {
 
     #[test]
     fn appended_messages_should_keep_their_order_before_the_default_warning() {
-        let mut fixture = create_game(GameId::TES5SE);
+        let fixture = create_game(GameId::TES5SE);
         let messages = [
             SourcedMessage::from_plain_text(MessageType::Say, MessageSource::MessageMetadata, "1"),
             SourcedMessage::from_plain_text(
@@ -1239,7 +1266,7 @@ mod game {
 
         #[test]
         fn should_load_masterlist_and_user_metadata() {
-            let mut fixture = create_game(GameId::TES5SE);
+            let fixture = create_game(GameId::TES5SE);
             fs::create_dir_all(fixture.game.loot_game_path()).unwrap();
             fs::write(fixture.game.masterlist_path(), "groups:\n  - name: A\n").unwrap();
             fs::write(
@@ -1275,7 +1302,7 @@ mod game {
 
         #[test]
         fn should_parse_a_present_prelude() {
-            let mut fixture = create_game(GameId::TES5SE);
+            let fixture = create_game(GameId::TES5SE);
             fs::create_dir_all(fixture.game.loot_game_path()).unwrap();
             fs::write(
                 fixture.game.masterlist_path(),
@@ -1298,7 +1325,7 @@ mod game {
         #[expect(clippy::too_many_lines)]
         #[test]
         fn should_recover_removed_masterlist_groups_as_user_metadata() {
-            let mut fixture = create_game(GameId::TES5SE);
+            let fixture = create_game(GameId::TES5SE);
             fs::create_dir_all(fixture.game.loot_game_path()).unwrap();
             fixture.copy_plugin(BLANK_ESP);
 
@@ -1415,7 +1442,7 @@ mod game {
 
         #[test]
         fn cannot_migrate_metadata_for_non_loaded_plugins() {
-            let mut fixture = create_game(GameId::TES5SE);
+            let fixture = create_game(GameId::TES5SE);
             fs::create_dir_all(fixture.game.loot_game_path()).unwrap();
             fs::write(fixture.game.masterlist_path(), "groups:\n  - name: A\n").unwrap();
             fs::write(
@@ -1451,7 +1478,7 @@ mod game {
 
         #[test]
         fn should_replace_existing_parsing_errors() {
-            let mut fixture = create_game(GameId::TES5SE);
+            let fixture = create_game(GameId::TES5SE);
             fs::create_dir_all(fixture.game.loot_game_path()).unwrap();
             fs::write(fixture.game.masterlist_path(), "Not a valid metadata file").unwrap();
 
@@ -1486,7 +1513,7 @@ mod game {
 
     #[test]
     fn is_plugin_active_should_return_true_for_plugins_that_are_active_in_loaded_state() {
-        let mut fixture = create_game(GameId::TES5SE);
+        let fixture = create_game(GameId::TES5SE);
 
         fixture.write_load_order(&[(BLANK_ESM, true), (BLANK_ESP, true)]);
         fixture.copy_plugin(BLANK_ESM);
@@ -1495,7 +1522,9 @@ mod game {
         assert!(!fixture.game.is_plugin_active(BLANK_ESP));
         assert!(!fixture.game.is_plugin_active(BLANK_DIFFERENT_ESM));
 
-        fixture.game.load_current_load_order_state();
+        let mut inner = fixture.game.inner.write().unwrap();
+        fixture.game.load_current_load_order_state(&mut inner);
+        drop(inner);
 
         assert!(fixture.game.is_plugin_active(BLANK_ESM));
         assert!(!fixture.game.is_plugin_active(BLANK_ESP));
@@ -1504,7 +1533,7 @@ mod game {
 
     #[test]
     fn is_group_defined_should_return_true_if_group_is_in_loaded_metadata() {
-        let mut fixture = create_game(GameId::TES5SE);
+        let fixture = create_game(GameId::TES5SE);
 
         fs::create_dir_all(fixture.game.loot_game_path()).unwrap();
         fs::write(fixture.game.masterlist_path(), "groups:\n  - name: A\n").unwrap();
@@ -1519,7 +1548,7 @@ mod game {
 
     #[test]
     fn check_install_validity_should_add_messages_to_invalid_plugins() {
-        let mut fixture = create_game(GameId::TES5SE);
+        let fixture = create_game(GameId::TES5SE);
         fixture.copy_plugin(BLANK_ESM);
 
         fixture.game.load_all_installed_plugins(true).unwrap();
@@ -1614,7 +1643,7 @@ mod game {
     fn load_order_text_table_should_format_active_light_and_inactive_plugins() {
         const BLANK_ESL: &str = "Blank.esl";
 
-        let mut fixture = create_game(GameId::TES5SE);
+        let fixture = create_game(GameId::TES5SE);
 
         fixture.copy_plugin(BLANK_ESL);
         fixture.copy_plugin(BLANK_ESM);
@@ -1637,7 +1666,7 @@ mod game {
 
     #[test]
     fn named_load_order_backup_should_store_the_current_order() {
-        let mut fixture = create_game(GameId::TES5SE);
+        let fixture = create_game(GameId::TES5SE);
 
         fixture.copy_plugin(BLANK_ESM);
         fixture.write_load_order(&[(BLANK_ESM, true)]);
@@ -1664,7 +1693,7 @@ mod game {
 
     #[test]
     fn metadata_as_bbcode_yaml_should_return_plugin_metadata() {
-        let mut fixture = create_game(GameId::TES5SE);
+        let fixture = create_game(GameId::TES5SE);
 
         fs::create_dir_all(fixture.game.loot_game_path()).unwrap();
         fs::write(
