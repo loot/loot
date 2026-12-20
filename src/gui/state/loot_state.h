@@ -24,14 +24,13 @@
 #ifndef LOOT_GUI_STATE_LOOT_STATE
 #define LOOT_GUI_STATE_LOOT_STATE
 
-#include "gui/state/change_count.h"
 #include "gui/state/game/games_manager.h"
 #include "gui/state/loot_paths.h"
 #include "gui/state/loot_settings.h"
 #include "gui/state/state_interface.h"
 
 namespace loot {
-class LootState : public GamesManager, public StateInterface {
+class LootState : public StateInterface {
 public:
   LootState(LootPaths&& paths);
 
@@ -41,7 +40,7 @@ public:
 
   bool isFirstRun() const override;
 
-  const std::vector<SourcedMessage>& getInitMessages() const override;
+  std::vector<SourcedMessage> getInitMessages() const override;
 
   std::vector<InstalledGame> getInstalledGames() const override;
 
@@ -102,8 +101,7 @@ public:
   bool doesCurrentGameSupportLightPlugins() const override;
   bool doesCurrentGameSupportMediumPlugins() const override;
 
-  std::vector<HiddenMessage> getCurrentGameHiddenMessages()
-      const override;
+  std::vector<HiddenMessage> getCurrentGameHiddenMessages() const override;
   bool pluginHasHiddenMessages(std::string_view pluginName) const override;
   bool hasHiddenGeneralMessages() const override;
 
@@ -189,33 +187,7 @@ public:
       std::function<void(std::string)>&& sendProgressUpdate) override;
 
 private:
-  GameSettings findGameSettings(std::string_view folderName) const;
-
-  void enrichAndStoreGameSettings(
-      const std::vector<GameSettings>& gamesSettings);
-
-  std::vector<std::function<SourcedMessage(void)>> loadSettings();
-  void applyCliOptions(std::string_view gameFolderName,
-                       const std::filesystem::path& gamePath,
-                       bool autoSort);
-  void setInitialGame(std::string_view cliGameValue);
-
-  bool isInstalled(const GameSettings& gameSettings) const override;
-
-  gui::Game createGameObject(GameSettings&& gameSettings) override;
-
-  std::optional<GameSettings> getInitialGameSettings(
-      std::string_view cliGameValue) const;
-
-  LootPaths paths_;
-  std::vector<std::filesystem::path> xboxGamingRootPaths_;
-  std::vector<std::string> preferredUILanguages_;
-  std::vector<SourcedMessage> initMessages_;
-  LootSettings settings_;
-  ChangeCount unappliedChangeCount_;
-  bool autoSort_{false};
-  std::optional<std::pair<std::string, std::filesystem::path>>
-      gamePathOverride_;
+  ::rust::Box<rust::LootState> state_;
 };
 }
 

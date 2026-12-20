@@ -67,7 +67,7 @@ loot::PluginCleaningData convert(const loot::rust::PluginCleaningData& data) {
                                   data.itm_count(),
                                   data.deleted_reference_count(),
                                   data.deleted_navmesh_count(),
-      convert(data.condition()));
+                                  convert(data.condition()));
 }
 
 loot::Location convert(const loot::rust::Location& location) {
@@ -217,6 +217,15 @@ loot::rust::MessageType convert(loot::MessageType messageType) {
   ::rust::Vec<::rust::String> strings;
   for (const auto& str : vector) {
     strings.push_back(str);
+  }
+
+  return strings;
+}
+
+std::vector<std::string> convert(const ::rust::Vec<::rust::String>& vec) {
+  std::vector<std::string> strings;
+  for (const auto& str : vec) {
+    strings.push_back(std::string(str));
   }
 
   return strings;

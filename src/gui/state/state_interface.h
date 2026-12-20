@@ -62,7 +62,7 @@ public:
 
   virtual bool isFirstRun() const = 0;
 
-  virtual const std::vector<SourcedMessage>& getInitMessages() const = 0;
+  virtual std::vector<SourcedMessage> getInitMessages() const = 0;
 
   virtual std::vector<InstalledGame> getInstalledGames() const = 0;
 
@@ -126,8 +126,7 @@ public:
   virtual bool doesCurrentGameSupportLightPlugins() const = 0;
   virtual bool doesCurrentGameSupportMediumPlugins() const = 0;
 
-  virtual std::vector<HiddenMessage> getCurrentGameHiddenMessages()
-      const = 0;
+  virtual std::vector<HiddenMessage> getCurrentGameHiddenMessages() const = 0;
   virtual bool pluginHasHiddenMessages(std::string_view pluginName) const = 0;
   virtual bool hasHiddenGeneralMessages() const = 0;
 

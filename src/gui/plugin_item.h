@@ -85,6 +85,8 @@ struct PluginItem {
   std::string getLoadOrderIndexText() const;
 };
 
+PluginItem toPluginItem(loot::rust::PluginItem item);
+
 std::vector<PluginItem> getPluginItems(
     const std::vector<std::string>& pluginNames,
     const gui::Game& game,

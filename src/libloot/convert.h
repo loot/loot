@@ -62,6 +62,8 @@ loot::rust::MessageType convert(loot::MessageType messageType);
 
 ::rust::Vec<::rust::String> convert(const std::vector<std::string>& vector);
 
+std::vector<std::string> convert(const ::rust::Vec<::rust::String>& vector);
+
 template<typename T, typename U>
 std::vector<T> convert(const ::rust::Slice<const U>& slice) {
   std::vector<T> output;

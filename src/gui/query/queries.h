@@ -27,7 +27,6 @@ along with LOOT.  If not, see
 #include <filesystem>
 #include <functional>
 #include <optional>
-#include <stdexcept>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -38,6 +37,7 @@ along with LOOT.  If not, see
 #include "gui/state/change_count.h"
 #include "gui/state/game/game.h"
 #include "gui/state/game/games_manager.h"
+#include "loot-cxx/src/lib.rs.h"
 
 namespace loot {
 void applySortedLoadOrder(gui::Game& game,
@@ -122,6 +122,19 @@ private:
   std::string language_;
   ChangeCount* unappliedChangeCount_;
   std::function<void(std::string)> sendProgressUpdate_;
+};
+
+class OpaqueQuery : public Query {
+public:
+  explicit OpaqueQuery(
+      ::rust::Box<rust::QueryHandle>&& query,
+      std::unique_ptr<std::function<void(std::string)>>&& progressCallback);
+
+  QueryResult executeLogic() override;
+
+private:
+  ::rust::Box<rust::QueryHandle> query_;
+  std::unique_ptr<std::function<void(std::string)>> progressCallback_;
 };
 }
 

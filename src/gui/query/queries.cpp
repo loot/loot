@@ -302,4 +302,37 @@ std::vector<PluginItem> SortPluginsQuery::getResult(
     const std::vector<std::string>& plugins) const {
   return getPluginItems(plugins, *game_, language_);
 }
+
+OpaqueQuery::OpaqueQuery(
+    ::rust::Box<rust::QueryHandle>&& query,
+    std::unique_ptr<std::function<void(std::string)>>&& progressCallback) :
+    query_(std::move(query)), progressCallback_(std::move(progressCallback)) {}
+
+QueryResult OpaqueQuery::executeLogic() {
+  auto result = query_->execute_logic();
+
+  if (result->is_error()) {
+    throw std::runtime_error(std::string(result->error_message()));
+  }
+
+  if (result->kind() == rust::QueryResultKind::pluginItems) {
+    std::vector<PluginItem> items;
+    for (const auto& item : result->take_plugin_items()) {
+      items.push_back(toPluginItem(item));
+    }
+
+    return items;
+  }
+
+  if (result->kind() == rust::QueryResultKind::overlappingPlugins) {
+    GetOverlappingPluginsResult items;
+    for (const auto& item : result->take_overlapping_plugin_items()) {
+      items.push_back(std::make_pair(toPluginItem(item.item), item.overlaps));
+    }
+
+    return items;
+  }
+
+  throw std::runtime_error("Unrecognised query results type");
+}
 }

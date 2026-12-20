@@ -26,9 +26,9 @@
 #include <string>
 #include <vector>
 
+#include "loot-cxx/src/lib.rs.h"
 #include "loot/metadata/message.h"
 #include "loot/metadata/plugin_cleaning_data.h"
-#include "loot-cxx/src/lib.rs.h"
 
 namespace loot {
 typedef rust::MessageSource MessageSource;
@@ -53,6 +53,9 @@ std::vector<SourcedMessage> toSourcedMessages(
     const std::vector<Message>& messages,
     const MessageSource source,
     std::string_view language);
+
+std::vector<loot::SourcedMessage> toSourcedMessages(
+    const ::rust::Vec<loot::rust::SourcedMessage>& in);
 }
 
 #endif

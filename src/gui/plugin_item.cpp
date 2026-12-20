@@ -32,6 +32,7 @@
 #include "gui/state/logging.h"
 #include "gui/string_algorithms.h"
 #include "gui/translate.h"
+#include "libloot/convert.h"
 
 namespace {
 using loot::getLogger;
@@ -408,6 +409,51 @@ std::string PluginItem::getLoadOrderIndexText() const {
   } else {
     return "";
   }
+}
+
+PluginItem toPluginItem(loot::rust::PluginItem item) {
+  loot::PluginItem output;
+  output.gameId = item.game_id;
+  output.name = std::string(item.name);
+  output.loadOrderIndex =
+      item.hasLoadOrderIndex
+          ? std::optional(static_cast<short>(item.loadOrderIndex))
+          : std::nullopt;
+  output.crc = item.hasCrc ? std::optional(item.crc) : std::nullopt;
+  output.version =
+      item.hasVersion ? std::optional(std::string(item.version)) : std::nullopt;
+  output.group =
+      item.hasGroup ? std::optional(std::string(item.group)) : std::nullopt;
+  output.cleaningUtility =
+      item.hasCleaningUtility ? std::optional(std::string(item.cleaningUtility))
+                              : std::nullopt;
+
+  output.isActive = item.isActive;
+  output.isDirty = item.isDirty;
+  output.isEmpty = item.isEmpty;
+  output.isMaster = item.isMaster;
+  output.isBlueprintMaster = item.isBlueprintMaster;
+  output.isLightPlugin = item.isLightPlugin;
+  output.isMediumPlugin = item.isMediumPlugin;
+  output.loadsArchive = item.loadsArchive;
+  output.hasUserMetadata = item.hasUserMetadata;
+  output.isCreationClubPlugin = item.isCreationClubPlugin;
+  output.hasLoadAfterMetadata = item.hasLoadAfterMetadata;
+  output.hasLoadAfterUserMetadata = item.hasLoadAfterUserMetadata;
+  output.hasLoadOrderMetadata = item.hasLoadOrderMetadata;
+
+  output.currentTags = loot::convert(item.currentTags);
+  output.addTags = loot::convert(item.addTags);
+  output.removeTags = loot::convert(item.removeTags);
+
+  output.messages = toSourcedMessages(item.messages);
+
+  for (const auto& location : item.locations) {
+    output.locations.push_back(
+        loot::Location(std::string(location.url), std::string(location.name)));
+  }
+
+  return output;
 }
 
 std::vector<PluginItem> getPluginItems(
