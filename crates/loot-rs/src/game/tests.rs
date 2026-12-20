@@ -1254,16 +1254,6 @@ mod game {
     mod load_metadata {
         use super::*;
 
-        fn recovered_group_message(name: &str) -> SourcedMessage {
-            SourcedMessage::from_formatted_text(
-                MessageType::Warn,
-                MessageSource::RecoveredGroup,
-                format!(
-                    "The group \"{name}\" has been removed from the masterlist but was referenced by user metadata. It has been renamed to \"{name} (Recovered)\" and reintroduced as a user group."
-                ),
-            )
-        }
-
         #[test]
         fn should_load_masterlist_and_user_metadata() {
             let fixture = create_game(GameId::TES5SE);
@@ -1322,6 +1312,45 @@ mod game {
             );
         }
 
+        #[test]
+        fn should_replace_existing_parsing_errors() {
+            let fixture = create_game(GameId::TES5SE);
+            fs::create_dir_all(fixture.game.loot_game_path()).unwrap();
+            fs::write(fixture.game.masterlist_path(), "Not a valid metadata file").unwrap();
+
+            fixture.game.load_metadata(Path::new("")).unwrap();
+
+            let messages = fixture.game.messages("en", false).unwrap();
+
+            assert_eq!(2, messages.len());
+            assert_eq!(MessageSource::ParsingMetadataFailed, messages[0].source);
+            assert_eq!(MessageSource::UnsortedLoadOrderCheck, messages[1].source);
+
+            fs::rename(fixture.game.masterlist_path(), fixture.game.userlist_path()).unwrap();
+
+            fixture.game.load_metadata(Path::new("")).unwrap();
+
+            let messages = fixture.game.messages("en", false).unwrap();
+
+            assert_eq!(2, messages.len());
+            assert_eq!(MessageSource::ParsingMetadataFailed, messages[0].source);
+            assert_eq!(MessageSource::UnsortedLoadOrderCheck, messages[1].source);
+        }
+    }
+
+    mod recover_groups {
+        use super::*;
+
+        fn recovered_group_message(name: &str) -> SourcedMessage {
+            SourcedMessage::from_formatted_text(
+                MessageType::Warn,
+                MessageSource::RecoveredGroup,
+                format!(
+                    "The group \"{name}\" has been removed from the masterlist but was referenced by user metadata. It has been renamed to \"{name} (Recovered)\" and reintroduced as a user group."
+                ),
+            )
+        }
+
         #[expect(clippy::too_many_lines)]
         #[test]
         fn should_recover_removed_masterlist_groups_as_user_metadata() {
@@ -1374,9 +1403,18 @@ mod game {
 
             fixture.game.load_metadata(Path::new("")).unwrap();
 
+            let old_groups = fixture.game.masterlist_groups();
+
             fs::write(fixture.game.masterlist_path(), "groups: []\n").unwrap();
 
             fixture.game.load_metadata(Path::new("")).unwrap();
+
+            let new_groups = fixture.game.masterlist_groups();
+
+            fixture
+                .game
+                .recover_groups(&old_groups, &new_groups)
+                .unwrap();
 
             let expected_masterlist_groups = vec![Group::new("default".to_owned())];
             let expected_user_groups = vec![
@@ -1425,11 +1463,6 @@ mod game {
                     recovered_group_message("H"),
                     recovered_group_message("I"),
                     recovered_group_message("J"),
-                    SourcedMessage::from_formatted_text(
-                        MessageType::Warn,
-                        MessageSource::RecoveredGroupDetected,
-                        "One or more groups with names that end with \" (Recovered)\" were found in your group assignments. Please check your setup, and either reassign affected plugins to masterlist groups, or rename the user groups to not include the \"(Recovered)\" suffix in their names.".to_owned()
-                    ),
                     SourcedMessage::from_plain_text(
                         MessageType::Warn,
                         MessageSource::UnsortedLoadOrderCheck,
@@ -1474,31 +1507,6 @@ mod game {
                     .unwrap()
                     .group()
             );
-        }
-
-        #[test]
-        fn should_replace_existing_parsing_errors() {
-            let fixture = create_game(GameId::TES5SE);
-            fs::create_dir_all(fixture.game.loot_game_path()).unwrap();
-            fs::write(fixture.game.masterlist_path(), "Not a valid metadata file").unwrap();
-
-            fixture.game.load_metadata(Path::new("")).unwrap();
-
-            let messages = fixture.game.messages("en", false).unwrap();
-
-            assert_eq!(2, messages.len());
-            assert_eq!(MessageSource::ParsingMetadataFailed, messages[0].source);
-            assert_eq!(MessageSource::UnsortedLoadOrderCheck, messages[1].source);
-
-            fs::rename(fixture.game.masterlist_path(), fixture.game.userlist_path()).unwrap();
-
-            fixture.game.load_metadata(Path::new("")).unwrap();
-
-            let messages = fixture.game.messages("en", false).unwrap();
-
-            assert_eq!(2, messages.len());
-            assert_eq!(MessageSource::ParsingMetadataFailed, messages[0].source);
-            assert_eq!(MessageSource::UnsortedLoadOrderCheck, messages[1].source);
         }
     }
 

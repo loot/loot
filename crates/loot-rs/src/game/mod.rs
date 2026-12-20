@@ -542,12 +542,6 @@ impl Game {
     pub fn load_metadata(&self, prelude_path: &Path) -> Result<(), Error> {
         self.remove_messages_from(&[MessageSource::ParsingMetadataFailed]);
 
-        let old_masterlist_groups = self
-            .database
-            .read()
-            .map_err(|_e| DB_LOCK_POISONED)?
-            .groups(MergeMode::WithoutUserMetadata);
-
         let masterlist_path = self.masterlist_path();
 
         if masterlist_path.exists() {
@@ -607,14 +601,15 @@ impl Game {
             }
         }
 
-        let new_masterlist_groups = self
-            .database
-            .read()
-            .map_err(|_e| DB_LOCK_POISONED)?
-            .groups(MergeMode::WithoutUserMetadata);
+        Ok(())
+    }
 
-        let removed_group_names =
-            get_removed_groups(&old_masterlist_groups, &new_masterlist_groups);
+    pub(crate) fn recover_groups(
+        &self,
+        old_groups: &[Group],
+        new_groups: &[Group],
+    ) -> Result<(), Error> {
+        let removed_group_names = get_removed_groups(old_groups, new_groups);
 
         if !removed_group_names.is_empty() {
             let userlist_path = self.userlist_path();
@@ -622,7 +617,7 @@ impl Game {
             let mut inner = self.inner.write().map_err(|_e| GAME_LOCK_POISONED)?;
             let recovered = recover_removed_groups(
                 &mut inner,
-                &old_masterlist_groups,
+                old_groups,
                 &removed_group_names,
                 &userlist_path,
             )?;
@@ -648,7 +643,6 @@ impl Game {
             }
         }
 
-        self.check_for_recovered_groups();
         Ok(())
     }
 

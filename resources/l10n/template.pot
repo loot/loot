@@ -46,7 +46,7 @@ msgstr ""
 msgid "Parsing, merging and evaluating metadata…"
 msgstr ""
 
-#: crates/loot-rs/src/query.rs:277 src/gui/query/queries.cpp:283
+#: crates/loot-rs/src/query.rs:292 src/gui/query/queries.cpp:283
 msgid "Sorting load order…"
 msgstr ""
 
@@ -55,36 +55,36 @@ msgstr ""
 #. file. The placeholder is for
 #. additional detail about what went
 #. wrong.
-#: crates/loot-rs/src/state.rs:1087
+#: crates/loot-rs/src/state.rs:1098
 #, rust-format
 msgid "Error: Settings parsing failed. {0}"
 msgstr ""
 
 #. translators: --auto-sort and --game are command-line
 #. arguments and shouldn't be translated.
-#: crates/loot-rs/src/state.rs:1117
+#: crates/loot-rs/src/state.rs:1128
 msgid "Error: --auto-sort was passed but no --game parameter was provided."
 msgstr ""
 
-#: crates/loot-rs/src/state.rs:1138
+#: crates/loot-rs/src/state.rs:1149
 msgid "Error: --game-path was passed but no --game parameter was provided."
 msgstr ""
 
-#: crates/loot-rs/src/state.rs:1204
+#: crates/loot-rs/src/state.rs:1215
 #, rust-format
 msgid ""
 "The initial game with folder name \"{0}\" could not be set. If it is "
 "installed, try running its launcher then restarting LOOT."
 msgstr ""
 
-#: crates/loot-rs/src/state.rs:1251
+#: crates/loot-rs/src/state.rs:1262
 msgid ""
 "Your masterlist prelude repository URL and branch settings could not be "
 "migrated! You can check your LOOTDebugLog.txt (you can get to it through the "
 "File menu) for more information."
 msgstr ""
 
-#: crates/loot-rs/src/state.rs:1261
+#: crates/loot-rs/src/state.rs:1272
 msgid ""
 "Your masterlist repository URL and branch settings could not be migrated! "
 "You can check your LOOTDebugLog.txt (you can get to it through the File "
@@ -101,7 +101,7 @@ msgstr ""
 msgid "You have not sorted your load order this session."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:573
+#: crates/loot-rs/src/game/mod.rs:567
 #, rust-format
 msgid ""
 "An error occurred while parsing the metadata list(s): {0}.\n"
@@ -109,7 +109,7 @@ msgid ""
 "Try updating your masterlist to resolve the error."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:602
+#: crates/loot-rs/src/game/mod.rs:596
 #, rust-format
 msgid ""
 "An error occurred while parsing your userlist: {0}.\n"
@@ -123,7 +123,7 @@ msgid ""
 "({1})."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:643
+#: crates/loot-rs/src/game/mod.rs:638
 #, rust-format
 msgid ""
 "The group \"{0}\" has been removed from the masterlist but was referenced by "
@@ -131,7 +131,7 @@ msgid ""
 "group."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:683
+#: crates/loot-rs/src/game/mod.rs:677
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -139,23 +139,23 @@ msgid ""
 "include the \"(Recovered)\" suffix in their names."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1023
+#: crates/loot-rs/src/game/mod.rs:1017
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1171
+#: crates/loot-rs/src/game/mod.rs:1165
 #, rust-format
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1198
+#: crates/loot-rs/src/game/mod.rs:1192
 #, rust-format
 msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1210
+#: crates/loot-rs/src/game/mod.rs:1204
 #, rust-format
 msgid "The group \"{0}\" does not exist."
 msgstr ""

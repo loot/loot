@@ -72,6 +72,8 @@ impl Query for GetGameDataQuery {
         let prelude_path = self.prelude_path.as_path();
         let errors = Arc::new(Mutex::new(Vec::new()));
 
+        let old_groups = game.masterlist_groups();
+
         std::thread::scope(|scope| {
             let mut handles = Vec::new();
 
@@ -119,6 +121,19 @@ impl Query for GetGameDataQuery {
                 }
             }
         });
+
+        let new_groups = game.masterlist_groups();
+
+        if let Err(e) = game.recover_groups(&old_groups, &new_groups) {
+            log::error!("Error recovering groups: {e}");
+
+            match errors.lock() {
+                Ok(mut errors) => errors.push(e.to_string()),
+                Err(e) => log::error!("Failed to lock errors mutex: {e}"),
+            }
+        }
+
+        game.check_for_recovered_groups();
 
         match errors.lock() {
             Ok(errors) => {

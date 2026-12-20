@@ -777,12 +777,23 @@ impl LootState {
     }
 
     pub fn load_current_game_metadata(&self) -> Result<(), Error> {
-        self.game_manager
+        let game_manager = self
+            .game_manager
             .read()
-            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
-            .current_game()
-            .ok_or(NO_CURRENT_GAME)?
-            .load_metadata(&self.paths.prelude_path())
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?;
+        let game = game_manager.current_game().ok_or(NO_CURRENT_GAME)?;
+
+        let old_groups = game.masterlist_groups();
+
+        game.load_metadata(&self.paths.prelude_path())?;
+
+        let new_groups = game.masterlist_groups();
+
+        game.recover_groups(&old_groups, &new_groups)?;
+
+        game.check_for_recovered_groups();
+
+        Ok(())
     }
 
     pub fn check_for_current_game_recovered_groups(&self) -> Result<(), Error> {
