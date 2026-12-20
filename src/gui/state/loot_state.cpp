@@ -327,6 +327,10 @@ void LootState::hideCurrentGameMessage(std::string_view pluginName,
   this->getCurrentGame().hideMessage(pluginName, messageText);
 }
 
+std::filesystem::path LootState::getCurrentGameActivePluginsFilePath() const {
+  return this->getCurrentGame().getActivePluginsFilePath();
+}
+
 bool LootState::isCurrentGameLoadOrderAmbiguous() const {
   return this->getCurrentGame().isLoadOrderAmbiguous();
 }

@@ -2250,15 +2250,7 @@ void MainWindow::on_actionSort_triggered() {
 void MainWindow::on_actionApplySort_triggered() {
   try {
     state->applySortedLoadOrder(pluginItemModel->getPluginNames());
-
-    exitSortingState();
-
-    if (state->isCurrentGameLoadOrderAmbiguous()) {
-      actionFixAmbiguousLoadOrder->setEnabled(true);
-
-      showAmbiguousLoadOrderSetWarning(this, state->getCurrentGameId());
-    }
-  } catch (const SetLoadOrderException& e) {
+  } catch (const std::exception& e) {
     const auto logger = getLogger();
     if (logger) {
       logger->error("Caught an exception: {}", e.what());
@@ -2269,9 +2261,20 @@ void MainWindow::on_actionApplySort_triggered() {
             "is set to be read-only. If it is, unset it and try again. If "
             "it isn't, you can check your LOOTDebugLog.txt (you can get to "
             "it through the main menu) for more information."),
-        e.getActivePluginsFilePath().u8string());
+        state->getCurrentGameActivePluginsFilePath().u8string());
 
     handleError(errorMessage);
+    return;
+  }
+
+  try {
+    exitSortingState();
+
+    if (state->isCurrentGameLoadOrderAmbiguous()) {
+      actionFixAmbiguousLoadOrder->setEnabled(true);
+
+      showAmbiguousLoadOrderSetWarning(this, state->getCurrentGameId());
+    }
   } catch (const std::exception& e) {
     handleException(e);
   }

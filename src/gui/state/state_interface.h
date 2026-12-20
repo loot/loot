@@ -136,6 +136,7 @@ public:
   virtual void hideCurrentGameMessage(std::string_view pluginName,
                                       std::string_view messageText) = 0;
 
+  virtual std::filesystem::path getCurrentGameActivePluginsFilePath() const = 0;
   virtual bool isCurrentGameLoadOrderAmbiguous() const = 0;
   virtual std::vector<std::string> getCurrentGameLoadOrder() const = 0;
   virtual std::string getCurrentGameLoadOrderAsTextTable() const = 0;

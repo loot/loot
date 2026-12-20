@@ -39,12 +39,9 @@ void applySortedLoadOrder(gui::Game& game,
   if (logger) {
     logger->trace("User has accepted sorted load order, applying it.");
   }
-  try {
-    game.setLoadOrder(plugins);
-    counter.decrement();
-  } catch (const std::exception& e) {
-    throw SetLoadOrderException(e.what(), game.getActivePluginsFilePath());
-  }
+
+  game.setLoadOrder(plugins);
+  counter.decrement();
 }
 
 std::vector<std::pair<std::string, std::optional<short>>> cancelSort(
@@ -121,15 +118,6 @@ std::optional<PluginItem> clearPluginUserMetadata(gui::Game& game,
   }
 
   return std::nullopt;
-}
-
-SetLoadOrderException::SetLoadOrderException(
-    const char* what,
-    const std::filesystem::path& activePluginsFilePath) :
-    std::runtime_error(what), activePluginsFilePath(activePluginsFilePath) {}
-
-std::filesystem::path SetLoadOrderException::getActivePluginsFilePath() const {
-  return activePluginsFilePath;
 }
 
 GetGameDataQuery::GetGameDataQuery(

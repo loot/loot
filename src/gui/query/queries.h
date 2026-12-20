@@ -55,18 +55,6 @@ std::optional<PluginItem> clearPluginUserMetadata(gui::Game& game,
                                                   std::string_view language,
                                                   std::string_view pluginName);
 
-class SetLoadOrderException : public std::runtime_error {
-public:
-  explicit SetLoadOrderException(
-      const char* what,
-      const std::filesystem::path& activePluginsFilePath);
-
-  std::filesystem::path getActivePluginsFilePath() const;
-
-private:
-  std::filesystem::path activePluginsFilePath;
-};
-
 class GetGameDataQuery : public Query {
 public:
   GetGameDataQuery(gui::Game& game,

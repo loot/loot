@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.2\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-20 22:03+0000\n"
+"POT-Creation-Date: 2026-12-20 22:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -791,7 +791,7 @@ msgid "F&ilters"
 msgstr ""
 
 #: src/gui/qt/main_window.cpp:1222 src/gui/qt/main_window.cpp:1655
-#: src/gui/qt/main_window.cpp:2331
+#: src/gui/qt/main_window.cpp:2334
 msgid "Updating and parsing masterlist…"
 msgstr ""
 
@@ -991,7 +991,7 @@ msgstr ""
 msgid "About LOOT"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2268
+#: src/gui/qt/main_window.cpp:2260
 #, c++-format
 msgid ""
 "Oh no, something went wrong! This is usually because \"{0}\" is set to be "
@@ -1000,49 +1000,49 @@ msgid ""
 "information."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2533
+#: src/gui/qt/main_window.cpp:2536
 msgid "Identifying overlapping plugins…"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2656
+#: src/gui/qt/main_window.cpp:2659
 msgid "A backup of the current load order has been created."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2694
+#: src/gui/qt/main_window.cpp:2697
 msgid "Restored load order from backup."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2742
+#: src/gui/qt/main_window.cpp:2745
 msgid ""
 "Auto-sort has been cancelled as there is at least one error message "
 "displayed."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2801
+#: src/gui/qt/main_window.cpp:2804
 msgid "No masterlist update was necessary."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2820
+#: src/gui/qt/main_window.cpp:2823
 #, c++-format
 msgid "Masterlist updated to revision {0}."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2882
+#: src/gui/qt/main_window.cpp:2885
 msgid "No masterlist updates were necessary."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2905
+#: src/gui/qt/main_window.cpp:2908
 msgid ""
 "Masterlists updated for the following games:\n"
 "\n"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2967
+#: src/gui/qt/main_window.cpp:2970
 #, c++-format
 msgid "A [new release]({0}) of LOOT is available."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2982
+#: src/gui/qt/main_window.cpp:2985
 msgid ""
 "Failed to check for LOOT updates! You can check your LOOTDebugLog.txt (you "
 "can get to it through the main menu) for more information."
@@ -1504,22 +1504,22 @@ msgstr ""
 msgid "Add new game…"
 msgstr ""
 
-#: src/gui/query/queries.cpp:146
+#: src/gui/query/queries.cpp:134
 msgid "Parsing, merging and evaluating metadata…"
 msgstr ""
 
-#: src/gui/query/queries.cpp:295
+#: src/gui/query/queries.cpp:283
 msgid "Sorting load order…"
 msgstr ""
 
-#: src/gui/state/loot_state.cpp:614
+#: src/gui/state/loot_state.cpp:618
 msgid ""
 "Your masterlist prelude repository URL and branch settings could not be "
 "migrated! You can check your LOOTDebugLog.txt (you can get to it through the "
 "File menu) for more information."
 msgstr ""
 
-#: src/gui/state/loot_state.cpp:626
+#: src/gui/state/loot_state.cpp:630
 msgid ""
 "Your masterlist repository URL and branch settings could not be migrated! "
 "You can check your LOOTDebugLog.txt (you can get to it through the File "
@@ -1529,31 +1529,31 @@ msgstr ""
 #. translators: This error is displayed when LOOT is unable to
 #. load its own settings file. The placeholder is for additional
 #. detail about what went wrong.
-#: src/gui/state/loot_state.cpp:638
+#: src/gui/state/loot_state.cpp:642
 #, c++-format
 msgid "Error: Settings parsing failed. {0}"
 msgstr ""
 
 #. translators: --auto-sort and --game are command-line arguments and
 #. shouldn't be translated.
-#: src/gui/state/loot_state.cpp:662
+#: src/gui/state/loot_state.cpp:666
 msgid "Error: --auto-sort was passed but no --game parameter was provided."
 msgstr ""
 
 #. translators: --game and --game-path are command-line arguments and
 #. shouldn't be translated.
-#: src/gui/state/loot_state.cpp:673
+#: src/gui/state/loot_state.cpp:677
 msgid "Error: --game-path was passed but no --game parameter was provided."
 msgstr ""
 
-#: src/gui/state/loot_state.cpp:694
+#: src/gui/state/loot_state.cpp:698
 msgid ""
 "No supported games were detected. Try running the launcher(s) for the "
 "supported game(s) that you have installed (e.g. press \"Play\" in Steam or "
 "GOG Galaxy), then restarting LOOT."
 msgstr ""
 
-#: src/gui/state/loot_state.cpp:723
+#: src/gui/state/loot_state.cpp:727
 #, c++-format
 msgid ""
 "The initial game with folder name \"{0}\" could not be set. If it is "

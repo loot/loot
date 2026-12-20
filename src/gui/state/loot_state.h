@@ -112,6 +112,7 @@ public:
   void hideCurrentGameMessage(std::string_view pluginName,
                               std::string_view messageText) override;
 
+  std::filesystem::path getCurrentGameActivePluginsFilePath() const override;
   bool isCurrentGameLoadOrderAmbiguous() const override;
   std::vector<std::string> getCurrentGameLoadOrder() const override;
   std::string getCurrentGameLoadOrderAsTextTable() const override;
