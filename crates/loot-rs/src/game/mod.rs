@@ -852,38 +852,50 @@ impl Game {
     }
 
     #[must_use]
-    pub fn load_order_as_text_table(&self, load_order: &[&str]) -> String {
+    pub fn load_order_as_text_table<S: AsRef<str>>(&self, load_order: &[S]) -> String {
         use std::fmt::Write;
 
         let mut counts = ActivePluginCounts::default();
 
         let mut text = String::new();
         for plugin_name in load_order {
-            let Some(plugin) = self.plugin(plugin_name) else {
+            let Some(plugin) = self.plugin(plugin_name.as_ref()) else {
                 continue;
             };
 
-            let is_active = self.is_plugin_active(plugin_name);
+            let is_active = self.is_plugin_active(plugin_name.as_ref());
 
             #[expect(clippy::expect_used)]
             if is_active && plugin.is_light_plugin() {
-                write!(text, "254 FE {:3X} {}\r\n", counts.light, plugin_name)
-                    .expect("writing to a string should be infallible");
+                write!(
+                    text,
+                    "254 FE {:3X} {}\r\n",
+                    counts.light,
+                    plugin_name.as_ref()
+                )
+                .expect("writing to a string should be infallible");
                 counts.light += 1;
             } else if is_active && plugin.is_medium_plugin() {
-                write!(text, "253 FD {:2X} {}\r\n", counts.medium, plugin_name)
-                    .expect("writing to a string should be infallible");
+                write!(
+                    text,
+                    "253 FD {:2X} {}\r\n",
+                    counts.medium,
+                    plugin_name.as_ref()
+                )
+                .expect("writing to a string should be infallible");
                 counts.medium += 1;
             } else if is_active {
                 write!(
                     text,
                     "{:3} {:2X}     {}\r\n",
-                    counts.full, counts.full, plugin_name
+                    counts.full,
+                    counts.full,
+                    plugin_name.as_ref()
                 )
                 .expect("writing to a string should be infallible");
                 counts.full += 1;
             } else {
-                write!(text, "           {plugin_name}\r\n")
+                write!(text, "           {}\r\n", plugin_name.as_ref())
                     .expect("writing to a string should be infallible");
             }
         }

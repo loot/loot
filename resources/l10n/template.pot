@@ -90,23 +90,23 @@ msgid ""
 "include the \"(Recovered)\" suffix in their names."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1011
+#: crates/loot-rs/src/game/mod.rs:1023
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1159
+#: crates/loot-rs/src/game/mod.rs:1171
 #, rust-format
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1186
+#: crates/loot-rs/src/game/mod.rs:1198
 #, rust-format
 msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1198
+#: crates/loot-rs/src/game/mod.rs:1210
 #, rust-format
 msgid "The group \"{0}\" does not exist."
 msgstr ""
