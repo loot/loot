@@ -90,10 +90,10 @@ pub fn is_installed(
 
 /// Finds all installed games, updating and returning the settings list.
 #[must_use]
-pub fn find_installed_games(
+pub fn find_installed_games<P: AsRef<Path>, S: AsRef<str>>(
     mut games_settings: Vec<GameSettings>,
-    xbox_gaming_root_paths: &[&Path],
-    preferred_ui_languages: &[&str],
+    xbox_gaming_root_paths: &[P],
+    preferred_ui_languages: &[S],
 ) -> Vec<GameSettings> {
     let heroic_config_paths = get_heroic_games_launcher_config_paths();
 
@@ -116,9 +116,9 @@ fn is_valid_game_path(game_id: GameId, master_filename: &str, game_path: &Path) 
         && game_id.executable_exists(game_path)
 }
 
-fn localised_game_install_path(
+fn localised_game_install_path<S: AsRef<str>>(
     game_id: GameId,
-    preferred_languages: &[&str],
+    preferred_languages: &[S],
     mut paths: Vec<LocalisedGameInstallPath>,
 ) -> Option<PathBuf> {
     paths.sort_by_cached_key(|p| find_language_index(p, preferred_languages));
@@ -137,9 +137,9 @@ fn localised_game_install_path(
         .map(|p| p.install_path)
 }
 
-fn find_language_index(
+fn find_language_index<S: AsRef<str>>(
     localised_path: &LocalisedGameInstallPath,
-    preferred_languages: &[&str],
+    preferred_languages: &[S],
 ) -> usize {
     // The input languages are two-letter ISO-639-1 codes.
     // Preferred languages may be ISO-639-1 codes or they may be more
@@ -148,18 +148,23 @@ fn find_language_index(
     // index so that its path is sorted after those that do appear in the list.
     preferred_languages
         .iter()
-        .position(|l| l.starts_with(localised_path.language))
+        .position(|l| l.as_ref().starts_with(localised_path.language))
         .unwrap_or(preferred_languages.len())
 }
 
 /// Updates the installed games settings in-place, adding new settings for new
 /// installs and updating paths for existing ones.
-fn update_installed_games_settings<R: ReadRegistry, P: AsRef<Path>>(
+fn update_installed_games_settings<
+    R: ReadRegistry,
+    PH: AsRef<Path>,
+    PX: AsRef<Path>,
+    S: AsRef<str>,
+>(
     games_settings: &mut Vec<GameSettings>,
     registry: &R,
-    heroic_config_paths: &[P],
-    xbox_gaming_root_paths: &[&Path],
-    preferred_ui_languages: &[&str],
+    heroic_config_paths: &[PH],
+    xbox_gaming_root_paths: &[PX],
+    preferred_ui_languages: &[S],
 ) {
     let game_installs = find_all_game_installs(
         registry,

@@ -281,9 +281,9 @@ fn find_egs_game_local_path(
     )?))
 }
 
-fn find_egs_game_install(
+fn find_egs_game_install<S: AsRef<str>>(
     heroic_config_path: &Path,
-    preferred_ui_languages: &[&str],
+    preferred_ui_languages: &[S],
     game: &HeroicGame,
 ) -> Result<Option<GameInstall>, Error> {
     let Some(egs_game_id) = EgsGameId::from_game_id(game.game_id) else {
@@ -320,10 +320,10 @@ impl HeroicGameSource {
         }
     }
 
-    fn find_game_install(
+    fn find_game_install<S: AsRef<str>>(
         self,
         heroic_config_path: &Path,
-        preferred_ui_languages: &[&str],
+        preferred_ui_languages: &[S],
         game: &HeroicGame,
     ) -> Result<Option<GameInstall>, Error> {
         match self {
@@ -344,9 +344,9 @@ impl std::fmt::Display for HeroicGameSource {
     }
 }
 
-fn find_game_installs_for_source(
+fn find_game_installs_for_source<S: AsRef<str>>(
     heroic_config_path: &Path,
-    preferred_ui_languages: &[&str],
+    preferred_ui_languages: &[S],
     source: HeroicGameSource,
 ) -> Vec<GameInstall> {
     match source.get_installed_games(heroic_config_path) {
@@ -379,9 +379,9 @@ fn find_game_installs_for_source(
     }
 }
 
-pub(super) fn find_game_installs(
+pub(super) fn find_game_installs<S: AsRef<str>>(
     heroic_config_path: &Path,
-    preferred_ui_languages: &[&str],
+    preferred_ui_languages: &[S],
 ) -> Vec<GameInstall> {
     let mut installs = Vec::new();
 
@@ -598,7 +598,10 @@ mod tests {
 
         assert!(get_installed_gog_games(&fixture.root_path).is_err());
         assert!(get_installed_egs_games(&fixture.root_path).is_err());
-        assert_eq_empty_slice!(GameInstall, find_game_installs(&fixture.root_path, &[]));
+        assert_eq_empty_slice!(
+            GameInstall,
+            find_game_installs::<&str>(&fixture.root_path, &[])
+        );
     }
 
     mod get_installed_gog_games {
@@ -813,7 +816,10 @@ mod tests {
                 }]
             }));
 
-            assert_eq_empty_slice!(GameInstall, find_game_installs(&fixture.root_path, &[]));
+            assert_eq_empty_slice!(
+                GameInstall,
+                find_game_installs::<&str>(&fixture.root_path, &[])
+            );
         }
 
         #[test]
@@ -826,7 +832,10 @@ mod tests {
                 }
             }));
 
-            assert_eq_empty_slice!(GameInstall, find_game_installs(&fixture.root_path, &[]));
+            assert_eq_empty_slice!(
+                GameInstall,
+                find_game_installs::<&str>(&fixture.root_path, &[])
+            );
         }
 
         #[cfg(not(windows))]
@@ -842,7 +851,7 @@ mod tests {
                 }]
             }));
 
-            let installs = find_game_installs(&fixture.root_path, &[]);
+            let installs = find_game_installs::<&str>(&fixture.root_path, &[]);
 
             assert_eq!(1, installs.len());
             assert_game_install(
@@ -867,7 +876,10 @@ mod tests {
                 }]
             }));
 
-            assert_eq_empty_slice!(GameInstall, find_game_installs(&fixture.root_path, &[]));
+            assert_eq_empty_slice!(
+                GameInstall,
+                find_game_installs::<&str>(&fixture.root_path, &[])
+            );
         }
 
         #[cfg(not(windows))]
@@ -891,7 +903,10 @@ mod tests {
                 }),
             );
 
-            assert_eq_empty_slice!(GameInstall, find_game_installs(&fixture.root_path, &[]));
+            assert_eq_empty_slice!(
+                GameInstall,
+                find_game_installs::<&str>(&fixture.root_path, &[])
+            );
         }
 
         #[test]
@@ -936,7 +951,7 @@ mod tests {
                 );
             }
 
-            let installs = find_game_installs(&fixture.root_path, &[]);
+            let installs = find_game_installs::<&str>(&fixture.root_path, &[]);
 
             assert_eq!(2, installs.len());
             #[cfg(windows)]

@@ -237,10 +237,10 @@ fn ends_with_ignore_ascii_case(os_string: &OsStr, suffix: &str) -> bool {
             .all(|(string_byte, suffix_byte)| string_byte.eq_ignore_ascii_case(suffix_byte))
 }
 
-pub(super) fn find_game_install_path(
+pub(super) fn find_game_install_path<S: AsRef<str>>(
     game_id: EgsGameId,
     root_install_path: &Path,
-    preferred_ui_languages: &[&str],
+    preferred_ui_languages: &[S],
 ) -> Option<PathBuf> {
     localised_game_install_path(
         game_id.into(),
@@ -250,10 +250,10 @@ pub(super) fn find_game_install_path(
 }
 
 #[cfg(windows)]
-pub(super) fn find_game_installs<T: ReadRegistry>(
-    registry: &T,
+pub(super) fn find_game_installs<R: ReadRegistry, S: AsRef<str>>(
+    registry: &R,
     game_id: GameId,
-    preferred_ui_languages: &[&str],
+    preferred_ui_languages: &[S],
 ) -> Option<GameInstall> {
     let egs_game_id = EgsGameId::from_game_id(game_id)?;
 
@@ -284,10 +284,10 @@ pub(super) fn find_game_installs<T: ReadRegistry>(
 }
 
 #[cfg(not(windows))]
-pub(super) fn find_game_installs<T: ReadRegistry>(
-    _registry: &T,
+pub(super) fn find_game_installs<R: ReadRegistry, S: AsRef<str>>(
+    _registry: &R,
     _game_id: GameId,
-    _preferred_ui_languages: &[&str],
+    _preferred_ui_languages: &[S],
 ) -> Option<GameInstall> {
     // Although Epic Games are working on native Linux support for their
     // launcher, only a preview build is currently available. Until that's
@@ -432,7 +432,7 @@ mod tests {
         fn should_not_panic_for_any_game_id(game_id: GameId) {
             let registry = TestRegistry::default();
 
-            drop(find_game_installs(&registry, game_id, &[]));
+            drop(find_game_installs::<_, &str>(&registry, game_id, &[]));
         }
 
         #[test]

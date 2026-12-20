@@ -39,11 +39,11 @@ fn deduplicate_game_installs(game_installs: &[GameInstall]) -> Vec<GameInstall> 
 }
 
 /// Search for installed copies of the given game, and return all those found.
-fn find_game_installs<T: ReadRegistry>(
-    registry: &T,
+fn find_game_installs<R: ReadRegistry, P: AsRef<Path>, S: AsRef<str>>(
+    registry: &R,
     game_id: GameId,
-    xbox_gaming_root_paths: &[&Path],
-    preferred_ui_languages: &[&str],
+    xbox_gaming_root_paths: &[P],
+    preferred_ui_languages: &[S],
 ) -> Vec<GameInstall> {
     log::trace!("Checking if game \"{}\" is installed.", game_id.game_name());
 
@@ -82,11 +82,16 @@ fn increment_game_source_count(
 }
 
 /// Find all game installs from all sources, deduplicated.
-pub(super) fn find_all_game_installs<R: ReadRegistry, P: AsRef<Path>>(
+pub(super) fn find_all_game_installs<
+    R: ReadRegistry,
+    PH: AsRef<Path>,
+    PX: AsRef<Path>,
+    S: AsRef<str>,
+>(
     registry: &R,
-    heroic_config_paths: &[P],
-    xbox_gaming_root_paths: &[&Path],
-    preferred_ui_languages: &[&str],
+    heroic_config_paths: &[PH],
+    xbox_gaming_root_paths: &[PX],
+    preferred_ui_languages: &[S],
 ) -> Vec<GameInstall> {
     let mut installs = Vec::new();
 
@@ -382,7 +387,7 @@ mod tests {
             }
 
             fn find_installs(&self) -> Vec<GameInstall> {
-                find_game_installs(
+                find_game_installs::<_, _, &str>(
                     &self.registry,
                     GameId::TES5SE,
                     &[&self.xbox_gaming_root_path],
@@ -403,7 +408,12 @@ mod tests {
         fn should_return_empty_when_no_games_are_installed() {
             assert_eq_empty_slice!(
                 GameInstall,
-                find_game_installs(&TestRegistry::default(), GameId::TES5SE, &[], &[])
+                find_game_installs::<_, &Path, &str>(
+                    &TestRegistry::default(),
+                    GameId::TES5SE,
+                    &[],
+                    &[]
+                )
             );
         }
 

@@ -86,10 +86,10 @@ impl MsGameId {
     }
 }
 
-fn find_microsoft_store_game_install(
+fn find_microsoft_store_game_install<P: AsRef<Path>, S: AsRef<str>>(
     game_id: GameId,
-    xbox_gaming_root_paths: &[&Path],
-    preferred_ui_languages: &[&str],
+    xbox_gaming_root_paths: &[P],
+    preferred_ui_languages: &[S],
 ) -> Option<GameInstall> {
     let ms_game_id = MsGameId::from_game_id(game_id)?;
 
@@ -100,7 +100,7 @@ fn find_microsoft_store_game_install(
     // location path out of that file. The game folders within that location
     // have fixed names.
     xbox_gaming_root_paths.iter().find_map(|xbox_path| {
-        let location_path = ms_game_id.game_content_path(xbox_path);
+        let location_path = ms_game_id.game_content_path(xbox_path.as_ref());
         let paths_to_check = ms_game_id.game_localisation_directories(&location_path);
 
         localised_game_install_path(game_id, preferred_ui_languages, paths_to_check).map(
@@ -114,10 +114,10 @@ fn find_microsoft_store_game_install(
     })
 }
 
-pub(super) fn find_game_installs(
+pub(super) fn find_game_installs<P: AsRef<Path>, S: AsRef<str>>(
     game_id: GameId,
-    xbox_gaming_root_paths: &[&Path],
-    preferred_ui_languages: &[&str],
+    xbox_gaming_root_paths: &[P],
+    preferred_ui_languages: &[S],
 ) -> Vec<GameInstall> {
     find_microsoft_store_game_install(game_id, xbox_gaming_root_paths, preferred_ui_languages)
         .into_iter()
@@ -236,7 +236,7 @@ mod tests {
             let tempdir = tempdir().unwrap();
             let expected_install_path = create_game_install(tempdir.path(), game_id);
 
-            let installs = find_game_installs(game_id, &[tempdir.path()], &[]);
+            let installs = find_game_installs::<_, &str>(game_id, &[tempdir.path()], &[]);
 
             assert_single_microsoft_install(&installs, game_id, &expected_install_path);
         }
@@ -246,7 +246,7 @@ mod tests {
             let tempdir = tempdir().unwrap();
             let [_, italian_path] = create_oblivion_language_paths(tempdir.path());
 
-            let installs = find_game_installs(GameId::TES4, &[tempdir.path()], &[]);
+            let installs = find_game_installs::<_, &str>(GameId::TES4, &[tempdir.path()], &[]);
 
             assert_single_microsoft_install(&installs, GameId::TES4, &italian_path);
         }
