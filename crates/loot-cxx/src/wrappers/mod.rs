@@ -11,6 +11,7 @@ pub mod libloot;
 pub mod metadata_revision;
 pub mod os;
 pub mod settings;
+pub mod state;
 
 pub fn set_up_translations(locale: &str, locales_path: &str) -> Result<(), loot_rs::Error> {
     loot_rs::set_up_translations(locale, Path::new(locales_path))

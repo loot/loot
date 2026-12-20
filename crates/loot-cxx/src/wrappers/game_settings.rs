@@ -24,6 +24,15 @@ impl From<&loot_rs::HiddenMessage> for ffi::HiddenMessage {
     }
 }
 
+impl From<loot_rs::HiddenMessage> for ffi::HiddenMessage {
+    fn from(value: loot_rs::HiddenMessage) -> Self {
+        ffi::HiddenMessage {
+            pluginName: value.plugin_name.unwrap_or_default(),
+            text: value.text,
+        }
+    }
+}
+
 impl From<Box<GameSettings>> for loot_rs::GameSettings {
     fn from(value: Box<GameSettings>) -> Self {
         value.0

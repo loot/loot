@@ -40,6 +40,10 @@ use wrappers::{
     },
     set_up_translations,
     settings::{LootSettings, default_loot_settings, find_preferred_language},
+    state::{
+        LootPaths, LootState, OptionalPluginItem, ProgressCallback, QueryContext, QueryHandle,
+        QueryResultHandle, new_loot_paths, new_loot_state,
+    },
     to_sourced_messages,
 };
 
@@ -142,7 +146,7 @@ pub(crate) mod ffi {
     }
 
     #[derive(Clone, Debug)]
-    struct MetadataRevision {
+    pub struct MetadataRevision {
         pub id: String,
         pub date: String,
     }
@@ -172,6 +176,22 @@ pub(crate) mod ffi {
         pub masterlistMigrationFailed: bool,
     }
 
+    pub struct InstalledGame {
+        pub name: String,
+        pub folder_name: String,
+    }
+
+    pub struct LoadOrderPlugin {
+        pub name: String,
+        pub hasLoadOrderIndex: bool,
+        pub loadOrderIndex: u32,
+    }
+
+    pub struct OptionalWindowPosition {
+        pub isSome: bool,
+        pub value: WindowPosition,
+    }
+
     #[derive(Copy, Clone, Debug, Default)]
     pub struct WindowPosition {
         pub top: i32,
@@ -181,6 +201,7 @@ pub(crate) mod ffi {
         pub maximised: bool,
     }
 
+    #[derive(Copy, Clone)]
     pub struct FilterSettings {
         pub hideVersionNumbers: bool,
         pub hideCRCs: bool,
@@ -215,6 +236,49 @@ pub(crate) mod ffi {
         pub message_type: MessageType,
         pub source: MessageSource,
         pub text: String,
+    }
+
+    pub struct PluginItemLocation {
+        pub name: String,
+        pub url: String,
+    }
+
+    pub struct PluginItem {
+        pub game_id: GameId,
+        pub name: String,
+        pub hasLoadOrderIndex: bool,
+        pub loadOrderIndex: u32,
+        pub hasCrc: bool,
+        pub crc: u32,
+        pub hasVersion: bool,
+        pub version: String,
+        pub hasGroup: bool,
+        pub group: String,
+        pub hasCleaningUtility: bool,
+        pub cleaningUtility: String,
+        pub isActive: bool,
+        pub isDirty: bool,
+        pub isEmpty: bool,
+        pub isMaster: bool,
+        pub isBlueprintMaster: bool,
+        pub isLightPlugin: bool,
+        pub isMediumPlugin: bool,
+        pub loadsArchive: bool,
+        pub hasUserMetadata: bool,
+        pub isCreationClubPlugin: bool,
+        pub hasLoadAfterMetadata: bool,
+        pub hasLoadAfterUserMetadata: bool,
+        pub hasLoadOrderMetadata: bool,
+        pub currentTags: Vec<String>,
+        pub addTags: Vec<String>,
+        pub removeTags: Vec<String>,
+        pub messages: Vec<SourcedMessage>,
+        pub locations: Vec<PluginItemLocation>,
+    }
+
+    pub struct OverlappingPluginItem {
+        pub item: PluginItem,
+        pub overlaps: bool,
     }
 
     pub struct OptionalU32 {
@@ -256,6 +320,13 @@ pub(crate) mod ffi {
         cyclicInteraction,
         conditionEvalFailed,
         parsingMetadataFailed,
+    }
+
+    pub enum QueryResultKind {
+        pluginItems,
+        overlappingPlugins,
+        error,
+        consumed,
     }
 
     #[derive(Debug)]
@@ -430,6 +501,275 @@ pub(crate) mod ffi {
         pub fn file_exists(&self, file: &str) -> bool;
 
         pub fn metadata_as_bbcode_yaml(&self, plugin_name: &str) -> Result<String>;
+    }
+
+    extern "Rust" {
+        type LootPaths;
+
+        pub fn new_loot_paths(app_path: &str, data_path: &str) -> Result<Box<LootPaths>>;
+
+        pub fn log_path(&self) -> String;
+    }
+
+    extern "Rust" {
+        type LootState;
+
+        pub fn new_loot_state(paths: Box<LootPaths>) -> Box<LootState>;
+
+        pub fn init(
+            &mut self,
+            cmd_line_game: &str,
+            cmd_line_game_path: &str,
+            auto_sort: bool,
+        ) -> Result<()>;
+
+        pub fn is_first_run(&self) -> bool;
+
+        pub fn init_messages(&self) -> Vec<SourcedMessage>;
+
+        pub fn get_installed_games(&self) -> Vec<InstalledGame>;
+
+        pub fn has_unapplied_changes(&self) -> bool;
+
+        pub fn increment_unapplied_change_count(&self);
+
+        pub fn decrement_unapplied_change_count(&self);
+
+        pub fn create_loot_data_backup(&self) -> Result<String>;
+
+        pub fn get_current_language_locale(&self) -> String;
+
+        pub fn get_theme(&self) -> String;
+
+        pub fn get_prelude_source(&self) -> String;
+
+        pub fn is_auto_sort_enabled(&self) -> bool;
+
+        pub fn is_masterlist_update_before_sort_enabled(&self) -> bool;
+
+        pub fn is_loot_update_check_enabled(&self) -> bool;
+
+        pub fn is_no_sorting_changes_dialog_enabled(&self) -> bool;
+
+        pub fn get_filters(&self) -> FilterSettings;
+
+        pub fn has_current_game(&self) -> Result<bool>;
+
+        pub fn current_game_id(&self) -> Result<GameId>;
+
+        pub fn current_game_name(&self) -> Result<String>;
+
+        pub fn current_game_folder_name(&self) -> Result<String>;
+
+        pub fn does_current_game_support_light_plugins(&self) -> Result<bool>;
+
+        pub fn does_current_game_support_medium_plugins(&self) -> Result<bool>;
+
+        pub fn current_game_load_order(&self) -> Result<Vec<String>>;
+
+        pub fn current_game_given_load_order_as_text_table(&self) -> Result<String>;
+
+        pub fn current_game_load_order_as_text_table(
+            &self,
+            plugin_names: &[&str],
+        ) -> Result<String>;
+
+        pub fn is_current_game_load_order_ambiguous(&self) -> Result<bool>;
+
+        pub fn current_game_plugin_count(&self) -> Result<usize>;
+
+        pub fn current_game_file_exists(&self, file: &str) -> Result<bool>;
+
+        pub fn current_game_masterlist_source(&self) -> Result<String>;
+
+        pub fn current_game_masterlist_path(&self) -> Result<String>;
+
+        pub fn current_game_old_messages_path(&self) -> Result<String>;
+
+        pub fn current_game_active_plugins_file_path(&self) -> Result<String>;
+
+        pub fn find_current_game_load_order_backups(&self) -> Result<Vec<LoadOrderBackup>>;
+
+        pub fn set_current_game_load_order(&self, load_order: &[&str]) -> Result<()>;
+
+        pub fn back_up_current_load_order(&self, name: &str) -> Result<()>;
+
+        pub fn redate_current_game_plugins(&self) -> Result<()>;
+
+        pub fn create_masterlist_revision_summary(&self) -> Result<MetadataRevision>;
+
+        pub fn metadata_as_bbcode_yaml(&self, plugin_name: &str) -> Result<String>;
+
+        pub fn current_game_known_bash_tags(&self) -> Result<Vec<String>>;
+
+        pub fn update_last_game(&mut self) -> Result<()>;
+
+        pub fn update_last_version(&mut self);
+
+        pub fn save_settings(&self) -> Result<()>;
+
+        pub fn loot_data_path(&self) -> String;
+
+        pub fn themes_path(&self) -> String;
+
+        pub fn prelude_path(&self) -> String;
+
+        pub fn readme_path(&self) -> String;
+
+        pub fn get_main_window_position(&self) -> OptionalWindowPosition;
+
+        pub fn get_groups_editor_window_position(&self) -> OptionalWindowPosition;
+
+        pub fn get_compare_load_orders_window_position(&self) -> OptionalWindowPosition;
+
+        pub fn get_general_settings(&self) -> GeneralSettings;
+
+        pub fn get_game_settings(&self) -> Vec<Box<GameSettings>>;
+
+        pub fn get_languages(&self) -> Vec<Language>;
+
+        pub fn store_main_window_position(&mut self, position: WindowPosition);
+
+        pub fn store_groups_editor_window_position(&mut self, position: WindowPosition);
+
+        pub fn store_compare_load_orders_window_position(&mut self, position: WindowPosition);
+
+        pub fn store_filters(&mut self, filters: FilterSettings);
+
+        pub fn record_current_game_hidden_messages(&mut self) -> Result<()>;
+
+        pub fn record_settings(
+            &mut self,
+            general_settings: GeneralSettings,
+            game_settings: Vec<Box<GameSettings>>,
+        ) -> Result<()>;
+
+        pub fn current_game_hidden_messages(&self) -> Result<Vec<HiddenMessage>>;
+
+        pub fn plugin_has_hidden_messages(&self, plugin_name: &str) -> Result<bool>;
+
+        pub fn has_hidden_general_messages(&self) -> Result<bool>;
+
+        pub fn set_current_game_hidden_messages(
+            &self,
+            hidden_messages: Vec<HiddenMessage>,
+        ) -> Result<()>;
+
+        pub fn hide_current_game_message(
+            &self,
+            plugin_name: &str,
+            message_text: &str,
+        ) -> Result<()>;
+
+        pub fn current_game_general_messages(&self) -> Result<Vec<SourcedMessage>>;
+
+        pub fn current_game_masterlist_groups(&self) -> Result<Vec<Box<Group>>>;
+
+        pub fn current_game_user_groups(&self) -> Result<Vec<Box<Group>>>;
+
+        pub fn current_game_group_names(&self) -> Result<Vec<String>>;
+
+        pub fn load_current_game_metadata(&self) -> Result<()>;
+
+        pub fn check_for_current_game_recovered_groups(&self) -> Result<()>;
+
+        pub fn append_current_game_message(&self, message: SourcedMessage) -> Result<()>;
+
+        pub fn set_current_game_user_groups(&self, groups: Vec<Box<Group>>) -> Result<()>;
+
+        pub fn add_current_game_user_metadata(&self, metadata: Box<PluginMetadata>) -> Result<()>;
+
+        pub fn apply_current_game_user_metadata(&self, metadata: Box<PluginMetadata>)
+        -> Result<()>;
+
+        pub fn current_game_user_metadata(
+            &self,
+            plugin_name: &str,
+        ) -> Result<Box<OptionalPluginMetadata>>;
+
+        pub fn current_game_non_user_metadata(
+            &self,
+            plugin_name: &str,
+        ) -> Result<Box<OptionalPluginMetadata>>;
+
+        pub fn clear_current_game_user_metadata(
+            &self,
+            plugin_name: &str,
+        ) -> Result<Box<OptionalPluginItem>>;
+
+        pub fn clear_all_current_game_user_metadata(&self) -> Result<Vec<PluginItem>>;
+
+        pub fn save_current_game_user_metadata(&self) -> Result<()>;
+
+        pub fn load_group_node_positions(&self) -> Result<Vec<NamedNodePosition>>;
+
+        pub fn save_group_node_positions(&self, positions: Vec<NamedNodePosition>) -> Result<()>;
+
+        pub fn cancel_sort(&self) -> Result<Vec<LoadOrderPlugin>>;
+
+        pub fn apply_sorted_load_order(&self, plugin_names: &[String]) -> Result<()>;
+
+        pub fn create_plugin_item(
+            &self,
+            plugin_name: &str,
+            load_order: &[String],
+        ) -> Result<Box<OptionalPluginItem>>;
+
+        pub fn create_plugin_items(&self) -> Result<Vec<PluginItem>>;
+
+        pub unsafe fn create_change_game_query(
+            &self,
+            game_folder_name: &str,
+            callback: *mut ProgressCallback,
+            context: *mut QueryContext,
+        ) -> Result<Box<QueryHandle>>;
+
+        pub unsafe fn create_get_game_data_query(
+            &self,
+            callback: *mut ProgressCallback,
+            context: *mut QueryContext,
+        ) -> Box<QueryHandle>;
+
+        pub fn create_get_overlapping_plugins_query(&self, plugin_name: &str) -> Box<QueryHandle>;
+
+        pub unsafe fn create_sort_plugins_query(
+            &self,
+            callback: *mut ProgressCallback,
+            context: *mut QueryContext,
+        ) -> Box<QueryHandle>;
+    }
+
+    extern "Rust" {
+        type QueryContext;
+        type ProgressCallback;
+    }
+
+    extern "Rust" {
+        type QueryHandle;
+
+        pub fn execute_logic(&mut self) -> Box<QueryResultHandle>;
+    }
+
+    extern "Rust" {
+        type QueryResultHandle;
+
+        pub fn kind(&self) -> QueryResultKind;
+
+        pub fn is_error(&self) -> bool;
+
+        pub fn error_message(&self) -> Result<String>;
+
+        pub fn take_plugin_items(&mut self) -> Result<Vec<PluginItem>>;
+
+        pub fn take_overlapping_plugin_items(&mut self) -> Result<Vec<OverlappingPluginItem>>;
+    }
+
+    extern "Rust" {
+        type OptionalPluginItem;
+
+        pub fn is_some(&self) -> bool;
+
+        pub fn take(&mut self) -> Result<PluginItem>;
     }
 
     extern "Rust" {
