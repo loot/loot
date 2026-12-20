@@ -31,6 +31,7 @@
 #include <QtWidgets/QLineEdit>
 #include <QtWidgets/QWidget>
 
+#include "gui/state/game/game_settings.h"
 #include "gui/state/loot_settings.h"
 
 namespace loot {

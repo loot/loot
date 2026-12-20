@@ -30,10 +30,6 @@
 
 namespace loot {
 namespace test {
-TEST(GetPreferredUILanguages, shouldReturnAtLeastOneLanguage) {
-  EXPECT_FALSE(getPreferredUILanguages().empty());
-}
-
 // MSVC interprets source files in the default code page, so
 // for me u8"\xC3\x9C" != u8"\u00DC", which is a lot of fun.
 // To avoid insanity, write non-ASCII characters as \uXXXX escapes.

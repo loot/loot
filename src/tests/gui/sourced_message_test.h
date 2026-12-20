@@ -78,27 +78,6 @@ TEST(CreatePlainTextSourcedMessage, shouldEscapeMarkdownSpecialCharacters) {
       R"raw(normal text\\\`\*\_\{\}\[\]\(\)\#\+\-\.\!)raw";
   EXPECT_EQ(expectedText, message.text);
 }
-
-TEST(ToSourcedMessages, shouldSkipAnyMessagesWithoutContentInTheGivenLanguage) {
-  const std::vector<Message> messages{
-      Message(MessageType::say,
-              {MessageContent("1_en", "en"), MessageContent("1_fr", "fr")}),
-      Message(MessageType::warn, std::vector<MessageContent>()),
-      Message(MessageType::error,
-              {MessageContent("3_en", "en"), MessageContent("3_fr", "fr")}),
-  };
-
-  const auto sourcedMessages =
-      toSourcedMessages(messages, MessageSource::init, "fr");
-
-  ASSERT_EQ(2, sourcedMessages.size());
-  EXPECT_EQ(MessageType::say, sourcedMessages[0].type);
-  EXPECT_EQ(MessageSource::init, sourcedMessages[0].source);
-  EXPECT_EQ("1_fr", sourcedMessages[0].text);
-  EXPECT_EQ(MessageType::error, sourcedMessages[1].type);
-  EXPECT_EQ(MessageSource::init, sourcedMessages[1].source);
-  EXPECT_EQ("3_fr", sourcedMessages[1].text);
-}
 }
 
 #endif

@@ -28,14 +28,8 @@ set(LOOT_SRC_TESTS_GUI_CPP_FILES
     "${CMAKE_SOURCE_DIR}/src/tests/gui/main.cpp")
 
 set(LOOT_SRC_TESTS_GUI_H_FILES
-    "${CMAKE_SOURCE_DIR}/src/tests/gui/state/change_count_test.h"
-    "${CMAKE_SOURCE_DIR}/src/tests/gui/state/game/detection_test.h"
     "${CMAKE_SOURCE_DIR}/src/tests/gui/state/game/game_test.h"
     "${CMAKE_SOURCE_DIR}/src/tests/gui/state/game/game_settings_test.h"
-    "${CMAKE_SOURCE_DIR}/src/tests/gui/state/game/games_manager_test.h"
-    "${CMAKE_SOURCE_DIR}/src/tests/gui/state/game/group_node_positions_test.h"
-    "${CMAKE_SOURCE_DIR}/src/tests/gui/state/loot_paths_test.h"
-    "${CMAKE_SOURCE_DIR}/src/tests/gui/state/loot_settings_test.h"
     "${CMAKE_SOURCE_DIR}/src/tests/gui/qt/helpers_test.h"
     "${CMAKE_SOURCE_DIR}/src/tests/gui/qt/tasks/tasks_test.h"
     "${CMAKE_SOURCE_DIR}/src/tests/gui/helpers_test.h"
@@ -66,7 +60,6 @@ set(LIBLOOT_FILES
     "${PROJECT_SOURCE_DIR}/src/libloot/metadata/plugin_cleaning_data.cpp"
     "${PROJECT_SOURCE_DIR}/src/libloot/metadata/plugin_metadata.cpp"
     "${PROJECT_SOURCE_DIR}/src/libloot/metadata/tag.cpp"
-    "${PROJECT_SOURCE_DIR}/src/libloot/plugin.cpp"
     "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/api_decorator.h"
     "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/enum/log_level.h"
     "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/enum/message_type.h"
@@ -80,9 +73,7 @@ set(LIBLOOT_FILES
     "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/plugin_cleaning_data.h"
     "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/plugin_metadata.h"
     "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/metadata/tag.h"
-    "${PROJECT_SOURCE_DIR}/src/libloot/include/loot/plugin_interface.h"
-    "${PROJECT_SOURCE_DIR}/src/libloot/convert.h"
-    "${PROJECT_SOURCE_DIR}/src/libloot/plugin.h")
+    "${PROJECT_SOURCE_DIR}/src/libloot/convert.h")
 
 set(LOOT_GUI_TESTS_ALL_SOURCES
     ${LOOT_SRC_TESTS_GUI_CPP_FILES}
@@ -95,17 +86,11 @@ set(LOOT_GUI_TESTS_ALL_SOURCES
     "${CMAKE_SOURCE_DIR}/src/gui/qt/helpers.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/qt/tasks/tasks.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/query/queries.cpp"
-    "${CMAKE_SOURCE_DIR}/src/gui/state/game/detection.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/state/game/game.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/state/game/game_id.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/state/game/game_settings.cpp"
-    "${CMAKE_SOURCE_DIR}/src/gui/state/game/games_manager.cpp"
-    "${CMAKE_SOURCE_DIR}/src/gui/state/game/group_node_positions.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/state/game/helpers.cpp"
-    "${CMAKE_SOURCE_DIR}/src/gui/state/game/mapping.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/state/logging.cpp"
-    "${CMAKE_SOURCE_DIR}/src/gui/state/loot_paths.cpp"
-    "${CMAKE_SOURCE_DIR}/src/gui/state/loot_settings.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/state/loot_state.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/string_algorithms.cpp"
     "${CMAKE_SOURCE_DIR}/src/gui/translate.cpp"
@@ -114,16 +99,11 @@ set(LOOT_GUI_TESTS_ALL_SOURCES
     "${CMAKE_SOURCE_DIR}/src/gui/sourced_message.h"
     "${CMAKE_SOURCE_DIR}/src/gui/qt/helpers.h"
     "${CMAKE_SOURCE_DIR}/src/gui/qt/tasks/tasks.h"
-    "${CMAKE_SOURCE_DIR}/src/gui/state/change_count.h"
-    "${CMAKE_SOURCE_DIR}/src/gui/state/game/detection.h"
     "${CMAKE_SOURCE_DIR}/src/gui/state/game/game.h"
     "${CMAKE_SOURCE_DIR}/src/gui/state/game/game_id.h"
     "${CMAKE_SOURCE_DIR}/src/gui/state/game/game_settings.h"
-    "${CMAKE_SOURCE_DIR}/src/gui/state/game/games_manager.h"
     "${CMAKE_SOURCE_DIR}/src/gui/state/game/group_node_positions.h"
     "${CMAKE_SOURCE_DIR}/src/gui/state/game/helpers.h"
-    "${CMAKE_SOURCE_DIR}/src/gui/state/game/mapping.h"
-    "${CMAKE_SOURCE_DIR}/src/gui/state/loot_paths.h"
     "${CMAKE_SOURCE_DIR}/src/gui/state/loot_settings.h"
     "${CMAKE_SOURCE_DIR}/src/gui/state/loot_state.h"
     "${CMAKE_SOURCE_DIR}/src/gui/state/state_interface.h"

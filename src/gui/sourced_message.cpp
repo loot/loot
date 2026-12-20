@@ -92,22 +92,6 @@ std::string messagesAsMarkdown(const std::vector<SourcedMessage>& messages) {
   return content;
 }
 
-std::vector<SourcedMessage> toSourcedMessages(
-    const std::vector<Message>& messages,
-    const MessageSource source,
-    std::string_view language) {
-  std::vector<SourcedMessage> pluginMessages;
-
-  auto result = rust::to_sourced_messages(
-      loot::convert<rust::Message, Message>(messages), source, asStr(language));
-
-  for (const auto& message : result) {
-    pluginMessages.push_back(::toSourcedMessage(message));
-  }
-
-  return pluginMessages;
-}
-
 std::vector<loot::SourcedMessage> toSourcedMessages(
     const ::rust::Vec<loot::rust::SourcedMessage>& in) {
   std::vector<loot::SourcedMessage> messages;

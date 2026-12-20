@@ -24,10 +24,8 @@
 #ifndef LOOT_GUI_STATE_LOOT_STATE
 #define LOOT_GUI_STATE_LOOT_STATE
 
-#include "gui/state/game/games_manager.h"
-#include "gui/state/loot_paths.h"
-#include "gui/state/loot_settings.h"
 #include "gui/state/state_interface.h"
+#include "loot-cxx/src/lib.rs.h"
 
 namespace loot {
 class LootState : public StateInterface {

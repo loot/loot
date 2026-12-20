@@ -36,7 +36,6 @@
 #include "loot/metadata/plugin_cleaning_data.h"
 #include "loot/metadata/plugin_metadata.h"
 #include "loot/metadata/tag.h"
-#include "loot/plugin_interface.h"
 
 namespace loot {
 void PrintTo(const File& value, ::std::ostream* os) {
@@ -102,10 +101,6 @@ void PrintTo(const Tag& value, ::std::ostream* os) {
   *os << "Tag(\"" << value.GetName() << "\", " << value.IsAddition() << ", "
       << "\"" << value.GetCondition() << "\""
       << ")";
-}
-
-void PrintTo(const PluginInterface& value, ::std::ostream* os) {
-  *os << "PluginInterface(\"" << value.GetName() << "\")";
 }
 
 void PrintTo(const SourcedMessage& value, ::std::ostream* os) {

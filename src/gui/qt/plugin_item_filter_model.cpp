@@ -28,6 +28,7 @@
 #include "gui/plugin_item.h"
 #include "gui/qt/plugin_item_model.h"
 #include "gui/string_algorithms.h"
+#include "loot/metadata/group.h"
 
 namespace loot {
 PluginItemFilterModel::PluginItemFilterModel(QObject* parent) :

@@ -1,5 +1,4 @@
 mod metadata;
-mod plugin;
 
 pub(crate) use loot_rs::libloot::{libloot_revision, libloot_version};
 pub(crate) use metadata::{
@@ -7,9 +6,7 @@ pub(crate) use metadata::{
     Tag, TransparentWrapper, group_default_name, message_content_default_language,
     multilingual_message, new_file, new_filename, new_group, new_location, new_message,
     new_message_content, new_plugin_cleaning_data, new_plugin_metadata, new_tag,
-    select_message_content,
 };
-pub use plugin::Plugin;
 
 use crate::EmptyOptionalError;
 
@@ -48,8 +45,4 @@ impl<T> From<Option<T>> for Optional<T> {
     }
 }
 
-pub type OptionalPlugin = Optional<Plugin>;
-
 pub type OptionalPluginMetadata = Optional<PluginMetadata>;
-
-pub type OptionalCrc = Optional<u32>;

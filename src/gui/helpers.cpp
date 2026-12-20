@@ -39,74 +39,14 @@ namespace {
 }
 
 namespace loot {
-std::vector<std::string> getPreferredUILanguages() {
-#ifdef _WIN32
-  auto result = rust::get_preferred_ui_languages();
-
-  std::vector<std::string> preferredLanguages;
-  for (const auto& language : result) {
-    preferredLanguages.push_back(std::string(language));
-  }
-
-  return preferredLanguages;
-#else
-  const auto logger = loot::getLogger();
-
-  std::vector<std::string> languages;
-
-  try {
-    for (const auto& language : QLocale().uiLanguages()) {
-      languages.push_back(language.toStdString());
-    }
-  } catch (const std::exception& e) {
-    if (logger) {
-      logger->debug("Failed to get preferred UI language from Qt: {}",
-                    e.what());
-    }
-  }
-
-  if (languages.empty()) {
-    auto result = rust::get_preferred_ui_languages();
-
-    for (const auto& language : result) {
-      languages.push_back(std::string(language));
-    }
-  }
-
-  if (logger) {
-    logger->debug("Preferred UI languages are: {}", fmt::join(languages, ", "));
-  }
-
-  return languages;
-#endif
-}
-
 int compareFilenames(std::string_view lhs, std::string_view rhs) {
   return rust::compare_filenames(asStr(lhs), asStr(rhs));
-}
-
-std::filesystem::path getExecutableDirectory() {
-  const auto path = rust::get_executable_directory();
-  if (path.empty()) {
-    throw std::runtime_error("Could not get executable directory");
-  }
-
-  return std::filesystem::u8path(path.begin(), path.end());
 }
 
 std::filesystem::path getUserProfilePath() {
   const auto path = rust::get_user_profile_path();
   if (path.empty()) {
     throw std::runtime_error("Could not get user profile path");
-  }
-
-  return std::filesystem::u8path(path.begin(), path.end());
-}
-
-std::filesystem::path getLocalAppDataPath() {
-  const auto path = rust::get_local_app_data();
-  if (path.empty()) {
-    throw std::runtime_error("Could not get local app data path");
   }
 
   return std::filesystem::u8path(path.begin(), path.end());

@@ -75,10 +75,6 @@ bool aciStartsWith(std::string_view input, std::string_view prefix) {
   return loot::rust::starts_with_ignore_ascii_case(asStr(input), asStr(prefix));
 }
 
-bool contains(std::string_view haystack, std::string_view needle) {
-  return loot::rust::contains(asStr(haystack), asStr(needle));
-}
-
 bool aciContains(std::string_view haystack, std::string_view needle) {
   return loot::rust::contains_ignore_ascii_case(asStr(haystack), asStr(needle));
 }
@@ -88,17 +84,5 @@ std::string replaceAll(std::string_view haystack,
                        std::string_view replacement) {
   return std::string(loot::rust::replace_all(
       asStr(haystack), asStr(needle), asStr(replacement)));
-}
-
-std::string trimAsciiWhitespace(std::string_view input) {
-  return std::string(loot::rust::trim_ascii_whitespace(asStr(input)));
-}
-
-std::string toLowercase(std::string_view input) {
-  return std::string(loot::rust::to_lowercase(asStr(input)));
-}
-
-std::string toUppercase(std::string_view input) {
-  return std::string(loot::rust::to_uppercase(asStr(input)));
 }
 }

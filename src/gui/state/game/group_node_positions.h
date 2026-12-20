@@ -24,9 +24,7 @@
 #ifndef LOOT_GUI_STATE_GAME_GROUP_NODE_POSITIONS
 #define LOOT_GUI_STATE_GAME_GROUP_NODE_POSITIONS
 
-#include <filesystem>
 #include <string>
-#include <vector>
 
 namespace loot {
 struct GroupNodePosition {
@@ -34,12 +32,6 @@ struct GroupNodePosition {
   double x{0.0};
   double y{0.0};
 };
-
-std::vector<GroupNodePosition> loadGroupNodePositions(
-    const std ::filesystem::path& filePath);
-
-void saveGroupNodePositions(const std ::filesystem::path& filePath,
-                            const std::vector<GroupNodePosition>& positions);
 }
 
 #endif

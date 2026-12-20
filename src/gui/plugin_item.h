@@ -24,25 +24,16 @@
 #ifndef LOOT_GUI_PLUGIN_ITEM
 #define LOOT_GUI_PLUGIN_ITEM
 
-#include <loot/plugin_interface.h>
-
 #include <functional>
 #include <optional>
 #include <string>
 
 #include "gui/sourced_message.h"
 #include "gui/state/game/game.h"
+#include "loot/metadata/location.h"
 
 namespace loot {
 struct PluginItem {
-  PluginItem() = default;
-  PluginItem(GameId gameId,
-             const PluginInterface& plugin,
-             const gui::Game& game,
-             const std::optional<short>& loadOrderIndex,
-             const bool isActive,
-             std::string_view language);
-
   GameId gameId{GameId::tes4};
   std::string name;
   std::optional<short> loadOrderIndex;
@@ -86,11 +77,6 @@ struct PluginItem {
 };
 
 PluginItem toPluginItem(loot::rust::PluginItem item);
-
-std::vector<PluginItem> getPluginItems(
-    const std::vector<std::string>& pluginNames,
-    const gui::Game& game,
-    std::string_view language);
 }
 
 #endif

@@ -28,19 +28,13 @@
 #include <vector>
 
 namespace loot {
-std::vector<std::string> getPreferredUILanguages();
-
 // Compare strings as if they're filenames, respecting filesystem case
 // insensitivity on Windows. Returns -1 if lhs < rhs, 0 if lhs == rhs, and 1 if
 // lhs > rhs. The comparison may give different results on Linux, but is still
 // locale-invariant.
 int compareFilenames(std::string_view lhs, std::string_view rhs);
 
-std::filesystem::path getExecutableDirectory();
-
 std::filesystem::path getUserProfilePath();
-
-std::filesystem::path getLocalAppDataPath();
 
 std::string crcToString(uint32_t crc);
 }

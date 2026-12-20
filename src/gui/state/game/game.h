@@ -25,16 +25,8 @@
 #define LOOT_GUI_STATE_GAME_GAME
 
 #include <filesystem>
-#include <optional>
-#include <string>
 
-#include "gui/sourced_message.h"
 #include "gui/state/game/game_settings.h"
-#include "gui/state/game/load_order_backup.h"
-#include "loot/metadata/group.h"
-#include "loot/metadata/message.h"
-#include "loot/metadata/plugin_metadata.h"
-#include "loot/plugin_interface.h"
 
 namespace loot {
 std::filesystem::path getMasterlistPath(
@@ -43,111 +35,6 @@ std::filesystem::path getMasterlistPath(
 
 void initLootGameFolder(const std::filesystem::path& lootDataPath_,
                         const GameSettings& settings);
-
-namespace gui {
-class Game {
-public:
-  Game(GameSettings&& gameSettings, const std::filesystem::path& lootDataPath);
-  Game(const Game& game) = delete;
-  Game(Game&& game) noexcept;
-  ~Game() = default;
-
-  Game& operator=(const Game& game) = delete;
-  Game& operator=(Game&& game) noexcept;
-
-  const GameSettings& getSettings() const;
-  void setName(std::string_view name);
-  void setMinimumHeaderVersion(float minimumHeaderVersion);
-  void setMasterlistSource(std::string_view source);
-  void setHiddenMessages(const std::vector<HiddenMessage>& hiddenMessages);
-  void hideMessage(std::string_view pluginName, std::string_view messageText);
-
-  void loadCreationClubPlugins();
-  bool isCreationClubPlugin(std::string_view pluginName) const;
-
-  std::unique_ptr<const PluginInterface> getPlugin(std::string_view name) const;
-  std::vector<std::unique_ptr<const PluginInterface>> getPlugins() const;
-  std::vector<SourcedMessage> checkInstallValidity(
-      const PluginInterface& plugin,
-      const PluginMetadata& metadata,
-      std::string_view language) const;
-
-  void redatePlugins();  // Change timestamps to match load order (Skyrim only).
-
-  void backUpCurrentLoadOrder(std::string_view name) const;
-  std::vector<LoadOrderBackup> findLoadOrderBackups() const;
-
-  void loadAllInstalledPlugins(
-      bool headersOnly);  // Loads all installed plugins.
-  bool arePluginsFullyLoaded()
-      const;  // Checks if the game's plugins have already been loaded.
-  bool supportsLightPlugins() const;
-  bool supportsMediumPlugins() const;
-
-  std::filesystem::path getMasterlistPath() const;
-  std::filesystem::path getUserlistPath() const;
-  std::filesystem::path getGroupNodePositionsPath() const;
-  std::filesystem::path getActivePluginsFilePath() const;
-  std::filesystem::path getOldMessagesPath() const;
-
-  std::vector<std::string> getLoadOrder() const;
-  void setLoadOrder(const std::vector<std::string>& loadOrder);
-
-  bool isPluginActive(const std::string& pluginName) const;
-  std::optional<short> getActiveLoadOrderIndex(
-      const PluginInterface& plugin,
-      const std::vector<std::string>& loadOrder) const;
-
-  bool isLoadOrderAmbiguous() const;
-
-  std::vector<std::string> sortPlugins();
-
-  void incrementSortCount();
-  void decrementSortCount();
-
-  std::vector<SourcedMessage> getMessages(std::string_view language,
-                                          bool warnOnCaseSensitivePaths) const;
-  void appendMessage(const SourcedMessage& message);
-
-  void loadMetadata(const std::filesystem::path& preludePath);
-  void checkForRecoveredGroups();
-  std::vector<std::string> getKnownBashTags() const;
-
-  std::vector<Group> getGroups() const;
-  std::vector<Group> getMasterlistGroups() const;
-  std::vector<Group> getUserGroups() const;
-
-  std::optional<PluginMetadata> getMasterlistMetadata(
-      std::string_view pluginName,
-      bool evaluateConditions = false) const;
-  std::optional<PluginMetadata> getUserMetadata(
-      std::string_view pluginName,
-      bool evaluateConditions = false) const;
-  std::optional<PluginMetadata> getNonUserMetadata(
-      const PluginInterface& plugin) const;
-
-  void setUserGroups(const std::vector<Group>& groups);
-  void addUserMetadata(const PluginMetadata& metadata);
-  void clearUserMetadata(std::string_view pluginName);
-  void clearAllUserMetadata();
-  void saveUserMetadata();
-
-  std::string getLoadOrderAsTextTable() const;
-  std::string getLoadOrderAsTextTable(
-      const std::vector<std::string>& loadOrder) const;
-
-  bool fileExists(std::string_view file) const;
-
-  std::string getMetadataAsBBCodeYaml(std::string_view pluginName) const;
-
-private:
-  ::rust::Box<rust::Game> game_;
-  // A copy of the settings so that this class can hand out references to it.
-  // Kept in sync with game_'s settings internally.
-  GameSettings settings_;
-};
-}
-
 }
 
 #endif

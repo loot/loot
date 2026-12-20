@@ -26,6 +26,7 @@
 #include <QtGui/QGuiApplication>
 
 #include "gui/qt/plugin_item_model.h"
+#include "loot/metadata/group.h"
 
 namespace loot {
 int getSidebarRowHeight(bool inEditMode) {

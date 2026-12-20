@@ -49,11 +49,6 @@ SourcedMessage createPlainTextSourcedMessage(const MessageType type,
 
 std::string messagesAsMarkdown(const std::vector<SourcedMessage>& messages);
 
-std::vector<SourcedMessage> toSourcedMessages(
-    const std::vector<Message>& messages,
-    const MessageSource source,
-    std::string_view language);
-
 std::vector<loot::SourcedMessage> toSourcedMessages(
     const ::rust::Vec<loot::rust::SourcedMessage>& in);
 }

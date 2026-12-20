@@ -44,20 +44,12 @@ bool startsWith(std::string_view input, std::string_view prefix);
 // ASCII case-insensitive only.
 bool aciStartsWith(std::string_view input, std::string_view prefix);
 
-bool contains(std::string_view haystack, std::string_view needle);
-
 // ASCII case-insensitive only.
 bool aciContains(std::string_view haystack, std::string_view needle);
 
 std::string replaceAll(std::string_view haystack,
                        std::string_view needle,
                        std::string_view replacement);
-
-std::string trimAsciiWhitespace(std::string_view input);
-
-std::string toLowercase(std::string_view input);
-
-std::string toUppercase(std::string_view input);
 }
 
 #endif

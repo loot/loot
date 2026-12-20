@@ -28,78 +28,16 @@
 #ifndef LOOT_GUI_STATE_LOOT_SETTINGS
 #define LOOT_GUI_STATE_LOOT_SETTINGS
 
-#include <filesystem>
-#include <mutex>
-#include <optional>
-#include <string>
-#include <vector>
-
-#include "gui/state/game/game_settings.h"
 #include "loot-cxx/src/lib.rs.h"
 
 namespace loot {
-extern const std::string DEFAULT_PRELUDE_SOURCE;
-
 typedef rust::Language Language;
-
-typedef rust::SettingsMigrationResult LoadSettingsResult;
 
 typedef rust::WindowPosition WindowPosition;
 
 typedef rust::FilterSettings FilterSettings;
 
 typedef rust::GeneralSettings GeneralSettings;
-
-class LootSettings {
-public:
-  LootSettings();
-
-  LoadSettingsResult load(const std::filesystem::path& file,
-                          const std::vector<std::string>& preferredUILanguages);
-  void save(const std::filesystem::path& file);
-
-  bool isDebugLoggingEnabled() const;
-  bool isMasterlistUpdateBeforeSortEnabled() const;
-  bool isLootUpdateCheckEnabled() const;
-  bool isNoSortingChangesDialogEnabled() const;
-  bool isWarnOnCaseSensitiveGamePathsEnabled() const;
-  std::string getDefaultGame() const;
-  std::string getLastGame() const;
-  std::string getLastVersion() const;
-  std::string getLanguage() const;
-  std::string getTheme() const;
-  std::string getPreludeSource() const;
-  std::optional<WindowPosition> getMainWindowPosition() const;
-  std::optional<WindowPosition> getGroupsEditorWindowPosition() const;
-  std::optional<WindowPosition> getCompareLoadOrdersWindowPosition() const;
-  GeneralSettings getGeneralSettings() const;
-  std::vector<GameSettings> getGameSettings() const;
-  FilterSettings getFilters() const;
-  std::vector<Language> getLanguages() const;
-
-  void setLanguage(std::string_view languageLocaleCode);
-
-  void storeGeneralSettings(const loot::GeneralSettings& generalSettings);
-  void storeLastGame(std::string_view lastGame);
-  void storeMainWindowPosition(const WindowPosition& position);
-  void storeGroupsEditorWindowPosition(const WindowPosition& position);
-  void storeCompareLoadOrdersWindowPosition(const WindowPosition& position);
-  void storeGameSettings(std::vector<GameSettings>&& gameSettings);
-  void storeFilters(const FilterSettings& filters);
-  void updateLastVersion();
-
-private:
-  ::rust::Box<rust::LootSettings> settings_;
-
-  mutable std::recursive_mutex mutex_;
-};
-
-// Find the first of the given preferred UI languages that matches one of the
-// given supported languages. Preferred UI languages may be given as BCP 47
-// language tags (e.g. pt-BR) or as POSIX locale names (e.g. pt_BR.UTF-8).
-std::optional<std::string> findPreferredLanguage(
-    const std::vector<std::string>& preferredUILanguages,
-    const std::vector<Language>& supportedLanguages);
 }
 
 #endif
