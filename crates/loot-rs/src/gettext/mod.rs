@@ -2,6 +2,7 @@ mod parse;
 mod plural_forms;
 mod translate;
 
+use std::path::Path;
 use std::sync::RwLock;
 
 use crate::Error;
@@ -10,15 +11,8 @@ use self::parse::Translations;
 
 static TRANSLATIONS: RwLock<Option<Translations>> = RwLock::new(None);
 
-pub fn set_up_translations(locale: &str) -> Result<(), Error> {
-    let current_exe = std::env::current_exe()?;
-    let executable_directory = current_exe
-        .parent()
-        .ok_or("current executable has no parent path")?;
-
-    let locales_path = executable_directory.join("resources").join("l10n");
-
-    translate::set_up_translations(&TRANSLATIONS, locale, &locales_path)
+pub fn set_up_translations(locale: &str, locales_path: &Path) -> Result<(), Error> {
+    translate::set_up_translations(&TRANSLATIONS, locale, locales_path)
 }
 
 #[must_use]

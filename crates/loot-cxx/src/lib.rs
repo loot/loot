@@ -10,9 +10,9 @@ mod wrappers;
 use loot_rs::{
     contains, contains_ignore_ascii_case, default_masterlist_url, ends_with,
     ends_with_ignore_ascii_case, escape_markdown_ascii_punctuation, from_windows_1252,
-    get_preferred_ui_languages, is_dll_loaded, join, replace_all, set_up_translations, split,
-    starts_with, starts_with_ignore_ascii_case, to_lowercase, to_uppercase, to_windows_1252,
-    translate, translate_with_plural, trim_ascii_whitespace,
+    get_preferred_ui_languages, is_dll_loaded, join, replace_all, split, starts_with,
+    starts_with_ignore_ascii_case, to_lowercase, to_uppercase, to_windows_1252, translate,
+    translate_with_plural, trim_ascii_whitespace,
 };
 
 use log::{Callback, CallbackLogger, init_logger, set_log_level};
@@ -38,6 +38,7 @@ use wrappers::{
         compare_filenames, find_xbox_gaming_root_paths, get_executable_directory,
         get_local_app_data, get_user_profile_path,
     },
+    set_up_translations,
     settings::{LootSettings, default_loot_settings, find_preferred_language},
     to_sourced_messages,
 };
@@ -646,7 +647,7 @@ pub(crate) mod ffi {
         // Gettext
         ////////////
 
-        fn set_up_translations(locale: &str) -> Result<()>;
+        fn set_up_translations(locale: &str, locales_path: &str) -> Result<()>;
 
         fn translate(untranslated: &str) -> String;
 

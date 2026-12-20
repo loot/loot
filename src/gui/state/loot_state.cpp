@@ -72,7 +72,7 @@ void setUpTranslations(std::string_view language,
   }
 
   loot::rust::set_up_translations(
-      ::rust::Str(language.data(), language.size()));
+      ::rust::Str(language.data(), language.size()), l10nPath.u8string());
 }
 }
 

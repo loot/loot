@@ -20,6 +20,12 @@ pub(super) fn set_up_translations(
         return Ok(());
     }
 
+    log::debug!(
+        "Setting up translations for locale {} using locales path {}",
+        locale,
+        locales_path.display()
+    );
+
     let path = locales_path
         .join(locale)
         .join("LC_MESSAGES")

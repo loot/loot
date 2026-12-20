@@ -12,6 +12,10 @@ pub mod metadata_revision;
 pub mod os;
 pub mod settings;
 
+pub fn set_up_translations(locale: &str, locales_path: &str) -> Result<(), loot_rs::Error> {
+    loot_rs::set_up_translations(locale, Path::new(locales_path))
+}
+
 #[expect(
     clippy::vec_box,
     reason = "Simplifies moving GameSettings objects out of the Vec"
