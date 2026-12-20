@@ -6,7 +6,7 @@ use crate::to_usize;
 
 use super::parse::{Translations, parse_mo_file};
 
-const SOURCE_LANGUAGE: &str = "en";
+pub(crate) const SOURCE_LANGUAGE: &str = "en";
 
 pub(super) fn set_up_translations(
     translations: &RwLock<Option<Translations>>,

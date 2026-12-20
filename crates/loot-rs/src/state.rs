@@ -1,0 +1,1413 @@
+use std::{
+    path::{Path, PathBuf},
+    sync::{
+        Arc, RwLock,
+        atomic::{AtomicU8, Ordering},
+    },
+};
+
+use formatx::formatx;
+use jiff::Timestamp;
+use libloot::metadata::{Group, MessageType, PluginMetadata};
+
+use crate::{
+    Error, FilterSettings, GameId, GameSettings, GeneralSettings, HiddenMessage, Language,
+    LoadOrderBackup, LootSettings, MessageSource, MetadataRevision, NamedNodePosition, PluginItem,
+    SettingsMigrationResult, SourcedMessage, WindowPosition, create_backup_zip,
+    find_installed_games, find_preferred_language, find_xbox_gaming_root_paths,
+    game::GameManager,
+    get_executable_directory, get_local_app_data, get_preferred_ui_languages,
+    gettext::SOURCE_LANGUAGE,
+    load_node_positions,
+    plugin_item::{get_plugin_items, map_from_load_order_data},
+    query::{
+        ChangeGameQuery, GetGameDataQuery, GetOverlappingPluginsQuery, Query, SortPluginsQuery,
+    },
+    save_node_positions, set_up_translations, translate,
+};
+
+const NO_CURRENT_GAME: &str = "no current game to get";
+
+const GAME_MANAGER_LOCK_POISONED: &str = "game manager lock should not be poisoned";
+
+#[derive(Debug)]
+pub struct LootPaths {
+    docs: PathBuf,
+    locales: PathBuf,
+    data: PathBuf,
+}
+
+impl LootPaths {
+    pub fn new(
+        loot_app_path: Option<PathBuf>,
+        loot_data_path: Option<PathBuf>,
+    ) -> Result<Self, Error> {
+        let app_path = match loot_app_path {
+            Some(path) => path,
+            None => get_executable_directory()?,
+        };
+
+        let data_path = match loot_data_path {
+            Some(path) => path,
+            None => get_local_app_data()
+                .ok_or("no local app data path")?
+                .join("LOOT"),
+        };
+
+        #[cfg(windows)]
+        {
+            Ok(Self {
+                docs: app_path.join("docs"),
+                locales: app_path.join("resources").join("l10n"),
+                data: data_path,
+            })
+        }
+
+        #[cfg(target_os = "linux")]
+        {
+            let prefix_path = app_path.parent().map_or_default(Path::to_path_buf);
+            Ok(Self {
+                docs: prefix_path.join("share").join("doc").join("loot"),
+                locales: prefix_path.join("share").join("locale"),
+                data: data_path,
+            })
+        }
+
+        #[cfg(not(any(windows, target_os = "linux")))]
+        {
+            let _ = app_path;
+            let _ = data;
+            Err("unsupported platform".into())
+        }
+    }
+
+    #[must_use]
+    pub fn readme_path(&self) -> &Path {
+        &self.docs
+    }
+
+    #[must_use]
+    pub fn locales_path(&self) -> &Path {
+        &self.locales
+    }
+
+    #[must_use]
+    pub fn loot_data_path(&self) -> &Path {
+        &self.data
+    }
+
+    #[must_use]
+    pub fn settings_path(&self) -> PathBuf {
+        self.data.join("settings.toml")
+    }
+
+    #[must_use]
+    pub fn themes_path(&self) -> PathBuf {
+        self.data.join("themes")
+    }
+
+    #[must_use]
+    pub fn log_path(&self) -> PathBuf {
+        self.data.join("LOOTDebugLog.txt")
+    }
+
+    #[must_use]
+    pub fn prelude_path(&self) -> PathBuf {
+        self.data.join("prelude").join("prelude.yaml")
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct InstalledGame {
+    pub name: String,
+    pub folder_name: String,
+}
+
+#[derive(Debug)]
+pub struct LootState {
+    paths: LootPaths,
+    xbox_gaming_root_paths: Vec<PathBuf>,
+    preferred_ui_languages: Vec<String>,
+    init_messages: Vec<SourcedMessage>,
+    settings: LootSettings,
+    unapplied_change_count: Arc<AtomicU8>,
+    auto_sort: bool,
+    game_manager: Arc<RwLock<GameManager>>,
+}
+
+impl LootState {
+    #[must_use]
+    pub fn new(paths: LootPaths) -> Self {
+        let loot_data_path = paths.loot_data_path().to_path_buf();
+        Self {
+            paths,
+            xbox_gaming_root_paths: find_xbox_gaming_root_paths(),
+            preferred_ui_languages: get_preferred_ui_languages(),
+            init_messages: Vec::new(),
+            settings: LootSettings::default(),
+            unapplied_change_count: Arc::new(AtomicU8::new(0)),
+            auto_sort: false,
+            game_manager: Arc::new(RwLock::new(GameManager::new(loot_data_path))),
+        }
+    }
+
+    pub fn init(
+        &mut self,
+        cmd_line_game: Option<&str>,
+        cmd_line_game_path: Option<&Path>,
+        auto_sort: bool,
+    ) -> Result<(), Error> {
+        let lazy_message_creators = self.load_settings();
+
+        log::set_max_level(if self.settings.general_settings.enable_debug_logging {
+            log::LevelFilter::Trace
+        } else {
+            log::LevelFilter::Info
+        });
+
+        let language = &self.settings.general_settings.language;
+        if language != SOURCE_LANGUAGE {
+            set_up_translations(language, self.paths.locales_path())?;
+        }
+
+        for creator in lazy_message_creators {
+            self.init_messages.push(creator()?);
+        }
+
+        if self.preferred_ui_languages.is_empty() && language.len() > 1 {
+            self.preferred_ui_languages.push(language.clone());
+        }
+
+        self.apply_cli_options(cmd_line_game, cmd_line_game_path, auto_sort);
+
+        let game_settings = self.settings.game_settings.clone();
+        self.enrich_and_store_game_settings(game_settings)?;
+        self.set_initial_game(cmd_line_game)?;
+
+        Ok(())
+    }
+
+    #[must_use]
+    pub fn is_first_run(&self) -> bool {
+        self.settings.last_version.as_deref() != Some(env!("CARGO_PKG_VERSION"))
+    }
+
+    #[must_use]
+    pub fn init_messages(&self) -> &[SourcedMessage] {
+        &self.init_messages
+    }
+
+    #[must_use]
+    pub fn get_installed_games(&self) -> Vec<InstalledGame> {
+        self.settings
+            .game_settings
+            .iter()
+            .filter(|s| {
+                #[expect(
+                    clippy::expect_used,
+                    reason = "If the lock is poisoned, CXX's panic handler will abort the process"
+                )]
+                self.game_manager
+                    .read()
+                    .expect(GAME_MANAGER_LOCK_POISONED)
+                    .is_game_installed(s)
+            })
+            .inspect(|s| {
+                log::trace!(
+                    "Recording installed game folder name: {}",
+                    s.loot_folder_name()
+                );
+            })
+            .map(|s| InstalledGame {
+                name: s.name().to_owned(),
+                folder_name: s.loot_folder_name().to_owned(),
+            })
+            .collect()
+    }
+
+    #[must_use]
+    pub fn has_unapplied_changes(&self) -> bool {
+        self.unapplied_change_count.load(Ordering::Relaxed) > 0
+    }
+
+    pub fn increment_unapplied_change_count(&self) {
+        self.unapplied_change_count
+            .update(Ordering::Relaxed, Ordering::Relaxed, |i| {
+                i.saturating_add(1)
+            });
+    }
+
+    pub fn decrement_unapplied_change_count(&self) {
+        self.unapplied_change_count
+            .update(Ordering::Relaxed, Ordering::Relaxed, |i| {
+                i.saturating_sub(1)
+            });
+    }
+
+    pub fn create_loot_data_backup(&self) -> Result<PathBuf, Error> {
+        let timestamp = Timestamp::now().strftime("%Y%m%dT%H%M%S");
+
+        let backup_path = self
+            .paths
+            .loot_data_path()
+            .join("backups")
+            .join(format!("LOOT-backup-{timestamp}.zip"));
+
+        create_backup_zip(self.paths.loot_data_path(), &backup_path)?;
+
+        Ok(backup_path)
+    }
+
+    #[must_use]
+    pub fn get_current_language_locale(&self) -> &str {
+        &self.settings.general_settings.language
+    }
+
+    #[must_use]
+    pub fn get_theme(&self) -> &str {
+        &self.settings.general_settings.theme
+    }
+
+    #[must_use]
+    pub fn get_prelude_source(&self) -> &str {
+        &self.settings.general_settings.prelude_source
+    }
+
+    #[must_use]
+    pub fn is_auto_sort_enabled(&self) -> bool {
+        self.auto_sort
+    }
+
+    #[must_use]
+    pub fn is_masterlist_update_before_sort_enabled(&self) -> bool {
+        self.settings.general_settings.update_masterlist_before_sort
+    }
+
+    #[must_use]
+    pub fn is_loot_update_check_enabled(&self) -> bool {
+        self.settings.general_settings.enable_loot_update_check
+    }
+
+    #[must_use]
+    pub fn is_no_sorting_changes_dialog_enabled(&self) -> bool {
+        self.settings.general_settings.use_no_sorting_changes_dialog
+    }
+
+    #[must_use]
+    pub fn get_filters(&self) -> FilterSettings {
+        self.settings.filters
+    }
+
+    #[must_use]
+    pub fn get_main_window_position(&self) -> Option<WindowPosition> {
+        self.settings.main_window_position
+    }
+
+    #[must_use]
+    pub fn get_groups_editor_window_position(&self) -> Option<WindowPosition> {
+        self.settings.groups_editor_window_position
+    }
+
+    #[must_use]
+    pub fn get_compare_load_orders_window_position(&self) -> Option<WindowPosition> {
+        self.settings.compare_load_orders_window_position
+    }
+
+    #[must_use]
+    pub fn get_general_settings(&self) -> &GeneralSettings {
+        &self.settings.general_settings
+    }
+
+    #[must_use]
+    pub fn get_game_settings(&self) -> &[GameSettings] {
+        &self.settings.game_settings
+    }
+
+    #[must_use]
+    pub fn get_languages(&self) -> &[Language] {
+        &self.settings.languages
+    }
+
+    pub fn store_main_window_position(&mut self, position: WindowPosition) {
+        self.settings.main_window_position = Some(position);
+    }
+
+    pub fn store_groups_editor_window_position(&mut self, position: WindowPosition) {
+        self.settings.groups_editor_window_position = Some(position);
+    }
+
+    pub fn store_compare_load_orders_window_position(&mut self, position: WindowPosition) {
+        self.settings.compare_load_orders_window_position = Some(position);
+    }
+
+    pub fn store_filters(&mut self, filters: FilterSettings) {
+        self.settings.filters = filters;
+    }
+
+    pub fn record_current_game_hidden_messages(&mut self) -> Result<(), Error> {
+        let game_manager = self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?;
+        let game = game_manager.current_game().ok_or(NO_CURRENT_GAME)?;
+
+        if let Some(settings) = self
+            .settings
+            .game_settings
+            .iter_mut()
+            .find(|settings| settings.loot_folder_name() == game.settings().loot_folder_name())
+        {
+            settings.set_hidden_messages(game.settings().hidden_messages().to_vec());
+        }
+
+        Ok(())
+    }
+
+    pub fn record_settings(
+        &mut self,
+        general_settings: GeneralSettings,
+        game_settings: Vec<GameSettings>,
+    ) -> Result<(), Error> {
+        self.settings.general_settings = general_settings;
+        self.enrich_and_store_game_settings(game_settings)
+    }
+
+    pub fn update_last_game(&mut self) -> Result<(), Error> {
+        self.settings.last_game = self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .map(|g| g.settings().loot_folder_name().to_owned());
+
+        Ok(())
+    }
+
+    pub fn update_last_version(&mut self) {
+        self.settings.last_version = Some(env!("CARGO_PKG_VERSION").to_owned());
+    }
+
+    pub fn save_settings(&self) -> Result<(), Error> {
+        self.settings.save(&self.paths.settings_path())
+    }
+
+    #[must_use]
+    pub fn loot_data_path(&self) -> &Path {
+        self.paths.loot_data_path()
+    }
+
+    #[must_use]
+    pub fn themes_path(&self) -> PathBuf {
+        self.paths.themes_path()
+    }
+
+    #[must_use]
+    pub fn prelude_path(&self) -> PathBuf {
+        self.paths.prelude_path()
+    }
+
+    #[must_use]
+    pub fn readme_path(&self) -> &Path {
+        self.paths.readme_path()
+    }
+
+    pub fn has_current_game(&self) -> Result<bool, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .has_current_game())
+    }
+
+    pub fn current_game_id(&self) -> Result<GameId, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .settings()
+            .id())
+    }
+
+    pub fn current_game_name(&self) -> Result<String, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .settings()
+            .name()
+            .to_owned())
+    }
+
+    pub fn current_game_folder_name(&self) -> Result<String, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .settings()
+            .loot_folder_name()
+            .to_owned())
+    }
+
+    pub fn does_current_game_support_light_plugins(&self) -> Result<bool, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .supports_light_plugins())
+    }
+
+    pub fn does_current_game_support_medium_plugins(&self) -> Result<bool, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .supports_medium_plugins())
+    }
+
+    pub fn current_game_hidden_messages(&self) -> Result<Vec<HiddenMessage>, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .settings()
+            .hidden_messages()
+            .to_vec())
+    }
+
+    pub fn plugin_has_hidden_messages(&self, plugin_name: &str) -> Result<bool, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .settings()
+            .plugin_has_hidden_messages(plugin_name))
+    }
+
+    pub fn has_hidden_general_messages(&self) -> Result<bool, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .settings()
+            .has_hidden_general_messages())
+    }
+
+    pub fn set_current_game_hidden_messages(
+        &self,
+        hidden_messages: Vec<HiddenMessage>,
+    ) -> Result<(), Error> {
+        self.game_manager
+            .write()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game_mut()
+            .ok_or(NO_CURRENT_GAME)?
+            .settings_mut()
+            .set_hidden_messages(hidden_messages);
+        Ok(())
+    }
+
+    pub fn hide_current_game_message(
+        &self,
+        plugin_name: &str,
+        message_text: &str,
+    ) -> Result<(), Error> {
+        self.game_manager
+            .write()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game_mut()
+            .as_mut()
+            .ok_or(NO_CURRENT_GAME)?
+            .settings_mut()
+            .hide_message(Some(plugin_name), message_text);
+        Ok(())
+    }
+
+    pub fn is_current_game_load_order_ambiguous(&self) -> Result<bool, Error> {
+        self.game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .is_load_order_ambiguous()
+    }
+
+    pub fn current_game_load_order(&self) -> Result<Vec<String>, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .load_order())
+    }
+
+    pub fn current_game_load_order_as_text_table<S: AsRef<str>>(
+        &self,
+        plugin_names: &[S],
+    ) -> Result<String, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .load_order_as_text_table(plugin_names))
+    }
+
+    pub fn find_current_game_load_order_backups(&self) -> Result<Vec<LoadOrderBackup>, Error> {
+        self.game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .find_load_order_backups()
+    }
+
+    pub fn set_current_game_load_order(&self, load_order: &[&str]) -> Result<(), Error> {
+        self.game_manager
+            .write()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game_mut()
+            .ok_or(NO_CURRENT_GAME)?
+            .set_load_order(load_order)
+    }
+
+    pub fn back_up_current_load_order(&self, name: &str) -> Result<(), Error> {
+        self.game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .create_load_order_backup(name)
+    }
+
+    pub fn redate_current_game_plugins(&self) -> Result<(), Error> {
+        self.game_manager
+            .write()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game_mut()
+            .ok_or(NO_CURRENT_GAME)?
+            .redate_plugins()
+    }
+
+    pub fn current_game_masterlist_source(&self) -> Result<String, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .settings()
+            .masterlist_source()
+            .to_owned())
+    }
+
+    pub fn current_game_masterlist_path(&self) -> Result<PathBuf, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .masterlist_path())
+    }
+
+    pub fn current_game_old_messages_path(&self) -> Result<PathBuf, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .old_messages_path())
+    }
+
+    pub fn current_game_active_plugins_file_path(&self) -> Result<PathBuf, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .active_plugins_file_path())
+    }
+
+    pub fn create_masterlist_revision_summary(&self) -> Result<MetadataRevision, Error> {
+        MetadataRevision::read_for_display(
+            &self
+                .game_manager
+                .read()
+                .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+                .current_game()
+                .ok_or(NO_CURRENT_GAME)?
+                .masterlist_path(),
+        )
+    }
+
+    pub fn current_game_plugin_count(&self) -> Result<usize, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .plugins()
+            .len())
+    }
+
+    pub fn current_game_file_exists(&self, file: &str) -> Result<bool, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .file_exists(file))
+    }
+
+    pub fn current_game_general_messages(&self) -> Result<Vec<SourcedMessage>, Error> {
+        self.game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .messages(
+                self.get_current_language_locale(),
+                self.settings
+                    .general_settings
+                    .warn_on_case_sensitive_game_paths,
+            )
+    }
+
+    pub fn current_game_known_bash_tags(&self) -> Result<Vec<String>, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .known_bash_tags())
+    }
+
+    pub fn current_game_masterlist_groups(&self) -> Result<Vec<Group>, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .masterlist_groups())
+    }
+
+    pub fn current_game_user_groups(&self) -> Result<Vec<Group>, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .user_groups())
+    }
+
+    pub fn current_game_group_names(&self) -> Result<Vec<String>, Error> {
+        Ok(self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .groups()
+            .iter()
+            .map(|group| group.name().to_owned())
+            .collect())
+    }
+
+    pub fn current_game_user_metadata(
+        &self,
+        plugin_name: &str,
+    ) -> Result<Option<PluginMetadata>, Error> {
+        self.game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .user_metadata(plugin_name, false)
+    }
+
+    pub fn current_game_non_user_metadata(
+        &self,
+        plugin_name: &str,
+    ) -> Result<Option<PluginMetadata>, Error> {
+        let game_manager = self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?;
+        let game = game_manager.current_game().ok_or(NO_CURRENT_GAME)?;
+
+        let Some(plugin) = game.plugin(plugin_name) else {
+            return Ok(None);
+        };
+
+        game.non_user_metadata(&plugin)
+    }
+
+    pub fn metadata_as_bbcode_yaml(&self, plugin_name: &str) -> Result<String, Error> {
+        self.game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .metadata_as_bbcode_yaml(plugin_name)
+    }
+
+    pub fn load_current_game_metadata(&self) -> Result<(), Error> {
+        self.game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .load_metadata(&self.paths.prelude_path())
+    }
+
+    pub fn check_for_current_game_recovered_groups(&self) -> Result<(), Error> {
+        self.game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .check_for_recovered_groups();
+
+        Ok(())
+    }
+
+    pub fn append_current_game_message(&self, message: SourcedMessage) -> Result<(), Error> {
+        self.game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .append_message(message);
+
+        Ok(())
+    }
+
+    pub fn set_current_game_user_groups(&self, groups: Vec<Group>) -> Result<(), Error> {
+        self.game_manager
+            .write()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game_mut()
+            .ok_or(NO_CURRENT_GAME)?
+            .set_user_groups(groups);
+
+        Ok(())
+    }
+
+    pub fn add_current_game_user_metadata(&self, metadata: PluginMetadata) -> Result<(), Error> {
+        self.game_manager
+            .write()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game_mut()
+            .ok_or(NO_CURRENT_GAME)?
+            .add_user_metadata(metadata);
+
+        Ok(())
+    }
+
+    pub fn apply_current_game_user_metadata(&self, metadata: PluginMetadata) -> Result<(), Error> {
+        let mut game_manager = self
+            .game_manager
+            .write()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?;
+        let game = game_manager.current_game_mut().ok_or(NO_CURRENT_GAME)?;
+
+        if metadata.has_name_only() {
+            log::trace!("Erasing the existing userlist entry.");
+            game.clear_user_metadata(metadata.name());
+        } else {
+            log::trace!("Adding new metadata to new userlist entry.");
+            game.add_user_metadata(metadata);
+        }
+
+        game.save_user_metadata()
+    }
+
+    pub fn clear_current_game_user_metadata(
+        &self,
+        plugin_name: &str,
+    ) -> Result<Option<PluginItem>, Error> {
+        log::debug!("Clearing user metadata for plugin {plugin_name}");
+
+        let mut game_manager = self
+            .game_manager
+            .write()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?;
+        let game = game_manager.current_game_mut().ok_or(NO_CURRENT_GAME)?;
+
+        game.clear_user_metadata(plugin_name);
+        game.save_user_metadata()?;
+
+        self.create_plugin_item(plugin_name, &game.load_order())
+    }
+
+    pub fn clear_all_current_game_user_metadata(&self) -> Result<Vec<PluginItem>, Error> {
+        log::debug!("Clearing all user metadata.");
+
+        let mut game_manager = self
+            .game_manager
+            .write()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?;
+        let game = game_manager.current_game_mut().ok_or(NO_CURRENT_GAME)?;
+
+        let userlist_plugins: Vec<_> = game
+            .load_order()
+            .into_iter()
+            .filter(|n| game.user_metadata(n, false).is_ok_and(|m| m.is_some()))
+            .collect();
+
+        game.clear_all_user_metadata();
+        game.save_user_metadata()?;
+
+        log::trace!(
+            "Re-deriving display metadata for {} plugins that had user metadata",
+            userlist_plugins.len()
+        );
+
+        get_plugin_items(
+            &userlist_plugins,
+            game,
+            &self.settings.general_settings.language,
+        )
+    }
+
+    pub fn save_current_game_user_metadata(&self) -> Result<(), Error> {
+        self.game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .save_user_metadata()
+    }
+
+    pub fn load_group_node_positions(&self) -> Result<Vec<NamedNodePosition>, Error> {
+        let file_path = self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .group_node_positions_path();
+
+        load_node_positions(&file_path)
+    }
+
+    pub fn save_group_node_positions(&self, positions: &[NamedNodePosition]) -> Result<(), Error> {
+        let file_path = self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game()
+            .ok_or(NO_CURRENT_GAME)?
+            .group_node_positions_path();
+
+        save_node_positions(&file_path, positions)
+    }
+
+    pub fn cancel_sort(&self) -> Result<Vec<(String, Option<u32>)>, Error> {
+        log::trace!("User has rejected sorted load order, discarding it");
+
+        self.decrement_unapplied_change_count();
+
+        let mut game_manager = self
+            .game_manager
+            .write()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?;
+        let game = game_manager.current_game_mut().ok_or(NO_CURRENT_GAME)?;
+
+        game.decrement_sort_count();
+
+        map_from_load_order_data(&game.load_order(), game, |p, i, _| {
+            Ok((p.name().to_owned(), i))
+        })
+    }
+
+    pub fn apply_sorted_load_order(&self, plugin_names: &[String]) -> Result<(), Error> {
+        // TODO: Avoid this inefficiency by updating libloot's set_load_order() to accept &[S] where S: AsRef<str>.
+        let load_order: Vec<_> = plugin_names.iter().map(String::as_str).collect();
+
+        self.game_manager
+            .write()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .current_game_mut()
+            .ok_or(NO_CURRENT_GAME)?
+            .set_load_order(&load_order)?;
+
+        self.decrement_unapplied_change_count();
+        Ok(())
+    }
+
+    pub fn create_plugin_item<S: AsRef<str>>(
+        &self,
+        plugin_name: &str,
+        load_order: &[S],
+    ) -> Result<Option<PluginItem>, Error> {
+        let game_manager = self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?;
+        let game = game_manager.current_game().ok_or(NO_CURRENT_GAME)?;
+
+        if let Some(plugin) = game.plugin(plugin_name) {
+            PluginItem::new(
+                game.settings().id(),
+                &plugin,
+                game,
+                game.active_load_order_index(&plugin, load_order),
+                game.is_plugin_active(plugin_name),
+                &self.settings.general_settings.language,
+            )
+            .map(Some)
+        } else {
+            Ok(None)
+        }
+    }
+
+    pub fn create_plugin_items(&self) -> Result<Vec<PluginItem>, Error> {
+        let game_manager = self
+            .game_manager
+            .read()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?;
+        let game = game_manager.current_game().ok_or(NO_CURRENT_GAME)?;
+
+        get_plugin_items(
+            &game.load_order(),
+            game,
+            &self.settings.general_settings.language,
+        )
+    }
+
+    pub fn create_change_game_query(
+        &self,
+        game_folder_name: &str,
+        send_progress_update: Box<dyn Fn(String)>,
+    ) -> Result<Box<dyn Query>, Error> {
+        let Some(game_settings) = self
+            .settings
+            .game_settings
+            .iter()
+            .find(|s| s.loot_folder_name() == game_folder_name)
+        else {
+            log::error!("Could not find settings for game with folder name {game_folder_name}");
+            return Err(format!(
+                "Could not find settings for game with folder name {game_folder_name}"
+            )
+            .into());
+        };
+
+        Ok(Box::new(ChangeGameQuery::new(
+            Arc::clone(&self.game_manager),
+            game_settings.clone(),
+            self.prelude_path(),
+            self.settings.general_settings.language.clone(),
+            send_progress_update,
+        )))
+    }
+
+    #[must_use]
+    pub fn create_get_game_data_query(
+        &self,
+        send_progress_update: Box<dyn Fn(String)>,
+    ) -> Box<dyn Query> {
+        Box::new(GetGameDataQuery::new(
+            Arc::clone(&self.game_manager),
+            self.prelude_path(),
+            self.settings.general_settings.language.clone(),
+            send_progress_update,
+        ))
+    }
+
+    #[must_use]
+    pub fn create_get_overlapping_plugins_query(&self, plugin_name: &str) -> Box<dyn Query> {
+        Box::new(GetOverlappingPluginsQuery::new(
+            Arc::clone(&self.game_manager),
+            self.settings.general_settings.language.clone(),
+            plugin_name.to_owned(),
+        ))
+    }
+
+    #[must_use]
+    pub fn create_sort_plugins_query(
+        &self,
+        send_progress_update: Box<dyn Fn(String)>,
+    ) -> Box<dyn Query> {
+        Box::new(SortPluginsQuery::new(
+            Arc::clone(&self.game_manager),
+            self.settings.general_settings.language.clone(),
+            Arc::clone(&self.unapplied_change_count),
+            send_progress_update,
+        ))
+    }
+
+    fn load_settings(&mut self) -> Vec<Box<dyn Fn() -> Result<SourcedMessage, Error>>> {
+        let settings_path = self.paths.settings_path();
+
+        if settings_path.exists() {
+            match self
+                .settings
+                .load(&settings_path, &self.preferred_ui_languages)
+            {
+                Ok(s) => add_settings_migration_messages(s),
+                Err(e) => {
+                    log::error!("Failed to load settings: {e}");
+
+                    vec![Box::new(move || {
+                        Ok(SourcedMessage::from_plain_text(
+                            libloot::metadata::MessageType::Error,
+                            MessageSource::Init,
+                            // translators: This error is displayed when LOOT is
+                            //              unable to load its own settings
+                            //              file. The placeholder is for
+                            //              additional detail about what went
+                            //              wrong.
+                            &formatx!(translate("Error: Settings parsing failed. {0}"), e)?,
+                        ))
+                    })]
+                }
+            }
+        // There's no settings file on first run (e.g. on Linux, where there's
+        // no installer to create one), so pick a language here instead.
+        } else if let Some(language) =
+            find_preferred_language(&self.preferred_ui_languages, &self.settings.languages)
+        {
+            self.settings.general_settings.language = language;
+            Vec::new()
+        } else {
+            Vec::new()
+        }
+    }
+
+    fn apply_cli_options(
+        &mut self,
+        game_folder_name: Option<&str>,
+        game_path: Option<&Path>,
+        auto_sort: bool,
+    ) {
+        let game_folder_name = game_folder_name.filter(|name| !name.is_empty());
+        let game_path = game_path.filter(|path| !path.as_os_str().is_empty());
+
+        if auto_sort && game_folder_name.is_none() {
+            self.add_init_error(
+                // translators: --auto-sort and --game are command-line
+                //              arguments and shouldn't be translated.
+                &translate("Error: --auto-sort was passed but no --game parameter was provided."),
+            );
+        } else {
+            self.auto_sort = auto_sort;
+        }
+
+        if let Some(game_path) = game_path {
+            if let Some(game_folder_name) = game_folder_name {
+                #[expect(
+                    clippy::expect_used,
+                    reason = "If the lock is poisoned, CXX's panic handler will abort the process"
+                )]
+                self.game_manager
+                    .write()
+                    .expect(GAME_MANAGER_LOCK_POISONED)
+                    .set_game_path_override(game_folder_name.to_owned(), game_path.to_path_buf());
+            } else {
+                self.add_init_error(
+                    // translators: --auto-sort and --game are command-line
+                    //              arguments and shouldn't be translated.
+                    &translate(
+                        "Error: --game-path was passed but no --game parameter was provided.",
+                    ),
+                );
+            }
+        }
+    }
+
+    fn set_initial_game(&mut self, cli_game_value: Option<&str>) -> Result<(), Error> {
+        let preferred_game = cli_game_value
+            .filter(|game| !game.is_empty())
+            .or_else(|| {
+                (self.settings.general_settings.default_game != "auto")
+                    .then_some(self.settings.general_settings.default_game.as_str())
+            })
+            .or_else(|| {
+                self.settings
+                    .last_game
+                    .as_deref()
+                    .filter(|game| *game != "auto")
+            });
+
+        let mut game_manager = self
+            .game_manager
+            .write()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?;
+
+        let game_settings = self
+            .settings
+            .game_settings
+            .iter()
+            .find(|settings| {
+                preferred_game == Some(settings.loot_folder_name())
+                    && game_manager.is_game_installed(settings)
+            })
+            .or_else(|| {
+                self.settings
+                    .game_settings
+                    .iter()
+                    .find(|settings| game_manager.is_game_installed(settings))
+            })
+            .cloned();
+
+        let Some(game_settings) = game_settings else {
+            log::error!("Initial game could not be selected: no supported games were detected");
+
+            drop(game_manager);
+
+            self.add_init_error(
+                "No supported games were detected. Try running the launcher(s) for the supported game(s) that you have installed (e.g. press \"Play\" in Steam or GOG Galaxy), then restarting LOOT.",
+            );
+            return Ok(());
+        };
+
+        log::trace!(
+            "Found installed game folder name: {}",
+            game_settings.loot_folder_name()
+        );
+
+        let folder_name = game_settings.loot_folder_name().to_owned();
+
+        if let Err(error) = game_manager.set_current_game(game_settings) {
+            log::error!("Initial game could not be set: {error}");
+
+            drop(game_manager);
+
+            self.add_init_error(&formatx!(
+                translate("The initial game with folder name \"{0}\" could not be set. If it is installed, try running its launcher then restarting LOOT."),
+                folder_name
+            )?);
+        }
+
+        Ok(())
+    }
+
+    fn add_init_error(&mut self, message: &str) {
+        self.init_messages.push(SourcedMessage::from_plain_text(
+            libloot::metadata::MessageType::Error,
+            MessageSource::Init,
+            message,
+        ));
+    }
+
+    fn enrich_and_store_game_settings(
+        &mut self,
+        game_settings: Vec<GameSettings>,
+    ) -> Result<(), Error> {
+        let all_game_settings = find_installed_games(
+            game_settings,
+            &self.xbox_gaming_root_paths,
+            &self.preferred_ui_languages,
+        );
+
+        self.game_manager
+            .write()
+            .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
+            .update_current_game_settings(&all_game_settings)?;
+
+        self.settings.game_settings = all_game_settings;
+
+        Ok(())
+    }
+}
+
+fn add_settings_migration_messages(
+    result: SettingsMigrationResult,
+) -> Vec<Box<dyn Fn() -> Result<SourcedMessage, Error>>> {
+    let mut lazy_message_creators: Vec<Box<dyn Fn() -> Result<SourcedMessage, Error>>> = Vec::new();
+
+    if result.prelude_migration_failed {
+        lazy_message_creators.push(Box::new(|| Ok(SourcedMessage::from_plain_text(
+            MessageType::Warn,
+            MessageSource::Init,
+            &translate(
+                "Your masterlist prelude repository URL and branch settings could not be migrated! You can check your LOOTDebugLog.txt (you can get to it through the File menu) for more information.",
+            ),
+        ))));
+    }
+
+    if result.masterlist_migration_failed {
+        lazy_message_creators.push(Box::new(|| Ok(SourcedMessage::from_plain_text(
+            MessageType::Warn,
+            MessageSource::Init,
+            &translate(
+                "Your masterlist repository URL and branch settings could not be migrated! You can check your LOOTDebugLog.txt (you can get to it through the File menu) for more information.",
+            ),
+        ))));
+    }
+
+    lazy_message_creators
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    mod loot_paths {
+        use super::*;
+
+        #[test]
+        fn readme_path_should_use_the_app_path() {
+            #[cfg(windows)]
+            let (app_path, expected_path) =
+                (PathBuf::from("app"), PathBuf::from("app").join("docs"));
+
+            #[cfg(target_os = "linux")]
+            let (app_path, expected_path) = (
+                PathBuf::from("prefix").join("app"),
+                PathBuf::from("prefix")
+                    .join("share")
+                    .join("doc")
+                    .join("loot"),
+            );
+
+            let paths = LootPaths::new(Some(app_path), Some(PathBuf::new())).unwrap();
+
+            assert_eq!(expected_path, paths.readme_path());
+        }
+
+        #[test]
+        fn locales_path_should_use_the_app_path() {
+            #[cfg(windows)]
+            let (app_path, expected_path) = (
+                PathBuf::from("app"),
+                PathBuf::from("app").join("resources").join("l10n"),
+            );
+
+            #[cfg(target_os = "linux")]
+            let (app_path, expected_path) = (
+                PathBuf::from("prefix").join("app"),
+                PathBuf::from("prefix").join("share").join("locale"),
+            );
+
+            let paths = LootPaths::new(Some(app_path), Some(PathBuf::new())).unwrap();
+
+            assert_eq!(expected_path, paths.locales_path());
+        }
+
+        #[test]
+        fn settings_path_should_use_the_data_path() {
+            let data_path = PathBuf::from("data");
+            let paths = LootPaths::new(Some(PathBuf::new()), Some(data_path.clone())).unwrap();
+
+            assert_eq!(data_path.join("settings.toml"), paths.settings_path());
+        }
+
+        #[test]
+        fn log_path_should_use_the_data_path() {
+            let data_path = PathBuf::from("data");
+            let paths = LootPaths::new(Some(PathBuf::new()), Some(data_path.clone())).unwrap();
+
+            assert_eq!(data_path.join("LOOTDebugLog.txt"), paths.log_path());
+        }
+
+        #[test]
+        fn prelude_path_should_use_the_data_path() {
+            let data_path = PathBuf::from("data");
+            let paths = LootPaths::new(Some(PathBuf::new()), Some(data_path.clone())).unwrap();
+
+            assert_eq!(
+                data_path.join("prelude").join("prelude.yaml"),
+                paths.prelude_path()
+            );
+        }
+
+        #[test]
+        fn app_path_should_default_to_the_executable_directory() {
+            let app_path = get_executable_directory().unwrap();
+            let paths = LootPaths::new(None, Some(PathBuf::new())).unwrap();
+
+            #[cfg(windows)]
+            assert_eq!(app_path, paths.readme_path().parent().unwrap());
+            #[cfg(target_os = "linux")]
+            assert_eq!(
+                app_path.parent().unwrap().join("share").join("locale"),
+                paths.locales_path()
+            );
+        }
+
+        mod loot_data_path {
+            use super::*;
+
+            #[test]
+            fn should_default_to_local_app_data_slash_loot() {
+                let expected_path = get_local_app_data().unwrap().join("LOOT");
+                let paths = LootPaths::new(Some(PathBuf::from("app")), None).unwrap();
+
+                assert_eq!(expected_path, paths.loot_data_path());
+                assert_eq!(
+                    Some("LOOT"),
+                    paths.loot_data_path().file_name().and_then(|n| n.to_str())
+                );
+                assert!(
+                    !paths
+                        .loot_data_path()
+                        .parent()
+                        .unwrap()
+                        .as_os_str()
+                        .is_empty()
+                );
+            }
+
+            #[test]
+            fn should_use_the_given_path() {
+                let data_path = PathBuf::from("foo");
+                let paths = LootPaths::new(Some(PathBuf::new()), Some(data_path.clone())).unwrap();
+
+                assert_eq!(data_path, paths.loot_data_path());
+            }
+        }
+    }
+
+    #[test]
+    fn unapplied_change_count_cannot_underflow() {
+        let paths =
+            LootPaths::new(Some(PathBuf::from("app")), Some(PathBuf::from("data"))).unwrap();
+
+        let state = LootState::new(paths);
+
+        assert!(!state.has_unapplied_changes());
+
+        state.decrement_unapplied_change_count();
+        assert!(!state.has_unapplied_changes());
+
+        state.increment_unapplied_change_count();
+        assert!(state.has_unapplied_changes());
+
+        state.increment_unapplied_change_count();
+        assert!(state.has_unapplied_changes());
+
+        state.decrement_unapplied_change_count();
+        assert!(state.has_unapplied_changes());
+
+        state.decrement_unapplied_change_count();
+        assert!(!state.has_unapplied_changes());
+    }
+}

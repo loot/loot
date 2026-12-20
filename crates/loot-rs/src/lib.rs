@@ -20,6 +20,7 @@ mod plugin_item;
 mod query;
 mod settings;
 mod sourced_message;
+mod state;
 mod str;
 mod version;
 
@@ -53,6 +54,7 @@ pub use settings::{
 pub use sourced_message::{
     MessageSource, SourcedMessage, escape_markdown_ascii_punctuation, to_sourced_messages,
 };
+pub use state::{InstalledGame, LootPaths, LootState};
 pub use str::{
     contains, contains_ignore_ascii_case, ends_with, ends_with_ignore_ascii_case, join,
     replace_all, split, starts_with, starts_with_ignore_ascii_case, to_lowercase, to_uppercase,

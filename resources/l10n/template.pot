@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.2\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-20 22:04+0000\n"
+"POT-Creation-Date: 2026-12-21 00:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -48,6 +48,54 @@ msgstr ""
 
 #: crates/loot-rs/src/query.rs:277 src/gui/query/queries.cpp:283
 msgid "Sorting load order…"
+msgstr ""
+
+#. translators: This error is displayed when LOOT is
+#. unable to load its own settings
+#. file. The placeholder is for
+#. additional detail about what went
+#. wrong.
+#. translators: This error is displayed when LOOT is unable to
+#. load its own settings file. The placeholder is for additional
+#. detail about what went wrong.
+#: crates/loot-rs/src/state.rs:1087 src/gui/state/loot_state.cpp:642
+#, c++-format, rust-format
+msgid "Error: Settings parsing failed. {0}"
+msgstr ""
+
+#. translators: --auto-sort and --game are command-line
+#. arguments and shouldn't be translated.
+#. translators: --auto-sort and --game are command-line arguments and
+#. shouldn't be translated.
+#: crates/loot-rs/src/state.rs:1117 src/gui/state/loot_state.cpp:666
+msgid "Error: --auto-sort was passed but no --game parameter was provided."
+msgstr ""
+
+#. translators: --game and --game-path are command-line arguments and
+#. shouldn't be translated.
+#: crates/loot-rs/src/state.rs:1138 src/gui/state/loot_state.cpp:677
+msgid "Error: --game-path was passed but no --game parameter was provided."
+msgstr ""
+
+#: crates/loot-rs/src/state.rs:1204 src/gui/state/loot_state.cpp:727
+#, c++-format, rust-format
+msgid ""
+"The initial game with folder name \"{0}\" could not be set. If it is "
+"installed, try running its launcher then restarting LOOT."
+msgstr ""
+
+#: crates/loot-rs/src/state.rs:1251 src/gui/state/loot_state.cpp:618
+msgid ""
+"Your masterlist prelude repository URL and branch settings could not be "
+"migrated! You can check your LOOTDebugLog.txt (you can get to it through the "
+"File menu) for more information."
+msgstr ""
+
+#: crates/loot-rs/src/state.rs:1261 src/gui/state/loot_state.cpp:630
+msgid ""
+"Your masterlist repository URL and branch settings could not be migrated! "
+"You can check your LOOTDebugLog.txt (you can get to it through the File "
+"menu) for more information."
 msgstr ""
 
 #: crates/loot-rs/src/game/mod.rs:409
@@ -1512,52 +1560,11 @@ msgstr ""
 msgid "Add new game…"
 msgstr ""
 
-#: src/gui/state/loot_state.cpp:618
-msgid ""
-"Your masterlist prelude repository URL and branch settings could not be "
-"migrated! You can check your LOOTDebugLog.txt (you can get to it through the "
-"File menu) for more information."
-msgstr ""
-
-#: src/gui/state/loot_state.cpp:630
-msgid ""
-"Your masterlist repository URL and branch settings could not be migrated! "
-"You can check your LOOTDebugLog.txt (you can get to it through the File "
-"menu) for more information."
-msgstr ""
-
-#. translators: This error is displayed when LOOT is unable to
-#. load its own settings file. The placeholder is for additional
-#. detail about what went wrong.
-#: src/gui/state/loot_state.cpp:642
-#, c++-format
-msgid "Error: Settings parsing failed. {0}"
-msgstr ""
-
-#. translators: --auto-sort and --game are command-line arguments and
-#. shouldn't be translated.
-#: src/gui/state/loot_state.cpp:666
-msgid "Error: --auto-sort was passed but no --game parameter was provided."
-msgstr ""
-
-#. translators: --game and --game-path are command-line arguments and
-#. shouldn't be translated.
-#: src/gui/state/loot_state.cpp:677
-msgid "Error: --game-path was passed but no --game parameter was provided."
-msgstr ""
-
 #: src/gui/state/loot_state.cpp:698
 msgid ""
 "No supported games were detected. Try running the launcher(s) for the "
 "supported game(s) that you have installed (e.g. press \"Play\" in Steam or "
 "GOG Galaxy), then restarting LOOT."
-msgstr ""
-
-#: src/gui/state/loot_state.cpp:727
-#, c++-format
-msgid ""
-"The initial game with folder name \"{0}\" could not be set. If it is "
-"installed, try running its launcher then restarting LOOT."
 msgstr ""
 
 #. translators: Shown below the application name in application menus and software centres.
