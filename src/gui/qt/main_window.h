@@ -190,6 +190,8 @@ private:
 
   std::string initialQtStyleName;
 
+  std::vector<SourcedMessage> globalStateMessages;
+
   void setupUi();
   void setupMenuBar();
   void setupToolBar();

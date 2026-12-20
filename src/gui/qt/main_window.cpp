@@ -1101,9 +1101,19 @@ void MainWindow::updateGeneralInformation() {
 
 void MainWindow::updateGeneralMessages() {
   std::vector<SourcedMessage> initMessages = state->getInitMessages();
-  auto gameMessages = state->getCurrentGameGeneralMessages();
-  initMessages.insert(
-      initMessages.end(), gameMessages.begin(), gameMessages.end());
+  initMessages.insert(initMessages.end(),
+                      globalStateMessages.begin(),
+                      globalStateMessages.end());
+
+  // If there is only one row in the model it's because game data hasn't been
+  // loaded yet, so there's no point trying to get game messages. This check
+  // avoids blocking the main thread waiting for metadata and plugins to finish
+  // loading.
+  if (pluginItemModel->rowCount() > 1) {
+    auto gameMessages = state->getCurrentGameGeneralMessages();
+    initMessages.insert(
+        initMessages.end(), gameMessages.begin(), gameMessages.end());
+  }
 
   pluginItemModel->setGeneralMessages(std::move(initMessages));
 }
@@ -2726,7 +2736,7 @@ void MainWindow::handleStartupGameDataLoaded(QueryResult result) {
 
     if (state->isAutoSortEnabled()) {
       if (hasErrorMessages()) {
-        state->appendCurrentGameMessage(createPlainTextSourcedMessage(
+        globalStateMessages.push_back(createPlainTextSourcedMessage(
             MessageType::error,
             MessageSource::autoSortCancellation,
             translate("Auto-sort has been cancelled as there is at "
@@ -2957,7 +2967,7 @@ void MainWindow::handleUpdateCheckFinished(QueryResult result) {
           fmt::format(translate("A [new release]({0}) of LOOT is available."),
                       "https://github.com/loot/loot/releases/latest");
 
-      state->appendCurrentGameMessage(
+      globalStateMessages.push_back(
           SourcedMessage{MessageType::error, MessageSource::updateCheck, text});
       updateGeneralMessages();
     }
@@ -2980,8 +2990,9 @@ void MainWindow::handleUpdateCheckError(std::string_view) {
       }
     }
 
-    state->appendCurrentGameMessage(
+    globalStateMessages.push_back(
         SourcedMessage{MessageType::error, MessageSource::updateCheck, text});
+
     updateGeneralMessages();
   } catch (const std::exception& e) {
     handleException(e);
