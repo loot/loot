@@ -39,7 +39,7 @@ pub use messages::create_dirty_edits_warning;
 
 // OpenMW can theoretically support up to i32::MAX - 1 active plugins.
 #[derive(Default)]
-pub(super) struct ActivePluginCounts {
+pub(crate) struct ActivePluginCounts {
     pub full: u32,
     pub light: u32,
     pub medium: u32,

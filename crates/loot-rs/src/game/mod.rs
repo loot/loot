@@ -29,13 +29,14 @@ pub use validation::{create_dirty_edits_warning, get_tag_conflicts, read_bash_ta
 pub(crate) use game_id::ALL_GAME_IDS;
 use rayon::iter::{IntoParallelIterator, ParallelIterator};
 use unicase::UniCase;
+pub(crate) use validation::ActivePluginCounts;
 
 use crate::{
     Error, GameSettings, LoadOrderBackup, MessageSource, SourcedMessage,
     create_automatic_load_order_backup, create_named_load_order_backup, find_load_order_backups,
     game::validation::{
-        ActivePluginCounts, GameInspector, PluginInspector, check_install_validity,
-        validate_active_plugin_counts, validate_game_paths,
+        GameInspector, PluginInspector, check_install_validity, validate_active_plugin_counts,
+        validate_game_paths,
     },
     sourced_message::escape_markdown_ascii_punctuation,
     to_sourced_messages, translate,

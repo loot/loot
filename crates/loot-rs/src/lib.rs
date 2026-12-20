@@ -16,6 +16,7 @@ mod gettext;
 mod groups_graph;
 mod metadata_revision;
 mod os;
+mod plugin_item;
 mod settings;
 mod sourced_message;
 mod str;
@@ -42,6 +43,7 @@ pub use os::{
     compare_filenames, find_xbox_gaming_root_paths, get_executable_directory, get_local_app_data,
     get_preferred_ui_languages, get_user_profile_path, is_dll_loaded,
 };
+pub use plugin_item::PluginItem;
 pub use settings::{
     FilterSettings, GameSettings, GeneralSettings, HiddenMessage, Language, LootSettings,
     SettingsMigrationResult, WindowPosition, default_masterlist_url, find_preferred_language,
