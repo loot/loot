@@ -1,6 +1,7 @@
 mod detection;
 mod game_id;
 mod helpers;
+mod manager;
 mod official_plugins;
 mod validation;
 
@@ -27,6 +28,7 @@ pub use official_plugins::is_official_plugin;
 pub use validation::{create_dirty_edits_warning, get_tag_conflicts, read_bash_tags_file};
 
 pub(crate) use game_id::ALL_GAME_IDS;
+pub(crate) use manager::GameManager;
 use rayon::iter::{IntoParallelIterator, ParallelIterator};
 use unicase::UniCase;
 pub(crate) use validation::ActivePluginCounts;
