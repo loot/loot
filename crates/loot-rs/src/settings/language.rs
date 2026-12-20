@@ -38,15 +38,16 @@ impl Language {
 /// given supported languages. Preferred UI languages may be given as BCP 47
 /// language tags (e.g. pt-BR) or as POSIX locale names (e.g. pt_BR.UTF-8).
 #[must_use]
-pub fn find_preferred_language(
-    preferred_ui_languages: &[&str],
+pub fn find_preferred_language<S: AsRef<str>>(
+    preferred_ui_languages: &[S],
     supported_languages: &[Language],
 ) -> Option<String> {
     for preferred_language in preferred_ui_languages {
         // Strip any codeset and modifier, e.g. the .UTF-8 in ru_RU.UTF-8.
         let tag = preferred_language
+            .as_ref()
             .split_once(['.', '@'])
-            .map_or_else(|| *preferred_language, |(s, _)| s)
+            .map_or_else(|| preferred_language.as_ref(), |(s, _)| s)
             .replace('-', "_");
 
         let language = tag.split_once('_').map_or_else(|| tag.as_str(), |(s, _)| s);
@@ -122,7 +123,10 @@ mod tests {
 
         #[test]
         fn should_return_none_if_given_no_preferred_ui_languages() {
-            assert_eq!(None, find_preferred_language(&[], LANGUAGES.as_slice()));
+            assert_eq!(
+                None,
+                find_preferred_language::<&str>(&[], LANGUAGES.as_slice())
+            );
         }
 
         #[test]

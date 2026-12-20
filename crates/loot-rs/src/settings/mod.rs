@@ -79,20 +79,20 @@ impl std::default::Default for LootSettings {
 }
 
 impl LootSettings {
-    pub fn load(
+    pub fn load<S: AsRef<str>>(
         &mut self,
         file_path: &Path,
-        preferred_ui_languages: &[&str],
+        preferred_ui_languages: &[S],
     ) -> Result<SettingsMigrationResult, Error> {
         let content = std::fs::read(file_path)?;
 
         self.load_from_slice(&content, preferred_ui_languages)
     }
 
-    fn load_from_slice(
+    fn load_from_slice<S: AsRef<str>>(
         &mut self,
         toml_slice: &[u8],
-        preferred_ui_languages: &[&str],
+        preferred_ui_languages: &[S],
     ) -> Result<SettingsMigrationResult, Error> {
         let toml: toml::Table = toml::from_slice(toml_slice)?;
 
@@ -338,7 +338,7 @@ mod tests {
                 std::fs::write(&path, "enableDebugLogging = true").unwrap();
 
                 let mut settings = LootSettings::default();
-                settings.load(&path, &[]).unwrap();
+                settings.load::<&str>(&path, &[]).unwrap();
 
                 assert!(settings.general_settings.enable_debug_logging);
             }
@@ -347,7 +347,7 @@ mod tests {
             fn should_return_error_for_missing_file() {
                 let tempdir = tempdir().unwrap();
                 LootSettings::default()
-                    .load(&tempdir.path().join("missing.toml"), &[])
+                    .load::<&str>(&tempdir.path().join("missing.toml"), &[])
                     .unwrap_err();
             }
         }
@@ -561,7 +561,7 @@ gameId = "unknown"
             fn should_error_on_non_table_games_array_entries() {
                 assert!(
                     LootSettings::default()
-                        .load_from_slice(b"games = [\"not a table\"]\n", &[])
+                        .load_from_slice::<&str>(b"games = [\"not a table\"]\n", &[])
                         .unwrap_err()
                         .to_string()
                         .contains("games array element is not a table")
@@ -571,13 +571,13 @@ gameId = "unknown"
             #[test]
             fn should_error_on_invalid_language_entries_and_missing_language_fields() {
                 LootSettings::default()
-                    .load_from_slice(b"languages = [\"not a table\"]\n", &[])
+                    .load_from_slice::<&str>(b"languages = [\"not a table\"]\n", &[])
                     .unwrap_err();
 
                 assert_eq!(
                     "'name' key missing from language table",
                     LootSettings::default()
-                        .load_from_slice(b"[[languages]]\nlocale = \"en\"\n", &[])
+                        .load_from_slice::<&str>(b"[[languages]]\nlocale = \"en\"\n", &[])
                         .unwrap_err()
                         .to_string()
                 );
@@ -594,7 +594,10 @@ gameId = "unknown"
                 };
 
                 settings
-                    .load_from_slice(b"[window]\ntop = 1\nbottom = 2\nleft = 3\nright = 4\n", &[])
+                    .load_from_slice::<&str>(
+                        b"[window]\ntop = 1\nbottom = 2\nleft = 3\nright = 4\n",
+                        &[],
+                    )
                     .unwrap();
 
                 assert_eq!(Some(20), settings.main_window_position.map(|p| p.top));
@@ -603,7 +606,7 @@ gameId = "unknown"
             #[test]
             fn should_return_error_for_invalid_toml() {
                 LootSettings::default()
-                    .load_from_slice(b"[invalid\n", &[])
+                    .load_from_slice::<&str>(b"[invalid\n", &[])
                     .unwrap_err();
             }
         }
@@ -626,7 +629,7 @@ gameId = "unknown"
             settings.save(&file_path).unwrap();
 
             let mut new_settings = LootSettings::default();
-            new_settings.load(&file_path, &[]).unwrap();
+            new_settings.load::<&str>(&file_path, &[]).unwrap();
 
             assert_eq!(settings.last_game, new_settings.last_game);
             assert_eq!(settings.last_version, new_settings.last_version);
@@ -718,7 +721,7 @@ gameId = "unknown"
 
             let mut loaded = LootSettings::default();
             loaded
-                .load_from_slice(settings_toml.as_bytes(), &[])
+                .load_from_slice::<&str>(settings_toml.as_bytes(), &[])
                 .unwrap();
 
             assert_eq!(loaded, settings);

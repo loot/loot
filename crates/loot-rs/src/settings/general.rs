@@ -40,11 +40,11 @@ impl std::default::Default for GeneralSettings {
 }
 
 impl GeneralSettings {
-    pub(super) fn load(
+    pub(super) fn load<S: AsRef<str>>(
         &mut self,
         table: &toml::Table,
         languages: &[Language],
-        preferred_ui_languages: &[&str],
+        preferred_ui_languages: &[S],
     ) -> bool {
         self.enable_debug_logging = table
             .get("enableDebugLogging")
@@ -191,7 +191,7 @@ mod tests {
             };
 
             let mut settings = GeneralSettings::default();
-            let failed = settings.load(&table, &[], &[]);
+            let failed = settings.load::<&str>(&table, &[], &[]);
 
             assert!(!failed);
             assert_eq!(
@@ -207,7 +207,7 @@ mod tests {
             };
 
             let mut settings = GeneralSettings::default();
-            let failed = settings.load(&table, &[], &[]);
+            let failed = settings.load::<&str>(&table, &[], &[]);
 
             assert!(!failed);
             assert_eq!(
@@ -223,7 +223,7 @@ mod tests {
             };
 
             let mut settings = GeneralSettings::default();
-            let failed = settings.load(&table, &[], &[]);
+            let failed = settings.load::<&str>(&table, &[], &[]);
 
             assert!(!failed);
             assert_eq!(
@@ -239,7 +239,7 @@ mod tests {
             };
 
             let mut settings = GeneralSettings::default();
-            let failed = settings.load(&table, &[], &[]);
+            let failed = settings.load::<&str>(&table, &[], &[]);
 
             assert!(!failed);
             assert_eq!("C:\\prelude.yaml", settings.prelude_source);
@@ -254,7 +254,7 @@ mod tests {
             };
 
             let mut settings = GeneralSettings::default();
-            let failed = settings.load(&table, &[], &[]);
+            let failed = settings.load::<&str>(&table, &[], &[]);
 
             assert!(!failed);
             assert_eq!("prelude-source", settings.prelude_source);
@@ -267,7 +267,7 @@ mod tests {
             };
 
             let mut settings = GeneralSettings::default();
-            let failed = settings.load(&table, &[], &[]);
+            let failed = settings.load::<&str>(&table, &[], &[]);
 
             assert!(!failed);
             assert_eq!(
@@ -283,7 +283,7 @@ mod tests {
             };
 
             let mut settings = GeneralSettings::default();
-            let failed = settings.load(&table, &[], &[]);
+            let failed = settings.load::<&str>(&table, &[], &[]);
 
             assert!(!failed);
             assert_eq!(
@@ -315,7 +315,7 @@ preludeBranch = "custom"
             .unwrap();
 
             let mut settings = GeneralSettings::default();
-            let failed = settings.load(&table, &[], &[]);
+            let failed = settings.load::<&str>(&table, &[], &[]);
 
             assert!(!failed);
             assert_eq!(
@@ -346,7 +346,7 @@ preludeBranch = "custom"
             .unwrap();
 
             let mut settings = GeneralSettings::default();
-            let failed = settings.load(&table, &[], &[]);
+            let failed = settings.load::<&str>(&table, &[], &[]);
 
             assert!(failed);
             assert_eq!(*DEFAULT_PRELUDE_SOURCE, settings.prelude_source);
@@ -368,7 +368,7 @@ preludeBranch = "custom"
             .unwrap();
 
             let mut settings = GeneralSettings::default();
-            let failed = settings.load(&table, &[], &[]);
+            let failed = settings.load::<&str>(&table, &[], &[]);
 
             assert!(failed);
             assert_eq!(*DEFAULT_PRELUDE_SOURCE, settings.prelude_source);
@@ -397,7 +397,7 @@ preludeBranch = "custom"
             .unwrap();
 
             let mut settings = GeneralSettings::default();
-            let failed = settings.load(&table, &[], &[]);
+            let failed = settings.load::<&str>(&table, &[], &[]);
 
             assert!(!failed);
             assert_eq!(
@@ -414,7 +414,7 @@ preludeBranch = "custom"
             };
 
             let mut settings = GeneralSettings::default();
-            let failed = settings.load(&table, &[], &[]);
+            let failed = settings.load::<&str>(&table, &[], &[]);
 
             assert!(failed);
             assert_eq!(*DEFAULT_PRELUDE_SOURCE, settings.prelude_source);
@@ -428,7 +428,7 @@ preludeBranch = "custom"
             };
 
             let mut settings = GeneralSettings::default();
-            let failed = settings.load(&table, &[], &[]);
+            let failed = settings.load::<&str>(&table, &[], &[]);
 
             assert!(!failed);
             assert_eq!(
