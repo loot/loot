@@ -42,6 +42,14 @@ msgstr ""
 msgid "\"{0}\" contains a condition that could not be evaluated. Details: {1}"
 msgstr ""
 
+#: crates/loot-rs/src/query.rs:57 src/gui/query/queries.cpp:134
+msgid "Parsing, merging and evaluating metadata…"
+msgstr ""
+
+#: crates/loot-rs/src/query.rs:277 src/gui/query/queries.cpp:283
+msgid "Sorting load order…"
+msgstr ""
+
 #: crates/loot-rs/src/game/mod.rs:409
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
@@ -1502,14 +1510,6 @@ msgstr ""
 
 #: src/gui/qt/settings/settings_dialog.cpp:167
 msgid "Add new game…"
-msgstr ""
-
-#: src/gui/query/queries.cpp:134
-msgid "Parsing, merging and evaluating metadata…"
-msgstr ""
-
-#: src/gui/query/queries.cpp:283
-msgid "Sorting load order…"
 msgstr ""
 
 #: src/gui/state/loot_state.cpp:618

@@ -17,6 +17,7 @@ mod groups_graph;
 mod metadata_revision;
 mod os;
 mod plugin_item;
+mod query;
 mod settings;
 mod sourced_message;
 mod str;
@@ -44,6 +45,7 @@ pub use os::{
     get_preferred_ui_languages, get_user_profile_path, is_dll_loaded,
 };
 pub use plugin_item::PluginItem;
+pub use query::{Query, QueryResult};
 pub use settings::{
     FilterSettings, GameSettings, GeneralSettings, HiddenMessage, Language, LootSettings,
     SettingsMigrationResult, WindowPosition, default_masterlist_url, find_preferred_language,

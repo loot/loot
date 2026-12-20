@@ -42,7 +42,7 @@ pub struct PluginItem {
 }
 
 impl PluginItem {
-    fn new(
+    pub(crate) fn new(
         game_id: GameId,
         plugin: &Plugin,
         game: &Game,
@@ -151,7 +151,7 @@ impl PluginItem {
     }
 }
 
-fn get_plugin_items<T: AsRef<str>>(
+pub(crate) fn get_plugin_items<T: AsRef<str>>(
     plugin_names: &[T],
     game: &Game,
     language: &str,
@@ -168,7 +168,7 @@ fn get_plugin_items<T: AsRef<str>>(
     })
 }
 
-fn map_from_load_order_data<T: AsRef<str>, I, F, P>(
+pub(crate) fn map_from_load_order_data<T: AsRef<str>, I, F, P>(
     plugin_names: &[T],
     game: &impl GameInspector<P>,
     mapper: F,
@@ -276,7 +276,7 @@ fn create_eval_failed_message(plugin_name: &str, error: &Error) -> Result<Source
     ))
 }
 
-trait GameInspector<P: PluginInspector> {
+pub(crate) trait GameInspector<P: PluginInspector> {
     fn game_id(&self) -> GameId;
 
     fn plugin(&self, plugin_name: &str) -> Option<Arc<P>>;
@@ -351,7 +351,7 @@ impl GameInspector<Plugin> for Game {
     }
 }
 
-trait PluginInspector {
+pub(crate) trait PluginInspector {
     fn name(&self) -> &str;
 
     fn crc(&self) -> Option<u32>;
