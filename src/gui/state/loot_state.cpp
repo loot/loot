@@ -71,10 +71,8 @@ loot::rust::SourcedMessage toSourcedMessage(
 }
 
 namespace loot {
-LootState::LootState(LootPaths&& paths) :
-    state_(rust::new_loot_state(rust::new_loot_paths(
-        paths.getL10nPath().parent_path().parent_path().u8string(),
-        paths.getLootDataPath().u8string()))) {}
+LootState::LootState(::rust::Box<rust::LootPaths>&& paths) :
+    state_(rust::new_loot_state(std::move(paths))) {}
 
 void LootState::init(std::string_view cmdLineGame,
                      const std::filesystem::path& cmdLineGamePath,

@@ -124,16 +124,16 @@ int main(int argc, char* argv[]) {
        {"auto-sort", "Automatically sort the load order on launch"}});
   parser.process(app);
 
-  auto lootDataPath =
-      std::filesystem::u8path(parser.value("loot-data-path").toStdString());
+  auto lootDataPath = parser.value("loot-data-path").toStdString();
   auto startupGameFolder = parser.value("game").toStdString();
   auto gamePath =
       std::filesystem::u8path(parser.value("game-path").toStdString());
   auto autoSort = parser.isSet("auto-sort");
 
-  loot::LootPaths lootPaths("", lootDataPath);
+  auto lootPaths = loot::rust::new_loot_paths("", lootDataPath);
+  auto logPath = lootPaths->log_path();
 
-  loot::setUpLogging(lootPaths.getLogPath());
+  loot::setUpLogging(std::filesystem::u8path(logPath.begin(), logPath.end()));
 
   logRuntimeEnvironment();
 

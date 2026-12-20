@@ -32,7 +32,7 @@
 namespace loot {
 class LootState : public StateInterface {
 public:
-  LootState(LootPaths&& paths);
+  LootState(::rust::Box<rust::LootPaths>&& paths);
 
   void init(std::string_view cmdLineGame,
             const std::filesystem::path& cmdLineGamePath,
