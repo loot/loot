@@ -8,15 +8,16 @@ msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
 "POT-Creation-Date: 2026-12-05 04:45+0000\n"
-"PO-Revision-Date: 2025-07-07 12:02+0000\n"
-"Last-Translator: tygyh <jonis9898@hotmail.com>\n"
+"PO-Revision-Date: 2026-12-21 07:06+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/loot/loot/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: src/gui/plugin_item.cpp:48
 #, c++-format
@@ -90,20 +91,20 @@ msgstr "Backup-namn:"
 
 #: src/gui/qt/compare_load_orders_dialog.cpp:439
 msgid "Compare Load Orders"
-msgstr ""
+msgstr "Jämför laddningsordningar"
 
 #: src/gui/qt/compare_load_orders_dialog.cpp:441
 #: src/gui/qt/restore_load_order_dialog.cpp:165
 msgid "Current load order"
-msgstr ""
+msgstr "Aktuell laddningsordning"
 
 #: src/gui/qt/compare_load_orders_dialog.cpp:442
 msgid "Sorted load order"
-msgstr ""
+msgstr "Sorterad laddningsordning"
 
 #: src/gui/qt/compare_load_orders_dialog.cpp:444
 msgid "Search list"
-msgstr ""
+msgstr "Sök i listan"
 
 #: src/gui/qt/filters_widget.cpp:288
 msgid "Show only overlapping plugins for"
@@ -163,7 +164,7 @@ msgstr "Dölj plugins från Creation Club"
 
 #: src/gui/qt/filters_widget.cpp:304
 msgid "Show only new messages"
-msgstr ""
+msgstr "Visa bara nya meddelanden"
 
 #: src/gui/qt/filters_widget.cpp:305
 msgid "Show only empty plugins"
@@ -225,7 +226,7 @@ msgstr "Allmän information"
 
 #: src/gui/qt/general_info_card.cpp:240 src/gui/qt/plugin_card.cpp:281
 msgid "Has Hidden Messages"
-msgstr ""
+msgstr "Har dolda meddelanden"
 
 #: src/gui/qt/general_info_card.cpp:242
 msgid "Masterlist Revision ID"
@@ -237,11 +238,11 @@ msgstr "Huvudlistans uppdateringsdatum"
 
 #: src/gui/qt/general_info_card.cpp:244
 msgid "Masterlist Prelude Revision ID"
-msgstr ""
+msgstr "Revisions-ID för huvudlistans förord"
 
 #: src/gui/qt/general_info_card.cpp:245
 msgid "Masterlist Prelude Update Date"
-msgstr ""
+msgstr "Uppdateringsdatum för huvudlistans förord"
 
 #: src/gui/qt/general_info_card.cpp:247
 msgid "Warnings"
@@ -265,7 +266,7 @@ msgstr "Aktiva fullständiga insticksmoduler"
 
 #: src/gui/qt/general_info_card.cpp:253
 msgid "Active Medium Plugins"
-msgstr ""
+msgstr "Aktiva medelstora insticksmoduler"
 
 #: src/gui/qt/general_info_card.cpp:255
 msgid "Dirty Plugins"
@@ -290,16 +291,16 @@ msgstr "Ej tillämpligt: Det finns ingen huvudlista"
 #. for various mods.
 #: src/gui/qt/helpers.cpp:254
 msgid "N/A: No masterlist prelude present"
-msgstr ""
+msgstr "Ej tillämpligt: Huvudlistan saknar förord"
 
 #: src/gui/qt/helpers.cpp:262
 msgid "Unknown: No revision metadata found"
-msgstr ""
+msgstr "Okänt: Inga revisionsuppgifter hittades"
 
 #: src/gui/qt/helpers.cpp:384
 #, c++-format
 msgid "Invalid regular expression: {0}"
-msgstr ""
+msgstr "Ogiltigt reguljärt uttryck: {0}"
 
 #: src/gui/qt/main_window.cpp:69
 msgid ""
@@ -307,24 +308,27 @@ msgid ""
 "presence of one or more sTestFile properties in the game's ini files. Remove "
 "all such properties and then restart LOOT."
 msgstr ""
+"LOOT kunde inte entydigt ange laddningsordningen. Det kan bero på att en "
+"eller flera sTestFile-egenskaper finns i spelets ini-filer. Ta bort alla "
+"sådana egenskaper och starta sedan om LOOT."
 
 #: src/gui/qt/main_window.cpp:73
 msgid "LOOT could not unambiguously set the load order."
-msgstr ""
+msgstr "LOOT kunde inte entydigt ange laddningsordningen."
 
 #: src/gui/qt/main_window.cpp:76 src/gui/qt/main_window.cpp:1587
 msgid "Ambiguous load order detected"
-msgstr ""
+msgstr "Tvetydig laddningsordning upptäcktes"
 
 #. translators: This string is also an action in the Game menu.
 #: src/gui/qt/main_window.cpp:830
 msgid "&Sort Plugins"
-msgstr ""
+msgstr "&Sortera insticksmoduler"
 
 #. translators: This string is also an action in the Game menu.
 #: src/gui/qt/main_window.cpp:832
 msgid "Update &Masterlist"
-msgstr ""
+msgstr "Uppdatera &huvudlistan"
 
 #. translators: This string is also an action in the Game menu.
 #: src/gui/qt/main_window.cpp:834
@@ -339,7 +343,7 @@ msgstr "&Tag bort sorterad laddningsordning"
 #. translators: This string is also an action in the Game menu.
 #: src/gui/qt/main_window.cpp:838
 msgid "&View Load Order Changes..."
-msgstr ""
+msgstr "Visa ändringar i &laddningsordningen …"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
@@ -360,156 +364,156 @@ msgstr "&Uppdatera alla huvudlistor"
 #. translators: This string is an action in the File menu.
 #: src/gui/qt/main_window.cpp:849
 msgid "&Backup LOOT Data"
-msgstr ""
+msgstr "&Säkerhetskopiera LOOT-data"
 
 #. translators: This string is an action in the File menu.
 #: src/gui/qt/main_window.cpp:851
 msgid "&Open LOOT Data Folder"
-msgstr ""
+msgstr "&Öppna mappen med LOOT-data"
 
 #. translators: This string is an action in the File menu.
 #: src/gui/qt/main_window.cpp:853
 msgid "&Quit"
-msgstr ""
+msgstr "&Avsluta"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
 #: src/gui/qt/main_window.cpp:857
 msgid "&Game"
-msgstr ""
+msgstr "&Spel"
 
 #. translators: This string is an action in the Game menu.
 #: src/gui/qt/main_window.cpp:859
 msgid "&Edit Groups…"
-msgstr ""
+msgstr "Redigera &grupper…"
 
 #. translators: This string is an action in the Game menu.
 #: src/gui/qt/main_window.cpp:861
 msgid "Copy &Load Order"
-msgstr ""
+msgstr "Kopiera &laddningsordning"
 
 #. translators: This string is an action in the Game menu.
 #: src/gui/qt/main_window.cpp:863
 msgid "&Copy Content"
-msgstr ""
+msgstr "&Kopiera innehåll"
 
 #. translators: This string is an action in the Game menu.
 #: src/gui/qt/main_window.cpp:865
 msgid "&Refresh Content"
-msgstr ""
+msgstr "&Uppdatera innehåll"
 
 #. translators: This string is an action in the Game menu.
 #: src/gui/qt/main_window.cpp:868
 msgid "U&nhide all individually-hidden messages"
-msgstr ""
+msgstr "Visa a&lla individuellt dolda meddelanden"
 
 #. translators: This string is an action in the Game menu.
 #: src/gui/qt/main_window.cpp:871
 msgid "Unhide all individually-hidden &general messages"
-msgstr ""
+msgstr "Visa alla individuellt dolda &allmänna meddelanden"
 
 #. translators: This string is an action in the Game menu.
 #: src/gui/qt/main_window.cpp:873
 msgid "Redate &Plugins…"
-msgstr ""
+msgstr "Datera om &insticksmoduler…"
 
 #. translators: This string is an action in the Game menu.
 #: src/gui/qt/main_window.cpp:875
 msgid "Back Up Load &Order…"
-msgstr ""
+msgstr "Säkerhetskopiera laddnings&ordning …"
 
 #: src/gui/qt/main_window.cpp:876
 msgid "Res&tore Load Order…"
-msgstr ""
+msgstr "Åters&täll laddningsordning …"
 
 #. translators: This string is an action in the Game menu.
 #: src/gui/qt/main_window.cpp:878
 msgid "&Fix Ambiguous Load Order"
-msgstr ""
+msgstr "Åtgärda &tvetydig laddningsordning"
 
 #. translators: This string is an action in the Game menu.
 #: src/gui/qt/main_window.cpp:880
 msgid "Clear All &User Metadata…"
-msgstr ""
+msgstr "Rensa alla &användarmetadata…"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
 #: src/gui/qt/main_window.cpp:884
 msgid "&Plugin"
-msgstr ""
+msgstr "&Insticksmodul"
 
 #. translators: This string is an action in the Plugin menu.
 #: src/gui/qt/main_window.cpp:886
 msgid "Copy &Plugin Name"
-msgstr ""
+msgstr "Kopiera insticksmodulens &namn"
 
 #. translators: This string is an action in the Plugin menu.
 #: src/gui/qt/main_window.cpp:888
 msgid "Copy &Card Content"
-msgstr ""
+msgstr "Kopiera kortets &innehåll"
 
 #. translators: This string is an action in the Plugin menu.
 #: src/gui/qt/main_window.cpp:890
 msgid "Copy &Metadata"
-msgstr ""
+msgstr "Kopiera &metadata"
 
 #. translators: This string is an action in the Plugin menu.
 #: src/gui/qt/main_window.cpp:892
 msgid "&Edit Metadata…"
-msgstr ""
+msgstr "Redigera &metadata…"
 
 #. translators: This string is an action in the Plugin menu.
 #: src/gui/qt/main_window.cpp:895
 msgid "Un&hide individually-hidden messages"
-msgstr ""
+msgstr "Visa &individuellt dolda meddelanden"
 
 #. translators: This string is an action in the Plugin menu.
 #: src/gui/qt/main_window.cpp:897
 msgid "Clear &User Metadata…"
-msgstr ""
+msgstr "Rensa &användarmetadata…"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
 #: src/gui/qt/main_window.cpp:901
 msgid "&Help"
-msgstr ""
+msgstr "&Hjälp"
 
 #. translators: This string is an action in the Help menu.
 #: src/gui/qt/main_window.cpp:903
 msgid "&View Documentation"
-msgstr ""
+msgstr "Visa &dokumentation"
 
 #. translators: This string is an action in the Help menu.
 #: src/gui/qt/main_window.cpp:905
 msgid "&Open FAQs"
-msgstr ""
+msgstr "Öppna &vanliga frågor"
 
 #. translators: This string is an action in the Help menu.
 #: src/gui/qt/main_window.cpp:907
 msgid "&Join Discord Server"
-msgstr ""
+msgstr "Gå med på &Discord-servern"
 
 #. translators: This string is an action in the Help menu.
 #: src/gui/qt/main_window.cpp:909
 msgid "&About"
-msgstr ""
+msgstr "&Om"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
 #: src/gui/qt/main_window.cpp:914
 msgid "P&lugins"
-msgstr ""
+msgstr "In&sticksmoduler"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
 #: src/gui/qt/main_window.cpp:917
 msgid "F&ilters"
-msgstr ""
+msgstr "F&ilter"
 
 #: src/gui/qt/main_window.cpp:1212 src/gui/qt/main_window.cpp:1645
 #: src/gui/qt/main_window.cpp:2321
 msgid "Updating and parsing masterlist…"
-msgstr ""
+msgstr "Uppdaterar och tolkar huvudlistan …"
 
 #: src/gui/qt/main_window.cpp:1296
 #, c++-format
@@ -517,21 +521,25 @@ msgid ""
 "This appears to be the first time you have run LOOT v{0}. Your current LOOT "
 "data has been backed up to: {1}"
 msgstr ""
+"Det verkar vara första gången du kör LOOT v{0}. Dina nuvarande LOOT-data har "
+"säkerhetskopierats till: {1}"
 
 #: src/gui/qt/main_window.cpp:1302
 #, c++-format
 msgid "This appears to be the first time you have run LOOT v{0}."
-msgstr ""
+msgstr "Det verkar vara första gången du kör LOOT v{0}."
 
 #: src/gui/qt/main_window.cpp:1307
 msgid "Here are some tips to help you get started with the interface."
-msgstr ""
+msgstr "Här är några tips för att komma igång med gränssnittet."
 
 #: src/gui/qt/main_window.cpp:1310
 msgid ""
 "CRCs are only displayed after plugins have been loaded, either by overlap "
 "filtering, or by sorting."
 msgstr ""
+"CRC-värden visas först när insticksmoduler har lästs in, antingen genom "
+"överlappningsfiltret eller genom sortering."
 
 #: src/gui/qt/main_window.cpp:1314
 msgid ""
@@ -558,6 +566,8 @@ msgid ""
 "donations may be made to Ortham (LOOT's creator and main developer) using "
 "{0}."
 msgstr ""
+"LOOT är gratis, men om du vill visa din uppskattning med ett bidrag kan du "
+"donera till Ortham (LOOT:s skapare och huvudutvecklare) via {0}."
 
 #: src/gui/qt/main_window.cpp:1339
 msgid "First-Time Tips"
@@ -577,6 +587,7 @@ msgid ""
 "You have not yet applied or cancelled your {0}. Are you sure you want to "
 "quit?"
 msgstr ""
+"Du har ännu inte tillämpat eller avbrutit {0}. Vill du verkligen avsluta?"
 
 #: src/gui/qt/main_window.cpp:1492 src/gui/qt/restore_load_order_dialog.cpp:222
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:454
@@ -591,12 +602,16 @@ msgid ""
 "Oh no, something went wrong! You can check your LOOTDebugLog.txt (you can "
 "get to it through the main menu) for more information."
 msgstr ""
+"Något gick fel! Mer information finns i LOOTDebugLog.txt, som du kan öppna "
+"via huvudmenyn."
 
 #: src/gui/qt/main_window.cpp:1540
 msgid ""
 "Failed to sort plugins. Details may be provided in the General Information "
 "section."
 msgstr ""
+"Det gick inte att sortera insticksmodulerna. Mer information kan finnas "
+"under Allmän information."
 
 #: src/gui/qt/main_window.cpp:1558
 msgid "Sorting made no changes to the load order."
@@ -611,19 +626,25 @@ msgid ""
 "You can use the \"Fix Ambiguous Load Order\" action in the Game menu to "
 "unambiguously set the load order to what is displayed by LOOT."
 msgstr ""
+"LOOT har upptäckt att den aktuella laddningsordningen är tvetydig, vilket "
+"innebär att andra program kan använda en annan ordning än den LOOT visar.\n"
+"\n"
+"Använd åtgärden ”Åtgärda tvetydig laddningsordning” på menyn Spel för att "
+"entydigt ange den ordning som LOOT visar."
 
 #: src/gui/qt/main_window.cpp:1666
 msgid "Updating all masterlists…"
-msgstr ""
+msgstr "Uppdaterar alla huvudlistor …"
 
 #: src/gui/qt/main_window.cpp:1698
 #, c++-format
 msgid "Your LOOT data has been backed up to: {0}"
-msgstr ""
+msgstr "Dina LOOT-data har säkerhetskopierats till: {0}"
 
 #: src/gui/qt/main_window.cpp:1703
 msgid "No backup has been created as LOOT has no data to backup."
 msgstr ""
+"Ingen säkerhetskopia skapades eftersom LOOT saknar data att säkerhetskopiera."
 
 #: src/gui/qt/main_window.cpp:1746
 msgid "The load order has been copied to the clipboard."
@@ -635,7 +656,7 @@ msgstr "LOOT:s innehåll har kopierats till Urklipp."
 
 #: src/gui/qt/main_window.cpp:1798
 msgid "The load order displayed by LOOT has been set."
-msgstr ""
+msgstr "Laddningsordningen som visas i LOOT har angetts."
 
 #. translators: Title of a dialog box.
 #: src/gui/qt/main_window.cpp:1851
@@ -649,11 +670,15 @@ msgid ""
 "will be re-downloaded by Steam (this does not affect Skyrim Special "
 "Edition). Do you wish to continue?"
 msgstr ""
+"Funktionen låter moddeskapare ange laddningsordningen som Creation Kit "
+"använder. En följd är att Steam laddar ned alla prenumererade moddar från "
+"Steam Workshop på nytt (detta påverkar inte Skyrim Special Edition). Vill du "
+"fortsätta?"
 
 #. translators: Notification text.
 #: src/gui/qt/main_window.cpp:1865
 msgid "Plugins were successfully redated."
-msgstr ""
+msgstr "Insticksmodulerna har daterats om."
 
 #: src/gui/qt/main_window.cpp:1877
 msgid ""
@@ -672,37 +697,40 @@ msgid ""
 "The plugin metadata editor is already open, first close the editor before "
 "attempting to edit another plugin's metadata."
 msgstr ""
+"Metadataredigeraren är redan öppen. Stäng den innan du försöker redigera en "
+"annan insticksmoduls metadata."
 
 #: src/gui/qt/main_window.cpp:1994
 #, c++-format
 msgid "The metadata for \"{0}\" has been copied to the clipboard."
-msgstr ""
+msgstr "Metadata för ”{0}” har kopierats till urklipp."
 
 #: src/gui/qt/main_window.cpp:2010
 #, c++-format
 msgid "The plugin name \"{0}\" has been copied to the clipboard."
-msgstr ""
+msgstr "Namnet på insticksmodulen ”{0}” har kopierats till urklipp."
 
 #: src/gui/qt/main_window.cpp:2028
 #, c++-format
 msgid "The card content for \"{0}\" has been copied to the clipboard."
-msgstr ""
+msgstr "Kortinnehållet för ”{0}” har kopierats till urklipp."
 
 #: src/gui/qt/main_window.cpp:2058
 #, c++-format
 msgid ""
 "Are you sure you want to clear all existing user-added metadata from \"{0}\"?"
 msgstr ""
+"Vill du verkligen rensa alla befintliga användartillagda metadata från ”{0}”?"
 
 #: src/gui/qt/main_window.cpp:2091
 #, c++-format
 msgid "The user-added metadata for \"{0}\" has been cleared."
-msgstr ""
+msgstr "De användartillagda metadata för ”{0}” har rensats."
 
 #: src/gui/qt/main_window.cpp:2172
 #, c++-format
 msgid "Version {0} (build {1})"
-msgstr ""
+msgstr "Version {0} (bygge {1})"
 
 #: src/gui/qt/main_window.cpp:2177
 msgid ""
@@ -710,10 +738,13 @@ msgid ""
 "Enderal, Skyrim Special Edition, Enderal Special Edition, Skyrim VR, Fallout "
 "3, Fallout: New Vegas, Fallout 4 and Fallout 4 VR."
 msgstr ""
+"Optimering av laddningsordning för Starfield, Morrowind, Oblivion, Nehrim, "
+"Skyrim, Enderal, Skyrim Special Edition, Enderal Special Edition, Skyrim VR, "
+"Fallout 3, Fallout: New Vegas, Fallout 4 och Fallout 4 VR."
 
 #: src/gui/qt/main_window.cpp:2193
 msgid "About LOOT"
-msgstr ""
+msgstr "Om LOOT"
 
 #: src/gui/qt/main_window.cpp:2258
 #, c++-format
@@ -723,24 +754,27 @@ msgid ""
 "LOOTDebugLog.txt (you can get to it through the main menu) for more "
 "information."
 msgstr ""
+"Något gick fel! Det beror oftast på att ”{0}” är skrivskyddad. Ta i så fall "
+"bort skrivskyddet och försök igen. Annars finns mer information i "
+"LOOTDebugLog.txt, som du kan öppna via huvudmenyn."
 
 #: src/gui/qt/main_window.cpp:2523
 msgid "Identifying overlapping plugins…"
-msgstr ""
+msgstr "Identifierar överlappande insticksmoduler …"
 
 #: src/gui/qt/main_window.cpp:2646
 msgid "A backup of the current load order has been created."
-msgstr ""
+msgstr "En säkerhetskopia av den aktuella laddningsordningen har skapats."
 
 #: src/gui/qt/main_window.cpp:2684
 msgid "Restored load order from backup."
-msgstr ""
+msgstr "Laddningsordningen har återställts från säkerhetskopian."
 
 #: src/gui/qt/main_window.cpp:2732
 msgid ""
 "Auto-sort has been cancelled as there is at least one error message "
 "displayed."
-msgstr ""
+msgstr "Automatisk sortering avbröts eftersom minst ett felmeddelande visas."
 
 #: src/gui/qt/main_window.cpp:2791
 msgid "No masterlist update was necessary."
@@ -749,53 +783,57 @@ msgstr "Huvudlistan behövde inte uppdateras."
 #: src/gui/qt/main_window.cpp:2810
 #, c++-format
 msgid "Masterlist updated to revision {0}."
-msgstr ""
+msgstr "Huvudlistan har uppdaterats till revision {0}."
 
 #: src/gui/qt/main_window.cpp:2872
 msgid "No masterlist updates were necessary."
-msgstr ""
+msgstr "Inga uppdateringar av huvudlistan behövdes."
 
 #: src/gui/qt/main_window.cpp:2895
 msgid ""
 "Masterlists updated for the following games:\n"
 "\n"
 msgstr ""
+"Huvudlistorna har uppdaterats för följande spel:\n"
+"\n"
 
 #: src/gui/qt/main_window.cpp:2957
 #, c++-format
 msgid "A [new release]({0}) of LOOT is available."
-msgstr ""
+msgstr "En [ny version]({0}) av LOOT finns tillgänglig."
 
 #: src/gui/qt/main_window.cpp:2972
 msgid ""
 "Failed to check for LOOT updates! You can check your LOOTDebugLog.txt (you "
 "can get to it through the main menu) for more information."
 msgstr ""
+"Det gick inte att söka efter LOOT-uppdateringar! Mer information finns i "
+"LOOTDebugLog.txt, som du kan öppna via huvudmenyn."
 
 #: src/gui/qt/messages_widget.cpp:199
 msgid "Hide message"
-msgstr ""
+msgstr "Dölj meddelande"
 
 #: src/gui/qt/plugin_card.cpp:130
 msgid "Source:"
-msgstr ""
+msgstr "Källa:"
 
 #: src/gui/qt/plugin_card.cpp:131
 msgid "Sources:"
-msgstr ""
+msgstr "Källor:"
 
 #: src/gui/qt/plugin_card.cpp:142
 #, c++-format
 msgid "Verified clean by {0}"
-msgstr ""
+msgstr "Renhet verifierad av {0}"
 
 #: src/gui/qt/plugin_card.cpp:150
 msgid "Small Plugin"
-msgstr ""
+msgstr "Liten insticksmodul"
 
 #: src/gui/qt/plugin_card.cpp:153 src/gui/qt/plugin_card.cpp:276
 msgid "Light Plugin"
-msgstr ""
+msgstr "Lätt insticksmodul"
 
 #: src/gui/qt/plugin_card.cpp:273
 msgid "Active Plugin"
@@ -803,15 +841,15 @@ msgstr "Aktiverad insticksmodul"
 
 #: src/gui/qt/plugin_card.cpp:274
 msgid "Master Plugin"
-msgstr ""
+msgstr "Huvudinsticksmodul"
 
 #: src/gui/qt/plugin_card.cpp:275
 msgid "Blueprint Master Plugin"
-msgstr ""
+msgstr "Huvudinsticksmodul för blueprint"
 
 #: src/gui/qt/plugin_card.cpp:277
 msgid "Medium Plugin"
-msgstr ""
+msgstr "Medelstor insticksmodul"
 
 #: src/gui/qt/plugin_card.cpp:278
 msgid "Empty Plugin"
@@ -832,7 +870,7 @@ msgstr "Bashtaggar"
 
 #: src/gui/qt/plugin_card.cpp:284
 msgid "Current"
-msgstr ""
+msgstr "Aktuell"
 
 #: src/gui/qt/plugin_card.cpp:285 src/gui/qt/plugin_editor/table_tabs.cpp:522
 msgid "Add"
@@ -848,27 +886,27 @@ msgstr "Redigeraren är öppen"
 
 #: src/gui/qt/plugin_item_model.cpp:368
 msgid "Position"
-msgstr ""
+msgstr "Position"
 
 #: src/gui/qt/plugin_item_model.cpp:370
 msgid "Index"
-msgstr ""
+msgstr "Index"
 
 #: src/gui/qt/plugin_item_model.cpp:372
 msgid "Plugin Name"
-msgstr ""
+msgstr "Insticksmodulens namn"
 
 #: src/gui/qt/restore_load_order_dialog.cpp:162
 msgid "Restore Load Order"
-msgstr ""
+msgstr "Återställ laddningsordning"
 
 #: src/gui/qt/restore_load_order_dialog.cpp:164
 msgid "Select a load order backup to restore."
-msgstr ""
+msgstr "Välj en säkerhetskopia av laddningsordningen att återställa."
 
 #: src/gui/qt/restore_load_order_dialog.cpp:166
 msgid "Selected backup's load order"
-msgstr ""
+msgstr "Den valda säkerhetskopians laddningsordning"
 
 #: src/gui/qt/restore_load_order_dialog.cpp:169
 #: src/gui/qt/plugin_editor/models/location_table_model.cpp:59
@@ -879,19 +917,20 @@ msgstr "Namn"
 
 #: src/gui/qt/restore_load_order_dialog.cpp:169
 msgid "Created At"
-msgstr ""
+msgstr "Skapad"
 
 #: src/gui/qt/restore_load_order_dialog.cpp:171
 msgid "Delete Backup"
-msgstr ""
+msgstr "Ta bort säkerhetskopia"
 
 #: src/gui/qt/restore_load_order_dialog.cpp:174
 msgid "The current and selected backup load orders are identical."
 msgstr ""
+"Den aktuella laddningsordningen och den valda säkerhetskopians är identiska."
 
 #: src/gui/qt/restore_load_order_dialog.cpp:222
 msgid "Failed to delete backup."
-msgstr ""
+msgstr "Det gick inte att ta bort säkerhetskopian."
 
 #: src/gui/qt/search_toolbar.cpp:126
 msgid "Search cards"
@@ -900,97 +939,97 @@ msgstr "Sökkort"
 #: src/gui/qt/search_toolbar.cpp:130
 msgid ""
 "If enabled, interprets the search text as a Perl-like regular expression."
-msgstr ""
+msgstr "Om aktiverat tolkas söktexten som ett Perlliknande reguljärt uttryck."
 
 #: src/gui/qt/search_toolbar.cpp:133
 msgid "Find Previous"
-msgstr ""
+msgstr "Hitta föregående"
 
 #: src/gui/qt/search_toolbar.cpp:135
 msgid "Find Next"
-msgstr ""
+msgstr "Hitta nästa"
 
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:272
 msgid "Groups Editor"
-msgstr ""
+msgstr "Gruppredigerare"
 
 #. translators: This string is an action in the Groups Editor plugin list
 #. context menu. It is currently the only entry.
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:276
 msgid "&Copy Plugin Names"
-msgstr ""
+msgstr "Kopiera insticksmodulernas &namn"
 
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:279
 msgid "Show only plugins that are in the default group"
-msgstr ""
+msgstr "Visa bara insticksmoduler i standardgruppen"
 
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:281
 msgid "Add plugin(s) to group"
-msgstr ""
+msgstr "Lägg till insticksmoduler i grupp"
 
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:283
 msgid "Group name"
-msgstr ""
+msgstr "Gruppnamn"
 
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:284
 msgid "Add a new group"
-msgstr ""
+msgstr "Lägg till en ny grupp"
 
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:285
 msgid "Rename current group"
-msgstr ""
+msgstr "Byt namn på aktuell grupp"
 
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:286
 msgid "Auto arrange groups"
-msgstr ""
+msgstr "Ordna grupper automatiskt"
 
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:303
 msgid "You have unsaved changes. Are you sure you want to discard them?"
-msgstr ""
+msgstr "Du har osparade ändringar. Vill du verkligen förkasta dem?"
 
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:384
 msgid "No plugins are in this group."
-msgstr ""
+msgstr "Inga insticksmoduler finns i gruppen."
 
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:391
 msgid "No plugins are in the default group."
-msgstr ""
+msgstr "Inga insticksmoduler finns i standardgruppen."
 
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:392
 msgid "All plugins are in this group."
-msgstr ""
+msgstr "Alla insticksmoduler finns i den här gruppen."
 
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:459
 #, c++-format
 msgid "Plugins in {0}"
-msgstr ""
+msgstr "Insticksmoduler i {0}"
 
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:462
 #, c++-format
 msgid "Plugins not in {0}"
-msgstr ""
+msgstr "Insticksmoduler utanför {0}"
 
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:664
 msgid "Group already exists!"
-msgstr ""
+msgstr "Gruppen finns redan!"
 
 #: src/gui/qt/groups_editor/node.cpp:240
 msgid "Only user groups can be removed!"
-msgstr ""
+msgstr "Bara användargrupper kan tas bort!"
 
 #: src/gui/qt/groups_editor/node.cpp:245
 msgid "A group that is not empty cannot be removed!"
-msgstr ""
+msgstr "En grupp som inte är tom kan inte tas bort!"
 
 #: src/gui/qt/plugin_editor/group_tab.cpp:58
 #, c++-format
 msgid "{0} (Group does not exist)"
-msgstr ""
+msgstr "{0} (Gruppen finns inte)"
 
 #: src/gui/qt/plugin_editor/group_tab.cpp:100
 #: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:196
 msgid "Group"
-msgstr ""
+msgstr "Grupp"
 
 #: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:197
 msgid "Load After"
@@ -1010,11 +1049,11 @@ msgstr "Meddelanden"
 
 #: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:204
 msgid "Dirty Plugin Info"
-msgstr ""
+msgstr "Information om orena insticksmoduler"
 
 #: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:206
 msgid "Clean Plugin Info"
-msgstr ""
+msgstr "Information om rena insticksmoduler"
 
 #: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:207
 msgid "Locations"
@@ -1022,15 +1061,15 @@ msgstr "Platser"
 
 #: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:259
 msgid "This tab contains user metadata."
-msgstr ""
+msgstr "Den här fliken innehåller användarmetadata."
 
 #: src/gui/qt/plugin_editor/table_tabs.cpp:277
 msgid "Add new row"
-msgstr ""
+msgstr "Lägg till ny rad"
 
 #: src/gui/qt/plugin_editor/table_tabs.cpp:278
 msgid "Delete row"
-msgstr ""
+msgstr "Ta bort rad"
 
 #: src/gui/qt/plugin_editor/table_tabs.cpp:426
 msgid "Note"
@@ -1063,7 +1102,7 @@ msgstr "Rensningsverktyg"
 #: src/gui/qt/plugin_editor/models/cleaning_data_table_model.cpp:95
 #: src/gui/qt/plugin_editor/models/file_table_model.cpp:81
 msgid "Detail"
-msgstr ""
+msgstr "Detalj"
 
 #: src/gui/qt/plugin_editor/models/cleaning_data_table_model.cpp:97
 #: src/gui/qt/plugin_editor/models/file_table_model.cpp:83
@@ -1082,7 +1121,7 @@ msgstr "Visningsnamn"
 
 #: src/gui/qt/plugin_editor/models/file_table_model.cpp:85
 msgid "Constraint"
-msgstr ""
+msgstr "Begränsning"
 
 #: src/gui/qt/plugin_editor/models/location_table_model.cpp:57
 msgid "URL"
@@ -1095,7 +1134,7 @@ msgstr "Språk"
 
 #: src/gui/qt/plugin_editor/models/message_content_table_model.cpp:70
 msgid "Text"
-msgstr ""
+msgstr "Text"
 
 #: src/gui/qt/plugin_editor/models/message_table_model.cpp:93
 msgid "Type"
@@ -1115,7 +1154,7 @@ msgstr "Bashtagg"
 
 #: src/gui/qt/settings/game_tab.cpp:56
 msgid "Browse…"
-msgstr ""
+msgstr "Bläddra …"
 
 #: src/gui/qt/settings/game_tab.cpp:151
 #: src/gui/qt/settings/new_game_dialog.cpp:73
@@ -1128,15 +1167,15 @@ msgstr "LOOT-mapp"
 
 #: src/gui/qt/settings/game_tab.cpp:153
 msgid "Main Master Plugin"
-msgstr ""
+msgstr "Huvudinsticksmodul"
 
 #: src/gui/qt/settings/game_tab.cpp:154
 msgid "Minimum Header Version"
-msgstr ""
+msgstr "Lägsta huvudversion"
 
 #: src/gui/qt/settings/game_tab.cpp:155
 msgid "Masterlist Source"
-msgstr ""
+msgstr "Huvudlistans källa"
 
 #: src/gui/qt/settings/game_tab.cpp:156
 msgid "Install Path"
@@ -1144,21 +1183,21 @@ msgstr "Installationssökväg"
 
 #: src/gui/qt/settings/game_tab.cpp:157
 msgid "Local AppData Path"
-msgstr ""
+msgstr "Sökväg till lokala appdata"
 
 #: src/gui/qt/settings/game_tab.cpp:159
 msgid "Delete game"
-msgstr ""
+msgstr "Ta bort spel"
 
 #: src/gui/qt/settings/general_tab.cpp:46
 #, c++-format
 msgid "{0} (Dark)"
-msgstr ""
+msgstr "{0} (mörkt)"
 
 #: src/gui/qt/settings/general_tab.cpp:51
 #, c++-format
 msgid "{0} (Light)"
-msgstr ""
+msgstr "{0} (ljust)"
 
 #: src/gui/qt/settings/general_tab.cpp:177
 msgid "Default Game"
@@ -1166,7 +1205,7 @@ msgstr "Standardspel"
 
 #: src/gui/qt/settings/general_tab.cpp:179
 msgid "Theme"
-msgstr ""
+msgstr "Tema"
 
 #: src/gui/qt/settings/general_tab.cpp:181
 msgid "Update masterlist before sorting"
@@ -1174,7 +1213,7 @@ msgstr "Uppdatera huvudlistan innan sortering"
 
 #: src/gui/qt/settings/general_tab.cpp:182
 msgid "Check for LOOT updates on startup"
-msgstr ""
+msgstr "Sök efter LOOT-uppdateringar vid start"
 
 #: src/gui/qt/settings/general_tab.cpp:183
 msgid "Enable debug logging"
@@ -1182,15 +1221,15 @@ msgstr "Aktivera felsökningsloggning"
 
 #: src/gui/qt/settings/general_tab.cpp:184
 msgid "Masterlist prelude source"
-msgstr ""
+msgstr "Källa för huvudlistans förord"
 
 #: src/gui/qt/settings/general_tab.cpp:186
 msgid "Display dialog when sorting makes no changes"
-msgstr ""
+msgstr "Visa dialog när sorteringen inte gör några ändringar"
 
 #: src/gui/qt/settings/general_tab.cpp:188
 msgid "Warn if the game's paths are in a case-sensitive filesystem"
-msgstr ""
+msgstr "Varna om spelets sökvägar finns i ett skiftlägeskänsligt filsystem"
 
 #: src/gui/qt/settings/general_tab.cpp:191
 msgid "The output is logged to the LOOTDebugLog.txt file."
@@ -1198,7 +1237,7 @@ msgstr "Utdata loggas i filen LOOTDebugLog.txt."
 
 #: src/gui/qt/settings/general_tab.cpp:193
 msgid "A prelude source is required."
-msgstr ""
+msgstr "En källa för förordet krävs."
 
 #: src/gui/qt/settings/general_tab.cpp:196
 msgid "Language changes will be applied after LOOT is restarted."
@@ -1210,7 +1249,7 @@ msgstr "Identifiera automatiskt"
 
 #: src/gui/qt/settings/new_game_dialog.cpp:70
 msgid "Add new game"
-msgstr ""
+msgstr "Lägg till nytt spel"
 
 #: src/gui/qt/settings/new_game_dialog.cpp:75
 msgid "A name is required."
@@ -1222,11 +1261,11 @@ msgstr "Inställningar"
 
 #: src/gui/qt/settings/settings_dialog.cpp:165
 msgid "General"
-msgstr ""
+msgstr "Allmänt"
 
 #: src/gui/qt/settings/settings_dialog.cpp:167
 msgid "Add new game…"
-msgstr ""
+msgstr "Lägg till nytt spel …"
 
 #: src/gui/query/queries.cpp:146
 msgid "Parsing, merging and evaluating metadata…"
@@ -1242,6 +1281,9 @@ msgid ""
 "migrated! You can check your LOOTDebugLog.txt (you can get to it through the "
 "File menu) for more information."
 msgstr ""
+"Det gick inte att migrera inställningarna för huvudlisteförordets kodförråds-"
+"URL och gren! Mer information finns i LOOTDebugLog.txt, som du kan öppna via "
+"menyn Arkiv."
 
 #: src/gui/state/loot_state.cpp:664
 msgid ""
@@ -1249,6 +1291,9 @@ msgid ""
 "You can check your LOOTDebugLog.txt (you can get to it through the File "
 "menu) for more information."
 msgstr ""
+"Det gick inte att migrera inställningarna för huvudlistans kodförråds-URL "
+"och gren! Mer information finns i LOOTDebugLog.txt, som du kan öppna via "
+"menyn Arkiv."
 
 #. translators: This error is displayed when LOOT is unable to
 #. load its own settings file. The placeholder is for additional
@@ -1262,13 +1307,13 @@ msgstr "Fel: Parsningen av inställningarna misslyckades. {0}"
 #. shouldn't be translated.
 #: src/gui/state/loot_state.cpp:700
 msgid "Error: --auto-sort was passed but no --game parameter was provided."
-msgstr ""
+msgstr "Fel: --auto-sort angavs men ingen --game-parameter angavs."
 
 #. translators: --game and --game-path are command-line arguments and
 #. shouldn't be translated.
 #: src/gui/state/loot_state.cpp:711
 msgid "Error: --game-path was passed but no --game parameter was provided."
-msgstr ""
+msgstr "Fel: --game-path angavs men ingen --game-parameter angavs."
 
 #: src/gui/state/loot_state.cpp:732
 msgid ""
@@ -1276,6 +1321,9 @@ msgid ""
 "supported game(s) that you have installed (e.g. press \"Play\" in Steam or "
 "GOG Galaxy), then restarting LOOT."
 msgstr ""
+"Inga spel som stöds upptäcktes. Försök köra startprogrammen för de "
+"installerade spelen som stöds (klicka exempelvis på ”Spela” i Steam eller "
+"GOG Galaxy) och starta sedan om LOOT."
 
 #: src/gui/state/loot_state.cpp:761
 #, c++-format
@@ -1283,31 +1331,35 @@ msgid ""
 "The initial game with folder name \"{0}\" could not be set. If it is "
 "installed, try running its launcher then restarting LOOT."
 msgstr ""
+"Det gick inte att välja det första spelet med mappnamnet ”{0}”. Om det är "
+"installerat kan du försöka köra dess startprogram och sedan starta om LOOT."
 
 #: src/gui/state/game/game.cpp:192
 #, c++-format
 msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
-msgstr ""
+msgstr "Cykliskt beroende upptäcktes mellan ”{0}” och ”{1}”: {2}"
 
 #: src/gui/state/game/game.cpp:208
 #, c++-format
 msgid "The group \"{0}\" does not exist."
-msgstr ""
+msgstr "Gruppen ”{0}” finns inte."
 
 #: src/gui/state/game/game.cpp:328
 #, c++-format
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
-msgstr ""
+msgstr "LOOT har upptäckt att ”{0}” är ogiltig och ignorerar den nu."
 
 #: src/gui/state/game/game.cpp:1058
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
 "on at least one plugin that is not installed."
 msgstr ""
+"Sorteringen misslyckades eftersom minst en installerad insticksmodul är "
+"beroende av en insticksmodul som inte är installerad."
 
 #: src/gui/state/game/game.cpp:1086
 msgid "You have not sorted your load order this session."
-msgstr ""
+msgstr "Du har inte sorterat laddningsordningen under den här sessionen."
 
 #: src/gui/state/game/game.cpp:1151
 #, c++-format
@@ -1316,6 +1368,9 @@ msgid ""
 "\n"
 "Try updating your masterlist to resolve the error."
 msgstr ""
+"Ett fel inträffade när metadatalistorna tolkades: {0}.\n"
+"\n"
+"Försök uppdatera huvudlistan för att lösa felet."
 
 #: src/gui/state/game/game.cpp:1184
 #, c++-format
@@ -1330,6 +1385,14 @@ msgid ""
 "metadata it contains, with the help of the [metadata syntax documentation]"
 "({1})."
 msgstr ""
+"Ett fel inträffade när användarlistan tolkades: {0}.\n"
+"\n"
+"Detta beror troligen på att en uppdatering av LOOT ändrade stödet för "
+"metadatasyntax. Dina användarmetadata måste uppdateras manuellt.\n"
+"\n"
+"Använd ”Öppna mappen med LOOT-data” på menyn Arkiv i LOOT och öppna sedan "
+"userlist.yaml i den aktuella spelmappen. Där kan du redigera metadata med "
+"hjälp av [dokumentationen om metadatasyntax]({1})."
 
 #: src/gui/state/game/game.cpp:1225
 #, c++-format
@@ -1338,6 +1401,9 @@ msgid ""
 "user metadata. It has been renamed to \"{1}\" and reintroduced as a user "
 "group."
 msgstr ""
+"Gruppen ”{0}” har tagits bort från huvudlistan men refererades av "
+"användarmetadata. Den har bytt namn till ”{1}” och återinförts som "
+"användargrupp."
 
 #: src/gui/state/game/game.cpp:1268
 msgid ""
@@ -1346,16 +1412,22 @@ msgid ""
 "affected plugins to masterlist groups, or rename the user groups to not "
 "include the \"(Recovered)\" suffix in their names."
 msgstr ""
+"En eller flera grupper vars namn slutar med ” (Recovered)” hittades bland "
+"dina grupptilldelningar. Kontrollera inställningarna och tilldela antingen "
+"berörda insticksmoduler till huvudlistans grupper eller byt namn på "
+"användargrupperna så att de saknar suffixet ”(Recovered)”."
 
 #: src/gui/state/game/game.cpp:1458
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
 msgstr ""
+"Det gick inte att läsa in den aktuella laddningsordningen. Informationen som "
+"visas kan vara felaktig."
 
 #: src/gui/state/game/helpers.cpp:587
 msgid "Automatic Load Order Backup"
-msgstr ""
+msgstr "Automatisk säkerhetskopia av laddningsordningen"
 
 #: src/gui/state/game/validation.cpp:86 src/gui/state/game/validation.cpp:115
 #, c++-format
@@ -1371,7 +1443,7 @@ msgstr ""
 #: src/gui/state/game/validation.cpp:120
 #, c++-format
 msgid "This plugin requires {0} to be installed, but it is missing."
-msgstr ""
+msgstr "Insticksmodulen kräver att {0} är installerad, men den saknas."
 
 #: src/gui/state/game/validation.cpp:140
 #, c++-format
@@ -1383,15 +1455,15 @@ msgstr ""
 #: src/gui/state/game/validation.cpp:145
 #, c++-format
 msgid "This plugin is incompatible with {0}, but both are present."
-msgstr ""
+msgstr "Insticksmodulen är inkompatibel med {0}, men båda finns installerade."
 
 #: src/gui/state/game/validation.cpp:173
 msgid "small master"
-msgstr ""
+msgstr "liten huvudmodul"
 
 #: src/gui/state/game/validation.cpp:174
 msgid "light master"
-msgstr ""
+msgstr "lätt huvudmodul"
 
 #: src/gui/state/game/validation.cpp:180
 #, c++-format
@@ -1399,6 +1471,9 @@ msgid ""
 "This plugin is a {0} and requires the non-master plugin \"{1}\". This can "
 "cause issues in-game, and sorting will fail while this plugin is installed."
 msgstr ""
+"Insticksmodulen är en {0} och kräver insticksmodulen ”{1}”, som inte är en "
+"huvudmodul. Det kan orsaka problem i spelet och sorteringen misslyckas så "
+"länge insticksmodulen är installerad."
 
 #: src/gui/state/game/validation.cpp:200
 msgid ""
@@ -1406,6 +1481,9 @@ msgid ""
 "an ESL plugin. Using this plugin will cause irreversible damage to your game "
 "saves."
 msgstr ""
+"Den här insticksmodulen innehåller poster med FormID utanför det giltiga "
+"intervallet för en ESL-insticksmodul. Om du använder den skadas dina "
+"sparfiler oåterkalleligt."
 
 #: src/gui/state/game/validation.cpp:218
 msgid ""
@@ -1413,22 +1491,27 @@ msgid ""
 "medium plugin. Using this plugin will cause irreversible damage to your game "
 "saves."
 msgstr ""
+"Insticksmodulen innehåller poster med FormID utanför det giltiga intervallet "
+"för en medelstor insticksmodul. Om du använder den skadas dina sparfiler "
+"oåterkalleligt."
 
 #: src/gui/state/game/validation.cpp:236
 msgid ""
 "This plugin is an update plugin but adds new records. Using this plugin may "
 "cause irreversible damage to your game saves."
 msgstr ""
+"Det här är en uppdateringsmodul som lägger till nya poster. Den kan orsaka "
+"oåterkalleliga skador på dina sparfiler."
 
 #: src/gui/state/game/validation.cpp:252
 msgid "plugin"
-msgstr ""
+msgstr "insticksmodul"
 
 #. translators: master as in a plugin that is
 #. loaded as if its master flag is set.
 #: src/gui/state/game/validation.cpp:255
 msgid "master"
-msgstr ""
+msgstr "huvudmodul"
 
 #: src/gui/state/game/validation.cpp:265
 #, c++-format
@@ -1436,6 +1519,8 @@ msgid ""
 "\"{0}\" is a light {1}, but {2} seems to be missing. Please ensure you have "
 "correctly installed {2} and all its requirements."
 msgstr ""
+"”{0}” är en lätt {1}, men {2} verkar saknas. Kontrollera att du har "
+"installerat {2} och alla dess krav korrekt."
 
 #: src/gui/state/game/validation.cpp:279
 #, c++-format
@@ -1443,6 +1528,8 @@ msgid ""
 "\"{0}\" is a .esl plugin, but the game does not support such plugins, and "
 "will not load it."
 msgstr ""
+"”{0}” är en .esl-insticksmodul, men spelet stöder inte sådana "
+"insticksmoduler och läser därför inte in den."
 
 #. translators: {1} in this message can be "master" or "plugin".
 #.
@@ -1452,12 +1539,17 @@ msgid ""
 "\"{0}\" is flagged as a light {1}, but the game does not support such "
 "plugins, and will load it as a full {1}."
 msgstr ""
+"”{0}” är markerad som en lätt {1}, men spelet stöder inte sådana "
+"insticksmoduler och läser in den som en fullständig {1}."
 
 #: src/gui/state/game/validation.cpp:312
 msgid ""
 "This plugin is a blueprint plugin but not a master. Blueprint non-masters "
 "are unsupported as they cannot be reliably activated."
 msgstr ""
+"Insticksmodulen är en blueprint-modul men ingen huvudmodul. Blueprint-"
+"moduler som inte är huvudmoduler stöds inte eftersom de inte kan aktiveras "
+"tillförlitligt."
 
 #: src/gui/state/game/validation.cpp:334
 msgid ""
@@ -1465,6 +1557,9 @@ msgid ""
 "\".esm\" file extension. This is unsupported as it means that this plugin "
 "cannot be reliably activated."
 msgstr ""
+"Insticksmodulens namn börjar med ”BlueprintShips-” men den använder inte "
+"filändelsen ”.esm”. Detta stöds inte eftersom modulen då inte kan aktiveras "
+"tillförlitligt."
 
 #: src/gui/state/game/validation.cpp:357
 msgid ""
@@ -1472,6 +1567,9 @@ msgid ""
 "plugin. This is unsupported as it means that this plugin may not be given a "
 "consistent load order position."
 msgstr ""
+"Insticksmodulens namn börjar med ”BlueprintShips-” men den är ingen "
+"blueprint-modul. Detta stöds inte eftersom modulen då kanske inte får en "
+"konsekvent plats i laddningsordningen."
 
 #: src/gui/state/game/validation.cpp:377
 #, c++-format
@@ -1480,6 +1578,9 @@ msgid ""
 "\"{0}\". This can cause issues in-game, as this plugin will always load "
 "before \"{0}\"."
 msgstr ""
+"Insticksmodulen är inte en blueprint-huvudmodul och kräver huvudmodulen ”{0}"
+"”. Det kan orsaka problem i spelet eftersom den här insticksmodulen alltid "
+"läses in före ”{0}”."
 
 #. translators: A header is the part of a file that stores data
 #. like file name and version.
@@ -1489,15 +1590,17 @@ msgid ""
 "This plugin has a header version of {0}, which is less than the game's "
 "minimum supported header version of {1}."
 msgstr ""
+"Insticksmodulens huvudversion är {0}, vilket är lägre än den lägsta version "
+"som spelet stöder, {1}."
 
 #: src/gui/state/game/validation.cpp:418
 msgid "This plugin has itself as a master."
-msgstr ""
+msgstr "Den här insticksmodulen anger sig själv som huvudmodul."
 
 #: src/gui/state/game/validation.cpp:425
 #, c++-format
 msgid "This plugin belongs to the group \"{0}\", which does not exist."
-msgstr ""
+msgstr "Insticksmodulen tillhör gruppen ”{0}”, som inte finns."
 
 #: src/gui/state/game/validation.cpp:449
 #, c++-format
@@ -1505,27 +1608,32 @@ msgid ""
 "This plugin has a BashTags file that will override the suggestions made by "
 "LOOT for the following Bash Tags: {0}."
 msgstr ""
+"Insticksmodulen har en BashTags-fil som åsidosätter LOOT:s förslag för "
+"följande Bash-taggar: {0}."
 
 #: src/gui/state/game/validation.cpp:611
 #, c++-format
 msgid "You have {0} active full plugins but the game only supports up to {1}."
 msgstr ""
+"Du har {0} aktiva fullständiga insticksmoduler men spelet stöder högst {1}."
 
 #: src/gui/state/game/validation.cpp:619
 #, c++-format
 msgid "You have {0} active plugins but the game only supports up to {1}."
-msgstr ""
+msgstr "Du har {0} aktiva insticksmoduler men spelet stöder högst {1}."
 
 #: src/gui/state/game/validation.cpp:640
 msgid ""
 "Do not launch Morrowind without the use of MWSE or it will cause severe "
 "damage to your game."
 msgstr ""
+"Starta inte Morrowind utan MWSE, eftersom det kan orsaka allvarliga skador "
+"på spelet."
 
 #: src/gui/state/game/validation.cpp:658
 #, c++-format
 msgid "You have {0} active {1} but the game only supports up to {2}."
-msgstr ""
+msgstr "Du har {0} aktiva {1} men spelet stöder högst {2}."
 
 #: src/gui/state/game/validation.cpp:679
 #, c++-format
@@ -1533,12 +1641,16 @@ msgid ""
 "You have a full plugin and {0} {1} sharing the FE load order index. "
 "Deactivate a full plugin or your {1} to avoid potential issues."
 msgstr ""
+"En fullständig insticksmodul och {0} {1} delar laddningsindexet FE. "
+"Inaktivera en fullständig insticksmodul eller dina {1} för att undvika "
+"problem."
 
 #: src/gui/state/game/validation.cpp:699
 #, c++-format
 msgid ""
 "You have {0} active medium plugins but the game only supports up to {1}."
 msgstr ""
+"Du har {0} aktiva medelstora insticksmoduler men spelet stöder högst {1}."
 
 #: src/gui/state/game/validation.cpp:717
 msgid ""
@@ -1546,6 +1658,9 @@ msgid ""
 "order index. Deactivate a full plugin or all your medium plugins to avoid "
 "potential issues."
 msgstr ""
+"En fullständig insticksmodul och minst en medelstor insticksmodul delar "
+"laddningsindexet FD. Inaktivera en fullständig insticksmodul eller alla dina "
+"medelstora insticksmoduler för att undvika problem."
 
 #. translators: The placeholder is for the current game's name.
 #.
@@ -1556,6 +1671,9 @@ msgid ""
 "game, mods and LOOT may assume that filesystem paths are not case-sensitive, "
 "which is the default on Windows."
 msgstr ""
+"{0} är installerat på en skiftlägeskänslig plats. Det kan orsaka problem "
+"eftersom spelet, moddarna och LOOT kan förutsätta att sökvägarna är "
+"skiftlägesokänsliga, vilket är standard i Windows."
 
 #. translators: The placeholder is for the current game's
 #. name.
@@ -1566,104 +1684,107 @@ msgid ""
 "may cause issues as the game, mods and LOOT may assume that filesystem paths "
 "are not case-sensitive, which is the default on Windows."
 msgstr ""
+"Lokala appdata för {0} finns på en skiftlägeskänslig plats. Det kan orsaka "
+"problem eftersom spelet, moddarna och LOOT kan förutsätta att sökvägarna är "
+"skiftlägesokänsliga, vilket är standard i Windows."
 
 #: src/gui/state/game/validation.cpp:905
 msgid "small plugin"
 msgid_plural "small plugins"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "liten insticksmodul"
+msgstr[1] "små insticksmoduler"
 
 #: src/gui/state/game/validation.cpp:907
 msgid "light plugin"
 msgid_plural "light plugins"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "lätt insticksmodul"
+msgstr[1] "lätta insticksmoduler"
 
 #. translators: Shown below the application name in application menus and software centres.
 #: resources/linux/io.github.loot.loot.desktop:6
 #: resources/linux/io.github.loot.loot.metainfo.xml:14
 msgid "Modding utility for Starfield and some Elder Scrolls and Fallout games"
-msgstr ""
+msgstr "Moddverktyg för Starfield och vissa Elder Scrolls- och Fallout-spel"
 
 #. translators: Part of the application description shown in software centres.
 #: resources/linux/io.github.loot.loot.metainfo.xml:26
 msgid "LOOT is a plugin load order optimiser for:"
-msgstr ""
+msgstr "LOOT optimerar insticksmodulernas laddningsordning för:"
 
 #. translators: A game name listed in the application description shown in software centres. If the name is not localised in your language, use the English name as the translation, otherwise the game will be missing from the translated list.
 #: resources/linux/io.github.loot.loot.metainfo.xml:28
 msgid "Starfield"
-msgstr ""
+msgstr "Starfield"
 
 #. translators: A game name listed in the application description shown in software centres. If the name is not localised in your language, use the English name as the translation, otherwise the game will be missing from the translated list.
 #: resources/linux/io.github.loot.loot.metainfo.xml:29
 msgid "The Elder Scrolls III: Morrowind"
-msgstr ""
+msgstr "The Elder Scrolls III: Morrowind"
 
 #. translators: A game name listed in the application description shown in software centres. If the name is not localised in your language, use the English name as the translation, otherwise the game will be missing from the translated list.
 #: resources/linux/io.github.loot.loot.metainfo.xml:30
 msgid "The Elder Scrolls IV: Oblivion"
-msgstr ""
+msgstr "The Elder Scrolls IV: Oblivion"
 
 #. translators: A game name listed in the application description shown in software centres. If the name is not localised in your language, use the English name as the translation, otherwise the game will be missing from the translated list.
 #: resources/linux/io.github.loot.loot.metainfo.xml:31
 msgid "The Elder Scrolls IV: Oblivion Remastered"
-msgstr ""
+msgstr "The Elder Scrolls IV: Oblivion Remastered"
 
 #. translators: A game name listed in the application description shown in software centres. If the name is not localised in your language, use the English name as the translation, otherwise the game will be missing from the translated list.
 #: resources/linux/io.github.loot.loot.metainfo.xml:32
 msgid "The Elder Scrolls V: Skyrim"
-msgstr ""
+msgstr "The Elder Scrolls V: Skyrim"
 
 #. translators: A game name listed in the application description shown in software centres. If the name is not localised in your language, use the English name as the translation, otherwise the game will be missing from the translated list.
 #: resources/linux/io.github.loot.loot.metainfo.xml:33
 msgid "The Elder Scrolls V: Skyrim Special Edition (and Anniversary Edition)"
-msgstr ""
+msgstr "The Elder Scrolls V: Skyrim Special Edition (och Anniversary Edition)"
 
 #. translators: A game name listed in the application description shown in software centres. If the name is not localised in your language, use the English name as the translation, otherwise the game will be missing from the translated list.
 #: resources/linux/io.github.loot.loot.metainfo.xml:34
 msgid "The Elder Scrolls V: Skyrim VR"
-msgstr ""
+msgstr "The Elder Scrolls V: Skyrim VR"
 
 #. translators: A game name listed in the application description shown in software centres. If the name is not localised in your language, use the English name as the translation, otherwise the game will be missing from the translated list.
 #: resources/linux/io.github.loot.loot.metainfo.xml:35
 msgid "Fallout 3"
-msgstr ""
+msgstr "Fallout 3"
 
 #. translators: A game name listed in the application description shown in software centres. If the name is not localised in your language, use the English name as the translation, otherwise the game will be missing from the translated list.
 #: resources/linux/io.github.loot.loot.metainfo.xml:36
 msgid "Fallout: New Vegas"
-msgstr ""
+msgstr "Fallout: New Vegas"
 
 #. translators: A game name listed in the application description shown in software centres. If the name is not localised in your language, use the English name as the translation, otherwise the game will be missing from the translated list.
 #: resources/linux/io.github.loot.loot.metainfo.xml:37
 msgid "Fallout 4"
-msgstr ""
+msgstr "Fallout 4"
 
 #. translators: A game name listed in the application description shown in software centres. If the name is not localised in your language, use the English name as the translation, otherwise the game will be missing from the translated list.
 #: resources/linux/io.github.loot.loot.metainfo.xml:38
 msgid "Fallout 4 VR"
-msgstr ""
+msgstr "Fallout 4 VR"
 
 #. translators: A game name listed in the application description shown in software centres. If the name is not localised in your language, use the English name as the translation, otherwise the game will be missing from the translated list.
 #: resources/linux/io.github.loot.loot.metainfo.xml:39
 msgid "Nehrim: At Fate's Edge"
-msgstr ""
+msgstr "Nehrim: At Fate's Edge"
 
 #. translators: A game name listed in the application description shown in software centres. If the name is not localised in your language, use the English name as the translation, otherwise the game will be missing from the translated list.
 #: resources/linux/io.github.loot.loot.metainfo.xml:40
 msgid "Enderal: Forgotten Stories"
-msgstr ""
+msgstr "Enderal: Forgotten Stories"
 
 #. translators: A game name listed in the application description shown in software centres. If the name is not localised in your language, use the English name as the translation, otherwise the game will be missing from the translated list.
 #: resources/linux/io.github.loot.loot.metainfo.xml:41
 msgid "Enderal: Forgotten Stories (Special Edition)"
-msgstr ""
+msgstr "Enderal: Forgotten Stories (Special Edition)"
 
 #. translators: A game name listed in the application description shown in software centres. If the name is not localised in your language, use the English name as the translation, otherwise the game will be missing from the translated list.
 #: resources/linux/io.github.loot.loot.metainfo.xml:42
 msgid "OpenMW"
-msgstr ""
+msgstr "OpenMW"
 
 #. translators: Part of the application description shown in software centres.
 #: resources/linux/io.github.loot.loot.metainfo.xml:45
@@ -1673,6 +1794,10 @@ msgid ""
 "detect many issues, and provides a large number of plugin-specific usage "
 "notes, warnings and Bash Tag suggestions for Wrye Bash."
 msgstr ""
+"LOOT kan automatiskt beräkna en laddningsordning som uppfyller alla "
+"beroenden och maximerar varje insticksmoduls påverkan på spelet. Det kan "
+"också upptäcka många problem och ger modulspecifika användningsråd, "
+"varningar och förslag på Bash-taggar för Wrye Bash."
 
 #. translators: Part of the application description shown in software centres.
 #: resources/linux/io.github.loot.loot.metainfo.xml:47
@@ -1682,21 +1807,25 @@ msgid ""
 "masterlist of metadata for each supported game, and you can add more to "
 "customise LOOT's behaviour."
 msgstr ""
+"LOOT hanterar de flesta insticksmoduler utan hjälp, men vissa behöver "
+"ytterligare metadata för att sorteras rätt. LOOT har en huvudlista med "
+"metadata för varje spel som stöds. Du kan lägga till fler för att anpassa "
+"LOOT:s beteende."
 
 #. translators: A screenshot caption shown in software centres.
 #: resources/linux/io.github.loot.loot.metainfo.xml:61
 msgid "The LOOT main window"
-msgstr ""
+msgstr "LOOT:s huvudfönster"
 
 #. translators: A screenshot caption shown in software centres.
 #: resources/linux/io.github.loot.loot.metainfo.xml:65
 msgid "The LOOT main window with plugin metadata editor open"
-msgstr ""
+msgstr "LOOT:s huvudfönster med metadataredigeraren för insticksmoduler öppen"
 
 #. translators: A screenshot caption shown in software centres.
 #: resources/linux/io.github.loot.loot.metainfo.xml:69
 msgid "The LOOT groups editor window"
-msgstr ""
+msgstr "LOOT:s fönster för gruppredigering"
 
 #, c++-format
 #~ msgid "Error: Game-specific settings could not be initialised. {0}"
