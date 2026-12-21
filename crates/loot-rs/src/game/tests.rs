@@ -141,9 +141,9 @@ mod init_loot_game_folder {
 
 mod game {
     use array_parameterized_test::{parameterized_test, test_parameter};
+    use encoding_rs::WINDOWS_1252;
 
     use crate::tests::assert_eq_empty_slice;
-    use crate::to_windows_1252;
 
     use super::*;
 
@@ -309,9 +309,14 @@ mod game {
     }
 
     fn write_windows_1252_line(file: &mut impl Write, text: &str) {
-        let bytes: Vec<_> = to_windows_1252(text).unwrap();
+        let (encoded, _, unmappable) = WINDOWS_1252.encode(text);
 
-        file.write_all(&bytes).unwrap();
+        assert!(
+            !unmappable,
+            "text contains characters that cannot be mapped to Windows-1252: {text}"
+        );
+
+        file.write_all(&encoded).unwrap();
         file.write_all(b"\n").unwrap();
     }
 

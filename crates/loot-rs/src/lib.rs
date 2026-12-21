@@ -10,7 +10,6 @@
 )]
 
 mod backups;
-mod encoding;
 mod game;
 mod gettext;
 mod groups_graph;
@@ -28,7 +27,6 @@ pub use backups::{
     LoadOrderBackup, create_automatic_load_order_backup, create_backup_zip,
     create_named_load_order_backup, find_load_order_backups,
 };
-pub use encoding::{from_windows_1252, to_windows_1252};
 pub use game::{
     Game, GameId, create_dirty_edits_warning, describe_cycle, find_installed_games,
     find_removed_plugin_names, get_loot_game_path, get_tag_conflicts, has_plugin_file_extension,
