@@ -69,7 +69,7 @@ cmake -B build . -DCMAKE_BUILD_TYPE=RelWithDebInfo \
 cmake --build build --parallel $(nproc)
 ```
 
-There is also a `mingw.static` dev container that can be used to produce a statically-linked `LOOT.exe` (aside from libloot, which is still built as a DLL), but it uses an older `libstdc++` that does not properly support overwriting files when copying them, which breaks some of LOOT's functionality. Using that dev container:
+There is also a `mingw.static` dev container that can be used to produce a statically-linked `LOOT.exe`, but it uses an older `libstdc++` that does not properly support overwriting files when copying them, which breaks some of LOOT's functionality. Using that dev container:
 
 ```sh
 x86_64-w64-mingw32.static-cmake -B build . \
