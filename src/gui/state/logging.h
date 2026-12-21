@@ -27,13 +27,14 @@
 // Qt typedef's a uint type in the global namespace that spdlog shadows, just
 // disable the warning.
 #pragma warning(disable : 4459)
-#include <spdlog/spdlog.h>
+#include <spdlog/logger.h>
 #pragma warning(default : 4459)
 #else
-#include <spdlog/spdlog.h>
+#include <spdlog/logger.h>
 #endif
 
 #include <filesystem>
+#include <memory>
 
 namespace loot {
 std::shared_ptr<spdlog::logger> getLogger();

@@ -32,6 +32,9 @@
 #include <QtNetwork/QNetworkReply>
 #include <QtWidgets/QLabel>
 #include <filesystem>
+#include <string>
+#include <string_view>
+#include <optional>
 #include <vector>
 
 #include "gui/state/game/game_settings.h"

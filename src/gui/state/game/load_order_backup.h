@@ -24,6 +24,7 @@
 #ifndef LOOT_GUI_STATE_GAME_LOAD_ORDER_BACKUP
 #define LOOT_GUI_STATE_GAME_LOAD_ORDER_BACKUP
 
+#include <cstdint>
 #include <filesystem>
 #include <string>
 #include <vector>

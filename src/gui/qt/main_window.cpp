@@ -47,6 +47,7 @@
 #include "gui/qt/tasks/check_for_update_task.h"
 #include "gui/qt/tasks/update_masterlist_task.h"
 #include "gui/query/queries.h"
+#include "gui/state/game/game.h"
 #include "gui/state/logging.h"
 #include "gui/string_algorithms.h"
 #include "gui/translate.h"

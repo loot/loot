@@ -29,7 +29,8 @@
 #include <string>
 
 #include "gui/sourced_message.h"
-#include "gui/state/game/game.h"
+#include "gui/state/game/game_id.h"
+#include "loot-cxx/src/lib.rs.h"
 #include "loot/metadata/location.h"
 
 namespace loot {

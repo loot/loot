@@ -24,7 +24,6 @@
 #ifndef LOOT_GUI_STATE_GAME_GAME_ID
 #define LOOT_GUI_STATE_GAME_GAME_ID
 
-#include <filesystem>
 #include <string>
 
 #include "loot-cxx/src/lib.rs.h"

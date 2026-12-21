@@ -25,6 +25,7 @@ along with LOOT.  If not, see
 #define LOOT_GUI_QUERY_QUERIES
 
 #include <functional>
+#include <memory>
 #include <string>
 
 #include "gui/query/query.h"
