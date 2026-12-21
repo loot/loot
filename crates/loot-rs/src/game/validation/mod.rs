@@ -335,6 +335,7 @@ pub(super) fn validate_active_plugin_counts(
         messages.push(create_mwse_active_full_plugins_warning(counts.full));
     }
 
+    // TODO: Replace these sentence fragments with complete sentences.
     let light_plugin_text = if game_id == GameId::Starfield {
         translate_with_plural("small plugin", "small plugins", counts.light)
     } else {

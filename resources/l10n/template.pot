@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.2\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-21 23:23+0000\n"
+"POT-Creation-Date: 2026-12-21 23:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,7 +24,7 @@ msgstr ""
 
 #. translators: this text is displayed if LOOT has detected that the
 #. masterlist has been modified since it was downloaded.
-#: crates/loot-rs/src/metadata_revision.rs:41
+#: crates/loot-rs/src/metadata_revision.rs:43
 msgid "(edited)"
 msgstr ""
 
@@ -195,36 +195,36 @@ msgstr ""
 msgid "This plugin is incompatible with \"{0}\", but both are present."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:160
+#: crates/loot-rs/src/game/validation/messages.rs:161
 msgid "small master"
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:162
+#: crates/loot-rs/src/game/validation/messages.rs:163
 msgid "light master"
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:167
+#: crates/loot-rs/src/game/validation/messages.rs:168
 #, rust-format
 msgid ""
 "This plugin is a {0} and requires the non-master plugin \"{1}\". This can "
 "cause issues in-game, and sorting will fail while this plugin is installed."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:189
+#: crates/loot-rs/src/game/validation/messages.rs:190
 msgid ""
 "This plugin contains records that have FormIDs outside the valid range for "
 "an ESL plugin. Using this plugin will cause irreversible damage to your game "
 "saves."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:203
+#: crates/loot-rs/src/game/validation/messages.rs:204
 msgid ""
 "This plugin contains records that have FormIDs outside the valid range for a "
 "medium plugin. Using this plugin will cause irreversible damage to your game "
 "saves."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:217
+#: crates/loot-rs/src/game/validation/messages.rs:218
 msgid ""
 "This plugin is an update plugin but adds new records. Using this plugin may "
 "cause irreversible damage to your game saves."
@@ -232,22 +232,22 @@ msgstr ""
 
 #. translators: "master" here refers to a plugin that is loaded as if
 #. its master flag is set.
-#: crates/loot-rs/src/game/validation/messages.rs:234
+#: crates/loot-rs/src/game/validation/messages.rs:236
 msgid "master"
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:236
+#: crates/loot-rs/src/game/validation/messages.rs:238
 msgid "plugin"
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:244
+#: crates/loot-rs/src/game/validation/messages.rs:246
 #, rust-format
 msgid ""
 "\"{0}\" is a light {1}, but {2} seems to be missing. Please ensure you have "
 "correctly installed {2} and all its requirements."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:261
+#: crates/loot-rs/src/game/validation/messages.rs:263
 #, rust-format
 msgid ""
 "\"{0}\" is a .esl plugin, but the game does not support such plugins, and "
@@ -255,34 +255,34 @@ msgid ""
 msgstr ""
 
 #. translators: {1} in this message can be "master" or "plugin".
-#: crates/loot-rs/src/game/validation/messages.rs:276
+#: crates/loot-rs/src/game/validation/messages.rs:278
 #, rust-format
 msgid ""
 "\"{0}\" is flagged as a light {1}, but the game does not support such "
 "plugins, and will load it as a full {1}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:298
+#: crates/loot-rs/src/game/validation/messages.rs:300
 msgid ""
 "This plugin is a blueprint plugin but not a master. Blueprint non-masters "
 "are unsupported as they cannot be reliably activated."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:314
+#: crates/loot-rs/src/game/validation/messages.rs:316
 msgid ""
 "This plugin's name starts with \"BlueprintShips-\" but it does not use the "
 "\".esm\" file extension. This is unsupported as it means that this plugin "
 "cannot be reliably activated."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:330
+#: crates/loot-rs/src/game/validation/messages.rs:332
 msgid ""
 "This plugin's name starts with \"BlueprintShips-\" but it is not a blueprint "
 "plugin. This is unsupported as it means that this plugin may not be given a "
 "consistent load order position."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:345
+#: crates/loot-rs/src/game/validation/messages.rs:347
 #, rust-format
 msgid ""
 "This plugin is not a blueprint master and requires the blueprint master "
@@ -292,64 +292,64 @@ msgstr ""
 
 #. translators: A header is the part of a file that stores data like
 #. file name and version.
-#: crates/loot-rs/src/game/validation/messages.rs:370
+#: crates/loot-rs/src/game/validation/messages.rs:372
 #, rust-format
 msgid ""
 "This plugin has a header version of {0}, which is less than the game's "
 "minimum supported header version of {1}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:389
+#: crates/loot-rs/src/game/validation/messages.rs:391
 msgid "This plugin has itself as a master."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:397
+#: crates/loot-rs/src/game/validation/messages.rs:399
 #, rust-format
 msgid "This plugin belongs to the group \"{0}\", which does not exist."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:420
+#: crates/loot-rs/src/game/validation/messages.rs:422
 #, rust-format
 msgid ""
 "This plugin has a BashTags file that will override the suggestions made by "
 "LOOT for the following Bash Tags: {0}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:444
+#: crates/loot-rs/src/game/validation/messages.rs:446
 #, rust-format
 msgid "You have {0} active full plugins but the game only supports up to {1}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:450
+#: crates/loot-rs/src/game/validation/messages.rs:452
 #, rust-format
 msgid "You have {0} active plugins but the game only supports up to {1}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:474
+#: crates/loot-rs/src/game/validation/messages.rs:476
 msgid ""
 "Do not launch Morrowind without the use of MWSE or it will cause severe "
 "damage to your game."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:488
+#: crates/loot-rs/src/game/validation/messages.rs:490
 #, rust-format
 msgid "You have {0} active {1} but the game only supports up to {2}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:512
+#: crates/loot-rs/src/game/validation/messages.rs:514
 #, rust-format
 msgid ""
 "You have a full plugin and {0} {1} sharing the FE load order index. "
 "Deactivate a full plugin or your {1} to avoid potential issues."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:533
+#: crates/loot-rs/src/game/validation/messages.rs:535
 #, rust-format
 msgid ""
 "You have {0} active medium plugins but the game only supports up to {1}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:554
+#: crates/loot-rs/src/game/validation/messages.rs:556
 msgid ""
 "You have a full plugin and at least one medium plugin sharing the FD load "
 "order index. Deactivate a full plugin or all your medium plugins to avoid "
@@ -357,7 +357,7 @@ msgid ""
 msgstr ""
 
 #. translators: The placeholder is for the current game's name.
-#: crates/loot-rs/src/game/validation/messages.rs:565
+#: crates/loot-rs/src/game/validation/messages.rs:567
 #, rust-format
 msgid ""
 "{0} is installed in a case-sensitive location. This may cause issues as the "
@@ -366,7 +366,7 @@ msgid ""
 msgstr ""
 
 #. translators: The placeholder is for the current game's name.
-#: crates/loot-rs/src/game/validation/messages.rs:583
+#: crates/loot-rs/src/game/validation/messages.rs:585
 #, rust-format
 msgid ""
 "{0}'s local application data is stored in a case-sensitive location. This "
@@ -374,58 +374,58 @@ msgid ""
 "are not case-sensitive, which is the default on Windows."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:605
+#: crates/loot-rs/src/game/validation/messages.rs:608
 #, rust-format
 msgid "{0} ITM record"
 msgid_plural "{0} ITM records"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:609
+#: crates/loot-rs/src/game/validation/messages.rs:612
 #, rust-format
 msgid "{0} deleted reference"
 msgid_plural "{0} deleted references"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:613
+#: crates/loot-rs/src/game/validation/messages.rs:616
 #, rust-format
 msgid "{0} deleted navmesh"
 msgid_plural "{0} deleted navmeshes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:619
+#: crates/loot-rs/src/game/validation/messages.rs:622
 #, rust-format
 msgid "{0} found {1}, {2} and {3}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:626
+#: crates/loot-rs/src/game/validation/messages.rs:629
 #, rust-format
 msgid "{0} found dirty edits."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:629
-#: crates/loot-rs/src/game/validation/messages.rs:636
-#: crates/loot-rs/src/game/validation/messages.rs:643
+#: crates/loot-rs/src/game/validation/messages.rs:632
+#: crates/loot-rs/src/game/validation/messages.rs:639
+#: crates/loot-rs/src/game/validation/messages.rs:646
 #, rust-format
 msgid "{0} found {1} and {2}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:649
-#: crates/loot-rs/src/game/validation/messages.rs:651
-#: crates/loot-rs/src/game/validation/messages.rs:653
+#: crates/loot-rs/src/game/validation/messages.rs:652
+#: crates/loot-rs/src/game/validation/messages.rs:654
+#: crates/loot-rs/src/game/validation/messages.rs:656
 #, rust-format
 msgid "{0} found {1}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/mod.rs:339
+#: crates/loot-rs/src/game/validation/mod.rs:340
 msgid "small plugin"
 msgid_plural "small plugins"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/loot-rs/src/game/validation/mod.rs:341
+#: crates/loot-rs/src/game/validation/mod.rs:342
 msgid "light plugin"
 msgid_plural "light plugins"
 msgstr[0] ""
@@ -659,7 +659,7 @@ msgstr ""
 msgid "LOOT could not unambiguously set the load order."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:77 src/gui/qt/main_window.cpp:1598
+#: src/gui/qt/main_window.cpp:77 src/gui/qt/main_window.cpp:1599
 msgid "Ambiguous load order detected"
 msgstr ""
 
@@ -853,8 +853,8 @@ msgstr ""
 msgid "F&ilters"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1223 src/gui/qt/main_window.cpp:1656
-#: src/gui/qt/main_window.cpp:2335
+#: src/gui/qt/main_window.cpp:1223 src/gui/qt/main_window.cpp:1657
+#: src/gui/qt/main_window.cpp:2336
 msgid "Updating and parsing masterlist…"
 msgstr ""
 
@@ -892,7 +892,7 @@ msgid ""
 "is a sorted load order that has not been applied or discarded."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1336 src/gui/qt/main_window.cpp:2195
+#: src/gui/qt/main_window.cpp:1336 src/gui/qt/main_window.cpp:2196
 #, c++-format
 msgid ""
 "LOOT is free, but if you want to show your appreciation with some money, "
@@ -904,28 +904,28 @@ msgstr ""
 msgid "First-Time Tips"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1385
+#: src/gui/qt/main_window.cpp:1386
 msgid "metadata edits"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1386
+#: src/gui/qt/main_window.cpp:1387
 msgid "sorted load order"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1388
+#: src/gui/qt/main_window.cpp:1389
 #, c++-format
 msgid ""
 "You have not yet applied or cancelled your {0}. Are you sure you want to "
 "quit?"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1503 src/gui/qt/restore_load_order_dialog.cpp:222
+#: src/gui/qt/main_window.cpp:1504 src/gui/qt/restore_load_order_dialog.cpp:222
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:454
 #: src/gui/qt/plugin_editor/table_tabs.cpp:427
 msgid "Error"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1513
+#: src/gui/qt/main_window.cpp:1514
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:450
 #: src/gui/qt/tasks/network_task.cpp:37 src/gui/qt/tasks/tasks.cpp:34
 msgid ""
@@ -933,17 +933,17 @@ msgid ""
 "get to it through the main menu) for more information."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1551
+#: src/gui/qt/main_window.cpp:1552
 msgid ""
 "Failed to sort plugins. Details may be provided in the General Information "
 "section."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1569
+#: src/gui/qt/main_window.cpp:1570
 msgid "Sorting made no changes to the load order."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1599
+#: src/gui/qt/main_window.cpp:1600
 msgid ""
 "LOOT has detected that the current load order is ambiguous, which means that "
 "other applications might use a different load order than what LOOT "
@@ -953,37 +953,37 @@ msgid ""
 "unambiguously set the load order to what is displayed by LOOT."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1677
+#: src/gui/qt/main_window.cpp:1678
 msgid "Updating all masterlists…"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1709
+#: src/gui/qt/main_window.cpp:1710
 #, c++-format
 msgid "Your LOOT data has been backed up to: {0}"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1714
+#: src/gui/qt/main_window.cpp:1715
 msgid "No backup has been created as LOOT has no data to backup."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1757
+#: src/gui/qt/main_window.cpp:1758
 msgid "The load order has been copied to the clipboard."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1775
+#: src/gui/qt/main_window.cpp:1776
 msgid "LOOT's content has been copied to the clipboard."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1809
+#: src/gui/qt/main_window.cpp:1810
 msgid "The load order displayed by LOOT has been set."
 msgstr ""
 
 #. translators: Title of a dialog box.
-#: src/gui/qt/main_window.cpp:1862
+#: src/gui/qt/main_window.cpp:1863
 msgid "Redate Plugins?"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1864
+#: src/gui/qt/main_window.cpp:1865
 msgid ""
 "This feature is provided so that modders using the Creation Kit may set the "
 "load order it uses. A side-effect is that any subscribed Steam Workshop mods "
@@ -992,69 +992,69 @@ msgid ""
 msgstr ""
 
 #. translators: Notification text.
-#: src/gui/qt/main_window.cpp:1876
+#: src/gui/qt/main_window.cpp:1877
 msgid "Plugins were successfully redated."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1888
+#: src/gui/qt/main_window.cpp:1889
 msgid ""
 "Are you sure you want to clear all existing user-added metadata from all "
 "plugins?"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1931
+#: src/gui/qt/main_window.cpp:1932
 msgid "All user-added metadata has been cleared."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1944
+#: src/gui/qt/main_window.cpp:1945
 msgid ""
 "The plugin metadata editor is already open, first close the editor before "
 "attempting to edit another plugin's metadata."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2005
+#: src/gui/qt/main_window.cpp:2006
 #, c++-format
 msgid "The metadata for \"{0}\" has been copied to the clipboard."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2021
+#: src/gui/qt/main_window.cpp:2022
 #, c++-format
 msgid "The plugin name \"{0}\" has been copied to the clipboard."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2039
+#: src/gui/qt/main_window.cpp:2040
 #, c++-format
 msgid "The card content for \"{0}\" has been copied to the clipboard."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2069
+#: src/gui/qt/main_window.cpp:2070
 #, c++-format
 msgid ""
 "Are you sure you want to clear all existing user-added metadata from \"{0}\"?"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2102
+#: src/gui/qt/main_window.cpp:2103
 #, c++-format
 msgid "The user-added metadata for \"{0}\" has been cleared."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2183
+#: src/gui/qt/main_window.cpp:2184
 #, c++-format
 msgid "Version {0} (build {1})"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2188
+#: src/gui/qt/main_window.cpp:2189
 msgid ""
 "Load order optimisation for Starfield, Morrowind, Oblivion, Nehrim, Skyrim, "
 "Enderal, Skyrim Special Edition, Enderal Special Edition, Skyrim VR, Fallout "
 "3, Fallout: New Vegas, Fallout 4 and Fallout 4 VR."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2204
+#: src/gui/qt/main_window.cpp:2205
 msgid "About LOOT"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2261
+#: src/gui/qt/main_window.cpp:2262
 #, c++-format
 msgid ""
 "Oh no, something went wrong! This is usually because \"{0}\" is set to be "
@@ -1063,49 +1063,49 @@ msgid ""
 "information."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2537
+#: src/gui/qt/main_window.cpp:2538
 msgid "Identifying overlapping plugins…"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2660
+#: src/gui/qt/main_window.cpp:2661
 msgid "A backup of the current load order has been created."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2698
+#: src/gui/qt/main_window.cpp:2699
 msgid "Restored load order from backup."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2746
+#: src/gui/qt/main_window.cpp:2747
 msgid ""
 "Auto-sort has been cancelled as there is at least one error message "
 "displayed."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2805
+#: src/gui/qt/main_window.cpp:2806
 msgid "No masterlist update was necessary."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2824
+#: src/gui/qt/main_window.cpp:2825
 #, c++-format
 msgid "Masterlist updated to revision {0}."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2886
+#: src/gui/qt/main_window.cpp:2887
 msgid "No masterlist updates were necessary."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2909
+#: src/gui/qt/main_window.cpp:2910
 msgid ""
 "Masterlists updated for the following games:\n"
 "\n"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2971
+#: src/gui/qt/main_window.cpp:2972
 #, c++-format
 msgid "A [new release]({0}) of LOOT is available."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2986
+#: src/gui/qt/main_window.cpp:2987
 msgid ""
 "Failed to check for LOOT updates! You can check your LOOTDebugLog.txt (you "
 "can get to it through the main menu) for more information."

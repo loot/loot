@@ -156,6 +156,7 @@ pub(super) fn create_light_master_with_non_master_master_message(
         "\"{plugin_name}\" is a light master and requires the non-master plugin \"{master_name}\". This can cause issues in-game, and sorting will fail while this plugin is installed."
     );
 
+    // TODO: Replace these sentence fragments with complete sentences.
     let plugin_type = if game_id == GameId::Starfield {
         translate("small master")
     } else {
@@ -228,6 +229,7 @@ pub(super) fn create_unsupported_light_plugin_message(
         plugin.name()
     );
 
+    // TODO: Replace these sentence fragments with complete sentences.
     let plugin_type = if plugin.is_master() {
         // translators: "master" here refers to a plugin that is loaded as if
         //              its master flag is set.
@@ -601,6 +603,7 @@ pub fn create_dirty_edits_warning(
     let ref_c = cleaning_data.deleted_reference_count();
     let nav_c = cleaning_data.deleted_navmesh_count();
 
+    // TODO: Replace these sentence fragments with complete sentences.
     let itm_rec = formatx!(
         translate_with_plural("{0} ITM record", "{0} ITM records", itm_c),
         itm_c

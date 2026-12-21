@@ -36,6 +36,8 @@ impl MetadataRevision {
         if hash == metadata_revision.id {
             metadata_revision.id.truncate(SHORT_HASH_LENGTH);
         } else {
+            // TODO: Replace this fragment with the complete phrase including
+            // the placeholder.
             // translators: this text is displayed if LOOT has detected that the
             //              masterlist has been modified since it was downloaded.
             let edited = translate("(edited)");

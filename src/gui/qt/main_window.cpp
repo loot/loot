@@ -1381,6 +1381,7 @@ PluginItem MainWindow::getSelectedPlugin() const {
 
 void MainWindow::closeEvent(QCloseEvent* event) {
   if (state->hasUnappliedChanges()) {
+    // TODO: Replace these sentence fragments with complete sentences.
     auto changeType = pluginEditorWidget->isVisible()
                           ? translate("metadata edits")
                           : translate("sorted load order");

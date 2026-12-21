@@ -18,6 +18,7 @@ pub fn describe_cycle(cycle: &[Vertex]) -> String {
 
     let mut text = "\n\n".to_owned();
 
+    // TODO: Edge type text should be translatable.
     #[expect(
         clippy::expect_used,
         clippy::write_with_newline,
