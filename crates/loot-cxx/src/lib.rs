@@ -532,7 +532,7 @@ pub(crate) mod ffi {
 
         pub fn cancel_sort(&self) -> Result<Vec<LoadOrderPlugin>>;
 
-        pub fn apply_sorted_load_order(&self, plugin_names: &[String]) -> Result<()>;
+        pub fn apply_sorted_load_order(&self, plugin_names: &[&str]) -> Result<()>;
 
         pub fn create_plugin_item(
             &self,

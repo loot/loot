@@ -966,16 +966,13 @@ impl LootState {
         })
     }
 
-    pub fn apply_sorted_load_order(&self, plugin_names: &[String]) -> Result<(), Error> {
-        // TODO: Avoid this inefficiency by updating libloot's set_load_order() to accept &[S] where S: AsRef<str>.
-        let load_order: Vec<_> = plugin_names.iter().map(String::as_str).collect();
-
+    pub fn apply_sorted_load_order(&self, plugin_names: &[&str]) -> Result<(), Error> {
         self.game_manager
             .write()
             .map_err(|_e| GAME_MANAGER_LOCK_POISONED)?
             .current_game_mut()
             .ok_or(NO_CURRENT_GAME)?
-            .set_load_order(&load_order)?;
+            .set_load_order(plugin_names)?;
 
         self.decrement_unapplied_change_count();
         Ok(())

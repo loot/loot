@@ -573,7 +573,7 @@ impl LootState {
         })
     }
 
-    pub fn apply_sorted_load_order(&self, plugin_names: &[String]) -> Result<(), loot_rs::Error> {
+    pub fn apply_sorted_load_order(&self, plugin_names: &[&str]) -> Result<(), loot_rs::Error> {
         self.0.apply_sorted_load_order(plugin_names)
     }
 

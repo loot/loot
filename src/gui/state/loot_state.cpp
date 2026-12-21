@@ -58,6 +58,15 @@ namespace {
   return ::rust::Str(sv.data(), sv.size());
 }
 
+::rust::Vec<::rust::Str> asStrs(const std::vector<std::string>& vector) {
+  ::rust::Vec<::rust::Str> vec;
+  for (const auto& string : vector) {
+    vec.push_back(::rust::Str(string));
+  }
+
+  return vec;
+}
+
 loot::rust::SourcedMessage toSourcedMessage(
     const loot::SourcedMessage& message) {
   loot::rust::SourcedMessage output;
@@ -369,10 +378,7 @@ std::vector<LoadOrderBackup> LootState::findCurrentGameLoadOrderBackups()
 
 void LootState::setCurrentGameLoadOrder(
     const std::vector<std::string>& loadOrder) {
-  std::vector<::rust::Str> loadOrderStrs;
-  for (const auto& string : loadOrder) {
-    loadOrderStrs.push_back(::rust::Str(string));
-  }
+  auto loadOrderStrs = asStrs(loadOrder);
 
   state_->set_current_game_load_order(
       ::rust::Slice<const ::rust::Str>(loadOrderStrs));
@@ -564,9 +570,9 @@ LootState::cancelSort() {
 
 void LootState::applySortedLoadOrder(
     const std::vector<std::string>& pluginNames) {
-  auto loadOrder = convert(pluginNames);
+  auto loadOrder = asStrs(pluginNames);
   state_->apply_sorted_load_order(
-      ::rust::Slice<const ::rust::String>(loadOrder));
+      ::rust::Slice<const ::rust::Str>(loadOrder));
 }
 
 std::optional<PluginItem> LootState::createPluginItem(
