@@ -60,6 +60,7 @@ pub use str::{
     replace_all, split, starts_with, starts_with_ignore_ascii_case, to_lowercase, to_uppercase,
     trim_ascii_whitespace,
 };
+pub use version::{compare_loot_version, get_loot_version};
 
 pub type Error = Box<dyn std::error::Error>;
 

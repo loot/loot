@@ -32,50 +32,6 @@
 #include "gui/version.h"
 
 namespace {
-using loot::LOOT_VERSION_MAJOR;
-using loot::LOOT_VERSION_MINOR;
-using loot::LOOT_VERSION_PATCH;
-
-int compareLOOTVersion(std::string_view version) {
-  const auto parts = loot::str::split(version, '.');
-
-  if (parts.size() != 3) {
-    throw std::runtime_error("Unexpected number of version parts in " +
-                             version);
-  }
-
-  const auto givenMajor = std::stoul(parts.at(0));
-#pragma warning(suppress : 4296, justification : "The major version may not be zero at some point in the future.")
-  if (LOOT_VERSION_MAJOR > givenMajor) {
-    return 1;
-  }
-
-  if (LOOT_VERSION_MAJOR < givenMajor) {
-    return -1;
-  }
-
-  const auto givenMinor = std::stoul(parts.at(1));
-  if (LOOT_VERSION_MINOR > givenMinor) {
-    return 1;
-  }
-
-  if (LOOT_VERSION_MINOR < givenMinor) {
-    return -1;
-  }
-
-  const auto givenPatch = std::stoul(parts.at(2));
-#pragma warning(suppress : 4296, justification : "The minor version may not be zero at some point in the future.")
-  if (LOOT_VERSION_PATCH > givenPatch) {
-    return 1;
-  }
-
-  if (LOOT_VERSION_PATCH < givenPatch) {
-    return -1;
-  }
-
-  return 0;
-}
-
 std::optional<QDate> getDateFromCommitJson(const QJsonDocument& document,
                                            std::string_view commitHash) {
   // Committer can be null, but that will just result in an Undefined value.

@@ -25,15 +25,14 @@
 #define LOOT_GUI_VERSION
 
 #include <string>
+#include <string_view>
 
 namespace loot {
-inline constexpr unsigned int LOOT_VERSION_MAJOR = 0;
-inline constexpr unsigned int LOOT_VERSION_MINOR = 29;
-inline constexpr unsigned int LOOT_VERSION_PATCH = 2;
-
 std::string getLootVersion();
 
 std::string getLootRevision();
+
+int compareLOOTVersion(std::string_view version);
 }
 
 #endif

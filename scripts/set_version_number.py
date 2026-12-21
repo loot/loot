@@ -23,12 +23,8 @@ def update_pre_commit_hook_script(path, version):
 def update_installer_script(path, version):
     replace_in_file(path, '#define MyAppVersion "[\\d.]+"', '#define MyAppVersion "{}"'.format(version))
 
-def update_cpp_file(path, version):
-    version_parts = version.split('.')
-
-    replace_in_file(path, 'LOOT_VERSION_MAJOR = \\d+;', 'LOOT_VERSION_MAJOR = {};'.format(version_parts[0]))
-    replace_in_file(path, 'LOOT_VERSION_MINOR = \\d+;', 'LOOT_VERSION_MINOR = {};'.format(version_parts[1]))
-    replace_in_file(path, 'LOOT_VERSION_PATCH = \\d+;', 'LOOT_VERSION_PATCH = {};'.format(version_parts[2]))
+def update_cargo_toml(path, version):
+    replace_in_file(path, '^version = "\\d+\\.\\d+\\.\\d+"$', 'version = "{}"'.format(version))
 
 def update_resource_file(path, version):
     comma_separated_version = version.replace('.', ', ')
@@ -58,10 +54,7 @@ if __name__ == "__main__":
         os.path.join('scripts', 'installer.iss'),
         version
     )
-    update_cpp_file(
-        os.path.join('src', 'gui', 'version.h'),
-        version
-    )
+    update_cargo_toml('Cargo.toml', version)
     update_resource_file(
         os.path.join('src', 'gui', 'resource.rc'),
         version

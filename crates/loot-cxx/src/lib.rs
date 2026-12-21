@@ -8,9 +8,10 @@ mod log;
 mod wrappers;
 
 use loot_rs::{
-    contains_ignore_ascii_case, default_masterlist_url, ends_with, ends_with_ignore_ascii_case,
-    escape_markdown_ascii_punctuation, is_dll_loaded, join, replace_all, split, starts_with,
-    starts_with_ignore_ascii_case, translate, translate_with_plural,
+    compare_loot_version, contains_ignore_ascii_case, default_masterlist_url, ends_with,
+    ends_with_ignore_ascii_case, escape_markdown_ascii_punctuation, get_loot_version,
+    is_dll_loaded, join, replace_all, split, starts_with, starts_with_ignore_ascii_case, translate,
+    translate_with_plural,
 };
 
 use log::{Callback, CallbackLogger, init_logger, set_log_level};
@@ -301,6 +302,12 @@ pub(crate) mod ffi {
         pub fn default_loot_folder_name(game_id: GameId) -> &'static str;
 
         pub fn default_masterlist_repo_name(game_id: GameId) -> &'static str;
+    }
+
+    extern "Rust" {
+        pub fn get_loot_version() -> &'static str;
+
+        pub fn compare_loot_version(version: &str) -> Result<i8>;
     }
 
     extern "Rust" {

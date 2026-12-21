@@ -30,15 +30,6 @@ along with LOOT.  If not, see
 #include "loot/api_decorator.h"
 
 namespace loot {
-/** @brief libloot's major version number. */
-inline constexpr unsigned int LIBLOOT_VERSION_MAJOR = 0;
-
-/** @brief libloot's minor version number. */
-inline constexpr unsigned int LIBLOOT_VERSION_MINOR = 29;
-
-/** @brief libloot's patch version number. */
-inline constexpr unsigned int LIBLOOT_VERSION_PATCH = 8;
-
 /**
  * @brief Get the library version.
  * @return A string of the form "major.minor.patch".
