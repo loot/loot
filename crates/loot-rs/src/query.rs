@@ -195,6 +195,10 @@ impl Query for ChangeGameQuery {
             return QueryResult::Err(e.to_string());
         }
 
+        // get_game_data_query also tries to lock the game manager, explicitly
+        // drop this lock to prevent a deadlock.
+        drop(game_manager);
+
         self.get_game_data_query.execute_logic()
     }
 }

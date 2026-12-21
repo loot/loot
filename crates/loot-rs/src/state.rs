@@ -873,7 +873,12 @@ impl LootState {
         game.clear_user_metadata(plugin_name);
         game.save_user_metadata()?;
 
-        self.create_plugin_item(plugin_name, &game.load_order())
+        // Explicitly drop lock to avoid deadlock, because create_plugin_item()
+        // also acquires a lock.
+        let load_order = game.load_order();
+        drop(game_manager);
+
+        self.create_plugin_item(plugin_name, &load_order)
     }
 
     pub fn clear_all_current_game_user_metadata(&self) -> Result<Vec<PluginItem>, Error> {
