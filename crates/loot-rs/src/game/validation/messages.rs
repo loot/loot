@@ -269,8 +269,8 @@ pub(super) fn create_unsupported_light_plugin_message(
     }
 
     let text = formatx!(
-        // translators: {1} in this message can be "master" or "plugin".
         translate(
+            // translators: {1} in this message can be "master" or "plugin".
             "\"{0}\" is flagged as a light {1}, but the game does not support such plugins, and will load it as a full {1}."
         ),
         plugin_name,
@@ -362,9 +362,9 @@ pub(super) fn create_invalid_header_version_message(
     );
 
     let text = formatx!(
-        // translators: A header is the part of a file that stores data like
-        //              file name and version.
         translate(
+            // translators: A header is the part of a file that stores data like
+            //              file name and version.
             "This plugin has a header version of {0}, which is less than the game's minimum supported header version of {1}."
         ),
         header_version,
@@ -558,8 +558,8 @@ pub(super) fn create_case_sensitive_game_path_warning(
     game_name: &str,
 ) -> Result<SourcedMessage, Error> {
     let text = formatx!(
-        // translators: The placeholder is for the current game's name.
         translate(
+            // translators: The placeholder is for the current game's name.
             "{0} is installed in a case-sensitive location. This may cause issues as the game, mods and LOOT may assume that filesystem paths are not case-sensitive, which is the default on Windows."
         ),
         game_name
@@ -576,8 +576,8 @@ pub(super) fn create_case_sensitive_game_local_path_warning(
     game_name: &str,
 ) -> Result<SourcedMessage, Error> {
     let text = formatx!(
-        // translators: The placeholder is for the current game's name.
         translate(
+            // translators: The placeholder is for the current game's name.
             "{0}'s local application data is stored in a case-sensitive location. This may cause issues as the game, mods and LOOT may assume that filesystem paths are not case-sensitive, which is the default on Windows."
         ),
         game_name

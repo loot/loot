@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.2\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-21 09:10+0000\n"
+"POT-Creation-Date: 2026-12-21 09:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -66,32 +66,34 @@ msgstr ""
 msgid "Error: --auto-sort was passed but no --game parameter was provided."
 msgstr ""
 
-#: crates/loot-rs/src/state.rs:1149
+#. translators: --game and --game-path are command-line
+#. arguments and shouldn't be translated.
+#: crates/loot-rs/src/state.rs:1148
 msgid "Error: --game-path was passed but no --game parameter was provided."
 msgstr ""
 
-#: crates/loot-rs/src/state.rs:1197
+#: crates/loot-rs/src/state.rs:1195
 msgid ""
 "No supported games were detected. Try running the launcher(s) for the "
 "supported game(s) that you have installed (e.g. press \"Play\" in Steam or "
 "GOG Galaxy), then restarting LOOT."
 msgstr ""
 
-#: crates/loot-rs/src/state.rs:1215
+#: crates/loot-rs/src/state.rs:1213
 #, rust-format
 msgid ""
 "The initial game with folder name \"{0}\" could not be set. If it is "
 "installed, try running its launcher then restarting LOOT."
 msgstr ""
 
-#: crates/loot-rs/src/state.rs:1262
+#: crates/loot-rs/src/state.rs:1260
 msgid ""
 "Your masterlist prelude repository URL and branch settings could not be "
 "migrated! You can check your LOOTDebugLog.txt (you can get to it through the "
 "File menu) for more information."
 msgstr ""
 
-#: crates/loot-rs/src/state.rs:1272
+#: crates/loot-rs/src/state.rs:1270
 msgid ""
 "Your masterlist repository URL and branch settings could not be migrated! "
 "You can check your LOOTDebugLog.txt (you can get to it through the File "
@@ -252,6 +254,7 @@ msgid ""
 "will not load it."
 msgstr ""
 
+#. translators: {1} in this message can be "master" or "plugin".
 #: crates/loot-rs/src/game/validation/messages.rs:274
 #, rust-format
 msgid ""
@@ -287,6 +290,8 @@ msgid ""
 "before \"{0}\"."
 msgstr ""
 
+#. translators: A header is the part of a file that stores data like
+#. file name and version.
 #: crates/loot-rs/src/game/validation/messages.rs:368
 #, rust-format
 msgid ""
@@ -351,6 +356,7 @@ msgid ""
 "potential issues."
 msgstr ""
 
+#. translators: The placeholder is for the current game's name.
 #: crates/loot-rs/src/game/validation/messages.rs:563
 #, rust-format
 msgid ""
@@ -359,6 +365,7 @@ msgid ""
 "which is the default on Windows."
 msgstr ""
 
+#. translators: The placeholder is for the current game's name.
 #: crates/loot-rs/src/game/validation/messages.rs:581
 #, rust-format
 msgid ""

@@ -1142,13 +1142,11 @@ impl LootState {
                     .expect(GAME_MANAGER_LOCK_POISONED)
                     .set_game_path_override(game_folder_name.to_owned(), game_path.to_path_buf());
             } else {
-                self.add_init_error(
-                    // translators: --auto-sort and --game are command-line
+                self.add_init_error(&translate(
+                    // translators: --game and --game-path are command-line
                     //              arguments and shouldn't be translated.
-                    &translate(
-                        "Error: --game-path was passed but no --game parameter was provided.",
-                    ),
-                );
+                    "Error: --game-path was passed but no --game parameter was provided.",
+                ));
             }
         }
     }
