@@ -35,11 +35,6 @@ pub fn ends_with_ignore_ascii_case(text: &str, suffix: &str) -> bool {
 }
 
 #[must_use]
-pub fn contains(text: &str, needle: &str) -> bool {
-    text.contains(needle)
-}
-
-#[must_use]
 pub fn contains_ignore_ascii_case(text: &str, needle: &str) -> bool {
     text.to_ascii_lowercase()
         .contains(&needle.to_ascii_lowercase())
@@ -48,21 +43,6 @@ pub fn contains_ignore_ascii_case(text: &str, needle: &str) -> bool {
 #[must_use]
 pub fn replace_all(haystack: &str, needle: &str, replacement: &str) -> String {
     haystack.replace(needle, replacement)
-}
-
-#[must_use]
-pub fn trim_ascii_whitespace(text: &str) -> &str {
-    text.trim_ascii()
-}
-
-#[must_use]
-pub fn to_lowercase(text: &str) -> String {
-    text.to_lowercase()
-}
-
-#[must_use]
-pub fn to_uppercase(text: &str) -> String {
-    text.to_uppercase()
 }
 
 #[cfg(test)]
@@ -195,26 +175,6 @@ mod tests {
     }
 
     #[test]
-    fn contains_checks_exact_substring() {
-        assert!(
-            contains("alpha beta", "pha"),
-            "matching substring should be accepted"
-        );
-        assert!(
-            !contains("alpha beta", "PHA"),
-            "substring comparison should be case-sensitive"
-        );
-        assert!(
-            contains("alpha", ""),
-            "an empty substring should be contained"
-        );
-        assert!(
-            !contains("alpha", "alphabet"),
-            "a longer needle should not be contained"
-        );
-    }
-
-    #[test]
     fn contains_ignore_ascii_case_checks_ascii_substring() {
         assert!(
             contains_ignore_ascii_case("Alpha Beta", "PHa Be"),
@@ -255,68 +215,6 @@ mod tests {
             replace_all("", "x", "y"),
             "",
             "an empty haystack should remain empty"
-        );
-    }
-
-    #[test]
-    fn trim_ascii_whitespace_removes_only_ascii_whitespace() {
-        assert_eq!(
-            trim_ascii_whitespace(" \t\n\r LOOT \t\r\n"),
-            "LOOT",
-            "ASCII whitespace should be trimmed"
-        );
-        assert_eq!(
-            trim_ascii_whitespace(" \u{a0}LOOT\u{a0} "),
-            "\u{a0}LOOT\u{a0}",
-            "Unicode whitespace should not be trimmed"
-        );
-        assert_eq!(
-            trim_ascii_whitespace("LOOT"),
-            "LOOT",
-            "text without surrounding whitespace should remain unchanged"
-        );
-        assert_eq!(
-            trim_ascii_whitespace(" \t\r\n"),
-            "",
-            "all-ASCII-whitespace text should become empty"
-        );
-    }
-
-    #[test]
-    fn to_lowercase_uses_unicode_case_conversion() {
-        assert_eq!(
-            to_lowercase("LOOT"),
-            "loot",
-            "ASCII letters should be lowercased"
-        );
-        assert_eq!(
-            to_lowercase("ÄÖÜ"),
-            "äöü",
-            "Unicode letters should be lowercased"
-        );
-        assert_eq!(
-            to_lowercase("Loot 123"),
-            "loot 123",
-            "numbers and spaces should remain unchanged"
-        );
-    }
-
-    #[test]
-    fn to_uppercase_uses_unicode_case_conversion() {
-        assert_eq!(
-            to_uppercase("loot"),
-            "LOOT",
-            "ASCII letters should be uppercased"
-        );
-        assert_eq!(
-            to_uppercase("äöü"),
-            "ÄÖÜ",
-            "Unicode letters should be uppercased"
-        );
-        assert_eq!(
-            to_uppercase("Loot 123"),
-            "LOOT 123",
-            "numbers and spaces should remain unchanged"
         );
     }
 }
