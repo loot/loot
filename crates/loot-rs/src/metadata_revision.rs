@@ -163,6 +163,13 @@ fn get_file_metadata_path(file_path: &Path) -> PathBuf {
     file_path.with_added_extension("metadata.toml")
 }
 
+// This calculates the same hash as `git hash-object <file>`.
+// Commits that touch a blob with a hash can be found using
+// `git log --raw --all --find-object=<hash>`.
+// This won't be useable with those commands when they're run on a SHA-256 Git
+// repository. The compatObjectFormat Git config setting is supposed to allow
+// mapping between SHA-1 and SHA-256, but it doesn't seem to work and the docs
+// note that it's incomplete and is not designed for end users.
 fn calculate_git_blob_hash(data: &[u8]) -> String {
     use std::fmt::Write as _;
 

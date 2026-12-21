@@ -118,6 +118,12 @@ fn is_local_path(location: &str, filename: &str) -> bool {
     location_path.join(".git").join("HEAD").is_file()
 }
 
+// This doesn't work with Git's "reftable" format, where .git/HEAD is a
+// stub that contains "ref: refs/heads/.invalid".
+// <https://git-scm.com/docs/reftable>
+// That's unlikely to be an issue because this is only used to migrate from
+// Git repositories used by LOOT v0.17.0 and earlier, which are from 2022 and
+// earlier, while reftable was introduced in 2024.
 fn is_branch_checked_out(repo_path: &Path, branch: &str) -> bool {
     std::fs::File::open(repo_path.join(".git").join("HEAD"))
         .ok()
