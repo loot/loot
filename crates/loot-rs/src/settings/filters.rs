@@ -1,5 +1,5 @@
 #[expect(clippy::struct_excessive_bools, reason = "This isn't a state machine")]
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct FilterSettings {
     pub hide_version_numbers: bool,
     pub hide_crcs: bool,
@@ -16,29 +16,6 @@ pub struct FilterSettings {
     pub show_only_plugins_with_load_after_metadata: bool,
     pub show_only_plugins_with_load_after_user_metadata: bool,
     pub show_only_plugins_without_load_order_metadata: bool,
-}
-
-impl std::default::Default for FilterSettings {
-    fn default() -> Self {
-        Self {
-            hide_version_numbers: false,
-            hide_crcs: false,
-            // TODO: These two being true is a little surprising, probably best to set them in LootSettings::default(), not here.
-            hide_bash_tags: true,
-            hide_locations: true,
-            hide_notes: false,
-            hide_official_plugins_cleaning_messages: false,
-            hide_all_plugin_messages: false,
-            hide_inactive_plugins: false,
-            hide_messageless_plugins: false,
-            hide_creation_club_plugins: false,
-            show_only_new_messages: false,
-            show_only_empty_plugins: false,
-            show_only_plugins_with_load_after_metadata: false,
-            show_only_plugins_with_load_after_user_metadata: false,
-            show_only_plugins_without_load_order_metadata: false,
-        }
-    }
 }
 
 impl FilterSettings {

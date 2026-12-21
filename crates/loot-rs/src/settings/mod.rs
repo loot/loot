@@ -49,7 +49,11 @@ impl std::default::Default for LootSettings {
             groups_editor_window_position: None,
             compare_load_orders_window_position: None,
             game_settings: Vec::new(),
-            filters: FilterSettings::default(),
+            filters: FilterSettings {
+                hide_bash_tags: true,
+                hide_locations: true,
+                ..FilterSettings::default()
+            },
 
             #[expect(clippy::non_ascii_literal)]
             languages: vec![
