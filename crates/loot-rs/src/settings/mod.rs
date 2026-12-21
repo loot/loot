@@ -40,9 +40,7 @@ pub struct LootSettings {
 impl std::default::Default for LootSettings {
     fn default() -> Self {
         Self {
-            // "auto" doesn't make much sense, it should be None, but it's what C++ had.
-            // TODO: Change this to None.
-            last_game: Some("auto".to_owned()),
+            last_game: None,
             last_version: None,
             general_settings: GeneralSettings::default(),
             main_window_position: None,
@@ -271,7 +269,7 @@ mod tests {
                 settings.general_settings.prelude_source
             );
 
-            assert_eq!(Some("auto"), settings.last_game.as_deref());
+            assert_eq!(None, settings.last_game.as_deref());
 
             assert!(settings.main_window_position.is_none());
             assert!(settings.groups_editor_window_position.is_none());
