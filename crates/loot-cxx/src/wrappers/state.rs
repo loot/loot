@@ -98,7 +98,7 @@ impl LootState {
     pub fn create_loot_data_backup(&self) -> Result<String, loot_rs::Error> {
         self.0
             .create_loot_data_backup()
-            .map(|path| path.to_string_lossy().into_owned())
+            .map(|path| path.map_or_default(|p| p.to_string_lossy().into_owned()))
     }
 
     pub fn get_current_language_locale(&self) -> String {

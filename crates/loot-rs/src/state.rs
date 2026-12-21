@@ -244,7 +244,7 @@ impl LootState {
             });
     }
 
-    pub fn create_loot_data_backup(&self) -> Result<PathBuf, Error> {
+    pub fn create_loot_data_backup(&self) -> Result<Option<PathBuf>, Error> {
         let timestamp = Timestamp::now().strftime("%Y%m%dT%H%M%S");
 
         let backup_path = self
@@ -253,9 +253,13 @@ impl LootState {
             .join("backups")
             .join(format!("LOOT-backup-{timestamp}.zip"));
 
-        create_backup_zip(self.paths.loot_data_path(), &backup_path)?;
+        let created = create_backup_zip(self.paths.loot_data_path(), &backup_path)?;
 
-        Ok(backup_path)
+        if created {
+            Ok(Some(backup_path))
+        } else {
+            Ok(None)
+        }
     }
 
     #[must_use]

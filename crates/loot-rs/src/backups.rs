@@ -266,7 +266,15 @@ pub fn find_load_order_backups(backups_directory: &Path) -> Result<Vec<LoadOrder
     Ok(backups)
 }
 
-pub fn create_backup_zip(source_dir: &Path, zip_file_path: &Path) -> Result<(), Error> {
+pub fn create_backup_zip(source_dir: &Path, zip_file_path: &Path) -> Result<bool, Error> {
+    if !source_dir.exists() {
+        log::debug!(
+            "Skipping backup of {} because it does not exist",
+            source_dir.display()
+        );
+        return Ok(false);
+    }
+
     let temp = tempdir()?;
 
     create_backup(source_dir, temp.path())?;
@@ -278,7 +286,7 @@ pub fn create_backup_zip(source_dir: &Path, zip_file_path: &Path) -> Result<(), 
         )
     })?;
 
-    Ok(())
+    Ok(true)
 }
 
 fn create_backup(source_dir: &Path, dest_dir: &Path) -> Result<(), Error> {
@@ -345,6 +353,10 @@ fn compress_directory(source_dir: &Path, dest_file: &Path) -> Result<(), Error> 
         source_dir.display(),
         dest_file.display()
     );
+
+    if let Some(parent) = dest_file.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
 
     let file = File::create_new(dest_file)?;
     let mut writer = std::io::BufWriter::new(file);
@@ -786,7 +798,7 @@ mod tests {
             let (tempdir, source_root, _) = create_backup_test_directories();
             let archive_path = tempdir.path().join("backup.zip");
 
-            create_backup_zip(&source_root, &archive_path).unwrap();
+            assert!(create_backup_zip(&source_root, &archive_path).unwrap());
 
             assert!(archive_path.is_file());
             assert_eq!(391, fs::metadata(&archive_path).unwrap().len());
@@ -857,20 +869,22 @@ mod tests {
         }
 
         #[test]
-        fn returns_an_error_when_the_source_is_missing() {
+        fn returns_ok_false_when_the_source_is_missing() {
             let tempdir = tempdir().unwrap();
             let missing_source = tempdir.path().join("missing");
             let archive_path = tempdir.path().join("backup.zip");
 
-            let expected_prefix =
-                format!("IO error for operation on {}:", missing_source.display());
-            assert_eq!(
-                expected_prefix,
-                create_backup_zip(&missing_source, &archive_path)
-                    .unwrap_err()
-                    .to_string()[..expected_prefix.len()]
-            );
+            assert!(!create_backup_zip(&missing_source, &archive_path).unwrap());
             assert!(!archive_path.exists());
+        }
+
+        #[test]
+        fn should_create_parent_directories_of_output_path() {
+            let (tempdir, source_root, _) = create_backup_test_directories();
+            let archive_path = tempdir.path().join("backups").join("backup.zip");
+
+            assert!(create_backup_zip(&source_root, &archive_path).unwrap());
+            assert!(archive_path.exists());
         }
     }
 

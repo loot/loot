@@ -113,6 +113,10 @@ void LootState::decrementUnappliedChangeCount() {
 std::optional<std::filesystem::path> LootState::createLOOTDataBackup() const {
   auto zipPath = state_->create_loot_data_backup();
 
+  if (zipPath.empty()) {
+    return std::nullopt;
+  }
+
   return std::filesystem::u8path(zipPath.begin(), zipPath.end());
 }
 
