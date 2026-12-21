@@ -70,11 +70,6 @@ add_custom_command(
 # External Projects
 ##############################
 
-if(LINUX)
-    find_package(ICU REQUIRED COMPONENTS data uc i18n)
-    find_package(TBB REQUIRED)
-endif()
-
 find_package(Qt6 6.4 COMPONENTS Widgets Network Concurrent REQUIRED)
 
 if(WIN32 AND CMAKE_HOST_LINUX)
@@ -348,9 +343,7 @@ if(WIN32)
         target_link_libraries(Qt6::Network INTERFACE BZip2::BZip2 brotlicommon)
     endif()
 else()
-    set(ICU_TARGETS ICU::data ICU::uc TBB::tbb)
-
-    target_link_libraries(LOOT PRIVATE X11 ${ICU_TARGETS})
+    target_link_libraries(LOOT PRIVATE X11)
 endif()
 
 if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")

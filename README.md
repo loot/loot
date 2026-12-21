@@ -119,7 +119,7 @@ Refer to `.github/workflows/ci.yml`'s `linux` job for the build process.
 It may be possible to use older versions of LOOT's dependencies that are available in your distribution's package repositories, though LOOT may not work as well with them as with the versions it uses in its CI builds. For example, on Ubuntu 24.04:
 
 ```sh
-sudo apt-get install cmake g++ git libicu-dev libtbb-dev qt6-base-dev rustup
+sudo apt-get install cmake g++ git qt6-base-dev rustup
 rustup default stable
 git clone https://github.com/loot/loot.git
 cd loot
@@ -130,7 +130,7 @@ cmake --build build --parallel
 On Fedora 43:
 
 ```sh
-sudo apt-get install cmake gcc-c++ git libicu-devel tbb-devel qt6-qtbase-devel rustup
+sudo apt-get install cmake gcc-c++ git qt6-qtbase-devel rustup
 rustup default stable
 git clone https://github.com/loot/loot.git
 cd loot
