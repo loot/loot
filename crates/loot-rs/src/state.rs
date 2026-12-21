@@ -1193,9 +1193,9 @@ impl LootState {
 
             drop(game_manager);
 
-            self.add_init_error(
+            self.add_init_error(&translate(
                 "No supported games were detected. Try running the launcher(s) for the supported game(s) that you have installed (e.g. press \"Play\" in Steam or GOG Galaxy), then restarting LOOT.",
-            );
+            ));
             return Ok(());
         };
 

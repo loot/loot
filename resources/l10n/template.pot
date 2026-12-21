@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.2\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-21 09:08+0000\n"
+"POT-Creation-Date: 2026-12-21 09:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -68,6 +68,13 @@ msgstr ""
 
 #: crates/loot-rs/src/state.rs:1149
 msgid "Error: --game-path was passed but no --game parameter was provided."
+msgstr ""
+
+#: crates/loot-rs/src/state.rs:1197
+msgid ""
+"No supported games were detected. Try running the launcher(s) for the "
+"supported game(s) that you have installed (e.g. press \"Play\" in Steam or "
+"GOG Galaxy), then restarting LOOT."
 msgstr ""
 
 #: crates/loot-rs/src/state.rs:1215
