@@ -155,7 +155,7 @@ pub fn save_node_positions(path: &Path, positions: &[NamedNodePosition]) -> Resu
 mod tests {
     use tempfile::tempdir;
 
-    use crate::assert_eq_empty_slice;
+    use crate::tests::assert_eq_empty_slice;
 
     use super::*;
 

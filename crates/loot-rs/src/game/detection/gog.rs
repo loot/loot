@@ -116,10 +116,10 @@ mod tests {
     use tempfile::tempdir;
 
     use super::*;
-    use crate::assert_eq_empty_slice;
     use crate::game::ALL_GAME_IDS;
     use crate::game::detection::registry::TestRegistry;
     use crate::game::detection::tests::assert_game_install;
+    use crate::tests::assert_eq_empty_slice;
 
     fn registry_with_value(game_id: GameId, value: &str) -> TestRegistry {
         let mut registry = TestRegistry::default();

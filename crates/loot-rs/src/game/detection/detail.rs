@@ -287,9 +287,9 @@ mod tests {
     use tempfile::{TempDir, tempdir};
 
     use super::*;
-    use crate::assert_eq_empty_slice;
     use crate::game::detection::registry::{RegistryPath, RegistryRootKey, TestRegistry};
     use crate::game::detection::tests::{assert_game_install, create_valid_game_install};
+    use crate::tests::assert_eq_empty_slice;
 
     fn game_install(game_id: GameId, source: InstallSource) -> GameInstall {
         GameInstall {

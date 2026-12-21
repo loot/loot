@@ -74,7 +74,7 @@ mod tests {
     use super::*;
 
     mod read_bash_tags_file {
-        use crate::assert_eq_empty_slice;
+        use crate::tests::assert_eq_empty_slice;
 
         use super::*;
 

@@ -58,7 +58,7 @@ pub fn get_local_app_data() -> Option<PathBuf> {
 
 #[cfg(test)]
 mod tests {
-    use crate::assert_ne_empty_slice;
+    use crate::tests::assert_ne_empty_slice;
 
     use super::*;
 

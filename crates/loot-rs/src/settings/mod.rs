@@ -246,7 +246,7 @@ mod tests {
     }
 
     mod loot_settings {
-        use crate::assert_eq_empty_slice;
+        use crate::tests::assert_eq_empty_slice;
 
         use super::*;
 

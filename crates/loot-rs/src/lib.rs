@@ -85,23 +85,22 @@ const fn to_usize(value: u32) -> usize {
 }
 
 #[cfg(test)]
-macro_rules! assert_eq_empty_slice {
-    ($type:ty, $cond:expr) => {{
-        let empty: [$type; 0] = [];
-        assert_eq!($cond, &empty);
-    }};
+mod tests {
+    macro_rules! assert_eq_empty_slice {
+        ($type:ty, $cond:expr) => {{
+            let empty: [$type; 0] = [];
+            assert_eq!($cond, &empty);
+        }};
+    }
+
+    pub(crate) use assert_eq_empty_slice;
+
+    macro_rules! assert_ne_empty_slice {
+        ($type:ty, $cond:expr) => {{
+            let empty: [$type; 0] = [];
+            assert_ne!($cond, &empty);
+        }};
+    }
+
+    pub(crate) use assert_ne_empty_slice;
 }
-
-#[cfg(test)]
-pub(crate) use assert_eq_empty_slice;
-
-#[cfg(test)]
-macro_rules! assert_ne_empty_slice {
-    ($type:ty, $cond:expr) => {{
-        let empty: [$type; 0] = [];
-        assert_ne!($cond, &empty);
-    }};
-}
-
-#[cfg(test)]
-pub(crate) use assert_ne_empty_slice;

@@ -580,7 +580,7 @@ mod tests {
 
     mod find_game_installs {
 
-        use crate::assert_eq_empty_slice;
+        use crate::tests::assert_eq_empty_slice;
 
         use super::*;
 

@@ -4,7 +4,7 @@ use std::io::Write;
 use libloot::metadata::File as MetadataFile;
 use tempfile::TempDir;
 
-use crate::assert_eq_empty_slice;
+use crate::tests::assert_eq_empty_slice;
 
 use super::*;
 
@@ -142,7 +142,8 @@ mod init_loot_game_folder {
 mod game {
     use array_parameterized_test::{parameterized_test, test_parameter};
 
-    use crate::{assert_eq_empty_slice, to_windows_1252};
+    use crate::tests::assert_eq_empty_slice;
+    use crate::to_windows_1252;
 
     use super::*;
 
@@ -974,7 +975,7 @@ mod game {
     }
 
     mod sort_plugins {
-        use crate::assert_eq_empty_slice;
+        use crate::tests::assert_eq_empty_slice;
 
         use super::*;
 

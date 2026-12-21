@@ -538,7 +538,7 @@ mod tests {
     use super::*;
 
     mod game_settings {
-        use crate::assert_eq_empty_slice;
+        use crate::tests::assert_eq_empty_slice;
 
         use super::*;
 

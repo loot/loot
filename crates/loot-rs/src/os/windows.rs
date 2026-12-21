@@ -458,7 +458,7 @@ pub fn find_xbox_gaming_root_paths() -> Vec<PathBuf> {
 
 #[cfg(test)]
 mod tests {
-    use crate::assert_ne_empty_slice;
+    use crate::tests::assert_ne_empty_slice;
 
     use super::*;
 

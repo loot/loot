@@ -258,8 +258,8 @@ fn expected_formatted(
 mod check_install_validity {
     use array_parameterized_test::parameterized_test;
 
-    use crate::assert_eq_empty_slice;
     use crate::game::ALL_GAME_IDS;
+    use crate::tests::assert_eq_empty_slice;
 
     use super::*;
 
@@ -1012,7 +1012,7 @@ mod check_install_validity {
 }
 
 mod validate_active_plugin_counts {
-    use crate::assert_eq_empty_slice;
+    use crate::tests::assert_eq_empty_slice;
 
     use super::*;
 
@@ -1167,7 +1167,7 @@ mod get_safe_max_active_full_plugins {
 }
 
 mod validate_game_paths {
-    use crate::assert_eq_empty_slice;
+    use crate::tests::assert_eq_empty_slice;
 
     use super::*;
 

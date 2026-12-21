@@ -410,8 +410,8 @@ mod tests {
     use tempfile::{TempDir, tempdir};
 
     use super::*;
-    use crate::assert_eq_empty_slice;
     use crate::game::detection::tests::{assert_game_install, create_valid_game_install};
+    use crate::tests::assert_eq_empty_slice;
 
     struct HeroicTestFixture {
         _tempdir: TempDir,
@@ -802,7 +802,7 @@ mod tests {
     }
 
     mod find_game_installs {
-        use crate::assert_eq_empty_slice;
+        use crate::tests::assert_eq_empty_slice;
 
         use super::*;
 

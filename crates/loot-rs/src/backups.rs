@@ -462,7 +462,7 @@ mod tests {
     }
 
     mod create_automatic_load_order_backup {
-        use crate::assert_eq_empty_slice;
+        use crate::tests::assert_eq_empty_slice;
 
         use super::*;
 

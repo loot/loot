@@ -378,9 +378,9 @@ mod tests {
     use tempfile::{TempDir, tempdir};
 
     use super::*;
-    use crate::assert_eq_empty_slice;
     use crate::game::detection::registry::TestRegistry;
     use crate::game::detection::tests::{assert_game_install, create_valid_game_install};
+    use crate::tests::assert_eq_empty_slice;
 
     struct FindGameInstallFixture {
         _tempdir: TempDir,
