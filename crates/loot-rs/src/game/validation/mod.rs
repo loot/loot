@@ -252,7 +252,7 @@ pub(super) fn check_install_validity(
 
     if !game.supports_light_plugins() && plugin.is_light_plugin() {
         messages.push(create_unsupported_light_plugin_message(
-            plugin.name(),
+            plugin,
             game.game_id(),
         )?);
     }

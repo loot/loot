@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.2\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-21 22:44+0000\n"
+"POT-Creation-Date: 2026-12-21 23:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -100,17 +100,17 @@ msgid ""
 "menu) for more information."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:413
+#: crates/loot-rs/src/game/mod.rs:412
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
 "on at least one plugin that is not installed."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:496
+#: crates/loot-rs/src/game/mod.rs:493
 msgid "You have not sorted your load order this session."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:571
+#: crates/loot-rs/src/game/mod.rs:568
 #, rust-format
 msgid ""
 "An error occurred while parsing the metadata list(s): {0}.\n"
@@ -118,7 +118,7 @@ msgid ""
 "Try updating your masterlist to resolve the error."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:600
+#: crates/loot-rs/src/game/mod.rs:597
 #, rust-format
 msgid ""
 "An error occurred while parsing your userlist: {0}.\n"
@@ -132,7 +132,7 @@ msgid ""
 "({1})."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:642
+#: crates/loot-rs/src/game/mod.rs:639
 #, rust-format
 msgid ""
 "The group \"{0}\" has been removed from the masterlist but was referenced by "
@@ -140,7 +140,7 @@ msgid ""
 "group."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:681
+#: crates/loot-rs/src/game/mod.rs:678
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -148,23 +148,23 @@ msgid ""
 "include the \"(Recovered)\" suffix in their names."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1021
+#: crates/loot-rs/src/game/mod.rs:1018
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1169
+#: crates/loot-rs/src/game/mod.rs:1166
 #, rust-format
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1196
+#: crates/loot-rs/src/game/mod.rs:1193
 #, rust-format
 msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1208
+#: crates/loot-rs/src/game/mod.rs:1205
 #, rust-format
 msgid "The group \"{0}\" does not exist."
 msgstr ""
@@ -230,24 +230,24 @@ msgid ""
 "cause irreversible damage to your game saves."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:230
-msgid "plugin"
-msgstr ""
-
 #. translators: "master" here refers to a plugin that is loaded as if
 #. its master flag is set.
 #: crates/loot-rs/src/game/validation/messages.rs:234
 msgid "master"
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:242
+#: crates/loot-rs/src/game/validation/messages.rs:236
+msgid "plugin"
+msgstr ""
+
+#: crates/loot-rs/src/game/validation/messages.rs:244
 #, rust-format
 msgid ""
 "\"{0}\" is a light {1}, but {2} seems to be missing. Please ensure you have "
 "correctly installed {2} and all its requirements."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:259
+#: crates/loot-rs/src/game/validation/messages.rs:261
 #, rust-format
 msgid ""
 "\"{0}\" is a .esl plugin, but the game does not support such plugins, and "
@@ -255,34 +255,34 @@ msgid ""
 msgstr ""
 
 #. translators: {1} in this message can be "master" or "plugin".
-#: crates/loot-rs/src/game/validation/messages.rs:274
+#: crates/loot-rs/src/game/validation/messages.rs:276
 #, rust-format
 msgid ""
 "\"{0}\" is flagged as a light {1}, but the game does not support such "
 "plugins, and will load it as a full {1}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:296
+#: crates/loot-rs/src/game/validation/messages.rs:298
 msgid ""
 "This plugin is a blueprint plugin but not a master. Blueprint non-masters "
 "are unsupported as they cannot be reliably activated."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:312
+#: crates/loot-rs/src/game/validation/messages.rs:314
 msgid ""
 "This plugin's name starts with \"BlueprintShips-\" but it does not use the "
 "\".esm\" file extension. This is unsupported as it means that this plugin "
 "cannot be reliably activated."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:328
+#: crates/loot-rs/src/game/validation/messages.rs:330
 msgid ""
 "This plugin's name starts with \"BlueprintShips-\" but it is not a blueprint "
 "plugin. This is unsupported as it means that this plugin may not be given a "
 "consistent load order position."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:343
+#: crates/loot-rs/src/game/validation/messages.rs:345
 #, rust-format
 msgid ""
 "This plugin is not a blueprint master and requires the blueprint master "
@@ -292,64 +292,64 @@ msgstr ""
 
 #. translators: A header is the part of a file that stores data like
 #. file name and version.
-#: crates/loot-rs/src/game/validation/messages.rs:368
+#: crates/loot-rs/src/game/validation/messages.rs:370
 #, rust-format
 msgid ""
 "This plugin has a header version of {0}, which is less than the game's "
 "minimum supported header version of {1}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:387
+#: crates/loot-rs/src/game/validation/messages.rs:389
 msgid "This plugin has itself as a master."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:395
+#: crates/loot-rs/src/game/validation/messages.rs:397
 #, rust-format
 msgid "This plugin belongs to the group \"{0}\", which does not exist."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:418
+#: crates/loot-rs/src/game/validation/messages.rs:420
 #, rust-format
 msgid ""
 "This plugin has a BashTags file that will override the suggestions made by "
 "LOOT for the following Bash Tags: {0}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:442
+#: crates/loot-rs/src/game/validation/messages.rs:444
 #, rust-format
 msgid "You have {0} active full plugins but the game only supports up to {1}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:448
+#: crates/loot-rs/src/game/validation/messages.rs:450
 #, rust-format
 msgid "You have {0} active plugins but the game only supports up to {1}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:472
+#: crates/loot-rs/src/game/validation/messages.rs:474
 msgid ""
 "Do not launch Morrowind without the use of MWSE or it will cause severe "
 "damage to your game."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:486
+#: crates/loot-rs/src/game/validation/messages.rs:488
 #, rust-format
 msgid "You have {0} active {1} but the game only supports up to {2}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:510
+#: crates/loot-rs/src/game/validation/messages.rs:512
 #, rust-format
 msgid ""
 "You have a full plugin and {0} {1} sharing the FE load order index. "
 "Deactivate a full plugin or your {1} to avoid potential issues."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:531
+#: crates/loot-rs/src/game/validation/messages.rs:533
 #, rust-format
 msgid ""
 "You have {0} active medium plugins but the game only supports up to {1}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:552
+#: crates/loot-rs/src/game/validation/messages.rs:554
 msgid ""
 "You have a full plugin and at least one medium plugin sharing the FD load "
 "order index. Deactivate a full plugin or all your medium plugins to avoid "
@@ -357,7 +357,7 @@ msgid ""
 msgstr ""
 
 #. translators: The placeholder is for the current game's name.
-#: crates/loot-rs/src/game/validation/messages.rs:563
+#: crates/loot-rs/src/game/validation/messages.rs:565
 #, rust-format
 msgid ""
 "{0} is installed in a case-sensitive location. This may cause issues as the "
@@ -366,7 +366,7 @@ msgid ""
 msgstr ""
 
 #. translators: The placeholder is for the current game's name.
-#: crates/loot-rs/src/game/validation/messages.rs:581
+#: crates/loot-rs/src/game/validation/messages.rs:583
 #, rust-format
 msgid ""
 "{0}'s local application data is stored in a case-sensitive location. This "
@@ -374,47 +374,47 @@ msgid ""
 "are not case-sensitive, which is the default on Windows."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:603
+#: crates/loot-rs/src/game/validation/messages.rs:605
 #, rust-format
 msgid "{0} ITM record"
 msgid_plural "{0} ITM records"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:607
+#: crates/loot-rs/src/game/validation/messages.rs:609
 #, rust-format
 msgid "{0} deleted reference"
 msgid_plural "{0} deleted references"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:611
+#: crates/loot-rs/src/game/validation/messages.rs:613
 #, rust-format
 msgid "{0} deleted navmesh"
 msgid_plural "{0} deleted navmeshes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:617
+#: crates/loot-rs/src/game/validation/messages.rs:619
 #, rust-format
 msgid "{0} found {1}, {2} and {3}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:624
+#: crates/loot-rs/src/game/validation/messages.rs:626
 #, rust-format
 msgid "{0} found dirty edits."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:627
-#: crates/loot-rs/src/game/validation/messages.rs:634
-#: crates/loot-rs/src/game/validation/messages.rs:641
+#: crates/loot-rs/src/game/validation/messages.rs:629
+#: crates/loot-rs/src/game/validation/messages.rs:636
+#: crates/loot-rs/src/game/validation/messages.rs:643
 #, rust-format
 msgid "{0} found {1} and {2}."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:647
 #: crates/loot-rs/src/game/validation/messages.rs:649
 #: crates/loot-rs/src/game/validation/messages.rs:651
+#: crates/loot-rs/src/game/validation/messages.rs:653
 #, rust-format
 msgid "{0} found {1}."
 msgstr ""

@@ -3,7 +3,7 @@ use libloot::metadata::{
     File, MessageContent, MessageType, PluginCleaningData, select_message_content,
 };
 
-use crate::game::GameId;
+use crate::game::{GameId, PluginInspector};
 use crate::gettext::translate;
 use crate::sourced_message::{MessageSource, SourcedMessage, escape_markdown_ascii_punctuation};
 use crate::str::ends_with_ignore_ascii_case;
@@ -220,18 +220,20 @@ pub(super) fn create_invalid_update_plugin_message(plugin_name: &str) -> Sourced
 }
 
 pub(super) fn create_unsupported_light_plugin_message(
-    plugin_name: &str,
+    plugin: &impl PluginInspector,
     game_id: GameId,
 ) -> Result<SourcedMessage, Error> {
-    log::error!("\"{plugin_name}\" is a light plugin but the game does not support light plugins.");
+    log::error!(
+        "\"{}\" is a light plugin but the game does not support light plugins.",
+        plugin.name()
+    );
 
-    // TODO: This is inaccurate, replace with using Plugin::is_master().
-    let plugin_type = if ends_with_ignore_ascii_case(plugin_name, ".esp") {
-        translate("plugin")
-    } else {
+    let plugin_type = if plugin.is_master() {
         // translators: "master" here refers to a plugin that is loaded as if
         //              its master flag is set.
         translate("master")
+    } else {
+        translate("plugin")
     };
 
     if game_id == GameId::TES5VR {
@@ -241,7 +243,7 @@ pub(super) fn create_unsupported_light_plugin_message(
             translate(
                 "\"{0}\" is a light {1}, but {2} seems to be missing. Please ensure you have correctly installed {2} and all its requirements."
             ),
-            escape_markdown_ascii_punctuation(plugin_name),
+            escape_markdown_ascii_punctuation(plugin.name()),
             plugin_type,
             "[Skyrim VR ESL Support](https://www.nexusmods.com/skyrimspecialedition/mods/106712/)"
         )?;
@@ -253,12 +255,12 @@ pub(super) fn create_unsupported_light_plugin_message(
         ));
     }
 
-    if ends_with_ignore_ascii_case(plugin_name, ".esl") {
+    if ends_with_ignore_ascii_case(plugin.name(), ".esl") {
         let text = formatx!(
             translate(
                 "\"{0}\" is a .esl plugin, but the game does not support such plugins, and will not load it."
             ),
-            plugin_name
+            plugin.name()
         )?;
 
         return Ok(SourcedMessage::from_plain_text(
@@ -273,7 +275,7 @@ pub(super) fn create_unsupported_light_plugin_message(
             // translators: {1} in this message can be "master" or "plugin".
             "\"{0}\" is flagged as a light {1}, but the game does not support such plugins, and will load it as a full {1}."
         ),
-        plugin_name,
+        plugin.name(),
         plugin_type
     )?;
 

@@ -633,6 +633,7 @@ mod check_install_validity {
 
         let mut plugin = TestPlugin::new("Blank.esl");
         plugin.is_light_plugin = true;
+        plugin.is_master = true;
 
         let expected = vec![expected_plain(
             MessageType::Error,
@@ -665,6 +666,7 @@ mod check_install_validity {
 
         let mut plugin = TestPlugin::new(BLANK_ESM);
         plugin.is_light_plugin = true;
+        plugin.is_master = true;
 
         let expected = vec![expected_plain(
             MessageType::Warn,
