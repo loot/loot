@@ -48,16 +48,6 @@ TEST_P(ShouldAllowRedatingTest, shouldReturnTrueForOnlySkyrimAndSkyrimSE) {
   }
 }
 
-class GetDefaultMasterlistUrlTest : public ::testing::TestWithParam<GameId> {};
-
-INSTANTIATE_TEST_SUITE_P(,
-                         GetDefaultMasterlistUrlTest,
-                         ::testing::ValuesIn(ALL_GAME_IDS));
-
-TEST_P(GetDefaultMasterlistUrlTest, shouldNotThrowForAnyValidGameId) {
-  EXPECT_NO_THROW(getDefaultMasterlistUrl(GetParam()));
-}
-
 class GameSettingsTest : public testing::TestWithParam<GameId> {
 protected:
   GameSettings settings_;

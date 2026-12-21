@@ -25,20 +25,14 @@
 #define LOOT_GUI_STATE_GAME_GAME_SETTINGS
 
 #include <filesystem>
-#include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "gui/state/game/game_id.h"
 #include "loot-cxx/src/lib.rs.h"
 
 namespace loot {
-static constexpr const char* MASTERLIST_FILENAME = "masterlist.yaml";
-static constexpr const char* DEFAULT_MASTERLIST_BRANCH = "v0.29";
-
-std::string getDefaultMasterlistUrl(std::string_view repositoryName);
-
-std::string getDefaultMasterlistUrl(const GameId gameId);
 
 typedef rust::HiddenMessage HiddenMessage;
 

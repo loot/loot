@@ -23,30 +23,21 @@
 
 #include "gui/state/game/game_settings.h"
 
-#include <fmt/format.h>
-
-#include <algorithm>
-
 namespace {
 ::rust::String toRustString(std::string_view str) {
   return ::rust::String(str.data(), str.size());
 }
-::rust::Str toRustStr(std::string_view str) {
+
+::rust::Str asStr(std::string_view str) {
   return ::rust::Str(str.data(), str.size());
+}
+
+std::filesystem::path toPath(const ::rust::String& string) {
+  return std::filesystem::u8path(string.begin(), string.end());
 }
 }
 
 namespace loot {
-std::string getDefaultMasterlistUrl(std::string_view repositoryName) {
-  return std::string(rust::default_masterlist_url(toRustStr(repositoryName)));
-}
-
-std::string getDefaultMasterlistUrl(const GameId gameId) {
-  const auto repoName = rust::default_masterlist_repo_name(gameId);
-
-  return getDefaultMasterlistUrl(
-      std::string_view(repoName.data(), repoName.size()));
-}
 
 GameSettings::GameSettings() : settings_(rust::default_game_settings()) {}
 
@@ -105,18 +96,15 @@ std::string GameSettings::getMasterlistSource() const {
 }
 
 std::filesystem::path GameSettings::getGamePath() const {
-  const auto string = settings_->game_path();
-  return std::filesystem::u8path(string.begin(), string.end());
+  return toPath(settings_->game_path());
 }
 
 std::filesystem::path GameSettings::getGameLocalPath() const {
-  const auto string = settings_->game_local_path();
-  return std::filesystem::u8path(string.begin(), string.end());
+  return toPath(settings_->game_local_path());
 }
 
 std::filesystem::path GameSettings::getDataPath() const {
-  const auto string = settings_->data_path();
-  return std::filesystem::u8path(string.begin(), string.end());
+  return toPath(settings_->data_path());
 }
 
 std::vector<HiddenMessage> GameSettings::getHiddenMessages() const {
@@ -173,7 +161,7 @@ GameSettings& GameSettings::setHiddenMessages(
 
 void GameSettings::hideMessage(std::string_view pluginName,
                                std::string_view messageText) {
-  settings_->hide_message(toRustStr(pluginName), toRustStr(messageText));
+  settings_->hide_message(asStr(pluginName), asStr(messageText));
 }
 
 bool GameSettings::hasHiddenGeneralMessages() const {
@@ -181,6 +169,6 @@ bool GameSettings::hasHiddenGeneralMessages() const {
 }
 
 bool GameSettings::pluginHasHiddenMessages(std::string_view pluginName) const {
-  return settings_->plugin_has_hidden_messages(toRustStr(pluginName));
+  return settings_->plugin_has_hidden_messages(asStr(pluginName));
 }
 }

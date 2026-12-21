@@ -24,20 +24,12 @@
 
 #include "gui/state/game/game.h"
 
-#include <fmt/ranges.h>
-
-#include <execution>
-
 #include "gui/helpers.h"
 #include "gui/state/game/helpers.h"
 #include "gui/state/logging.h"
 #include "gui/string_algorithms.h"
 #include "libloot/convert.h"
 #include "rust/cxx.h"
-
-using std::lock_guard;
-using std::mutex;
-using std::filesystem::u8path;
 
 namespace {
 ::rust::Str asStr(std::string_view sv) {
@@ -60,7 +52,7 @@ std::filesystem::path getMasterlistPath(
     const std::filesystem::path& lootDataPath,
     const GameSettings& settings) {
   return getLOOTGamePath(lootDataPath, settings.getFolderName()) /
-         MASTERLIST_FILENAME;
+         "masterlist.yaml";
 }
 
 void initLootGameFolder(const std::filesystem::path& lootDataPath,
