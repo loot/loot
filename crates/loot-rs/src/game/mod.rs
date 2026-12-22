@@ -384,20 +384,19 @@ impl Game {
             .into_iter()
             .map(str::to_owned)
             .collect::<Vec<_>>();
-        let mut plugin_paths = Vec::new();
-        for plugin_name in &load_order {
-            if (plugin_name != self.settings.master_filename()
-                || (self.settings.id() == GameId::OpenMW && plugin_name == "Morrowind.esm"))
-                && let Some(resolved_path) = resolve_game_file_path(
+
+        let plugin_paths: Vec<_> = load_order
+            .iter()
+            .filter(|p| *p != self.settings.master_filename())
+            .filter_map(|p| {
+                resolve_game_file_path(
                     self.settings.id(),
                     inner.additional_data_paths(),
                     &self.settings.data_path(),
-                    plugin_name,
+                    p,
                 )
-            {
-                plugin_paths.push(resolved_path);
-            }
-        }
+            })
+            .collect();
 
         // This inefficiency is unavoidable without leaking libloot internals,
         // see the comment in load_all_installed_plugins() for details.
