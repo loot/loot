@@ -1178,14 +1178,15 @@ mod game {
 
             let messages = fixture.game.messages("en", false).unwrap();
 
-            let expected = SourcedMessage::from_plain_text(
-                MessageType::Error,
-                MessageSource::MissingMaster,
-                "Sorting failed because there is at least one installed plugin that depends on at least one plugin that is not installed.",
-            );
-
             assert_eq!(2, messages.len());
-            assert_eq!(expected, messages[0]);
+            assert_eq!(
+                SourcedMessage::from_plain_text(
+                    MessageType::Error,
+                    MessageSource::MissingMaster,
+                    "Sorting failed because there is at least one installed plugin that depends on \"Blank.esm\", which is not installed.",
+                ),
+                messages[0]
+            );
             assert_eq!(MessageSource::UnsortedLoadOrderCheck, messages[1].source);
 
             fixture.copy_plugin(BLANK_ESM);
@@ -1201,7 +1202,14 @@ mod game {
             let messages = fixture.game.messages("en", false).unwrap();
 
             assert_eq!(2, messages.len());
-            assert_eq!(expected, messages[0]);
+            assert_eq!(
+                SourcedMessage::from_plain_text(
+                    MessageType::Error,
+                    MessageSource::MissingMaster,
+                    "Sorting failed because there is at least one installed plugin that depends on \"Blank - Different.esm\", which is not installed.",
+                ),
+                messages[0]
+            );
             assert_eq!(MessageSource::UnsortedLoadOrderCheck, messages[1].source);
         }
     }

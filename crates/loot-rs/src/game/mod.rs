@@ -402,15 +402,25 @@ impl Game {
         // see the comment in load_all_installed_plugins() for details.
         let plugin_paths: Vec<_> = plugin_paths.iter().map(PathBuf::as_path).collect();
 
+        #[expect(
+            clippy::ref_patterns,
+            reason = "I don't think there's a better way to express this combination of patterns."
+        )]
         match inner.load_plugins(&plugin_paths) {
             Ok(()) => {}
-            Err(e @ LoadPluginsError::PluginNotLoaded(_)) => {
+            Err(ref e @ LoadPluginsError::PluginNotLoaded(ref n)) => {
                 log::error!("Failed to sort plugins. Details: {e}");
 
-                // TODO: This message can be changed to include the plugin name.
-                self.append_message(SourcedMessage::from_plain_text(MessageType::Error, MessageSource::MissingMaster, &translate("Sorting failed because there is at least one installed plugin that depends on at least one plugin that is not installed.")));
+                self.append_message(SourcedMessage::from_plain_text(
+                    MessageType::Error,
+                    MessageSource::MissingMaster,
+                    &formatx!(
+                        translate("Sorting failed because there is at least one installed plugin that depends on \"{0}\", which is not installed."),
+                        n
+                    )?
+                ));
 
-                return Err(e.into());
+                return Err(LoadPluginsError::PluginNotLoaded(n.clone()).into());
             }
             Err(e) => {
                 log::error!("Failed to sort plugins. Details: {e}");
