@@ -30,6 +30,7 @@ use wrappers::{
     },
     metadata_revision::{read_file_revision, update_file, update_file_with_data},
     os::{compare_filenames, get_user_profile_path},
+    read_recorded_messages, record_messages,
     state::{
         LootPaths, LootState, OptionalPluginItem, ProgressCallback, QueryContext, QueryHandle,
         QueryResultHandle, new_loot_paths, new_loot_state,
@@ -119,6 +120,12 @@ pub(crate) mod ffi {
 
     #[derive(Debug, PartialEq)]
     pub struct HiddenMessage {
+        pub pluginName: String,
+        pub text: String,
+    }
+
+    #[derive(Debug, PartialEq)]
+    pub struct ParentedMessage {
         pub pluginName: String,
         pub text: String,
     }
@@ -302,6 +309,12 @@ pub(crate) mod ffi {
         pub fn default_loot_folder_name(game_id: GameId) -> &'static str;
 
         pub fn default_masterlist_repo_name(game_id: GameId) -> &'static str;
+    }
+
+    extern "Rust" {
+        pub fn read_recorded_messages(file_path: &str) -> Result<Vec<ParentedMessage>>;
+
+        pub fn record_messages(file_path: &str, messages: Vec<ParentedMessage>) -> Result<()>;
     }
 
     extern "Rust" {

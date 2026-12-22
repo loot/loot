@@ -180,34 +180,40 @@ TEST_F(ReadOldMessagesTest, shouldReadOldMessagesFromAJsonFile) {
       << "]}";
   out.close();
 
-  std::vector<HiddenMessage> expectedMessages{
-      HiddenMessage{"", "general message"},
-      HiddenMessage{"plugin name", "plugin message"}};
+  std::vector<rust::ParentedMessage> expectedMessages{
+      rust::ParentedMessage{"", "general message"},
+      rust::ParentedMessage{"plugin name", "plugin message"}};
 
-  EXPECT_EQ(expectedMessages, readOldMessages(jsonPath));
+  // ::rust::Vec doesn't have an == operator.
+  std::vector<rust::ParentedMessage> messages;
+  for (auto&& message : readOldMessages(jsonPath)) {
+    messages.push_back(message);
+  }
+
+  EXPECT_EQ(expectedMessages, messages);
 }
 
 TEST_F(WriteOldMessagesTest, shouldWriteOldMessagesToAJsonFile) {
   const auto jsonPath = rootPath_ / "messages.json";
 
-  std::vector<HiddenMessage> messages{
-      HiddenMessage{"", "general message"},
-      HiddenMessage{"plugin name", "plugin message"}};
+  ::rust::Vec<rust::ParentedMessage> messages{
+      rust::ParentedMessage{"", "general message"},
+      rust::ParentedMessage{"plugin name", "plugin message"}};
 
-  writeOldMessages(jsonPath, messages);
+  writeOldMessages(jsonPath, std::move(messages));
 
   std::stringstream expected;
-  expected << "{\n"
-           << "    \"messages\": [\n"
-           << "        {\n"
-           << "            \"text\": \"general message\"\n"
-           << "        },\n"
-           << "        {\n"
-           << "            \"pluginName\": \"plugin name\",\n"
-           << "            \"text\": \"plugin message\"\n"
-           << "        }\n"
-           << "    ]\n"
-           << "}\n";
+  expected << "{"
+           << "\"messages\":["
+           << "{"
+           << "\"text\":\"general message\""
+           << "},"
+           << "{"
+           << "\"pluginName\":\"plugin name\","
+           << "\"text\":\"plugin message\""
+           << "}"
+           << "]"
+           << "}";
 
   std::ifstream in(jsonPath);
   std::stringstream buffer;

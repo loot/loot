@@ -78,11 +78,11 @@ void copyToClipboard(std::string_view text);
 
 void openInDefaultApplication(const std::filesystem::path& path);
 
-std::vector<HiddenMessage> readOldMessages(
+::rust::Vec<rust::ParentedMessage> readOldMessages(
     const std::filesystem::path& filePath);
 
 void writeOldMessages(const std::filesystem::path& filePath,
-                      const std::vector<HiddenMessage>& oldMessages);
+                      ::rust::Vec<rust::ParentedMessage>&& messages);
 }
 
 Q_DECLARE_METATYPE(loot::MessageContent);

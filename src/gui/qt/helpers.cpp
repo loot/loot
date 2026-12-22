@@ -26,12 +26,6 @@
 
 #include <fmt/format.h>
 
-#include <QtCore/QCryptographicHash>
-#include <QtCore/QDate>
-#include <QtCore/QFile>
-#include <QtCore/QJsonArray>
-#include <QtCore/QJsonDocument>
-#include <QtCore/QJsonObject>
 #include <QtCore/QPoint>
 #include <QtCore/QUrl>
 #include <QtGui/QClipboard>
@@ -232,65 +226,13 @@ void openInDefaultApplication(const std::filesystem::path& path) {
 #endif
 }
 
-std::vector<HiddenMessage> readOldMessages(
+::rust::Vec<rust::ParentedMessage> readOldMessages(
     const std::filesystem::path& filePath) {
-  if (!std::filesystem::exists(filePath)) {
-    return {};
-  }
-
-  QFile file(QString::fromStdString(filePath.u8string()));
-
-  auto result = file.open(QIODevice::ReadOnly);
-  if (!result) {
-    throw std::runtime_error(filePath.u8string() + " is not a regular file");
-  }
-
-  QByteArray fileContent = file.readAll();
-
-  const auto json = QJsonDocument::fromJson(fileContent).object();
-
-  std::vector<HiddenMessage> messages;
-  for (const auto& jsonMessage : json["messages"].toArray()) {
-    const auto object = jsonMessage.toObject();
-    HiddenMessage message;
-    if (object.contains("pluginName")) {
-      message.pluginName = object["pluginName"].toString().toStdString();
-    }
-    message.text = object["text"].toString().toStdString();
-    messages.push_back(message);
-  }
-
-  return messages;
+  return rust::read_recorded_messages(filePath.u8string());
 }
 
 void writeOldMessages(const std::filesystem::path& filePath,
-                      const std::vector<HiddenMessage>& oldMessages) {
-  if (filePath.has_parent_path()) {
-    std::filesystem::create_directories(filePath.parent_path());
-  }
-
-  QFile file(QString::fromStdString(filePath.u8string()));
-
-  auto result = file.open(QIODevice::WriteOnly);
-  if (!result) {
-    throw std::runtime_error(filePath.u8string() +
-                             " could not be opened for writing");
-  }
-
-  QJsonArray messages;
-  for (const auto& oldMessage : oldMessages) {
-    QJsonObject jsonMessage;
-    if (!oldMessage.pluginName.empty()) {
-      jsonMessage["pluginName"] = fromUtf8(oldMessage.pluginName);
-    }
-    jsonMessage["text"] = fromUtf8(oldMessage.text);
-
-    messages.push_back(jsonMessage);
-  }
-
-  QJsonObject root;
-  root["messages"] = messages;
-
-  file.write(QJsonDocument(root).toJson());
+                      ::rust::Vec<rust::ParentedMessage>&& messages) {
+  rust::record_messages(filePath.u8string(), messages);
 }
 }

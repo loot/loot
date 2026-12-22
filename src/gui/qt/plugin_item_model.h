@@ -117,9 +117,9 @@ public:
 
   QModelIndex setCurrentSearchResult(size_t resultIndex);
 
-  std::vector<HiddenMessage> getCurrentMessages() const;
+  ::rust::Vec<rust::ParentedMessage> getCurrentMessages() const;
 
-  void setOldMessages(const std::vector<HiddenMessage>& oldMessages);
+  void setOldMessages(const ::rust::Vec<rust::ParentedMessage>& oldMessages);
 
   size_t countHiddenMessages();
 

@@ -28,6 +28,40 @@ pub fn get_loot_game_path(loot_data_path: &str, game_loot_folder_name: &str) -> 
         .into_owned()
 }
 
+pub fn read_recorded_messages(
+    file_path: &str,
+) -> Result<Vec<ffi::ParentedMessage>, loot_rs::Error> {
+    let messages = loot_rs::read_recorded_messages(Path::new(file_path))?;
+
+    let messages = messages
+        .into_iter()
+        .map(|m| ffi::ParentedMessage {
+            pluginName: m.plugin_name.unwrap_or_default(),
+            text: m.text,
+        })
+        .collect();
+
+    Ok(messages)
+}
+
+pub fn record_messages(
+    file_path: &str,
+    messages: Vec<ffi::ParentedMessage>,
+) -> Result<(), loot_rs::Error> {
+    let messages: Vec<_> = messages
+        .into_iter()
+        .map(|m| loot_rs::ParentedMessage {
+            plugin_name: if m.pluginName.is_empty() {
+                None
+            } else {
+                Some(m.pluginName)
+            },
+            text: m.text,
+        })
+        .collect();
+    loot_rs::record_messages(Path::new(file_path), &messages)
+}
+
 impl From<loot_rs::SourcedMessage> for ffi::SourcedMessage {
     fn from(value: loot_rs::SourcedMessage) -> Self {
         ffi::SourcedMessage {

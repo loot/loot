@@ -658,16 +658,16 @@ QModelIndex PluginItemModel::setCurrentSearchResult(size_t resultIndex) {
   return QModelIndex();
 }
 
-std::vector<HiddenMessage> PluginItemModel::getCurrentMessages() const {
-  std::vector<HiddenMessage> messages;
+::rust::Vec<rust::ParentedMessage> PluginItemModel::getCurrentMessages() const {
+  ::rust::Vec<rust::ParentedMessage> messages;
 
   for (const auto& message : generalInformation.generalMessages) {
-    messages.push_back(HiddenMessage{"", message.text});
+    messages.push_back(rust::ParentedMessage{"", message.text});
   }
 
   for (const auto& plugin : items) {
     for (const auto& message : plugin.messages) {
-      HiddenMessage pluginMessage;
+      rust::ParentedMessage pluginMessage;
       pluginMessage.pluginName = plugin.name;
       pluginMessage.text = message.text;
       messages.push_back(pluginMessage);
@@ -678,7 +678,7 @@ std::vector<HiddenMessage> PluginItemModel::getCurrentMessages() const {
 }
 
 void PluginItemModel::setOldMessages(
-    const std::vector<HiddenMessage>& oldMessages) {
+    const ::rust::Vec<rust::ParentedMessage>& oldMessages) {
   oldMessagesByPluginName.clear();
   oldGeneralMessages.clear();
 
