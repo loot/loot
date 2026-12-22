@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-22 11:07+0000\n"
+"POT-Creation-Date: 2026-12-22 14:14+0000\n"
 "PO-Revision-Date: 2026-12-01 14:51+0000\n"
 "Last-Translator: IllusiveMan196 "
 "<illusiveman196@users.noreply.hosted.weblate.org>\n"
@@ -23,10 +23,12 @@ msgid "Automatic Load Order Backup"
 msgstr "Автоматичне резервне копіювання порядку завантаження"
 
 #. translators: this text is displayed if LOOT has detected that the
-#. masterlist has been modified since it was downloaded.
-#: crates/loot-rs/src/metadata_revision.rs:43
-msgid "(edited)"
-msgstr "(змінено)"
+#. masterlist has been modified since it was
+#. downloaded. The placeholder is for the masterlist's
+#. ID or its download date, formatted as YYYY-MM-DD.
+#: crates/loot-rs/src/metadata_revision.rs:44
+msgid "{0} (edited)"
+msgstr ""
 
 #: crates/loot-rs/src/plugin_item.rs:108
 msgid "Location"
@@ -192,19 +194,17 @@ msgstr ""
 msgid "Unknown Edge Type"
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:411
+#: crates/loot-rs/src/game/mod.rs:418
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
-"on at least one plugin that is not installed."
+"on \"{0}\", which is not installed."
 msgstr ""
-"Сортування не вдалося, оскільки принаймні один встановлений плагін залежить "
-"від невстановленого плагіна."
 
-#: crates/loot-rs/src/game/mod.rs:492
+#: crates/loot-rs/src/game/mod.rs:502
 msgid "You have not sorted your load order this session."
 msgstr "У цій сесії порядок завантаження ще не відсортовано."
 
-#: crates/loot-rs/src/game/mod.rs:571
+#: crates/loot-rs/src/game/mod.rs:581
 msgid ""
 "An error occurred while parsing the metadata list(s): {0}.\n"
 "\n"
@@ -214,7 +214,7 @@ msgstr ""
 "\n"
 "Спробуйте оновити правила сортування, щоб виправити помилку."
 
-#: crates/loot-rs/src/game/mod.rs:604
+#: crates/loot-rs/src/game/mod.rs:614
 msgid ""
 "An error occurred while parsing your userlist: {0}.\n"
 "\n"
@@ -236,7 +236,7 @@ msgstr ""
 "метадані у цьому файлі, послуговуючись [документацією синтаксису метаданих]"
 "({1})."
 
-#: crates/loot-rs/src/game/mod.rs:646
+#: crates/loot-rs/src/game/mod.rs:656
 msgid ""
 "The group \"{0}\" has been removed from the masterlist but was referenced by "
 "user metadata. It has been renamed to \"{1}\" and reintroduced as a user "
@@ -245,7 +245,7 @@ msgstr ""
 "Групу \"{0}\" видалено з правил сортування, але присутня у користувацьких "
 "метаданих. Назву групи змінено на \"{1} та додано як користувацьку."
 
-#: crates/loot-rs/src/game/mod.rs:685
+#: crates/loot-rs/src/game/mod.rs:695
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -257,7 +257,7 @@ msgstr ""
 "відповідні плагіни до стандартних груп або видаліть суфікс \"(Recovered)\" з "
 "назв відновлених груп."
 
-#: crates/loot-rs/src/game/mod.rs:1025
+#: crates/loot-rs/src/game/mod.rs:1035
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
@@ -265,15 +265,15 @@ msgstr ""
 "Не вдалося завантажити поточний порядок завантаження, відображена інформація "
 "може бути хибною."
 
-#: crates/loot-rs/src/game/mod.rs:1173
+#: crates/loot-rs/src/game/mod.rs:1183
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr "LOOT визначив, що \"{0}\" невірний та тепер ігнорує його."
 
-#: crates/loot-rs/src/game/mod.rs:1200
+#: crates/loot-rs/src/game/mod.rs:1210
 msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
 msgstr "Циклічну взаємодію знайдено між \"{0}\" та \"{1}\": {2}"
 
-#: crates/loot-rs/src/game/mod.rs:1212
+#: crates/loot-rs/src/game/mod.rs:1222
 msgid "The group \"{0}\" does not exist."
 msgstr "Група \"{0}\" не існує."
 
@@ -299,22 +299,22 @@ msgid "This plugin is incompatible with \"{0}\", but both are present."
 msgstr "Цей плагін несумісний з \"{0}\", але обидва файли присутні."
 
 #: crates/loot-rs/src/game/validation/messages.rs:161
-msgid "small master"
-msgstr "малий майстер"
-
-#: crates/loot-rs/src/game/validation/messages.rs:163
-msgid "light master"
-msgstr "легкий майстер"
-
-#: crates/loot-rs/src/game/validation/messages.rs:168
 msgid ""
-"This plugin is a {0} and requires the non-master plugin \"{1}\". This can "
-"cause issues in-game, and sorting will fail while this plugin is installed."
+"This plugin is a small master and requires the non-master plugin \"{0}\". "
+"This can cause issues in-game, and sorting will fail while this plugin is "
+"installed."
 msgstr ""
-"Цей плагін є {0} та потребує не майстер-плагін \"{1}\". Це може спричинити "
-"проблеми у грі та невдале сортування поки цей плагін встановлено."
 
-#: crates/loot-rs/src/game/validation/messages.rs:190
+#: crates/loot-rs/src/game/validation/messages.rs:165
+msgid ""
+"This plugin is a light master and requires the non-master plugin \"{0}\". "
+"This can cause issues in-game, and sorting will fail while this plugin is "
+"installed."
+msgstr ""
+"Цей плагін є легким майстром і потребує не-майстер плагін \"{0}\". Це може "
+"викликати проблеми у грі й невдале сортування, поки цей плагін встановлено."
+
+#: crates/loot-rs/src/game/validation/messages.rs:187
 msgid ""
 "This plugin contains records that have FormIDs outside the valid range for "
 "an ESL plugin. Using this plugin will cause irreversible damage to your game "
@@ -324,7 +324,7 @@ msgstr ""
 "Використання цього плагіна може спричинити незворотні пошкодження збережень "
 "гри."
 
-#: crates/loot-rs/src/game/validation/messages.rs:204
+#: crates/loot-rs/src/game/validation/messages.rs:201
 msgid ""
 "This plugin contains records that have FormIDs outside the valid range for a "
 "medium plugin. Using this plugin will cause irreversible damage to your game "
@@ -334,7 +334,7 @@ msgstr ""
 "Використання цього плагіна може спричинити незворотні пошкодження збережень "
 "гри."
 
-#: crates/loot-rs/src/game/validation/messages.rs:218
+#: crates/loot-rs/src/game/validation/messages.rs:215
 msgid ""
 "This plugin is an update plugin but adds new records. Using this plugin may "
 "cause irreversible damage to your game saves."
@@ -342,25 +342,19 @@ msgstr ""
 "Цей плагін є плагіном оновлення, але додає нові записи. Використання цього "
 "плагіна може призвести до незворотної шкоди вашим збереженням гри."
 
-#. translators: "master" here refers to a plugin that is loaded as if
-#. its master flag is set.
-#: crates/loot-rs/src/game/validation/messages.rs:236
-msgid "master"
-msgstr "майстер"
+#: crates/loot-rs/src/game/validation/messages.rs:233
+msgid ""
+"\"{0}\" is a light master, but {1} seems to be missing. Please ensure you "
+"have correctly installed {1} and all its requirements."
+msgstr ""
 
 #: crates/loot-rs/src/game/validation/messages.rs:238
-msgid "plugin"
-msgstr "плагін"
-
-#: crates/loot-rs/src/game/validation/messages.rs:246
 msgid ""
-"\"{0}\" is a light {1}, but {2} seems to be missing. Please ensure you have "
-"correctly installed {2} and all its requirements."
+"\"{0}\" is a light plugin, but {1} seems to be missing. Please ensure you "
+"have correctly installed {1} and all its requirements."
 msgstr ""
-"\"{0}\" це легкий {1}, але {2} здається відсутній. Впевніться, що {2} та всі "
-"його вимоги встановлено правильно."
 
-#: crates/loot-rs/src/game/validation/messages.rs:263
+#: crates/loot-rs/src/game/validation/messages.rs:258
 msgid ""
 "\"{0}\" is a .esl plugin, but the game does not support such plugins, and "
 "will not load it."
@@ -368,36 +362,39 @@ msgstr ""
 "\"{0}\" це .esl плагін, але гра не підтримує такі плагіни та не завантажить "
 "його."
 
-#. translators: {1} in this message can be "master" or "plugin".
-#: crates/loot-rs/src/game/validation/messages.rs:278
+#: crates/loot-rs/src/game/validation/messages.rs:272
 msgid ""
-"\"{0}\" is flagged as a light {1}, but the game does not support such "
-"plugins, and will load it as a full {1}."
+"\"{0}\" is flagged as a light master, but the game does not support such "
+"plugins, and will load it as a full master."
 msgstr ""
-"\"{0}\" позначено як легкий {1}, але гра не підтримує такі плагіни та "
-"завантажить його як повний {1}."
 
-#: crates/loot-rs/src/game/validation/messages.rs:300
+#: crates/loot-rs/src/game/validation/messages.rs:276
+msgid ""
+"\"{0}\" is flagged as a light plugin, but the game does not support such "
+"plugins, and will load it as a full plugin."
+msgstr ""
+
+#: crates/loot-rs/src/game/validation/messages.rs:298
 msgid ""
 "This plugin is a blueprint plugin but not a master. Blueprint non-masters "
 "are unsupported as they cannot be reliably activated."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:316
+#: crates/loot-rs/src/game/validation/messages.rs:314
 msgid ""
 "This plugin's name starts with \"BlueprintShips-\" but it does not use the "
 "\".esm\" file extension. This is unsupported as it means that this plugin "
 "cannot be reliably activated."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:332
+#: crates/loot-rs/src/game/validation/messages.rs:330
 msgid ""
 "This plugin's name starts with \"BlueprintShips-\" but it is not a blueprint "
 "plugin. This is unsupported as it means that this plugin may not be given a "
 "consistent load order position."
 msgstr ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:347
+#: crates/loot-rs/src/game/validation/messages.rs:345
 msgid ""
 "This plugin is not a blueprint master and requires the blueprint master "
 "\"{0}\". This can cause issues in-game, as this plugin will always load "
@@ -409,7 +406,7 @@ msgstr ""
 
 #. translators: A header is the part of a file that stores data like
 #. file name and version.
-#: crates/loot-rs/src/game/validation/messages.rs:372
+#: crates/loot-rs/src/game/validation/messages.rs:370
 msgid ""
 "This plugin has a header version of {0}, which is less than the game's "
 "minimum supported header version of {1}."
@@ -417,15 +414,15 @@ msgstr ""
 "Цей плагін має версію заголовку {0}, котра є старішою за мінімально "
 "підтримувану грою версію {1}."
 
-#: crates/loot-rs/src/game/validation/messages.rs:391
+#: crates/loot-rs/src/game/validation/messages.rs:389
 msgid "This plugin has itself as a master."
 msgstr "Цей плагін має себе в якості майстра."
 
-#: crates/loot-rs/src/game/validation/messages.rs:399
+#: crates/loot-rs/src/game/validation/messages.rs:397
 msgid "This plugin belongs to the group \"{0}\", which does not exist."
 msgstr "Плагін належить до групи \"{0}\", яка не існує."
 
-#: crates/loot-rs/src/game/validation/messages.rs:422
+#: crates/loot-rs/src/game/validation/messages.rs:420
 msgid ""
 "This plugin has a BashTags file that will override the suggestions made by "
 "LOOT for the following Bash Tags: {0}."
@@ -433,15 +430,15 @@ msgstr ""
 "Цей плагін має файл BashTags, який перевизначить пропозиції, зроблені LOOT "
 "для наступних тегів: {0}."
 
-#: crates/loot-rs/src/game/validation/messages.rs:446
+#: crates/loot-rs/src/game/validation/messages.rs:444
 msgid "You have {0} active full plugins but the game only supports up to {1}."
 msgstr "У вас {0} активних повних плагінів, але гра підтримує лише до {1}."
 
-#: crates/loot-rs/src/game/validation/messages.rs:452
+#: crates/loot-rs/src/game/validation/messages.rs:450
 msgid "You have {0} active plugins but the game only supports up to {1}."
 msgstr "У вас {0} активних плагінів, але гра підтримує лише до {1}."
 
-#: crates/loot-rs/src/game/validation/messages.rs:476
+#: crates/loot-rs/src/game/validation/messages.rs:474
 msgid ""
 "Do not launch Morrowind without the use of MWSE or it will cause severe "
 "damage to your game."
@@ -449,24 +446,52 @@ msgstr ""
 "Не запускайте Morrowind без використання MWSE, інакше це завдасть серйозної "
 "шкоди вашій грі."
 
-#: crates/loot-rs/src/game/validation/messages.rs:490
-msgid "You have {0} active {1} but the game only supports up to {2}."
-msgstr "У вас активних {1}: {0}, але гра підтримує лише до {2}."
+#: crates/loot-rs/src/game/validation/messages.rs:489
+msgid "You have {0} active small plugin but the game only supports up to {1}."
+msgid_plural ""
+"You have {0} active small plugins but the game only supports up to {1}."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:514
+#: crates/loot-rs/src/game/validation/messages.rs:495
+msgid "You have {0} active light plugin but the game only supports up to {1}."
+msgid_plural ""
+"You have {0} active light plugins but the game only supports up to {1}."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: crates/loot-rs/src/game/validation/messages.rs:525
 msgid ""
-"You have a full plugin and {0} {1} sharing the FE load order index. "
-"Deactivate a full plugin or your {1} to avoid potential issues."
-msgstr ""
-"Повний плагін та {0} {1} поділяють індекс порядку завантаження FE. "
-"Деактивуйте повний плагін або {1}, щоб уникнути можливих проблем."
+"You have a full plugin and {0} small plugin sharing the FE load order index. "
+"Deactivate a full plugin or your small plugin to avoid potential issues."
+msgid_plural ""
+"You have a full plugin and {0} small plugins sharing the FE load order "
+"index. Deactivate a full plugin or your small plugins to avoid potential "
+"issues."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
-#: crates/loot-rs/src/game/validation/messages.rs:535
+#: crates/loot-rs/src/game/validation/messages.rs:531
+msgid ""
+"You have a full plugin and {0} light plugin sharing the FE load order index. "
+"Deactivate a full plugin or your light plugin to avoid potential issues."
+msgid_plural ""
+"You have a full plugin and {0} light plugins sharing the FE load order "
+"index. Deactivate a full plugin or your light plugins to avoid potential "
+"issues."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: crates/loot-rs/src/game/validation/messages.rs:554
 msgid ""
 "You have {0} active medium plugins but the game only supports up to {1}."
 msgstr "У вас {0} активних середніх плагінів, але гра підтримує лише до {1}."
 
-#: crates/loot-rs/src/game/validation/messages.rs:556
+#: crates/loot-rs/src/game/validation/messages.rs:575
 msgid ""
 "You have a full plugin and at least one medium plugin sharing the FD load "
 "order index. Deactivate a full plugin or all your medium plugins to avoid "
@@ -477,7 +502,7 @@ msgstr ""
 "уникнути можливих проблем."
 
 #. translators: The placeholder is for the current game's name.
-#: crates/loot-rs/src/game/validation/messages.rs:567
+#: crates/loot-rs/src/game/validation/messages.rs:586
 msgid ""
 "{0} is installed in a case-sensitive location. This may cause issues as the "
 "game, mods and LOOT may assume that filesystem paths are not case-sensitive, "
@@ -488,7 +513,7 @@ msgstr ""
 "залежать від регістру, що є типовим для Windows."
 
 #. translators: The placeholder is for the current game's name.
-#: crates/loot-rs/src/game/validation/messages.rs:585
+#: crates/loot-rs/src/game/validation/messages.rs:604
 msgid ""
 "{0}'s local application data is stored in a case-sensitive location. This "
 "may cause issues as the game, mods and LOOT may assume that filesystem paths "
@@ -498,60 +523,61 @@ msgstr ""
 "може спричинити проблеми, оскільки гра, моди та LOOT можуть вважати, що "
 "шляхи до файлової системи не залежать від регістру, що є типовим для Windows."
 
-#: crates/loot-rs/src/game/validation/messages.rs:608
+#: crates/loot-rs/src/game/validation/messages.rs:629
 msgid "{0} ITM record"
 msgid_plural "{0} ITM records"
 msgstr[0] "{0} ITM-запис"
 msgstr[1] "{0} ITM-записи"
 msgstr[2] "{0} ITM-записів"
 
-#: crates/loot-rs/src/game/validation/messages.rs:612
+#: crates/loot-rs/src/game/validation/messages.rs:633
 msgid "{0} deleted reference"
 msgid_plural "{0} deleted references"
 msgstr[0] "{0} видалене посилання"
 msgstr[1] "{0} видалених посилання"
 msgstr[2] "{0} видалених посилань"
 
-#: crates/loot-rs/src/game/validation/messages.rs:616
+#: crates/loot-rs/src/game/validation/messages.rs:637
 msgid "{0} deleted navmesh"
 msgid_plural "{0} deleted navmeshes"
 msgstr[0] "{0} видалений навмеш"
 msgstr[1] "{0} видалених навмеші"
 msgstr[2] "{0} видалених навмешів"
 
-#: crates/loot-rs/src/game/validation/messages.rs:622
+#: crates/loot-rs/src/game/validation/messages.rs:643
 msgid "{0} found {1}, {2} and {3}."
 msgstr "{0} знайшов {1}, {2} та {3}."
 
-#: crates/loot-rs/src/game/validation/messages.rs:629
+#: crates/loot-rs/src/game/validation/messages.rs:650
 msgid "{0} found dirty edits."
 msgstr "{0} знайшов брудні правки."
 
-#: crates/loot-rs/src/game/validation/messages.rs:632
-#: crates/loot-rs/src/game/validation/messages.rs:639
-#: crates/loot-rs/src/game/validation/messages.rs:646
+#: crates/loot-rs/src/game/validation/messages.rs:653
+#: crates/loot-rs/src/game/validation/messages.rs:660
+#: crates/loot-rs/src/game/validation/messages.rs:667
 msgid "{0} found {1} and {2}."
 msgstr "{0} знайшов {1} та {2}."
 
-#: crates/loot-rs/src/game/validation/messages.rs:652
-#: crates/loot-rs/src/game/validation/messages.rs:654
-#: crates/loot-rs/src/game/validation/messages.rs:656
-msgid "{0} found {1}."
-msgstr "{0} знайшов {1}."
+#: crates/loot-rs/src/game/validation/messages.rs:675
+msgid "{0} found {1} ITM record."
+msgid_plural "{0} found {1} ITM records."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
-#: crates/loot-rs/src/game/validation/mod.rs:340
-msgid "small plugin"
-msgid_plural "small plugins"
-msgstr[0] "малий плагін"
-msgstr[1] "малих плагіни"
-msgstr[2] "малих плагінів"
+#: crates/loot-rs/src/game/validation/messages.rs:685
+msgid "{0} found {1} deleted reference."
+msgid_plural "{0} found {1} deleted references."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
-#: crates/loot-rs/src/game/validation/mod.rs:342
-msgid "light plugin"
-msgid_plural "light plugins"
-msgstr[0] "легкий плагін"
-msgstr[1] "легкі плагіни"
-msgstr[2] "легких плагінів"
+#: crates/loot-rs/src/game/validation/messages.rs:695
+msgid "{0} found {1} deleted navmesh."
+msgid_plural "{0} found {1} deleted navmeshes."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: src/gui/qt/back_up_load_order_dialog.cpp:67
 msgid "Back Up Load Order"
@@ -1053,20 +1079,17 @@ msgstr ""
 msgid "First-Time Tips"
 msgstr "Поради для новачків"
 
-#: src/gui/qt/main_window.cpp:1387
-msgid "metadata edits"
-msgstr "зміни метаданих"
-
 #: src/gui/qt/main_window.cpp:1388
-msgid "sorted load order"
-msgstr "відсортований порядок завантаження"
-
-#: src/gui/qt/main_window.cpp:1390
-#, c++-format
 msgid ""
-"You have not yet applied or cancelled your {0}. Are you sure you want to "
-"quit?"
-msgstr "Ви усе ще не застосували чи не відмінили {0}. Дійсно хочете вийти?"
+"You have not yet applied or cancelled your metadata edits. Are you sure you "
+"want to quit?"
+msgstr ""
+
+#: src/gui/qt/main_window.cpp:1391
+msgid ""
+"You have not yet applied or cancelled your sorted load order. Are you sure "
+"you want to quit?"
+msgstr ""
 
 #: src/gui/qt/main_window.cpp:1505 src/gui/qt/main_window.cpp:1543
 #: src/gui/qt/restore_load_order_dialog.cpp:222
@@ -1866,6 +1889,88 @@ msgstr ""
 msgid "The LOOT groups editor window"
 msgstr ""
 
+#~ msgid "(edited)"
+#~ msgstr "(змінено)"
+
+#~ msgid ""
+#~ "Sorting failed because there is at least one installed plugin that "
+#~ "depends on at least one plugin that is not installed."
+#~ msgstr ""
+#~ "Сортування не вдалося, оскільки принаймні один встановлений плагін "
+#~ "залежить від невстановленого плагіна."
+
+#~ msgid "small master"
+#~ msgstr "малий майстер"
+
+#~ msgid "light master"
+#~ msgstr "легкий майстер"
+
+#~ msgid ""
+#~ "This plugin is a {0} and requires the non-master plugin \"{1}\". This can "
+#~ "cause issues in-game, and sorting will fail while this plugin is "
+#~ "installed."
+#~ msgstr ""
+#~ "Цей плагін є {0} та потребує не майстер-плагін \"{1}\". Це може "
+#~ "спричинити проблеми у грі та невдале сортування поки цей плагін "
+#~ "встановлено."
+
+#~ msgid "master"
+#~ msgstr "майстер"
+
+#~ msgid "plugin"
+#~ msgstr "плагін"
+
+#~ msgid ""
+#~ "\"{0}\" is a light {1}, but {2} seems to be missing. Please ensure you "
+#~ "have correctly installed {2} and all its requirements."
+#~ msgstr ""
+#~ "\"{0}\" це легкий {1}, але {2} здається відсутній. Впевніться, що {2} та "
+#~ "всі його вимоги встановлено правильно."
+
+#~ msgid ""
+#~ "\"{0}\" is flagged as a light {1}, but the game does not support such "
+#~ "plugins, and will load it as a full {1}."
+#~ msgstr ""
+#~ "\"{0}\" позначено як легкий {1}, але гра не підтримує такі плагіни та "
+#~ "завантажить його як повний {1}."
+
+#~ msgid "You have {0} active {1} but the game only supports up to {2}."
+#~ msgstr "У вас активних {1}: {0}, але гра підтримує лише до {2}."
+
+#~ msgid ""
+#~ "You have a full plugin and {0} {1} sharing the FE load order index. "
+#~ "Deactivate a full plugin or your {1} to avoid potential issues."
+#~ msgstr ""
+#~ "Повний плагін та {0} {1} поділяють індекс порядку завантаження FE. "
+#~ "Деактивуйте повний плагін або {1}, щоб уникнути можливих проблем."
+
+#~ msgid "{0} found {1}."
+#~ msgstr "{0} знайшов {1}."
+
+#~ msgid "small plugin"
+#~ msgid_plural "small plugins"
+#~ msgstr[0] "малий плагін"
+#~ msgstr[1] "малих плагіни"
+#~ msgstr[2] "малих плагінів"
+
+#~ msgid "light plugin"
+#~ msgid_plural "light plugins"
+#~ msgstr[0] "легкий плагін"
+#~ msgstr[1] "легкі плагіни"
+#~ msgstr[2] "легких плагінів"
+
+#~ msgid "metadata edits"
+#~ msgstr "зміни метаданих"
+
+#~ msgid "sorted load order"
+#~ msgstr "відсортований порядок завантаження"
+
+#, c++-format
+#~ msgid ""
+#~ "You have not yet applied or cancelled your {0}. Are you sure you want to "
+#~ "quit?"
+#~ msgstr "Ви усе ще не застосували чи не відмінили {0}. Дійсно хочете вийти?"
+
 #, c++-format
 #~ msgid "Error: Game-specific settings could not be initialised. {0}"
 #~ msgstr ""
@@ -1946,15 +2051,6 @@ msgstr ""
 
 #~ msgid "Active Regular Plugins"
 #~ msgstr "Активних звичайних плагінів"
-
-#~ msgid ""
-#~ "This plugin is a light master and requires the non-master plugin \"{0}\". "
-#~ "This can cause issues in-game, and sorting will fail while this plugin is "
-#~ "installed."
-#~ msgstr ""
-#~ "Цей плагін є легким майстром і потребує не-майстер плагін \"{0}\". Це "
-#~ "може викликати проблеми у грі й невдале сортування, поки цей плагін "
-#~ "встановлено."
 
 #~ msgid ""
 #~ "\"{0}\" is flagged as a light {1}, but the game does not support such "
