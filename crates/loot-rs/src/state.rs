@@ -1093,6 +1093,11 @@ impl LootState {
                     log::error!("Failed to load settings: {e}");
 
                     vec![Box::new(move || {
+                        // This error message contains untranslatable
+                        // descriptive text. It's probably still better to
+                        // include it than to leave it in the log, since the
+                        // detail is necessary to help the user resolve the
+                        // issue.
                         Ok(SourcedMessage::from_plain_text(
                             libloot::metadata::MessageType::Error,
                             MessageSource::Init,

@@ -264,6 +264,9 @@ where
 }
 
 fn create_eval_failed_message(plugin_name: &str, error: &Error) -> Result<SourcedMessage, Error> {
+    // This error message contains untranslatable descriptive text. It's
+    // probably still better to include it than to leave it in the log, since
+    // it may be due to a user-provided condition string.
     let text = formatx!(
         translate("\"{0}\" contains a condition that could not be evaluated. Details: {1}"),
         plugin_name,

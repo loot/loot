@@ -563,6 +563,10 @@ impl Game {
             if let Err(e) = result {
                 log::error!("An error occurred while parsing the metadata list(s): {e}");
 
+                // This error message contains untranslatable descriptive text.
+                // It's probably still better to include it than to leave it in
+                // the log, since the detail is necessary to help the user
+                // resolve the issue.
                 self.append_message(SourcedMessage::from_formatted_text(
                     MessageType::Error,
                     MessageSource::ParsingMetadataFailed,
@@ -592,6 +596,10 @@ impl Game {
                     "https://loot-api.readthedocs.io/en/{LOOT_VERSION_MAJOR}.{LOOT_VERSION_MINOR}.{LOOT_VERSION_PATCH}/metadata/"
                 );
 
+                // This error message contains untranslatable descriptive text.
+                // It's probably still better to include it than to leave it in
+                // the log, since the detail is necessary to help the user
+                // resolve the issue.
                 self.append_message(SourcedMessage::from_formatted_text(
                     MessageType::Error,
                     MessageSource::ParsingMetadataFailed,
