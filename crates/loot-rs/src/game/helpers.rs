@@ -3,9 +3,10 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use libloot::Vertex;
+use libloot::{EdgeType, Vertex};
 
 use crate::game::has_plugin_file_extension;
+use crate::translate;
 
 use super::GameId;
 
@@ -18,7 +19,6 @@ pub fn describe_cycle(cycle: &[Vertex]) -> String {
 
     let mut text = "\n\n".to_owned();
 
-    // TODO: Edge type text should be translatable.
     #[expect(
         clippy::expect_used,
         clippy::write_with_newline,
@@ -26,8 +26,13 @@ pub fn describe_cycle(cycle: &[Vertex]) -> String {
     )]
     for vertex in cycle {
         if let Some(edge_type) = vertex.out_edge_type() {
-            write!(text, "{}\\\n&emsp;[{}]\\\n", vertex.name(), edge_type)
-                .expect("writing to a string should be infallible");
+            write!(
+                text,
+                "{}\\\n&emsp;[{}]\\\n",
+                vertex.name(),
+                describe_edge_type(edge_type)
+            )
+            .expect("writing to a string should be infallible");
         } else {
             write!(text, "{}\\\n", vertex.name())
                 .expect("writing to a string should be infallible");
@@ -39,6 +44,54 @@ pub fn describe_cycle(cycle: &[Vertex]) -> String {
     }
 
     text
+}
+
+fn describe_edge_type(edge_type: EdgeType) -> String {
+    match edge_type {
+        // translators: This is the descriptive name for a type of interaction
+        //              that appears within a cyclic interaction error message.
+        EdgeType::Hardcoded => translate("Hardcoded"),
+        // translators: This is the descriptive name for a type of interaction
+        //              that appears within a cyclic interaction error message.
+        EdgeType::MasterFlag => translate("Master Flag"),
+        // translators: This is the descriptive name for a type of interaction
+        //              that appears within a cyclic interaction error message.
+        EdgeType::Master => translate("Master"),
+        // translators: This is the descriptive name for a type of interaction
+        //              that appears within a cyclic interaction error message.
+        EdgeType::MasterlistRequirement => translate("Masterlist Requirement"),
+        // translators: This is the descriptive name for a type of interaction
+        //              that appears within a cyclic interaction error message.
+        EdgeType::UserRequirement => translate("User Requirement"),
+        // translators: This is the descriptive name for a type of interaction
+        //              that appears within a cyclic interaction error message.
+        EdgeType::MasterlistLoadAfter => translate("Masterlist Load After"),
+        // translators: This is the descriptive name for a type of interaction
+        //              that appears within a cyclic interaction error message.
+        EdgeType::UserLoadAfter => translate("User Load After"),
+        // translators: This is the descriptive name for a type of interaction
+        //              that appears within a cyclic interaction error message.
+        EdgeType::MasterlistGroup => translate("Masterlist Group"),
+        // translators: This is the descriptive name for a type of interaction
+        //              that appears within a cyclic interaction error message.
+        EdgeType::UserGroup => translate("User Group"),
+        // translators: This is the descriptive name for a type of interaction
+        //              that appears within a cyclic interaction error message.
+        EdgeType::RecordOverlap => translate("Record Overlap"),
+        // translators: This is the descriptive name for a type of interaction
+        //              that appears within a cyclic interaction error message.
+        EdgeType::AssetOverlap => translate("Asset Overlap"),
+        // translators: This is the descriptive name for a type of interaction
+        //              that appears within a cyclic interaction error message.
+        EdgeType::TieBreak => translate("Tie Break"),
+        // translators: This is the descriptive name for a type of interaction
+        //              that appears within a cyclic interaction error message.
+        EdgeType::BlueprintMaster => translate("Blueprint Master"),
+        // translators: This is the descriptive name for an unrecognised type of
+        //              interaction that appears within a cyclic interaction
+        //              error message.
+        _ => translate("Unknown Edge Type"),
+    }
 }
 
 #[must_use]

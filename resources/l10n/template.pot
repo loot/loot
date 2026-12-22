@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.2\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-21 23:35+0000\n"
+"POT-Creation-Date: 2026-12-22 08:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -100,17 +100,102 @@ msgid ""
 "menu) for more information."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:412
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:53
+msgid "Hardcoded"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:56
+msgid "Master Flag"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:59
+msgid "Master"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:62
+msgid "Masterlist Requirement"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:65
+msgid "User Requirement"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:68
+msgid "Masterlist Load After"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:71
+msgid "User Load After"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:74
+msgid "Masterlist Group"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:77
+msgid "User Group"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:80
+msgid "Record Overlap"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:83
+msgid "Asset Overlap"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:86
+msgid "Tie Break"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:89
+msgid "Blueprint Master"
+msgstr ""
+
+#. translators: This is the descriptive name for an unrecognised type of
+#. interaction that appears within a cyclic interaction
+#. error message.
+#: crates/loot-rs/src/game/helpers.rs:93
+msgid "Unknown Edge Type"
+msgstr ""
+
+#: crates/loot-rs/src/game/mod.rs:413
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
 "on at least one plugin that is not installed."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:493
+#: crates/loot-rs/src/game/mod.rs:496
 msgid "You have not sorted your load order this session."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:568
+#: crates/loot-rs/src/game/mod.rs:571
 #, rust-format
 msgid ""
 "An error occurred while parsing the metadata list(s): {0}.\n"
@@ -118,7 +203,7 @@ msgid ""
 "Try updating your masterlist to resolve the error."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:597
+#: crates/loot-rs/src/game/mod.rs:600
 #, rust-format
 msgid ""
 "An error occurred while parsing your userlist: {0}.\n"
@@ -132,7 +217,7 @@ msgid ""
 "({1})."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:639
+#: crates/loot-rs/src/game/mod.rs:642
 #, rust-format
 msgid ""
 "The group \"{0}\" has been removed from the masterlist but was referenced by "
@@ -140,7 +225,7 @@ msgid ""
 "group."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:678
+#: crates/loot-rs/src/game/mod.rs:681
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -148,23 +233,23 @@ msgid ""
 "include the \"(Recovered)\" suffix in their names."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1018
+#: crates/loot-rs/src/game/mod.rs:1021
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1166
+#: crates/loot-rs/src/game/mod.rs:1169
 #, rust-format
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1193
+#: crates/loot-rs/src/game/mod.rs:1196
 #, rust-format
 msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1205
+#: crates/loot-rs/src/game/mod.rs:1208
 #, rust-format
 msgid "The group \"{0}\" does not exist."
 msgstr ""
