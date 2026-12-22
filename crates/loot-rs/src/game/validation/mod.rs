@@ -13,7 +13,6 @@ use libloot::metadata::{File, MessageType, PluginMetadata, Tag};
 
 use crate::Error;
 use crate::game::{GameId, has_plugin_file_extension};
-use crate::gettext::translate_with_plural;
 use crate::sourced_message::SourcedMessage;
 use crate::str::{ends_with_ignore_ascii_case, starts_with_ignore_ascii_case};
 
@@ -335,25 +334,12 @@ pub(super) fn validate_active_plugin_counts(
         messages.push(create_mwse_active_full_plugins_warning(counts.full));
     }
 
-    // TODO: Replace these sentence fragments with complete sentences.
-    let light_plugin_text = if game_id == GameId::Starfield {
-        translate_with_plural("small plugin", "small plugins", counts.light)
-    } else {
-        translate_with_plural("light plugin", "light plugins", counts.light)
-    };
-
     if counts.light > SAFE_MAX_ACTIVE_LIGHT_PLUGINS {
-        messages.push(create_active_light_plugins_warning(
-            counts.light,
-            &light_plugin_text,
-        )?);
+        messages.push(create_active_light_plugins_warning(game_id, counts.light)?);
     }
 
     if counts.full >= SAFE_MAX_ACTIVE_FULL_PLUGINS && counts.light > 0 {
-        messages.push(create_light_plugin_slot_warning(
-            counts,
-            &light_plugin_text,
-        )?);
+        messages.push(create_light_plugin_slot_warning(game_id, counts)?);
     }
 
     if counts.medium > SAFE_MAX_ACTIVE_MEDIUM_PLUGINS {

@@ -156,20 +156,17 @@ pub(super) fn create_light_master_with_non_master_master_message(
         "\"{plugin_name}\" is a light master and requires the non-master plugin \"{master_name}\". This can cause issues in-game, and sorting will fail while this plugin is installed."
     );
 
-    // TODO: Replace these sentence fragments with complete sentences.
-    let plugin_type = if game_id == GameId::Starfield {
-        translate("small master")
+    let text = if game_id == GameId::Starfield {
+        translate(
+            "This plugin is a small master and requires the non-master plugin \"{0}\". This can cause issues in-game, and sorting will fail while this plugin is installed.",
+        )
     } else {
-        translate("light master")
+        translate(
+            "This plugin is a light master and requires the non-master plugin \"{0}\". This can cause issues in-game, and sorting will fail while this plugin is installed.",
+        )
     };
 
-    let text = formatx!(
-        translate(
-            "This plugin is a {0} and requires the non-master plugin \"{1}\". This can cause issues in-game, and sorting will fail while this plugin is installed."
-        ),
-        plugin_type,
-        master_name
-    )?;
+    let text = formatx!(text, master_name)?;
 
     Ok(SourcedMessage::from_plain_text(
         MessageType::Error,
@@ -229,24 +226,22 @@ pub(super) fn create_unsupported_light_plugin_message(
         plugin.name()
     );
 
-    // TODO: Replace these sentence fragments with complete sentences.
-    let plugin_type = if plugin.is_master() {
-        // translators: "master" here refers to a plugin that is loaded as if
-        //              its master flag is set.
-        translate("master")
-    } else {
-        translate("plugin")
-    };
-
     if game_id == GameId::TES5VR {
-        let text = formatx!(
-            // translators: {1} in this message can be "master" or "plugin" and
-            //              {2} is the name of a requirement.
+        let text = if plugin.is_master() {
+            // translators: {1} in this message is the name of a requirement.
             translate(
-                "\"{0}\" is a light {1}, but {2} seems to be missing. Please ensure you have correctly installed {2} and all its requirements."
-            ),
+                "\"{0}\" is a light master, but {1} seems to be missing. Please ensure you have correctly installed {1} and all its requirements.",
+            )
+        } else {
+            // translators: {1} in this message is the name of a requirement.
+            translate(
+                "\"{0}\" is a light plugin, but {1} seems to be missing. Please ensure you have correctly installed {1} and all its requirements.",
+            )
+        };
+
+        let text = formatx!(
+            text,
             escape_markdown_ascii_punctuation(plugin.name()),
-            plugin_type,
             "[Skyrim VR ESL Support](https://www.nexusmods.com/skyrimspecialedition/mods/106712/)"
         )?;
 
@@ -272,14 +267,17 @@ pub(super) fn create_unsupported_light_plugin_message(
         ));
     }
 
-    let text = formatx!(
+    let text = if plugin.is_master() {
         translate(
-            // translators: {1} in this message can be "master" or "plugin".
-            "\"{0}\" is flagged as a light {1}, but the game does not support such plugins, and will load it as a full {1}."
-        ),
-        plugin.name(),
-        plugin_type
-    )?;
+            "\"{0}\" is flagged as a light master, but the game does not support such plugins, and will load it as a full master.",
+        )
+    } else {
+        translate(
+            "\"{0}\" is flagged as a light plugin, but the game does not support such plugins, and will load it as a full plugin.",
+        )
+    };
+
+    let text = formatx!(text, plugin.name())?;
 
     Ok(SourcedMessage::from_plain_text(
         MessageType::Warn,
@@ -479,17 +477,30 @@ pub(super) fn create_mwse_active_full_plugins_warning(
 }
 
 pub(super) fn create_active_light_plugins_warning(
+    game_id: GameId,
     active_light_plugin_count: u32,
-    light_plugin_type: &str,
 ) -> Result<SourcedMessage, Error> {
     log::warn!(
         "The load order has {active_light_plugin_count} active light plugins, the safe limit is {SAFE_MAX_ACTIVE_LIGHT_PLUGINS}."
     );
 
+    let text = if game_id == GameId::Starfield {
+        translate_with_plural(
+            "You have {0} active small plugin but the game only supports up to {1}.",
+            "You have {0} active small plugins but the game only supports up to {1}.",
+            active_light_plugin_count,
+        )
+    } else {
+        translate_with_plural(
+            "You have {0} active light plugin but the game only supports up to {1}.",
+            "You have {0} active light plugins but the game only supports up to {1}.",
+            active_light_plugin_count,
+        )
+    };
+
     let text = formatx!(
-        translate("You have {0} active {1} but the game only supports up to {2}."),
+        text,
         active_light_plugin_count,
-        light_plugin_type,
         SAFE_MAX_ACTIVE_LIGHT_PLUGINS
     )?;
 
@@ -501,21 +512,29 @@ pub(super) fn create_active_light_plugins_warning(
 }
 
 pub(super) fn create_light_plugin_slot_warning(
+    game_id: GameId,
     counts: &ActivePluginCounts,
-    light_plugin_type: &str,
 ) -> Result<SourcedMessage, Error> {
     log::warn!(
         "{} full plugins and at least one light plugin are active at the same time.",
         counts.full
     );
 
-    let text = formatx!(
-        translate(
-            "You have a full plugin and {0} {1} sharing the FE load order index. Deactivate a full plugin or your {1} to avoid potential issues."
-        ),
-        counts.light,
-        light_plugin_type
-    )?;
+    let text = if game_id == GameId::Starfield {
+        translate_with_plural(
+            "You have a full plugin and {0} small plugin sharing the FE load order index. Deactivate a full plugin or your small plugin to avoid potential issues.",
+            "You have a full plugin and {0} small plugins sharing the FE load order index. Deactivate a full plugin or your small plugins to avoid potential issues.",
+            counts.light,
+        )
+    } else {
+        translate_with_plural(
+            "You have a full plugin and {0} light plugin sharing the FE load order index. Deactivate a full plugin or your light plugin to avoid potential issues.",
+            "You have a full plugin and {0} light plugins sharing the FE load order index. Deactivate a full plugin or your light plugins to avoid potential issues.",
+            counts.light,
+        )
+    };
+
+    let text = formatx!(text, counts.light)?;
 
     Ok(SourcedMessage::from_plain_text(
         MessageType::Warn,
@@ -603,7 +622,9 @@ pub fn create_dirty_edits_warning(
     let ref_c = cleaning_data.deleted_reference_count();
     let nav_c = cleaning_data.deleted_navmesh_count();
 
-    // TODO: Replace these sentence fragments with complete sentences.
+    // Gettext doesn't support plural forms for sentences containing multiple
+    // different plurals, so concatenating these is the best that can be done
+    // for most forms of dirty edits message.
     let itm_rec = formatx!(
         translate_with_plural("{0} ITM record", "{0} ITM records", itm_c),
         itm_c
@@ -649,11 +670,35 @@ pub fn create_dirty_edits_warning(
             del_ref
         )?
     } else if itm_c > 0 {
-        formatx!(translate("{0} found {1}."), utility, itm_rec)?
+        formatx!(
+            translate_with_plural(
+                "{0} found {1} ITM record.",
+                "{0} found {1} ITM records.",
+                itm_c
+            ),
+            utility,
+            itm_c
+        )?
     } else if ref_c > 0 {
-        formatx!(translate("{0} found {1}."), utility, del_ref)?
+        formatx!(
+            translate_with_plural(
+                "{0} found {1} deleted reference.",
+                "{0} found {1} deleted references.",
+                ref_c
+            ),
+            utility,
+            ref_c
+        )?
     } else {
-        formatx!(translate("{0} found {1}."), utility, del_nav)?
+        formatx!(
+            translate_with_plural(
+                "{0} found {1} deleted navmesh.",
+                "{0} found {1} deleted navmeshes.",
+                nav_c
+            ),
+            utility,
+            nav_c
+        )?
     };
 
     if let Some(detail) = select_message_content(cleaning_data.detail(), language) {

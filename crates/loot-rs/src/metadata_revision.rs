@@ -1,5 +1,6 @@
 use std::path::{Path, PathBuf};
 
+use formatx::formatx;
 use jiff::ZonedDateTime;
 use serde::{Deserialize, Serialize};
 use sha1::{Digest, Sha1};
@@ -36,18 +37,14 @@ impl MetadataRevision {
         if hash == metadata_revision.id {
             metadata_revision.id.truncate(SHORT_HASH_LENGTH);
         } else {
-            // TODO: Replace this fragment with the complete phrase including
-            // the placeholder.
             // translators: this text is displayed if LOOT has detected that the
-            //              masterlist has been modified since it was downloaded.
-            let edited = translate("(edited)");
+            //              masterlist has been modified since it was
+            //              downloaded. The placeholder is for the masterlist's
+            //              ID or its download date, formatted as YYYY-MM-DD.
+            let text = translate("{0} (edited)");
 
-            metadata_revision.id = format!(
-                "{} {}",
-                hash.get(..SHORT_HASH_LENGTH).unwrap_or(&hash),
-                edited
-            );
-            metadata_revision.date = format!("{} {}", metadata_revision.date, edited);
+            metadata_revision.id = formatx!(text, hash.get(..SHORT_HASH_LENGTH).unwrap_or(&hash))?;
+            metadata_revision.date = formatx!(text, metadata_revision.date)?;
         }
 
         Ok(metadata_revision)

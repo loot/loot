@@ -1382,14 +1382,14 @@ PluginItem MainWindow::getSelectedPlugin() const {
 
 void MainWindow::closeEvent(QCloseEvent* event) {
   if (state->hasUnappliedChanges()) {
-    // TODO: Replace these sentence fragments with complete sentences.
-    auto changeType = pluginEditorWidget->isVisible()
-                          ? translate("metadata edits")
-                          : translate("sorted load order");
     auto questionText =
-        fmt::format(translate("You have not yet applied or cancelled your {0}. "
-                              "Are you sure you want to quit?"),
-                    changeType);
+        pluginEditorWidget->isVisible()
+            ? translate(
+                  "You have not yet applied or cancelled your metadata edits. "
+                  "Are you sure you want to quit?")
+            : translate(
+                  "You have not yet applied or cancelled your sorted load "
+                  "order. Are you sure you want to quit?");
 
     auto button = QMessageBox::question(
         this,
