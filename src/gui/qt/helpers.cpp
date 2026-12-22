@@ -62,6 +62,13 @@ QString fromUtf8(::rust::Str text) {
   return QString::fromUtf8(text.data(), static_cast<qsizetype>(text.size()));
 }
 
+std::string getGenericErrorMessage() {
+  return translate(
+      "Oh no, something went wrong! You can check your "
+      "LOOTDebugLog.txt (you can get to it through the "
+      "main menu) for more information.");
+}
+
 void scaleCardHeading(QLabel& label) {
   // Scale the current font size by a multiplier to respect Windows' font
   // scaling, which setting the font size in QSS doesn't do.

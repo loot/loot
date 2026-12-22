@@ -25,17 +25,9 @@
 
 #include <QtConcurrent/QtConcurrent>
 
+#include "gui/qt/helpers.h"
 #include "gui/state/logging.h"
 #include "gui/translate.h"
-
-namespace {
-std::string getErrorMessage() {
-  return loot::translate(
-      "Oh no, something went wrong! You can check your "
-      "LOOTDebugLog.txt (you can get to it through the "
-      "main menu) for more information.");
-};
-}
 
 namespace loot {
 QueryTask::QueryTask(std::unique_ptr<Query> query) : query(std::move(query)) {}
@@ -54,7 +46,7 @@ void QueryTask::execute() {
       logger->error("Exception while executing query: {}", e.what());
     }
 
-    emit error(getErrorMessage());
+    emit error(getGenericErrorMessage());
   }
 }
 
@@ -75,7 +67,7 @@ QFuture<QueryResult> executeBackgroundQuery(std::unique_ptr<Query> query) {
         logger->error("Exception while executing query: {}", e.what());
       }
 
-      throw std::runtime_error(getErrorMessage().c_str());
+      throw std::runtime_error(getGenericErrorMessage().c_str());
     }
   });
 }

@@ -32,9 +32,9 @@
 #include <QtNetwork/QNetworkReply>
 #include <QtWidgets/QLabel>
 #include <filesystem>
+#include <optional>
 #include <string>
 #include <string_view>
-#include <optional>
 #include <vector>
 
 #include "gui/state/game/game_settings.h"
@@ -53,6 +53,8 @@ QString qTranslate(const char* text);
 QString fromUtf8(std::string_view text);
 
 QString fromUtf8(::rust::Str text);
+
+std::string getGenericErrorMessage();
 
 void scaleCardHeading(QLabel& label);
 

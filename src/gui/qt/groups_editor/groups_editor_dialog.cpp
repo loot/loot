@@ -446,12 +446,9 @@ void GroupsEditorDialog::handleException(const std::exception& exception) {
     logger->error("Caught an exception: {}", exception.what());
   }
 
-  auto message = qTranslate(
-      "Oh no, something went wrong! You can check your "
-      "LOOTDebugLog.txt (you can get to it through the "
-      "main menu) for more information.");
-
-  QMessageBox::critical(this, qTranslate("Error"), message);
+  QMessageBox::critical(this,
+                        qTranslate("Error"),
+                        QString::fromStdString(getGenericErrorMessage()));
 }
 
 void GroupsEditorDialog::setListTitles(std::string_view groupName) {

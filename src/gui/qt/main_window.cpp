@@ -1510,12 +1510,7 @@ void MainWindow::handleException(const std::exception& exception) {
     logger->error("Caught an exception: {}", exception.what());
   }
 
-  auto message = translate(
-      "Oh no, something went wrong! You can check your "
-      "LOOTDebugLog.txt (you can get to it through the "
-      "main menu) for more information.");
-
-  handleError(message);
+  handleError(getGenericErrorMessage());
 }
 
 void MainWindow::handleGameDataLoaded(QueryResult result) {

@@ -23,6 +23,7 @@
 
 #include "gui/qt/tasks/network_task.h"
 
+#include "gui/qt/helpers.h"
 #include "gui/state/logging.h"
 #include "gui/translate.h"
 
@@ -33,12 +34,7 @@ void NetworkTask::handleException(const std::exception& exception) {
     logger->error("Caught an exception: {}", exception.what());
   }
 
-  const auto message = translate(
-      "Oh no, something went wrong! You can check your "
-      "LOOTDebugLog.txt (you can get to it through the "
-      "main menu) for more information.");
-
-  emit this->error(message);
+  emit this->error(getGenericErrorMessage());
 }
 
 void NetworkTask::onNetworkError(QNetworkReply::NetworkError networkError) {
