@@ -313,13 +313,11 @@ impl Query for SortPluginsQuery {
             Err(e) => return QueryResult::Err(e.to_string()),
         };
 
-        if !plugins.is_empty() {
-            game.increment_sort_count();
-            self.unapplied_change_count
-                .update(Ordering::Relaxed, Ordering::Relaxed, |i| {
-                    i.saturating_add(1)
-                });
-        }
+        game.increment_sort_count();
+        self.unapplied_change_count
+            .update(Ordering::Relaxed, Ordering::Relaxed, |i| {
+                i.saturating_add(1)
+            });
 
         log::info!("Sorting operation complete.");
 

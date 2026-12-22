@@ -402,7 +402,6 @@ impl Game {
         // see the comment in load_all_installed_plugins() for details.
         let plugin_paths: Vec<_> = plugin_paths.iter().map(PathBuf::as_path).collect();
 
-        // TODO: Return the errors, and push the mapping to an empty return value up to SortPluginsQuery.
         match inner.load_plugins(&plugin_paths) {
             Ok(()) => {}
             Err(e @ LoadPluginsError::PluginNotLoaded(_)) => {
@@ -411,15 +410,14 @@ impl Game {
                 // TODO: This message can be changed to include the plugin name.
                 self.append_message(SourcedMessage::from_plain_text(MessageType::Error, MessageSource::MissingMaster, &translate("Sorting failed because there is at least one installed plugin that depends on at least one plugin that is not installed.")));
 
-                return Ok(Vec::new());
+                return Err(e.into());
             }
             Err(e) => {
                 log::error!("Failed to sort plugins. Details: {e}");
-                return Ok(Vec::new());
+                return Err(e.into());
             }
         }
 
-        // TODO: Return the errors, and push the mapping to an empty return value up to SortPluginsQuery.
         // TODO: Update libloot's sort_plugins() to accept a slice of T: AsRef<str> to remove this inefficiency.
         let load_order_refs: Vec<_> = load_order.iter().map(String::as_str).collect();
         #[expect(
@@ -431,17 +429,16 @@ impl Game {
             Err(ref e @ SortPluginsError::CycleFound(ref cycle)) => {
                 log::error!("Failed to sort plugins. Details: {e}");
                 self.append_message(create_sorting_cyclic_interaction_error_message(cycle)?);
-                return Ok(Vec::new());
+                return Err(SortPluginsError::CycleFound(cycle.clone()).into());
             }
             Err(ref e @ SortPluginsError::UndefinedGroup(ref group)) => {
                 log::error!("Failed to sort plugins. Details: {e}");
                 self.append_message(create_sorting_undefined_group_error_message(group)?);
-                return Ok(Vec::new());
+                return Err(SortPluginsError::UndefinedGroup(group.clone()).into());
             }
             Err(e) => {
                 log::error!("Failed to sort plugins. Details: {e}");
-                // TODO: Change this to return an error, and push the translation to an empty return value up to SortPluginsQuery.
-                return Ok(Vec::new());
+                return Err(e.into());
             }
         };
 

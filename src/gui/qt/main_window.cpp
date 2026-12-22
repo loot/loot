@@ -1265,18 +1265,19 @@ void MainWindow::sortPlugins(bool isAutoSort) {
                     [this](const std::exception& e) { handleError(e.what()); })
           .then(this, [sortTask]() { executeBackgroundTask(sortTask); });
 
-  auto sortFuture =
-      taskFuture(sortTask)
-          .then(this,
-                [this, sortHandler](QueryResult result) {
-                  (this->*sortHandler)(result);
-                })
-          .onFailed(this,
-                    [this](const std::exception& e) { handleError(e.what()); })
-          .then(this, [this, progressUpdater]() {
-            progressDialog->reset();
-            progressUpdater->deleteLater();
-          });
+  auto sortFuture = taskFuture(sortTask)
+                        .then(this,
+                              [this, sortHandler](QueryResult result) {
+                                (this->*sortHandler)(result);
+                              })
+                        .onFailed(this,
+                                  [this](const std::exception& e) {
+                                    handleSortingException(e);
+                                  })
+                        .then(this, [this, progressUpdater]() {
+                          progressDialog->reset();
+                          progressUpdater->deleteLater();
+                        });
 
   executeConcurrentBackgroundTasks(updateTasks, updatesFuture);
 }
@@ -1513,6 +1514,39 @@ void MainWindow::handleException(const std::exception& exception) {
   handleError(getGenericErrorMessage());
 }
 
+void MainWindow::handleSortingException(const std::exception&) {
+  // No need to log the exception because that's already done in
+  // QueryTask::execute(), where this exception should have been thrown.
+
+  // Plugins didn't change but general messages may have.
+  updateGeneralMessages();
+
+  // If sorting fails because of a cyclic interaction or a nonexistent
+  // master or group, the last general message will detail that error.
+  bool detailsInGeneralMessages = false;
+  for (const auto& message : pluginItemModel->getGeneralMessages()) {
+    if (message.source == MessageSource::missingMaster ||
+        message.source == MessageSource::missingGroup ||
+        message.source == MessageSource::cyclicInteraction) {
+      detailsInGeneralMessages = true;
+      break;
+    }
+  }
+
+  const auto text =
+      detailsInGeneralMessages
+          ? qTranslate(
+                "Failed to sort plugins. Details may be provided in the "
+                "General Information section.")
+          : QString::fromStdString(getGenericErrorMessage());
+
+  QMessageBox::critical(this, qTranslate("Error"), text);
+
+  // Perform ambiguous load order check because load order state was
+  // refreshed at the start of sorting.
+  checkForAmbiguousLoadOrder();
+}
+
 void MainWindow::handleGameDataLoaded(QueryResult result) {
   progressDialog->reset();
 
@@ -1536,21 +1570,6 @@ bool MainWindow::handlePluginsSorted(QueryResult result) {
   filtersWidget->resetOverlapAndGroupsFilters();
 
   const auto& sortedPlugins = std::get<PluginItems>(result);
-
-  if (sortedPlugins.empty()) {
-    // If there was a sorting failure the array of plugins will be empty.
-    // If sorting fails because of a cyclic interaction or a nonexistent
-    // group, the last general message will detail that error.
-    QMessageBox::critical(
-        this,
-        "LOOT",
-        qTranslate("Failed to sort plugins. Details may be provided in the "
-                   "General Information section."));
-
-    // Plugins didn't change but general messages may have.
-    updateGeneralMessages();
-    return false;
-  }
 
   auto currentLoadOrder = state->getCurrentGameLoadOrder();
   const auto loadOrderHasChanged =

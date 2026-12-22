@@ -980,8 +980,6 @@ mod game {
     }
 
     mod sort_plugins {
-        use crate::tests::assert_eq_empty_slice;
-
         use super::*;
 
         #[test]
@@ -1074,7 +1072,11 @@ mod game {
             )]);
 
             fixture.game.add_user_metadata(metadata);
-            fixture.game.sort_plugins().unwrap();
+
+            assert_eq!(
+                "found a cycle: Blank - Master Dependent.esm --[User Load After]-> Blank.esm --[Master]-> Blank - Master Dependent.esm",
+                fixture.game.sort_plugins().unwrap_err().to_string()
+            );
 
             let messages = fixture.game.messages("en", false).unwrap();
 
@@ -1095,7 +1097,11 @@ mod game {
             )]);
 
             fixture.game.add_user_metadata(metadata);
-            fixture.game.sort_plugins().unwrap();
+
+            assert_eq!(
+                "found a cycle: Blank - Different Master Dependent.esm --[User Load After]-> Blank - Different.esm --[Master]-> Blank - Different Master Dependent.esm",
+                fixture.game.sort_plugins().unwrap_err().to_string()
+            );
 
             let messages = fixture.game.messages("en", false).unwrap();
 
@@ -1117,7 +1123,10 @@ mod game {
                 Group::new("B".to_owned()).with_after_groups(vec!["A".to_owned()]),
             ]);
 
-            assert_eq_empty_slice!(String, fixture.game.sort_plugins().unwrap());
+            assert_eq!(
+                "the group \"A\" does not exist",
+                fixture.game.sort_plugins().unwrap_err().to_string()
+            );
 
             let messages = fixture.game.messages("en", false).unwrap();
 
@@ -1136,7 +1145,10 @@ mod game {
                 Group::new("D".to_owned()).with_after_groups(vec!["C".to_owned()]),
             ]);
 
-            assert_eq_empty_slice!(String, fixture.game.sort_plugins().unwrap());
+            assert_eq!(
+                "the group \"C\" does not exist",
+                fixture.game.sort_plugins().unwrap_err().to_string()
+            );
 
             let messages = fixture.game.messages("en", false).unwrap();
 
@@ -1155,12 +1167,14 @@ mod game {
         #[test]
         fn should_replace_missing_master_messages() {
             let mut fixture = create_game(GameId::TES3);
-            fixture.copy_plugin_as(BLANK_ESM, "Blank.esm.bak");
             fixture.copy_plugin(BLANK_MASTER_DEPENDENT_ESM);
-            fixture.copy_plugin(BLANK_DIFFERENT_MASTER_DEPENDENT_ESM);
 
             fixture.game.load_all_installed_plugins(true).unwrap();
-            fixture.game.sort_plugins().unwrap();
+
+            assert_eq!(
+                "the plugin \"Blank.esm\" has not been loaded",
+                fixture.game.sort_plugins().unwrap_err().to_string()
+            );
 
             let messages = fixture.game.messages("en", false).unwrap();
 
@@ -1174,15 +1188,15 @@ mod game {
             assert_eq!(expected, messages[0]);
             assert_eq!(MessageSource::UnsortedLoadOrderCheck, messages[1].source);
 
-            fs::rename(
-                fixture.game.settings.data_path().join("Blank.esm.bak"),
-                fixture.game.settings.data_path().join(BLANK_ESM),
-            )
-            .unwrap();
-            fixture.copy_plugin_as(BLANK_DIFFERENT_ESM, "Blank.esm.bak");
+            fixture.copy_plugin(BLANK_ESM);
+            fixture.copy_plugin(BLANK_DIFFERENT_MASTER_DEPENDENT_ESM);
 
             fixture.game.load_all_installed_plugins(true).unwrap();
-            fixture.game.sort_plugins().unwrap();
+
+            assert_eq!(
+                "the plugin \"Blank - Different.esm\" has not been loaded",
+                fixture.game.sort_plugins().unwrap_err().to_string()
+            );
 
             let messages = fixture.game.messages("en", false).unwrap();
 

@@ -241,6 +241,7 @@ private:
 
   void handleError(std::string_view message);
   void handleException(const std::exception& exception);
+  void handleSortingException(const std::exception& exception);
 
   void handleGameDataLoaded(QueryResult result);
   bool handlePluginsSorted(QueryResult result);
