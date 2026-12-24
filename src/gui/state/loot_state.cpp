@@ -25,8 +25,6 @@
 
 #include <fmt/format.h>
 
-#include <QtCore/QDateTime>
-
 #include "gui/helpers.h"
 #include "gui/qt/helpers.h"
 #include "gui/query/queries.h"

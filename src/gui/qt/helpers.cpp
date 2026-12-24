@@ -31,7 +31,6 @@
 #include <QtGui/QClipboard>
 #include <QtGui/QDesktopServices>
 #include <QtGui/QGuiApplication>
-#include <QtGui/QPainter>
 #include <QtWidgets/QToolTip>
 #include <QtWidgets/QWidget>
 #include <fstream>

@@ -23,10 +23,6 @@
 
 #include "gui/helpers.h"
 
-#ifndef _WIN32
-#include <QtCore/QLocale>
-#endif
-
 #include <fmt/ranges.h>
 
 #include "gui/state/logging.h"
