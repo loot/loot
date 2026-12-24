@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
 "POT-Creation-Date: 2026-12-22 14:14+0000\n"
-"PO-Revision-Date: 2026-12-23 20:51+0000\n"
+"PO-Revision-Date: 2026-12-24 22:40+0000\n"
 "Last-Translator: Ortham <ortham@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/loot/loot/sv/>\n"
 "Language: sv\n"
@@ -917,7 +917,7 @@ msgstr "&Visa alla individuellt dolda meddelanden"
 #. translators: This string is an action in the Game menu.
 #: src/gui/qt/main_window.cpp:872
 msgid "Unhide all individually-hidden &general messages"
-msgstr "Visa alla individuellt dolda &allmänna meddelanden"
+msgstr "Visa alla individuellt dolda allmänna &meddelanden"
 
 #. translators: This string is an action in the Game menu.
 #: src/gui/qt/main_window.cpp:874
@@ -941,7 +941,7 @@ msgstr "Åtgärda &tvetydig laddningsordning"
 #. translators: This string is an action in the Game menu.
 #: src/gui/qt/main_window.cpp:881
 msgid "Clear All &User Metadata…"
-msgstr "Rensa alla &användarmetadata…"
+msgstr "&Rensa alla användarmetadata…"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
