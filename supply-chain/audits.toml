@@ -71,7 +71,22 @@ who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 version = "1.1.0"
 
+[[audits.jiff]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "1.1.0 -> 1.1.1"
+
 [[audits.jiff-core]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "1.1.0"
+
+[[audits.jiff-core]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "1.1.0 -> 1.1.1"
+
+[[audits.jiff-static]]
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 version = "1.1.0"
@@ -79,7 +94,7 @@ version = "1.1.0"
 [[audits.jiff-static]]
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
-version = "1.1.0"
+delta = "1.1.0 -> 1.1.1"
 
 [[audits.jiff-tzdb]]
 who = "Oliver Hamlet <git@ortham.net>"
