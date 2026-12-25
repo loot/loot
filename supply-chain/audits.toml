@@ -21,6 +21,26 @@ who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 delta = "0.1.6 -> 0.2.2"
 
+[[audits.cxx]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "1.0.205 -> 1.0.206"
+
+[[audits.cxx-build]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "1.0.205 -> 1.0.206"
+
+[[audits.cxxbridge-flags]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "1.0.205 -> 1.0.206"
+
+[[audits.cxxbridge-macro]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "1.0.205 -> 1.0.206"
+
 [[audits.digest]]
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
