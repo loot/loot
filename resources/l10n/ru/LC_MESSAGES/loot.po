@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-05 04:45+0000\n"
+"POT-Creation-Date: 2026-12-22 14:14+0000\n"
 "PO-Revision-Date: 2026-08-16 01:35+0000\n"
 "Last-Translator: xsSplater <xssplater@gmail.com>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/loot/loot/ru/>\n"
@@ -18,66 +18,586 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 2026.9.dev0\n"
 
-#: src/gui/plugin_item.cpp:48
-#, c++-format
+#: crates/loot-rs/src/backups.rs:65
+msgid "Automatic Load Order Backup"
+msgstr "Резервное автокопирование порядка загрузки"
+
+#. translators: this text is displayed if LOOT has detected that the
+#. masterlist has been modified since it was
+#. downloaded. The placeholder is for the masterlist's
+#. ID or its download date, formatted as YYYY-MM-DD.
+#: crates/loot-rs/src/metadata_revision.rs:44
+msgid "{0} (edited)"
+msgstr ""
+
+#: crates/loot-rs/src/plugin_item.rs:108
+msgid "Location"
+msgstr "Расположение"
+
+#: crates/loot-rs/src/plugin_item.rs:112
+msgid "Location {0}"
+msgstr "Расположение {0}"
+
+#: crates/loot-rs/src/plugin_item.rs:271
 msgid "\"{0}\" contains a condition that could not be evaluated. Details: {1}"
 msgstr ""
 "\"{0}\" содержит условие, которое не удалось проверить. Подробности: {1}"
 
-#: src/gui/plugin_item.cpp:200
-msgid "Location"
-msgstr "Расположение"
+#: crates/loot-rs/src/query.rs:57
+msgid "Parsing, merging and evaluating metadata…"
+msgstr "Обработка, объединение и оценка метаданных…"
 
-#: src/gui/plugin_item.cpp:204
-#, c++-format
-msgid "Location {0}"
-msgstr "Расположение {0}"
+#: crates/loot-rs/src/query.rs:296
+msgid "Sorting load order…"
+msgstr "Сортировка порядка загрузки…"
 
-#: src/gui/sourced_message.cpp:77
-#, c++-format
+#. translators: This error is displayed when LOOT is
+#. unable to load its own settings
+#. file. The placeholder is for
+#. additional detail about what went
+#. wrong.
+#: crates/loot-rs/src/state.rs:1109
+msgid "Error: Settings parsing failed. {0}"
+msgstr "Ошибка: Не удалось обработать настройки. {0}"
+
+#. translators: --auto-sort and --game are command-line
+#. arguments and shouldn't be translated.
+#: crates/loot-rs/src/state.rs:1139
+msgid "Error: --auto-sort was passed but no --game parameter was provided."
+msgstr ""
+"Ошибка: Параметр --auto-sort был передан, но параметр --game не был указан."
+
+#. translators: --game and --game-path are command-line
+#. arguments and shouldn't be translated.
+#: crates/loot-rs/src/state.rs:1159
+msgid "Error: --game-path was passed but no --game parameter was provided."
+msgstr ""
+"Ошибка: Параметр --game-path был передан, но параметр --game не был указан."
+
+#: crates/loot-rs/src/state.rs:1206
+msgid ""
+"No supported games were detected. Try running the launcher(s) for the "
+"supported game(s) that you have installed (e.g. press \"Play\" in Steam or "
+"GOG Galaxy), then restarting LOOT."
+msgstr ""
+"Поддерживаемые игры не найдены. Попробуйте запустить программы запуска "
+"установленных поддерживаемых игр (т.е. нажать «Играть» в Steam или GOG "
+"Galaxy), затем перезапустите LOOT."
+
+#: crates/loot-rs/src/state.rs:1224
+msgid ""
+"The initial game with folder name \"{0}\" could not be set. If it is "
+"installed, try running its launcher then restarting LOOT."
+msgstr ""
+"Не удалось установить исходную игру из папки \"{0}\". Если она установлена, "
+"запустите её программу запуска, затем перезапустите LOOT."
+
+#: crates/loot-rs/src/state.rs:1271
+msgid ""
+"Your masterlist prelude repository URL and branch settings could not be "
+"migrated! You can check your LOOTDebugLog.txt (you can get to it through the "
+"File menu) for more information."
+msgstr ""
+"URL-адрес вашего репозитория прелюдии мастерлиста и настройки ветки не могут "
+"быть перенесены! Вы можете проверить файл LOOTDebugLog.txt (доступен в меню "
+"\"Файл\") для получения дополнительной информации."
+
+#: crates/loot-rs/src/state.rs:1281
+msgid ""
+"Your masterlist repository URL and branch settings could not be migrated! "
+"You can check your LOOTDebugLog.txt (you can get to it through the File "
+"menu) for more information."
+msgstr ""
+"URL-адрес вашего репозитория мастерлиста и настройки ветки не могут быть "
+"перенесены! Вы можете проверить файл LOOTDebugLog.txt (доступен в меню "
+"\"Файл\") для получения дополнительной информации."
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:53
+msgid "Hardcoded"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:56
+msgid "Master Flag"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:59
+msgid "Master"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:62
+msgid "Masterlist Requirement"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:65
+msgid "User Requirement"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:68
+msgid "Masterlist Load After"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:71
+msgid "User Load After"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:74
+msgid "Masterlist Group"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:77
+msgid "User Group"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:80
+msgid "Record Overlap"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:83
+msgid "Asset Overlap"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:86
+msgid "Tie Break"
+msgstr ""
+
+#. translators: This is the descriptive name for a type of interaction
+#. that appears within a cyclic interaction error message.
+#: crates/loot-rs/src/game/helpers.rs:89
+msgid "Blueprint Master"
+msgstr ""
+
+#. translators: This is the descriptive name for an unrecognised type of
+#. interaction that appears within a cyclic interaction
+#. error message.
+#: crates/loot-rs/src/game/helpers.rs:93
+msgid "Unknown Edge Type"
+msgstr ""
+
+#: crates/loot-rs/src/game/mod.rs:418
+msgid ""
+"Sorting failed because there is at least one installed plugin that depends "
+"on \"{0}\", which is not installed."
+msgstr ""
+
+#: crates/loot-rs/src/game/mod.rs:502
+msgid "You have not sorted your load order this session."
+msgstr "Вы ещё не отсортировали порядок загрузки в этом сеансе."
+
+#: crates/loot-rs/src/game/mod.rs:581
+msgid ""
+"An error occurred while parsing the metadata list(s): {0}.\n"
+"\n"
+"Try updating your masterlist to resolve the error."
+msgstr ""
+"Произошла ошибка при анализе списка(ов) метаданных: {0}.\n"
+"\n"
+"Попробуйте обновить свой основной список, чтобы устранить ошибку."
+
+#: crates/loot-rs/src/game/mod.rs:614
+msgid ""
+"An error occurred while parsing your userlist: {0}.\n"
+"\n"
+"This probably happened because an update to LOOT changed its metadata syntax "
+"support. Your user metadata will have to be updated manually.\n"
+"\n"
+"To do so, use 'Open LOOT Data Folder' in LOOT's File menu, then open your "
+"'userlist.yaml' file in the relevant game folder. You can then edit the "
+"metadata it contains, with the help of the [metadata syntax documentation]"
+"({1})."
+msgstr ""
+"Произошла ошибка при анализе вашего пользовательского списка: {0}.\n"
+"\n"
+"Вероятно, это произошло из-за того, что обновление LOOT изменило поддержку "
+"синтаксиса метаданных. Ваши пользовательские метаданные придется обновлять "
+"вручную.\n"
+"\n"
+"Для этого используйте пункт 'Открыть папку с данными LOOT' в меню Файл, "
+"затем откройте файл 'userlist.yaml' в соответствующей папке игры. Затем вы "
+"можете редактировать метаданные, которые он содержит, с помощью "
+"[документации по синтаксису метаданных]({1})."
+
+#: crates/loot-rs/src/game/mod.rs:656
+msgid ""
+"The group \"{0}\" has been removed from the masterlist but was referenced by "
+"user metadata. It has been renamed to \"{1}\" and reintroduced as a user "
+"group."
+msgstr ""
+"Группа \"{0}\" была удалена из мастерлиста, но на неё ссылались метаданные "
+"пользователей. Она была переименована в \"{1}\" и вновь добавлена в качестве "
+"пользовательской группы."
+
+#: crates/loot-rs/src/game/mod.rs:695
+msgid ""
+"One or more groups with names that end with \" (Recovered)\" were found in "
+"your group assignments. Please check your setup, and either reassign "
+"affected plugins to masterlist groups, or rename the user groups to not "
+"include the \"(Recovered)\" suffix in their names."
+msgstr ""
+"В ваших назначениях групп обнаружена одна или несколько групп, названия "
+"которых заканчиваются на \"(Recovered)\". Пожалуйста, проверьте свои "
+"настройки и либо переназначьте затронутые плагины в группы мастерлиста, либо "
+"переименуйте пользовательские группы, убрав суффикс \"(Recovered)\" из их "
+"названий."
+
+#: crates/loot-rs/src/game/mod.rs:1035
+msgid ""
+"Failed to load the current load order, information displayed may be "
+"incorrect."
+msgstr ""
+"Не удалось загрузить текущий порядок загрузки, отображаемая информация может "
+"быть неверной."
+
+#: crates/loot-rs/src/game/mod.rs:1183
+msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
+msgstr "LOOT обнаружил, что \"{0}\" неправильный и теперь игнорирует его."
+
+#: crates/loot-rs/src/game/mod.rs:1210
+msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
+msgstr "Между \"{0}\" и \"{1}\" обнаружено циклическое взаимодействие: {2}"
+
+#: crates/loot-rs/src/game/mod.rs:1222
+msgid "The group \"{0}\" does not exist."
+msgstr "Группа \"{0}\" не существует."
+
+#: crates/loot-rs/src/game/validation/messages.rs:31
+#: crates/loot-rs/src/game/validation/messages.rs:83
+msgid "This plugin requires \"{0}\" to be installed, but it is missing."
+msgstr "Для этого плагина требуется установленный \"{0}\", но он отсутствует."
+
+#: crates/loot-rs/src/game/validation/messages.rs:49
+msgid "This plugin requires \"{0}\" to be active, but it is inactive."
+msgstr "Этот плагин требует, чтобы \"{0}\" был активен, но он неактивен."
+
+#: crates/loot-rs/src/game/validation/messages.rs:76
+msgid "This plugin requires {0} to be installed, but it is missing."
+msgstr "Для этого плагина требуется установленный {0}, но он отсутствует."
+
+#: crates/loot-rs/src/game/validation/messages.rs:122
+msgid "This plugin is incompatible with {0}, but both are present."
+msgstr "Этот плагин несовместим с {0}, но оба присутствуют."
+
+#: crates/loot-rs/src/game/validation/messages.rs:129
+msgid "This plugin is incompatible with \"{0}\", but both are present."
+msgstr "Этот плагин несовместим с \"{0}\", но они оба присутствуют."
+
+#: crates/loot-rs/src/game/validation/messages.rs:161
+msgid ""
+"This plugin is a small master and requires the non-master plugin \"{0}\". "
+"This can cause issues in-game, and sorting will fail while this plugin is "
+"installed."
+msgstr ""
+
+#: crates/loot-rs/src/game/validation/messages.rs:165
+msgid ""
+"This plugin is a light master and requires the non-master plugin \"{0}\". "
+"This can cause issues in-game, and sorting will fail while this plugin is "
+"installed."
+msgstr ""
+"Этот плагин является лёгким мастером и для него требуется не мастер-плагин "
+"«{0}». Это может вызвать проблемы в игре, и сортировка не будет работать, "
+"пока установлен этот плагин."
+
+#: crates/loot-rs/src/game/validation/messages.rs:187
+msgid ""
+"This plugin contains records that have FormIDs outside the valid range for "
+"an ESL plugin. Using this plugin will cause irreversible damage to your game "
+"saves."
+msgstr ""
+"Этот плагин содержит записи , которые имеют FormID за пределами допустимого "
+"диапазона для ESL-плагина. Использование этого плагина нанесёт непоправимый "
+"ущерб вашим игровым сохранениям."
+
+#: crates/loot-rs/src/game/validation/messages.rs:201
+msgid ""
+"This plugin contains records that have FormIDs outside the valid range for a "
+"medium plugin. Using this plugin will cause irreversible damage to your game "
+"saves."
+msgstr ""
+"Этот плагин содержит записи , которые имеют FormID за пределами допустимого "
+"диапазона для среднего плагина. Использование этого плагина нанесёт "
+"непоправимый ущерб вашим игровым сохранениям."
+
+#: crates/loot-rs/src/game/validation/messages.rs:215
+msgid ""
+"This plugin is an update plugin but adds new records. Using this plugin may "
+"cause irreversible damage to your game saves."
+msgstr ""
+"Этот плагин является плагином обновления, но добавляет новые записи. "
+"Использование этого плагина может привести к необратимому повреждению ваших "
+"сохранений игры."
+
+#: crates/loot-rs/src/game/validation/messages.rs:233
+msgid ""
+"\"{0}\" is a light master, but {1} seems to be missing. Please ensure you "
+"have correctly installed {1} and all its requirements."
+msgstr ""
+
+#: crates/loot-rs/src/game/validation/messages.rs:238
+msgid ""
+"\"{0}\" is a light plugin, but {1} seems to be missing. Please ensure you "
+"have correctly installed {1} and all its requirements."
+msgstr ""
+
+#: crates/loot-rs/src/game/validation/messages.rs:258
+msgid ""
+"\"{0}\" is a .esl plugin, but the game does not support such plugins, and "
+"will not load it."
+msgstr ""
+"\"{0}\" - .esl плагин, но игра не поддерживает такие плагины и не загрузит "
+"его."
+
+#: crates/loot-rs/src/game/validation/messages.rs:272
+msgid ""
+"\"{0}\" is flagged as a light master, but the game does not support such "
+"plugins, and will load it as a full master."
+msgstr ""
+
+#: crates/loot-rs/src/game/validation/messages.rs:276
+msgid ""
+"\"{0}\" is flagged as a light plugin, but the game does not support such "
+"plugins, and will load it as a full plugin."
+msgstr ""
+
+#: crates/loot-rs/src/game/validation/messages.rs:298
+msgid ""
+"This plugin is a blueprint plugin but not a master. Blueprint non-masters "
+"are unsupported as they cannot be reliably activated."
+msgstr ""
+"Этот плагин шаблонный, но не мастер-плагин. Шаблонные не мастер-плагины не "
+"поддерживаются, поскольку их невозможно надёжно активировать."
+
+#: crates/loot-rs/src/game/validation/messages.rs:314
+msgid ""
+"This plugin's name starts with \"BlueprintShips-\" but it does not use the "
+"\".esm\" file extension. This is unsupported as it means that this plugin "
+"cannot be reliably activated."
+msgstr ""
+"Название этого плагина начинается с \"BlueprintShips-\", но расширение файла "
+"\".esm\" не используется. Это не поддерживается, поскольку означает, что "
+"данный плагин не может быть надёжно активирован."
+
+#: crates/loot-rs/src/game/validation/messages.rs:330
+msgid ""
+"This plugin's name starts with \"BlueprintShips-\" but it is not a blueprint "
+"plugin. This is unsupported as it means that this plugin may not be given a "
+"consistent load order position."
+msgstr ""
+"Название этого плагина начинается с \"BlueprintShips-\", но это не шаблонный "
+"плагин. Это не поддерживается, поскольку означает, что этому плагину не "
+"может быть присвоена постоянная позиция в порядке загрузки."
+
+# Need "blueprint master" description here for right translation.
+#: crates/loot-rs/src/game/validation/messages.rs:345
+msgid ""
+"This plugin is not a blueprint master and requires the blueprint master "
+"\"{0}\". This can cause issues in-game, as this plugin will always load "
+"before \"{0}\"."
+msgstr ""
+"Этот плагин не является шаблонным мастером и требует шаблонный мастер "
+"\"{0}\". Это может вызвать проблемы в игре, так как этот плагин всегда будет "
+"загружаться перед \"{0}\"."
+
+#. translators: A header is the part of a file that stores data like
+#. file name and version.
+#: crates/loot-rs/src/game/validation/messages.rs:370
+msgid ""
+"This plugin has a header version of {0}, which is less than the game's "
+"minimum supported header version of {1}."
+msgstr ""
+"Этот плагин имеет версию заголовка {0}, которая меньше минимальной версии "
+"заголовка поддерживаемого игрой: {1}."
+
+#: crates/loot-rs/src/game/validation/messages.rs:389
+msgid "This plugin has itself as a master."
+msgstr "Этот плагин сам является мастером."
+
+#: crates/loot-rs/src/game/validation/messages.rs:397
+msgid "This plugin belongs to the group \"{0}\", which does not exist."
+msgstr "Этот плагин принадлежит к несуществующей группе \"{0}\"."
+
+#: crates/loot-rs/src/game/validation/messages.rs:420
+msgid ""
+"This plugin has a BashTags file that will override the suggestions made by "
+"LOOT for the following Bash Tags: {0}."
+msgstr ""
+"Этот плагин содержит файл BashTags, который переопределяет предложения "
+"сделанные LOOT для следующих Bash-тегов: {0}."
+
+#: crates/loot-rs/src/game/validation/messages.rs:444
+msgid "You have {0} active full plugins but the game only supports up to {1}."
+msgstr "У вас {0} активных целых плагинов, но игра поддерживает вплоть до {1}."
+
+#: crates/loot-rs/src/game/validation/messages.rs:450
+msgid "You have {0} active plugins but the game only supports up to {1}."
+msgstr "У вас {0} активных плагинов, но игра поддерживает вплоть до {1}."
+
+#: crates/loot-rs/src/game/validation/messages.rs:474
+msgid ""
+"Do not launch Morrowind without the use of MWSE or it will cause severe "
+"damage to your game."
+msgstr ""
+"Не запускайте Morrowind без использования MWSE, иначе это нанесёт серьёзный "
+"ущерб вашей игре."
+
+#: crates/loot-rs/src/game/validation/messages.rs:489
+msgid "You have {0} active small plugin but the game only supports up to {1}."
+msgid_plural ""
+"You have {0} active small plugins but the game only supports up to {1}."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: crates/loot-rs/src/game/validation/messages.rs:495
+msgid "You have {0} active light plugin but the game only supports up to {1}."
+msgid_plural ""
+"You have {0} active light plugins but the game only supports up to {1}."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: crates/loot-rs/src/game/validation/messages.rs:525
+msgid ""
+"You have a full plugin and {0} small plugin sharing the FE load order index. "
+"Deactivate a full plugin or your small plugin to avoid potential issues."
+msgid_plural ""
+"You have a full plugin and {0} small plugins sharing the FE load order "
+"index. Deactivate a full plugin or your small plugins to avoid potential "
+"issues."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: crates/loot-rs/src/game/validation/messages.rs:531
+msgid ""
+"You have a full plugin and {0} light plugin sharing the FE load order index. "
+"Deactivate a full plugin or your light plugin to avoid potential issues."
+msgid_plural ""
+"You have a full plugin and {0} light plugins sharing the FE load order "
+"index. Deactivate a full plugin or your light plugins to avoid potential "
+"issues."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: crates/loot-rs/src/game/validation/messages.rs:554
+msgid ""
+"You have {0} active medium plugins but the game only supports up to {1}."
+msgstr ""
+"У вас есть {0} активных средних плагинов, но игра поддерживает вплоть до {1}."
+
+#: crates/loot-rs/src/game/validation/messages.rs:575
+msgid ""
+"You have a full plugin and at least one medium plugin sharing the FD load "
+"order index. Deactivate a full plugin or all your medium plugins to avoid "
+"potential issues."
+msgstr ""
+"У вас есть целый плагин и по крайней мере один средний плагин, разделяющий "
+"FD индекс порядка загрузки. Деактивируйте целый плагин или все ваши средние "
+"плагины, чтобы избежать потенциальных проблем."
+
+#. translators: The placeholder is for the current game's name.
+#: crates/loot-rs/src/game/validation/messages.rs:586
+msgid ""
+"{0} is installed in a case-sensitive location. This may cause issues as the "
+"game, mods and LOOT may assume that filesystem paths are not case-sensitive, "
+"which is the default on Windows."
+msgstr ""
+"{0} установлен в месте, чувствительном к регистру. Это может вызвать "
+"проблемы, поскольку игра, моды и LOOT могут предполагать, что пути файловой "
+"системы нечувствительны к регистру, что является значением по умолчанию в "
+"Windows."
+
+#. translators: The placeholder is for the current game's name.
+#: crates/loot-rs/src/game/validation/messages.rs:604
+msgid ""
+"{0}'s local application data is stored in a case-sensitive location. This "
+"may cause issues as the game, mods and LOOT may assume that filesystem paths "
+"are not case-sensitive, which is the default on Windows."
+msgstr ""
+"Локальные данные приложения {0} хранятся в месте, чувствительном к регистру. "
+"Это может вызвать проблемы, так как игра, моды и LOOT могут предполагать, "
+"что пути файловой системы не чувствительны к регистру, что является "
+"значением по умолчанию в Windows."
+
+#: crates/loot-rs/src/game/validation/messages.rs:629
 msgid "{0} ITM record"
 msgid_plural "{0} ITM records"
 msgstr[0] "{0} ITM-запись"
 msgstr[1] "{0} ITM-записи"
 msgstr[2] "{0} ITM-записей"
 
-#: src/gui/sourced_message.cpp:80
-#, c++-format
+#: crates/loot-rs/src/game/validation/messages.rs:633
 msgid "{0} deleted reference"
 msgid_plural "{0} deleted references"
 msgstr[0] "{0} удалённая ссылка"
 msgstr[1] "{0} удалённых ссылки"
 msgstr[2] "{0} удалённых ссылок"
 
-#: src/gui/sourced_message.cpp:85
-#, c++-format
+#: crates/loot-rs/src/game/validation/messages.rs:637
 msgid "{0} deleted navmesh"
 msgid_plural "{0} deleted navmeshes"
 msgstr[0] "{0} удалённый навмеш"
 msgstr[1] "{0} удалённых навмеша"
 msgstr[2] "{0} удалённых навмешей"
 
-#: src/gui/sourced_message.cpp:94
-#, c++-format
+#: crates/loot-rs/src/game/validation/messages.rs:643
 msgid "{0} found {1}, {2} and {3}."
 msgstr "{0} нашёл {1}, {2} и {3}."
 
-#: src/gui/sourced_message.cpp:102
-#, c++-format
+#: crates/loot-rs/src/game/validation/messages.rs:650
 msgid "{0} found dirty edits."
 msgstr "{0} нашёл грязные правки."
 
-#: src/gui/sourced_message.cpp:107 src/gui/sourced_message.cpp:114
-#: src/gui/sourced_message.cpp:121
-#, c++-format
+#: crates/loot-rs/src/game/validation/messages.rs:653
+#: crates/loot-rs/src/game/validation/messages.rs:660
+#: crates/loot-rs/src/game/validation/messages.rs:667
 msgid "{0} found {1} and {2}."
 msgstr "{0} нашёл {1} и {2}."
 
-#: src/gui/sourced_message.cpp:126 src/gui/sourced_message.cpp:130
-#: src/gui/sourced_message.cpp:134
-#, c++-format
-msgid "{0} found {1}."
-msgstr "{0} нашёл {1}."
+#: crates/loot-rs/src/game/validation/messages.rs:675
+msgid "{0} found {1} ITM record."
+msgid_plural "{0} found {1} ITM records."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: crates/loot-rs/src/game/validation/messages.rs:685
+msgid "{0} found {1} deleted reference."
+msgid_plural "{0} found {1} deleted references."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: crates/loot-rs/src/game/validation/messages.rs:695
+msgid "{0} found {1} deleted navmesh."
+msgid_plural "{0} found {1} deleted navmeshes."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: src/gui/qt/back_up_load_order_dialog.cpp:67
 msgid "Back Up Load Order"
@@ -277,33 +797,35 @@ msgstr "Грязных плагинов"
 msgid "Total Plugins"
 msgstr "Всего плагинов"
 
-#. translators: this text is displayed if LOOT has detected that the
-#. masterlist has been modified since it was downloaded.
-#: src/gui/qt/helpers.cpp:134
-msgid "(edited)"
-msgstr "(изменён)"
+#: src/gui/qt/helpers.cpp:67
+msgid ""
+"Oh no, something went wrong! You can check your LOOTDebugLog.txt (you can "
+"get to it through the main menu) for more information."
+msgstr ""
+"Что-то пошло не так! Вы можете посмотреть файл LOOTDebugLog.txt (доступен в "
+"главном меню) для получения более подробной информации."
 
-#: src/gui/qt/helpers.cpp:249
+#: src/gui/qt/helpers.cpp:108
 msgid "N/A: No masterlist present"
 msgstr "Н/П: Мастерлист отсутствует"
 
 #. translators: N/A is an abbreviation for Not Applicable.
 #. A masterlist is a database that contains information
 #. for various mods.
-#: src/gui/qt/helpers.cpp:254
+#: src/gui/qt/helpers.cpp:113
 msgid "N/A: No masterlist prelude present"
 msgstr "Н/П: Прелюдия мастерлиста отсутствует"
 
-#: src/gui/qt/helpers.cpp:262
+#: src/gui/qt/helpers.cpp:121
 msgid "Unknown: No revision metadata found"
 msgstr "Неизвестно: Метаданные ревизии не найдены"
 
-#: src/gui/qt/helpers.cpp:384
+#: src/gui/qt/helpers.cpp:174
 #, c++-format
 msgid "Invalid regular expression: {0}"
 msgstr "Недопустимое регулярное выражение: {0}"
 
-#: src/gui/qt/main_window.cpp:69
+#: src/gui/qt/main_window.cpp:70
 msgid ""
 "LOOT could not unambiguously set the load order. This may be due to the "
 "presence of one or more sTestFile properties in the game's ini files. Remove "
@@ -313,210 +835,210 @@ msgstr ""
 "за одного или нескольких sTestFile свойств в ini-файлах игры. Удалите такие "
 "свойства и перезапустите LOOT."
 
-#: src/gui/qt/main_window.cpp:73
+#: src/gui/qt/main_window.cpp:74
 msgid "LOOT could not unambiguously set the load order."
 msgstr "LOOT не смог однозначно установить порядок загрузки."
 
-#: src/gui/qt/main_window.cpp:76 src/gui/qt/main_window.cpp:1587
+#: src/gui/qt/main_window.cpp:77 src/gui/qt/main_window.cpp:1613
 msgid "Ambiguous load order detected"
 msgstr "Обнаружен неоднозначный порядок загрузки"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:830
+#: src/gui/qt/main_window.cpp:831
 msgid "&Sort Plugins"
 msgstr "&Сортировать плагины"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:832
+#: src/gui/qt/main_window.cpp:833
 msgid "Update &Masterlist"
 msgstr "&Обновить Мастерлист"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:834
+#: src/gui/qt/main_window.cpp:835
 msgid "&Apply Sorted Load Order"
 msgstr "Пр&именить порядок загрузки"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:836
+#: src/gui/qt/main_window.cpp:837
 msgid "&Discard Sorted Load Order"
 msgstr "Отменить порядок &загрузки"
 
 #. translators: This string is also an action in the Game menu.
-#: src/gui/qt/main_window.cpp:838
+#: src/gui/qt/main_window.cpp:839
 msgid "&View Load Order Changes..."
 msgstr "Просмотр изменени&й порядка загрузки..."
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:843
+#: src/gui/qt/main_window.cpp:844
 msgid "&File"
 msgstr "&Файл"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:845
+#: src/gui/qt/main_window.cpp:846
 msgid "&Settings…"
 msgstr "&Настройки…"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:847
+#: src/gui/qt/main_window.cpp:848
 msgid "&Update All Masterlists"
 msgstr "Обновить все &мастерлисты"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:849
+#: src/gui/qt/main_window.cpp:850
 msgid "&Backup LOOT Data"
 msgstr "Резервное &копирование данных LOOT"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:851
+#: src/gui/qt/main_window.cpp:852
 msgid "&Open LOOT Data Folder"
 msgstr "&Открыть папку с данными LOOT"
 
 #. translators: This string is an action in the File menu.
-#: src/gui/qt/main_window.cpp:853
+#: src/gui/qt/main_window.cpp:854
 msgid "&Quit"
 msgstr "&Выход"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:857
+#: src/gui/qt/main_window.cpp:858
 msgid "&Game"
 msgstr "&Игра"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:859
+#: src/gui/qt/main_window.cpp:860
 msgid "&Edit Groups…"
 msgstr "&Редактировать группы…"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:861
+#: src/gui/qt/main_window.cpp:862
 msgid "Copy &Load Order"
 msgstr "Копиро&вать порядок загрузки"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:863
+#: src/gui/qt/main_window.cpp:864
 msgid "&Copy Content"
 msgstr "&Копировать содержимое"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:865
+#: src/gui/qt/main_window.cpp:866
 msgid "&Refresh Content"
 msgstr "О&бновить содержимое"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:868
+#: src/gui/qt/main_window.cpp:869
 msgid "U&nhide all individually-hidden messages"
 msgstr "Показа&ть все индивидуально скрытые сообщения"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:871
+#: src/gui/qt/main_window.cpp:872
 msgid "Unhide all individually-hidden &general messages"
 msgstr "Показать все индивидуально скрытые об&щие сообщения"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:873
+#: src/gui/qt/main_window.cpp:874
 msgid "Redate &Plugins…"
 msgstr "Изменить &даты плагинов…"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:875
+#: src/gui/qt/main_window.cpp:876
 msgid "Back Up Load &Order…"
 msgstr "Р&езервное копирование порядка загрузки…"
 
-#: src/gui/qt/main_window.cpp:876
+#: src/gui/qt/main_window.cpp:877
 msgid "Res&tore Load Order…"
 msgstr "Восстановить порядок з&агрузки…"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:878
+#: src/gui/qt/main_window.cpp:879
 msgid "&Fix Ambiguous Load Order"
 msgstr "Исправить &неоднозначный порядок загрузки"
 
 #. translators: This string is an action in the Game menu.
-#: src/gui/qt/main_window.cpp:880
+#: src/gui/qt/main_window.cpp:881
 msgid "Clear All &User Metadata…"
 msgstr "Очистить все &метаданные пользователя…"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:884
+#: src/gui/qt/main_window.cpp:885
 msgid "&Plugin"
 msgstr "&Плагин"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:886
+#: src/gui/qt/main_window.cpp:887
 msgid "Copy &Plugin Name"
 msgstr "&Копировать название плагина"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:888
+#: src/gui/qt/main_window.cpp:889
 msgid "Copy &Card Content"
 msgstr "Копировать &содержимое карточки"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:890
+#: src/gui/qt/main_window.cpp:891
 msgid "Copy &Metadata"
 msgstr "Копировать &метаданные"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:892
+#: src/gui/qt/main_window.cpp:893
 msgid "&Edit Metadata…"
 msgstr "&Редактировать метаданные…"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:895
+#: src/gui/qt/main_window.cpp:896
 msgid "Un&hide individually-hidden messages"
 msgstr "&Показать индивидуально скрытые сообщения"
 
 #. translators: This string is an action in the Plugin menu.
-#: src/gui/qt/main_window.cpp:897
+#: src/gui/qt/main_window.cpp:898
 msgid "Clear &User Metadata…"
 msgstr "&Очистить метаданные пользователя…"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:901
+#: src/gui/qt/main_window.cpp:902
 msgid "&Help"
 msgstr "П&омощь"
 
 #. translators: This string is an action in the Help menu.
-#: src/gui/qt/main_window.cpp:903
+#: src/gui/qt/main_window.cpp:904
 msgid "&View Documentation"
 msgstr "Посмотреть &Документацию"
 
 #. translators: This string is an action in the Help menu.
-#: src/gui/qt/main_window.cpp:905
+#: src/gui/qt/main_window.cpp:906
 msgid "&Open FAQs"
 msgstr "Открыть &ЧАВО"
 
 #. translators: This string is an action in the Help menu.
-#: src/gui/qt/main_window.cpp:907
+#: src/gui/qt/main_window.cpp:908
 msgid "&Join Discord Server"
 msgstr "&Присоединиться к серверу Discord"
 
 #. translators: This string is an action in the Help menu.
-#: src/gui/qt/main_window.cpp:909
+#: src/gui/qt/main_window.cpp:910
 msgid "&About"
 msgstr "&О программе"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:914
+#: src/gui/qt/main_window.cpp:915
 msgid "P&lugins"
 msgstr "П&лагины"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
-#: src/gui/qt/main_window.cpp:917
+#: src/gui/qt/main_window.cpp:918
 msgid "F&ilters"
 msgstr "Филь&тры"
 
-#: src/gui/qt/main_window.cpp:1212 src/gui/qt/main_window.cpp:1645
-#: src/gui/qt/main_window.cpp:2321
+#: src/gui/qt/main_window.cpp:1223 src/gui/qt/main_window.cpp:1671
+#: src/gui/qt/main_window.cpp:2350
 msgid "Updating and parsing masterlist…"
 msgstr "Обновление и обработка мастерлиста…"
 
-#: src/gui/qt/main_window.cpp:1296
+#: src/gui/qt/main_window.cpp:1308
 #, c++-format
 msgid ""
 "This appears to be the first time you have run LOOT v{0}. Your current LOOT "
@@ -525,17 +1047,17 @@ msgstr ""
 "Похоже, это ваш первый запуск LOOT в.{0}. Резервная копия текущих данных "
 "LOOT сохранена в: {1}"
 
-#: src/gui/qt/main_window.cpp:1302
+#: src/gui/qt/main_window.cpp:1314
 #, c++-format
 msgid "This appears to be the first time you have run LOOT v{0}."
 msgstr "Похоже, это ваш первый запуск LOOT в.{0}."
 
-#: src/gui/qt/main_window.cpp:1307
+#: src/gui/qt/main_window.cpp:1319
 msgid "Here are some tips to help you get started with the interface."
 msgstr ""
 "Вот несколько советов, которые помогут вам начать работу с интерфейсом."
 
-#: src/gui/qt/main_window.cpp:1310
+#: src/gui/qt/main_window.cpp:1322
 msgid ""
 "CRCs are only displayed after plugins have been loaded, either by overlap "
 "filtering, or by sorting."
@@ -543,7 +1065,7 @@ msgstr ""
 "CRC отображается только после загрузки плагинов, с помощью фильтрации или "
 "сортировки."
 
-#: src/gui/qt/main_window.cpp:1314
+#: src/gui/qt/main_window.cpp:1326
 msgid ""
 "Plugins can be drag and dropped from the sidebar into the metadata editor's "
 "\"load after\", \"requirements\" and \"incompatibility\" tables."
@@ -551,7 +1073,7 @@ msgstr ""
 "Плагины можно перетащить с боковой панели в таблицы редактора метаданных "
 "«Загружать после», «Требования» и «Несовместимости»."
 
-#: src/gui/qt/main_window.cpp:1319
+#: src/gui/qt/main_window.cpp:1331
 msgid ""
 "Some features are disabled while the metadata editor is open, or while there "
 "is a sorted load order that has not been applied or discarded."
@@ -559,7 +1081,7 @@ msgstr ""
 "Некоторые функции отключены, пока открыт редактор метаданных или порядок "
 "загрузки отсортирован, но не применён или отменён."
 
-#: src/gui/qt/main_window.cpp:1325 src/gui/qt/main_window.cpp:2184
+#: src/gui/qt/main_window.cpp:1337 src/gui/qt/main_window.cpp:2210
 #, c++-format
 msgid ""
 "LOOT is free, but if you want to show your appreciation with some money, "
@@ -569,42 +1091,30 @@ msgstr ""
 "LOOT бесплатен, но если захотите отблагодарить финансово, можно задонатить "
 "Ortham, создателю и основному разработчику LOOT, с помощью {0}."
 
-#: src/gui/qt/main_window.cpp:1339
+#: src/gui/qt/main_window.cpp:1351
 msgid "First-Time Tips"
 msgstr "Советы для новичков"
 
-#: src/gui/qt/main_window.cpp:1374
-msgid "metadata edits"
-msgstr "правки метаданных"
-
-#: src/gui/qt/main_window.cpp:1375
-msgid "sorted load order"
-msgstr "отсортированный порядок загрузки"
-
-#: src/gui/qt/main_window.cpp:1377
-#, c++-format
+#: src/gui/qt/main_window.cpp:1388
 msgid ""
-"You have not yet applied or cancelled your {0}. Are you sure you want to "
-"quit?"
-msgstr "Вы ещё не применили или не отменили ваш {0}. Вы точно хотите выйти?"
+"You have not yet applied or cancelled your metadata edits. Are you sure you "
+"want to quit?"
+msgstr ""
 
-#: src/gui/qt/main_window.cpp:1492 src/gui/qt/restore_load_order_dialog.cpp:222
-#: src/gui/qt/groups_editor/groups_editor_dialog.cpp:454
-#: src/gui/qt/plugin_editor/table_tabs.cpp:428
+#: src/gui/qt/main_window.cpp:1391
+msgid ""
+"You have not yet applied or cancelled your sorted load order. Are you sure "
+"you want to quit?"
+msgstr ""
+
+#: src/gui/qt/main_window.cpp:1505 src/gui/qt/main_window.cpp:1543
+#: src/gui/qt/restore_load_order_dialog.cpp:222
+#: src/gui/qt/groups_editor/groups_editor_dialog.cpp:450
+#: src/gui/qt/plugin_editor/table_tabs.cpp:427
 msgid "Error"
 msgstr "Ошибка"
 
-#: src/gui/qt/main_window.cpp:1502
-#: src/gui/qt/groups_editor/groups_editor_dialog.cpp:450
-#: src/gui/qt/tasks/network_task.cpp:37 src/gui/qt/tasks/tasks.cpp:34
-msgid ""
-"Oh no, something went wrong! You can check your LOOTDebugLog.txt (you can "
-"get to it through the main menu) for more information."
-msgstr ""
-"Что-то пошло не так! Вы можете посмотреть файл LOOTDebugLog.txt (доступен в "
-"главном меню) для получения более подробной информации."
-
-#: src/gui/qt/main_window.cpp:1540
+#: src/gui/qt/main_window.cpp:1539
 msgid ""
 "Failed to sort plugins. Details may be provided in the General Information "
 "section."
@@ -612,11 +1122,11 @@ msgstr ""
 "Не удалось отсортировать плагины. Подробную информацию можно получить в "
 "разделе «Общая информация»."
 
-#: src/gui/qt/main_window.cpp:1558
+#: src/gui/qt/main_window.cpp:1584
 msgid "Sorting made no changes to the load order."
 msgstr "Сортировка не внесла изменений в порядок загрузки."
 
-#: src/gui/qt/main_window.cpp:1588
+#: src/gui/qt/main_window.cpp:1614
 msgid ""
 "LOOT has detected that the current load order is ambiguous, which means that "
 "other applications might use a different load order than what LOOT "
@@ -633,39 +1143,39 @@ msgstr ""
 "меню игры, чтобы однозначно установить порядок загрузки в соответствии с "
 "тем, что отображается в LOOT."
 
-#: src/gui/qt/main_window.cpp:1666
+#: src/gui/qt/main_window.cpp:1692
 msgid "Updating all masterlists…"
 msgstr "Обновление всех мастерлистов…"
 
-#: src/gui/qt/main_window.cpp:1698
+#: src/gui/qt/main_window.cpp:1724
 #, c++-format
 msgid "Your LOOT data has been backed up to: {0}"
 msgstr "Резервная копия ваших данных LOOT сохранена в: {0}"
 
-#: src/gui/qt/main_window.cpp:1703
+#: src/gui/qt/main_window.cpp:1729
 msgid "No backup has been created as LOOT has no data to backup."
 msgstr ""
 "Резервная копия не была создана, поскольку в LOOT нет данных для резервного "
 "копирования."
 
-#: src/gui/qt/main_window.cpp:1746
+#: src/gui/qt/main_window.cpp:1772
 msgid "The load order has been copied to the clipboard."
 msgstr "Порядок загрузки скопирован в буфер обмена."
 
-#: src/gui/qt/main_window.cpp:1764
+#: src/gui/qt/main_window.cpp:1790
 msgid "LOOT's content has been copied to the clipboard."
 msgstr "Содержимое LOOT было скопировано в буфер обмена."
 
-#: src/gui/qt/main_window.cpp:1798
+#: src/gui/qt/main_window.cpp:1824
 msgid "The load order displayed by LOOT has been set."
 msgstr "Отображаемый LOOT порядок загрузки установлен."
 
 #. translators: Title of a dialog box.
-#: src/gui/qt/main_window.cpp:1851
+#: src/gui/qt/main_window.cpp:1877
 msgid "Redate Plugins?"
 msgstr "Передатировать плагины?"
 
-#: src/gui/qt/main_window.cpp:1853
+#: src/gui/qt/main_window.cpp:1879
 msgid ""
 "This feature is provided so that modders using the Creation Kit may set the "
 "load order it uses. A side-effect is that any subscribed Steam Workshop mods "
@@ -679,11 +1189,11 @@ msgstr ""
 "хотите продолжить?"
 
 #. translators: Notification text.
-#: src/gui/qt/main_window.cpp:1865
+#: src/gui/qt/main_window.cpp:1891
 msgid "Plugins were successfully redated."
 msgstr "Даты плагинов были успешно изменены."
 
-#: src/gui/qt/main_window.cpp:1877
+#: src/gui/qt/main_window.cpp:1903
 msgid ""
 "Are you sure you want to clear all existing user-added metadata from all "
 "plugins?"
@@ -691,11 +1201,11 @@ msgstr ""
 "Вы уверены, что хотите удалить все существующие пользовательские метаданные "
 "из всех плагинов?"
 
-#: src/gui/qt/main_window.cpp:1920
+#: src/gui/qt/main_window.cpp:1946
 msgid "All user-added metadata has been cleared."
 msgstr "Все добавленные пользователем метаданные удалены."
 
-#: src/gui/qt/main_window.cpp:1933
+#: src/gui/qt/main_window.cpp:1959
 msgid ""
 "The plugin metadata editor is already open, first close the editor before "
 "attempting to edit another plugin's metadata."
@@ -703,22 +1213,22 @@ msgstr ""
 "Редактор метаданных плагина уже открыт. Закройте редактор, прежде чем "
 "пытаться редактировать метаданные другого плагина."
 
-#: src/gui/qt/main_window.cpp:1994
+#: src/gui/qt/main_window.cpp:2020
 #, c++-format
 msgid "The metadata for \"{0}\" has been copied to the clipboard."
 msgstr "Метаданные для \"{0}\" скопированы в буфер обмена."
 
-#: src/gui/qt/main_window.cpp:2010
+#: src/gui/qt/main_window.cpp:2036
 #, c++-format
 msgid "The plugin name \"{0}\" has been copied to the clipboard."
 msgstr "Название плагина \"{0}\" скопировано в буфер обмена."
 
-#: src/gui/qt/main_window.cpp:2028
+#: src/gui/qt/main_window.cpp:2054
 #, c++-format
 msgid "The card content for \"{0}\" has been copied to the clipboard."
 msgstr "Содержимое карточки \"{0}\" скопировано в буфер обмена."
 
-#: src/gui/qt/main_window.cpp:2058
+#: src/gui/qt/main_window.cpp:2084
 #, c++-format
 msgid ""
 "Are you sure you want to clear all existing user-added metadata from \"{0}\"?"
@@ -726,17 +1236,17 @@ msgstr ""
 "Вы уверены, что хотите удалить все существующие пользовательские метаданные "
 "из \"{0}\"?"
 
-#: src/gui/qt/main_window.cpp:2091
+#: src/gui/qt/main_window.cpp:2117
 #, c++-format
 msgid "The user-added metadata for \"{0}\" has been cleared."
 msgstr "Добавленные пользователем метаданные для \"{0}\" удалены."
 
-#: src/gui/qt/main_window.cpp:2172
+#: src/gui/qt/main_window.cpp:2198
 #, c++-format
 msgid "Version {0} (build {1})"
 msgstr "Версия {0} (сборка {1})"
 
-#: src/gui/qt/main_window.cpp:2177
+#: src/gui/qt/main_window.cpp:2203
 msgid ""
 "Load order optimisation for Starfield, Morrowind, Oblivion, Nehrim, Skyrim, "
 "Enderal, Skyrim Special Edition, Enderal Special Edition, Skyrim VR, Fallout "
@@ -746,11 +1256,11 @@ msgstr ""
 "Skyrim, Enderal, Skyrim Special Edition, Enderal Special Edition, Skyrim VR, "
 "Fallout 3, Fallout: New Vegas, Fallout 4 и Fallout 4 VR."
 
-#: src/gui/qt/main_window.cpp:2193
+#: src/gui/qt/main_window.cpp:2219
 msgid "About LOOT"
 msgstr "О LOOT"
 
-#: src/gui/qt/main_window.cpp:2258
+#: src/gui/qt/main_window.cpp:2276
 #, c++-format
 msgid ""
 "Oh no, something went wrong! This is usually because \"{0}\" is set to be "
@@ -763,19 +1273,19 @@ msgstr ""
 "снова. Если нет, для получения дополнительной информации вы можете проверить "
 "файл LOOTDebugLog.txt (доступен в главном меню)."
 
-#: src/gui/qt/main_window.cpp:2523
+#: src/gui/qt/main_window.cpp:2552
 msgid "Identifying overlapping plugins…"
 msgstr "Выявление пересекающихся плагинов…"
 
-#: src/gui/qt/main_window.cpp:2646
+#: src/gui/qt/main_window.cpp:2675
 msgid "A backup of the current load order has been created."
 msgstr "Резервная копия текущего порядка загрузки создана."
 
-#: src/gui/qt/main_window.cpp:2684
+#: src/gui/qt/main_window.cpp:2713
 msgid "Restored load order from backup."
 msgstr "Восстановлен порядок загрузки из резервной копии."
 
-#: src/gui/qt/main_window.cpp:2732
+#: src/gui/qt/main_window.cpp:2761
 msgid ""
 "Auto-sort has been cancelled as there is at least one error message "
 "displayed."
@@ -783,20 +1293,20 @@ msgstr ""
 "Автосортировка отменена, поскольку отображается хотя бы одно сообщение об "
 "ошибке."
 
-#: src/gui/qt/main_window.cpp:2791
+#: src/gui/qt/main_window.cpp:2820
 msgid "No masterlist update was necessary."
 msgstr "Обновление мастерлиста не потребовалось."
 
-#: src/gui/qt/main_window.cpp:2810
+#: src/gui/qt/main_window.cpp:2839
 #, c++-format
 msgid "Masterlist updated to revision {0}."
 msgstr "Мастерлист обновлён до ревизии {0}."
 
-#: src/gui/qt/main_window.cpp:2872
+#: src/gui/qt/main_window.cpp:2901
 msgid "No masterlist updates were necessary."
 msgstr "Обновление мастерлиста не требуется."
 
-#: src/gui/qt/main_window.cpp:2895
+#: src/gui/qt/main_window.cpp:2924
 msgid ""
 "Masterlists updated for the following games:\n"
 "\n"
@@ -804,12 +1314,12 @@ msgstr ""
 "Обновлены мастерлисты для следующих игр:\n"
 "\n"
 
-#: src/gui/qt/main_window.cpp:2957
+#: src/gui/qt/main_window.cpp:2986
 #, c++-format
 msgid "A [new release]({0}) of LOOT is available."
 msgstr "Доступна [новая версия]({0}) LOOT."
 
-#: src/gui/qt/main_window.cpp:2972
+#: src/gui/qt/main_window.cpp:3001
 msgid ""
 "Failed to check for LOOT updates! You can check your LOOTDebugLog.txt (you "
 "can get to it through the main menu) for more information."
@@ -880,11 +1390,11 @@ msgstr "Bash-теги"
 msgid "Current"
 msgstr "Текущий"
 
-#: src/gui/qt/plugin_card.cpp:285 src/gui/qt/plugin_editor/table_tabs.cpp:522
+#: src/gui/qt/plugin_card.cpp:285 src/gui/qt/plugin_editor/table_tabs.cpp:521
 msgid "Add"
 msgstr "Добавить"
 
-#: src/gui/qt/plugin_card.cpp:286 src/gui/qt/plugin_editor/table_tabs.cpp:523
+#: src/gui/qt/plugin_card.cpp:286 src/gui/qt/plugin_editor/table_tabs.cpp:522
 msgid "Remove"
 msgstr "Удалить"
 
@@ -1009,17 +1519,17 @@ msgstr "Нет плагинов в группе по умолчанию."
 msgid "All plugins are in this group."
 msgstr "Все плагины в этой группе."
 
-#: src/gui/qt/groups_editor/groups_editor_dialog.cpp:459
+#: src/gui/qt/groups_editor/groups_editor_dialog.cpp:456
 #, c++-format
 msgid "Plugins in {0}"
 msgstr "Плагины в {0}"
 
-#: src/gui/qt/groups_editor/groups_editor_dialog.cpp:462
+#: src/gui/qt/groups_editor/groups_editor_dialog.cpp:459
 #, c++-format
 msgid "Plugins not in {0}"
 msgstr "Плагины не в {0}"
 
-#: src/gui/qt/groups_editor/groups_editor_dialog.cpp:664
+#: src/gui/qt/groups_editor/groups_editor_dialog.cpp:661
 msgid "Group already exists!"
 msgstr "Группа уже существует!"
 
@@ -1081,11 +1591,11 @@ msgstr "Добавить новую строку"
 msgid "Delete row"
 msgstr "Удалить строку"
 
-#: src/gui/qt/plugin_editor/table_tabs.cpp:426
+#: src/gui/qt/plugin_editor/table_tabs.cpp:425
 msgid "Note"
 msgstr "Примечание"
 
-#: src/gui/qt/plugin_editor/table_tabs.cpp:427
+#: src/gui/qt/plugin_editor/table_tabs.cpp:426
 msgid "Warning"
 msgstr "Предупреждение"
 
@@ -1138,7 +1648,7 @@ msgid "URL"
 msgstr "Ссылка"
 
 #: src/gui/qt/plugin_editor/models/message_content_table_model.cpp:68
-#: src/gui/qt/settings/general_tab.cpp:178
+#: src/gui/qt/settings/general_tab.cpp:176
 msgid "Language"
 msgstr "Язык"
 
@@ -1209,52 +1719,52 @@ msgstr "{0} (Тёмная)"
 msgid "{0} (Light)"
 msgstr "{0} (Светлая)"
 
-#: src/gui/qt/settings/general_tab.cpp:177
+#: src/gui/qt/settings/general_tab.cpp:175
 msgid "Default Game"
 msgstr "Игра по умолчанию"
 
-#: src/gui/qt/settings/general_tab.cpp:179
+#: src/gui/qt/settings/general_tab.cpp:177
 msgid "Theme"
 msgstr "Тема"
 
-#: src/gui/qt/settings/general_tab.cpp:181
+#: src/gui/qt/settings/general_tab.cpp:179
 msgid "Update masterlist before sorting"
 msgstr "Обновить мастерлист перед сортировкой"
 
-#: src/gui/qt/settings/general_tab.cpp:182
+#: src/gui/qt/settings/general_tab.cpp:180
 msgid "Check for LOOT updates on startup"
 msgstr "Проверять обновления LOOT при запуске"
 
-#: src/gui/qt/settings/general_tab.cpp:183
+#: src/gui/qt/settings/general_tab.cpp:181
 msgid "Enable debug logging"
 msgstr "Включить ведение журнала отладки"
 
-#: src/gui/qt/settings/general_tab.cpp:184
+#: src/gui/qt/settings/general_tab.cpp:182
 msgid "Masterlist prelude source"
 msgstr "Источник прелюдии к мастерлисту"
 
-#: src/gui/qt/settings/general_tab.cpp:186
+#: src/gui/qt/settings/general_tab.cpp:184
 msgid "Display dialog when sorting makes no changes"
 msgstr "Показывать окно диалога, если сортировка не вносит изменений"
 
-#: src/gui/qt/settings/general_tab.cpp:188
+#: src/gui/qt/settings/general_tab.cpp:186
 msgid "Warn if the game's paths are in a case-sensitive filesystem"
 msgstr ""
 "Предупреждать, если пути к игре в файловой системе чувствительной к регистру"
 
-#: src/gui/qt/settings/general_tab.cpp:191
+#: src/gui/qt/settings/general_tab.cpp:189
 msgid "The output is logged to the LOOTDebugLog.txt file."
 msgstr "Вывод выводится в файл LOOTDebugLog.txt."
 
-#: src/gui/qt/settings/general_tab.cpp:193
+#: src/gui/qt/settings/general_tab.cpp:191
 msgid "A prelude source is required."
 msgstr "Требуется источник прелюдии."
 
-#: src/gui/qt/settings/general_tab.cpp:196
+#: src/gui/qt/settings/general_tab.cpp:194
 msgid "Language changes will be applied after LOOT is restarted."
 msgstr "Изменения языка вступят в силу после перезапуска LOOT."
 
-#: src/gui/qt/settings/general_tab.cpp:198
+#: src/gui/qt/settings/general_tab.cpp:196
 msgid "Autodetect"
 msgstr "Автоопределение"
 
@@ -1277,444 +1787,6 @@ msgstr "Общие"
 #: src/gui/qt/settings/settings_dialog.cpp:167
 msgid "Add new game…"
 msgstr "Добавить новую игру…"
-
-#: src/gui/query/queries.cpp:146
-msgid "Parsing, merging and evaluating metadata…"
-msgstr "Обработка, объединение и оценка метаданных…"
-
-#: src/gui/query/queries.cpp:296
-msgid "Sorting load order…"
-msgstr "Сортировка порядка загрузки…"
-
-#: src/gui/state/loot_state.cpp:652
-msgid ""
-"Your masterlist prelude repository URL and branch settings could not be "
-"migrated! You can check your LOOTDebugLog.txt (you can get to it through the "
-"File menu) for more information."
-msgstr ""
-"URL-адрес вашего репозитория прелюдии мастерлиста и настройки ветки не могут "
-"быть перенесены! Вы можете проверить файл LOOTDebugLog.txt (доступен в меню "
-"\"Файл\") для получения дополнительной информации."
-
-#: src/gui/state/loot_state.cpp:664
-msgid ""
-"Your masterlist repository URL and branch settings could not be migrated! "
-"You can check your LOOTDebugLog.txt (you can get to it through the File "
-"menu) for more information."
-msgstr ""
-"URL-адрес вашего репозитория мастерлиста и настройки ветки не могут быть "
-"перенесены! Вы можете проверить файл LOOTDebugLog.txt (доступен в меню "
-"\"Файл\") для получения дополнительной информации."
-
-#. translators: This error is displayed when LOOT is unable to
-#. load its own settings file. The placeholder is for additional
-#. detail about what went wrong.
-#: src/gui/state/loot_state.cpp:676
-#, c++-format
-msgid "Error: Settings parsing failed. {0}"
-msgstr "Ошибка: Не удалось обработать настройки. {0}"
-
-#. translators: --auto-sort and --game are command-line arguments and
-#. shouldn't be translated.
-#: src/gui/state/loot_state.cpp:700
-msgid "Error: --auto-sort was passed but no --game parameter was provided."
-msgstr ""
-"Ошибка: Параметр --auto-sort был передан, но параметр --game не был указан."
-
-#. translators: --game and --game-path are command-line arguments and
-#. shouldn't be translated.
-#: src/gui/state/loot_state.cpp:711
-msgid "Error: --game-path was passed but no --game parameter was provided."
-msgstr ""
-"Ошибка: Параметр --game-path был передан, но параметр --game не был указан."
-
-#: src/gui/state/loot_state.cpp:732
-msgid ""
-"No supported games were detected. Try running the launcher(s) for the "
-"supported game(s) that you have installed (e.g. press \"Play\" in Steam or "
-"GOG Galaxy), then restarting LOOT."
-msgstr ""
-"Поддерживаемые игры не найдены. Попробуйте запустить программы запуска "
-"установленных поддерживаемых игр (т.е. нажать «Играть» в Steam или GOG "
-"Galaxy), затем перезапустите LOOT."
-
-#: src/gui/state/loot_state.cpp:761
-#, c++-format
-msgid ""
-"The initial game with folder name \"{0}\" could not be set. If it is "
-"installed, try running its launcher then restarting LOOT."
-msgstr ""
-"Не удалось установить исходную игру из папки \"{0}\". Если она установлена, "
-"запустите её программу запуска, затем перезапустите LOOT."
-
-#: src/gui/state/game/game.cpp:192
-#, c++-format
-msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
-msgstr "Между \"{0}\" и \"{1}\" обнаружено циклическое взаимодействие: {2}"
-
-#: src/gui/state/game/game.cpp:208
-#, c++-format
-msgid "The group \"{0}\" does not exist."
-msgstr "Группа \"{0}\" не существует."
-
-#: src/gui/state/game/game.cpp:328
-#, c++-format
-msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
-msgstr "LOOT обнаружил, что \"{0}\" неправильный и теперь игнорирует его."
-
-#: src/gui/state/game/game.cpp:1058
-msgid ""
-"Sorting failed because there is at least one installed plugin that depends "
-"on at least one plugin that is not installed."
-msgstr ""
-"Сортировка не удалась, так как есть как минимум один установленный плагин, "
-"который зависит как минимум от одного неустановленного плагина."
-
-#: src/gui/state/game/game.cpp:1086
-msgid "You have not sorted your load order this session."
-msgstr "Вы ещё не отсортировали порядок загрузки в этом сеансе."
-
-#: src/gui/state/game/game.cpp:1151
-#, c++-format
-msgid ""
-"An error occurred while parsing the metadata list(s): {0}.\n"
-"\n"
-"Try updating your masterlist to resolve the error."
-msgstr ""
-"Произошла ошибка при анализе списка(ов) метаданных: {0}.\n"
-"\n"
-"Попробуйте обновить свой основной список, чтобы устранить ошибку."
-
-#: src/gui/state/game/game.cpp:1184
-#, c++-format
-msgid ""
-"An error occurred while parsing your userlist: {0}.\n"
-"\n"
-"This probably happened because an update to LOOT changed its metadata syntax "
-"support. Your user metadata will have to be updated manually.\n"
-"\n"
-"To do so, use 'Open LOOT Data Folder' in LOOT's File menu, then open your "
-"'userlist.yaml' file in the relevant game folder. You can then edit the "
-"metadata it contains, with the help of the [metadata syntax documentation]"
-"({1})."
-msgstr ""
-"Произошла ошибка при анализе вашего пользовательского списка: {0}.\n"
-"\n"
-"Вероятно, это произошло из-за того, что обновление LOOT изменило поддержку "
-"синтаксиса метаданных. Ваши пользовательские метаданные придется обновлять "
-"вручную.\n"
-"\n"
-"Для этого используйте пункт 'Открыть папку с данными LOOT' в меню Файл, "
-"затем откройте файл 'userlist.yaml' в соответствующей папке игры. Затем вы "
-"можете редактировать метаданные, которые он содержит, с помощью "
-"[документации по синтаксису метаданных]({1})."
-
-#: src/gui/state/game/game.cpp:1225
-#, c++-format
-msgid ""
-"The group \"{0}\" has been removed from the masterlist but was referenced by "
-"user metadata. It has been renamed to \"{1}\" and reintroduced as a user "
-"group."
-msgstr ""
-"Группа \"{0}\" была удалена из мастерлиста, но на неё ссылались метаданные "
-"пользователей. Она была переименована в \"{1}\" и вновь добавлена в качестве "
-"пользовательской группы."
-
-#: src/gui/state/game/game.cpp:1268
-msgid ""
-"One or more groups with names that end with \" (Recovered)\" were found in "
-"your group assignments. Please check your setup, and either reassign "
-"affected plugins to masterlist groups, or rename the user groups to not "
-"include the \"(Recovered)\" suffix in their names."
-msgstr ""
-"В ваших назначениях групп обнаружена одна или несколько групп, названия "
-"которых заканчиваются на \"(Recovered)\". Пожалуйста, проверьте свои "
-"настройки и либо переназначьте затронутые плагины в группы мастерлиста, либо "
-"переименуйте пользовательские группы, убрав суффикс \"(Recovered)\" из их "
-"названий."
-
-#: src/gui/state/game/game.cpp:1458
-msgid ""
-"Failed to load the current load order, information displayed may be "
-"incorrect."
-msgstr ""
-"Не удалось загрузить текущий порядок загрузки, отображаемая информация может "
-"быть неверной."
-
-#: src/gui/state/game/helpers.cpp:587
-msgid "Automatic Load Order Backup"
-msgstr "Резервное автокопирование порядка загрузки"
-
-#: src/gui/state/game/validation.cpp:86 src/gui/state/game/validation.cpp:115
-#, c++-format
-msgid "This plugin requires \"{0}\" to be installed, but it is missing."
-msgstr "Для этого плагина требуется установленный \"{0}\", но он отсутствует."
-
-#: src/gui/state/game/validation.cpp:103
-#, c++-format
-msgid "This plugin requires \"{0}\" to be active, but it is inactive."
-msgstr "Этот плагин требует, чтобы \"{0}\" был активен, но он неактивен."
-
-#: src/gui/state/game/validation.cpp:120
-#, c++-format
-msgid "This plugin requires {0} to be installed, but it is missing."
-msgstr "Для этого плагина требуется установленный {0}, но он отсутствует."
-
-#: src/gui/state/game/validation.cpp:140
-#, c++-format
-msgid "This plugin is incompatible with \"{0}\", but both are present."
-msgstr "Этот плагин несовместим с \"{0}\", но они оба присутствуют."
-
-#: src/gui/state/game/validation.cpp:145
-#, c++-format
-msgid "This plugin is incompatible with {0}, but both are present."
-msgstr "Этот плагин несовместим с {0}, но оба присутствуют."
-
-#: src/gui/state/game/validation.cpp:173
-msgid "small master"
-msgstr "малый мастер"
-
-#: src/gui/state/game/validation.cpp:174
-msgid "light master"
-msgstr "лёгкий мастер"
-
-#: src/gui/state/game/validation.cpp:180
-#, c++-format
-msgid ""
-"This plugin is a {0} and requires the non-master plugin \"{1}\". This can "
-"cause issues in-game, and sorting will fail while this plugin is installed."
-msgstr ""
-"Этот плагин {0} и требует не мастер-плагин \"{1}\". Это может вызвать "
-"проблемы в игре, а сортировка не будет работать, пока установлен этот плагин."
-
-#: src/gui/state/game/validation.cpp:200
-msgid ""
-"This plugin contains records that have FormIDs outside the valid range for "
-"an ESL plugin. Using this plugin will cause irreversible damage to your game "
-"saves."
-msgstr ""
-"Этот плагин содержит записи , которые имеют FormID за пределами допустимого "
-"диапазона для ESL-плагина. Использование этого плагина нанесёт непоправимый "
-"ущерб вашим игровым сохранениям."
-
-#: src/gui/state/game/validation.cpp:218
-msgid ""
-"This plugin contains records that have FormIDs outside the valid range for a "
-"medium plugin. Using this plugin will cause irreversible damage to your game "
-"saves."
-msgstr ""
-"Этот плагин содержит записи , которые имеют FormID за пределами допустимого "
-"диапазона для среднего плагина. Использование этого плагина нанесёт "
-"непоправимый ущерб вашим игровым сохранениям."
-
-#: src/gui/state/game/validation.cpp:236
-msgid ""
-"This plugin is an update plugin but adds new records. Using this plugin may "
-"cause irreversible damage to your game saves."
-msgstr ""
-"Этот плагин является плагином обновления, но добавляет новые записи. "
-"Использование этого плагина может привести к необратимому повреждению ваших "
-"сохранений игры."
-
-#: src/gui/state/game/validation.cpp:252
-msgid "plugin"
-msgstr "плагин"
-
-#. translators: master as in a plugin that is
-#. loaded as if its master flag is set.
-#: src/gui/state/game/validation.cpp:255
-msgid "master"
-msgstr "мастер"
-
-#: src/gui/state/game/validation.cpp:265
-#, c++-format
-msgid ""
-"\"{0}\" is a light {1}, but {2} seems to be missing. Please ensure you have "
-"correctly installed {2} and all its requirements."
-msgstr ""
-"\"{0}\" - лёгкий {1}, но {2} похоже отсутствует. Пожалуйста, убедитесь, что "
-"вы верно установили {2} и все его зависимости."
-
-#: src/gui/state/game/validation.cpp:279
-#, c++-format
-msgid ""
-"\"{0}\" is a .esl plugin, but the game does not support such plugins, and "
-"will not load it."
-msgstr ""
-"\"{0}\" - .esl плагин, но игра не поддерживает такие плагины и не загрузит "
-"его."
-
-#. translators: {1} in this message can be "master" or "plugin".
-#.
-#: src/gui/state/game/validation.cpp:291
-#, c++-format
-msgid ""
-"\"{0}\" is flagged as a light {1}, but the game does not support such "
-"plugins, and will load it as a full {1}."
-msgstr ""
-"\"{0}\" помечен как лёгкий {1}, но игра не поддерживает такие плагины и "
-"загрузит его как целый {1}."
-
-#: src/gui/state/game/validation.cpp:312
-msgid ""
-"This plugin is a blueprint plugin but not a master. Blueprint non-masters "
-"are unsupported as they cannot be reliably activated."
-msgstr ""
-"Этот плагин шаблонный, но не мастер-плагин. Шаблонные не мастер-плагины не "
-"поддерживаются, поскольку их невозможно надёжно активировать."
-
-#: src/gui/state/game/validation.cpp:334
-msgid ""
-"This plugin's name starts with \"BlueprintShips-\" but it does not use the "
-"\".esm\" file extension. This is unsupported as it means that this plugin "
-"cannot be reliably activated."
-msgstr ""
-"Название этого плагина начинается с \"BlueprintShips-\", но расширение файла "
-"\".esm\" не используется. Это не поддерживается, поскольку означает, что "
-"данный плагин не может быть надёжно активирован."
-
-#: src/gui/state/game/validation.cpp:357
-msgid ""
-"This plugin's name starts with \"BlueprintShips-\" but it is not a blueprint "
-"plugin. This is unsupported as it means that this plugin may not be given a "
-"consistent load order position."
-msgstr ""
-"Название этого плагина начинается с \"BlueprintShips-\", но это не шаблонный "
-"плагин. Это не поддерживается, поскольку означает, что этому плагину не "
-"может быть присвоена постоянная позиция в порядке загрузки."
-
-# Need "blueprint master" description here for right translation.
-#: src/gui/state/game/validation.cpp:377
-#, c++-format
-msgid ""
-"This plugin is not a blueprint master and requires the blueprint master "
-"\"{0}\". This can cause issues in-game, as this plugin will always load "
-"before \"{0}\"."
-msgstr ""
-"Этот плагин не является шаблонным мастером и требует шаблонный мастер "
-"\"{0}\". Это может вызвать проблемы в игре, так как этот плагин всегда будет "
-"загружаться перед \"{0}\"."
-
-#. translators: A header is the part of a file that stores data
-#. like file name and version.
-#: src/gui/state/game/validation.cpp:403
-#, c++-format
-msgid ""
-"This plugin has a header version of {0}, which is less than the game's "
-"minimum supported header version of {1}."
-msgstr ""
-"Этот плагин имеет версию заголовка {0}, которая меньше минимальной версии "
-"заголовка поддерживаемого игрой: {1}."
-
-#: src/gui/state/game/validation.cpp:418
-msgid "This plugin has itself as a master."
-msgstr "Этот плагин сам является мастером."
-
-#: src/gui/state/game/validation.cpp:425
-#, c++-format
-msgid "This plugin belongs to the group \"{0}\", which does not exist."
-msgstr "Этот плагин принадлежит к несуществующей группе \"{0}\"."
-
-#: src/gui/state/game/validation.cpp:449
-#, c++-format
-msgid ""
-"This plugin has a BashTags file that will override the suggestions made by "
-"LOOT for the following Bash Tags: {0}."
-msgstr ""
-"Этот плагин содержит файл BashTags, который переопределяет предложения "
-"сделанные LOOT для следующих Bash-тегов: {0}."
-
-#: src/gui/state/game/validation.cpp:611
-#, c++-format
-msgid "You have {0} active full plugins but the game only supports up to {1}."
-msgstr "У вас {0} активных целых плагинов, но игра поддерживает вплоть до {1}."
-
-#: src/gui/state/game/validation.cpp:619
-#, c++-format
-msgid "You have {0} active plugins but the game only supports up to {1}."
-msgstr "У вас {0} активных плагинов, но игра поддерживает вплоть до {1}."
-
-#: src/gui/state/game/validation.cpp:640
-msgid ""
-"Do not launch Morrowind without the use of MWSE or it will cause severe "
-"damage to your game."
-msgstr ""
-"Не запускайте Morrowind без использования MWSE, иначе это нанесёт серьёзный "
-"ущерб вашей игре."
-
-#: src/gui/state/game/validation.cpp:658
-#, c++-format
-msgid "You have {0} active {1} but the game only supports up to {2}."
-msgstr "У вас активно {0} {1}, но игра поддерживает вплоть до {2}."
-
-# Need "FE load order index" description here for right translation.
-#: src/gui/state/game/validation.cpp:679
-#, c++-format
-msgid ""
-"You have a full plugin and {0} {1} sharing the FE load order index. "
-"Deactivate a full plugin or your {1} to avoid potential issues."
-msgstr ""
-"У вас целый плагин и {0} {1} разделяют FE индекс порядка загрузки. Отключите "
-"целый плагин или ваш {1}, чтобы избежать потенциальных проблем."
-
-#: src/gui/state/game/validation.cpp:699
-#, c++-format
-msgid ""
-"You have {0} active medium plugins but the game only supports up to {1}."
-msgstr ""
-"У вас есть {0} активных средних плагинов, но игра поддерживает вплоть до {1}."
-
-#: src/gui/state/game/validation.cpp:717
-msgid ""
-"You have a full plugin and at least one medium plugin sharing the FD load "
-"order index. Deactivate a full plugin or all your medium plugins to avoid "
-"potential issues."
-msgstr ""
-"У вас есть целый плагин и по крайней мере один средний плагин, разделяющий "
-"FD индекс порядка загрузки. Деактивируйте целый плагин или все ваши средние "
-"плагины, чтобы избежать потенциальных проблем."
-
-#. translators: The placeholder is for the current game's name.
-#.
-#: src/gui/state/game/validation.cpp:730
-#, c++-format
-msgid ""
-"{0} is installed in a case-sensitive location. This may cause issues as the "
-"game, mods and LOOT may assume that filesystem paths are not case-sensitive, "
-"which is the default on Windows."
-msgstr ""
-"{0} установлен в месте, чувствительном к регистру. Это может вызвать "
-"проблемы, поскольку игра, моды и LOOT могут предполагать, что пути файловой "
-"системы нечувствительны к регистру, что является значением по умолчанию в "
-"Windows."
-
-#. translators: The placeholder is for the current game's
-#. name.
-#: src/gui/state/game/validation.cpp:746
-#, c++-format
-msgid ""
-"{0}'s local application data is stored in a case-sensitive location. This "
-"may cause issues as the game, mods and LOOT may assume that filesystem paths "
-"are not case-sensitive, which is the default on Windows."
-msgstr ""
-"Локальные данные приложения {0} хранятся в месте, чувствительном к регистру. "
-"Это может вызвать проблемы, так как игра, моды и LOOT могут предполагать, "
-"что пути файловой системы не чувствительны к регистру, что является "
-"значением по умолчанию в Windows."
-
-#: src/gui/state/game/validation.cpp:905
-msgid "small plugin"
-msgid_plural "small plugins"
-msgstr[0] "малый плагин"
-msgstr[1] "малых плагина"
-msgstr[2] "малых плагинов"
-
-#: src/gui/state/game/validation.cpp:907
-msgid "light plugin"
-msgid_plural "light plugins"
-msgstr[0] "лёгкий плагин"
-msgstr[1] "лёгких плагина"
-msgstr[2] "лёгких плагинов"
 
 #. translators: Shown below the application name in application menus and software centres.
 #: resources/linux/io.github.loot.loot.desktop:6
@@ -1835,6 +1907,89 @@ msgstr ""
 msgid "The LOOT groups editor window"
 msgstr ""
 
+#~ msgid "(edited)"
+#~ msgstr "(изменён)"
+
+#~ msgid ""
+#~ "Sorting failed because there is at least one installed plugin that "
+#~ "depends on at least one plugin that is not installed."
+#~ msgstr ""
+#~ "Сортировка не удалась, так как есть как минимум один установленный "
+#~ "плагин, который зависит как минимум от одного неустановленного плагина."
+
+#~ msgid "small master"
+#~ msgstr "малый мастер"
+
+#~ msgid "light master"
+#~ msgstr "лёгкий мастер"
+
+#~ msgid ""
+#~ "This plugin is a {0} and requires the non-master plugin \"{1}\". This can "
+#~ "cause issues in-game, and sorting will fail while this plugin is "
+#~ "installed."
+#~ msgstr ""
+#~ "Этот плагин {0} и требует не мастер-плагин \"{1}\". Это может вызвать "
+#~ "проблемы в игре, а сортировка не будет работать, пока установлен этот "
+#~ "плагин."
+
+#~ msgid "master"
+#~ msgstr "мастер"
+
+#~ msgid "plugin"
+#~ msgstr "плагин"
+
+#~ msgid ""
+#~ "\"{0}\" is a light {1}, but {2} seems to be missing. Please ensure you "
+#~ "have correctly installed {2} and all its requirements."
+#~ msgstr ""
+#~ "\"{0}\" - лёгкий {1}, но {2} похоже отсутствует. Пожалуйста, убедитесь, "
+#~ "что вы верно установили {2} и все его зависимости."
+
+#~ msgid ""
+#~ "\"{0}\" is flagged as a light {1}, but the game does not support such "
+#~ "plugins, and will load it as a full {1}."
+#~ msgstr ""
+#~ "\"{0}\" помечен как лёгкий {1}, но игра не поддерживает такие плагины и "
+#~ "загрузит его как целый {1}."
+
+#~ msgid "You have {0} active {1} but the game only supports up to {2}."
+#~ msgstr "У вас активно {0} {1}, но игра поддерживает вплоть до {2}."
+
+# Need "FE load order index" description here for right translation.
+#~ msgid ""
+#~ "You have a full plugin and {0} {1} sharing the FE load order index. "
+#~ "Deactivate a full plugin or your {1} to avoid potential issues."
+#~ msgstr ""
+#~ "У вас целый плагин и {0} {1} разделяют FE индекс порядка загрузки. "
+#~ "Отключите целый плагин или ваш {1}, чтобы избежать потенциальных проблем."
+
+#~ msgid "{0} found {1}."
+#~ msgstr "{0} нашёл {1}."
+
+#~ msgid "small plugin"
+#~ msgid_plural "small plugins"
+#~ msgstr[0] "малый плагин"
+#~ msgstr[1] "малых плагина"
+#~ msgstr[2] "малых плагинов"
+
+#~ msgid "light plugin"
+#~ msgid_plural "light plugins"
+#~ msgstr[0] "лёгкий плагин"
+#~ msgstr[1] "лёгких плагина"
+#~ msgstr[2] "лёгких плагинов"
+
+#~ msgid "metadata edits"
+#~ msgstr "правки метаданных"
+
+#~ msgid "sorted load order"
+#~ msgstr "отсортированный порядок загрузки"
+
+#, c++-format
+#~ msgid ""
+#~ "You have not yet applied or cancelled your {0}. Are you sure you want to "
+#~ "quit?"
+#~ msgstr "Вы ещё не применили или не отменили ваш {0}. Вы точно хотите выйти?"
+
 #, c++-format
 #~ msgid "Error: Game-specific settings could not be initialised. {0}"
 #~ msgstr ""
@@ -1909,15 +2064,6 @@ msgstr ""
 
 #~ msgid "Active Regular Plugins"
 #~ msgstr "Активных обычных плагинов"
-
-#~ msgid ""
-#~ "This plugin is a light master and requires the non-master plugin \"{0}\". "
-#~ "This can cause issues in-game, and sorting will fail while this plugin is "
-#~ "installed."
-#~ msgstr ""
-#~ "Этот плагин является лёгким мастером и для него требуется не мастер-"
-#~ "плагин «{0}». Это может вызвать проблемы в игре, и сортировка не будет "
-#~ "работать, пока установлен этот плагин."
 
 #~ msgid ""
 #~ "This plugin is an overlay plugin but adds new records. Using this plugin "
