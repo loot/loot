@@ -1277,6 +1277,12 @@ criteria = "safe-to-deploy"
 delta = "1.0.199 -> 1.0.205"
 aggregated-from = "https://raw.githubusercontent.com/loot/libloot/refs/heads/master/supply-chain/audits.toml"
 
+[[audits.loot.audits.delegate]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "0.13.4 -> 0.13.5"
+aggregated-from = "https://raw.githubusercontent.com/loot/libloot/refs/heads/master/supply-chain/audits.toml"
+
 [[audits.loot.audits.either]]
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
