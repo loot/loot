@@ -301,10 +301,6 @@ fn create_backup(source_dir: &Path, dest_dir: &Path) -> Result<(), Error> {
         .filter_entry(filter_dirs_to_skip)
     {
         let entry = entry?;
-        #[expect(
-            clippy::filetype_is_file,
-            reason = "We want to skip directories and non-regular files"
-        )]
         if !entry.file_type().is_file()
             || (entry.depth() == 1 && entry.file_name() == "LOOTDebugLog.txt")
         {
@@ -951,13 +947,12 @@ mod tests {
             let missing_source = tempdir.path().join("missing");
             let destination = tempdir.path().join("destination");
 
-            let expected_prefix =
-                format!("IO error for operation on {}:", missing_source.display());
+            let expected = format!("{}: i/o error for operation", missing_source.display());
             assert_eq!(
-                expected_prefix,
+                expected,
                 create_backup(&missing_source, &destination)
                     .unwrap_err()
-                    .to_string()[..expected_prefix.len()]
+                    .to_string()
             );
         }
     }

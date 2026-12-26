@@ -227,6 +227,11 @@ who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 version = "2.5.1"
 
+[[audits.walkdir]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "3.1.1"
+
 [[audits.winnow]]
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
