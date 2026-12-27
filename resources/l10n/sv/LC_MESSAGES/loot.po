@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
 "POT-Creation-Date: 2026-12-22 14:14+0000\n"
-"PO-Revision-Date: 2026-12-24 22:40+0000\n"
-"Last-Translator: Ortham <ortham@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-28 14:52+0000\n"
+"Last-Translator: bittin1ddc447d824349b2 "
+"<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/loot/loot/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
@@ -28,7 +29,7 @@ msgstr "Automatisk säkerhetskopia av laddningsordningen"
 #. ID or its download date, formatted as YYYY-MM-DD.
 #: crates/loot-rs/src/metadata_revision.rs:44
 msgid "{0} (edited)"
-msgstr ""
+msgstr "{0} (redigerad)"
 
 #: crates/loot-rs/src/plugin_item.rs:108
 msgid "Location"
@@ -114,92 +115,94 @@ msgstr ""
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:53
 msgid "Hardcoded"
-msgstr ""
+msgstr "Hårdkodad"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:56
 msgid "Master Flag"
-msgstr ""
+msgstr "Huvudflagga"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:59
 msgid "Master"
-msgstr ""
+msgstr "Huvud"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:62
 msgid "Masterlist Requirement"
-msgstr ""
+msgstr "Krav gällande huvudlista"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:65
 msgid "User Requirement"
-msgstr ""
+msgstr "Användarkrav"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:68
 msgid "Masterlist Load After"
-msgstr ""
+msgstr "Läs in efter huvudlista"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:71
 msgid "User Load After"
-msgstr ""
+msgstr "Användarbelastning efter"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:74
 msgid "Masterlist Group"
-msgstr ""
+msgstr "Huvudlista grupp"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:77
 msgid "User Group"
-msgstr ""
+msgstr "Användargrupp"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:80
 msgid "Record Overlap"
-msgstr ""
+msgstr "Överlappning av poster"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:83
 msgid "Asset Overlap"
-msgstr ""
+msgstr "Överlappning av tillgångar"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:86
 msgid "Tie Break"
-msgstr ""
+msgstr "Lika Brytning"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:89
 msgid "Blueprint Master"
-msgstr ""
+msgstr "Ritningsmästare"
 
 #. translators: This is the descriptive name for an unrecognised type of
 #. interaction that appears within a cyclic interaction
 #. error message.
 #: crates/loot-rs/src/game/helpers.rs:93
 msgid "Unknown Edge Type"
-msgstr ""
+msgstr "Okänd kanttyp"
 
 #: crates/loot-rs/src/game/mod.rs:418
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
 "on \"{0}\", which is not installed."
 msgstr ""
+"Sorteringen misslyckades eftersom det finns minst ett installerat "
+"insticksprogram som är beroende av ”{0}”, vilket inte är installerat."
 
 #: crates/loot-rs/src/game/mod.rs:502
 msgid "You have not sorted your load order this session."
@@ -308,6 +311,9 @@ msgid ""
 "This can cause issues in-game, and sorting will fail while this plugin is "
 "installed."
 msgstr ""
+"Detta insticksprogram är ett litet mästarprogram och kräver icke-"
+"masterprogrammet \"{0}\". Detta kan orsaka problem i spelet, och sortering "
+"kommer inte att fungera så länge denna plugin är installerad."
 
 #: crates/loot-rs/src/game/validation/messages.rs:165
 msgid ""
@@ -315,6 +321,10 @@ msgid ""
 "This can cause issues in-game, and sorting will fail while this plugin is "
 "installed."
 msgstr ""
+"Detta insticksprogram är ett ”lätt mästar”-insticksprogram och kräver "
+"insticksprogrammet ”{0}”, som inte är av typen ”lätt mästar”. Detta kan "
+"orsaka problem i spelet, och sortering kommer inte att fungera så länge "
+"detta tillägg är installerat."
 
 #: crates/loot-rs/src/game/validation/messages.rs:187
 msgid ""
@@ -349,12 +359,16 @@ msgid ""
 "\"{0}\" is a light master, but {1} seems to be missing. Please ensure you "
 "have correctly installed {1} and all its requirements."
 msgstr ""
+"\"{0}\" är en lätt mästare, men{1} verkar saknas. Se till att du har "
+"installerat {1} och alla dess krav på rätt sätt."
 
 #: crates/loot-rs/src/game/validation/messages.rs:238
 msgid ""
 "\"{0}\" is a light plugin, but {1} seems to be missing. Please ensure you "
 "have correctly installed {1} and all its requirements."
 msgstr ""
+"\"{0}\" är ett lättviktigt insticksmodul, men {1} verkar saknas. Se till att "
+"du har installerat {1} och alla dess krav på rätt sätt."
 
 #: crates/loot-rs/src/game/validation/messages.rs:258
 msgid ""
@@ -369,12 +383,17 @@ msgid ""
 "\"{0}\" is flagged as a light master, but the game does not support such "
 "plugins, and will load it as a full master."
 msgstr ""
+"\"{0}\" är markerad som en lätt mästare, men spelet stöder inte sådana "
+"insticksprogram och kommer att ladda den som en fullständig mästare."
 
 #: crates/loot-rs/src/game/validation/messages.rs:276
 msgid ""
 "\"{0}\" is flagged as a light plugin, but the game does not support such "
 "plugins, and will load it as a full plugin."
 msgstr ""
+"\"{0}\" är markerat som ett lätt insticksmodul, men spelet stöder inte "
+"sådana insticksmoduler och kommer därför att läsa in det som ett "
+"fullständigt insticksmodul."
 
 #: crates/loot-rs/src/game/validation/messages.rs:298
 msgid ""
@@ -463,14 +482,20 @@ msgid "You have {0} active small plugin but the game only supports up to {1}."
 msgid_plural ""
 "You have {0} active small plugins but the game only supports up to {1}."
 msgstr[0] ""
+"Du har {0} aktivt en liten insticksmodul, men spelet stöder endast upp till "
+"{1}."
 msgstr[1] ""
+"Du har {0} aktiva små insticksmoduler, men spelet stöder endast upp till {1}."
 
 #: crates/loot-rs/src/game/validation/messages.rs:495
 msgid "You have {0} active light plugin but the game only supports up to {1}."
 msgid_plural ""
 "You have {0} active light plugins but the game only supports up to {1}."
 msgstr[0] ""
+"Du har {0} aktiv lätt insticksmodul, men spelet stöder endast upp till {1}."
 msgstr[1] ""
+"Du har {0} aktiva lätta insticksmoduler, men spelet stöder endast upp till "
+"{1}."
 
 #: crates/loot-rs/src/game/validation/messages.rs:525
 msgid ""
@@ -481,7 +506,14 @@ msgid_plural ""
 "index. Deactivate a full plugin or your small plugins to avoid potential "
 "issues."
 msgstr[0] ""
+"Du har en fullständig insticksmodul och {0} liten insticksmodul som delar "
+"indexet för laddningsordning i FE. Inaktivera en fullständig insticksmodul "
+"eller din lilla insticksmodul för att undvika eventuella problem."
 msgstr[1] ""
+"Du har en fullständig insticksmoduler och {0} liten insticksmoduler som "
+"delar indexet för laddningsordning i FE. Inaktivera en fullständig "
+"insticksmodule reller din lilla insticksmoduler för att undvika eventuella "
+"problem."
 
 #: crates/loot-rs/src/game/validation/messages.rs:531
 msgid ""
@@ -492,7 +524,15 @@ msgid_plural ""
 "index. Deactivate a full plugin or your light plugins to avoid potential "
 "issues."
 msgstr[0] ""
+"Du har ett fullständigt insticksmodul och ent {0} lätt insticksmodul som "
+"delar indexet för laddningsordning (FE). Inaktivera antingen den "
+"fullständiga insticksmodul eller det lätta insticksmodulen för att undvika "
+"eventuella problem."
 msgstr[1] ""
+"Du har en fullständigt insticksmoduler och en {0} lätt insticksmoduler som "
+"delar indexet för laddningsordning (FE). Inaktivera antingen den "
+"fullständiga insticksmodulerna eller det lätta insticksmodulerna för att "
+"undvika eventuella problem."
 
 #: crates/loot-rs/src/game/validation/messages.rs:554
 msgid ""
@@ -567,20 +607,20 @@ msgstr "{0} hittade {1} och {2}."
 #: crates/loot-rs/src/game/validation/messages.rs:675
 msgid "{0} found {1} ITM record."
 msgid_plural "{0} found {1} ITM records."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{0} hittade {1} ITM-post."
+msgstr[1] "{0} hittade {1} ITM-poster."
 
 #: crates/loot-rs/src/game/validation/messages.rs:685
 msgid "{0} found {1} deleted reference."
 msgid_plural "{0} found {1} deleted references."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{0} hittade {1} borttagen referens."
+msgstr[1] "{0} hittade {1} borttagna referenser."
 
 #: crates/loot-rs/src/game/validation/messages.rs:695
 msgid "{0} found {1} deleted navmesh."
 msgid_plural "{0} found {1} deleted navmeshes."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{0} hittade {1} raderad navmesh."
+msgstr[1] "{0} hittade {1} raderade navmeshes."
 
 #: src/gui/qt/back_up_load_order_dialog.cpp:67
 msgid "Back Up Load Order"
@@ -1085,12 +1125,16 @@ msgid ""
 "You have not yet applied or cancelled your metadata edits. Are you sure you "
 "want to quit?"
 msgstr ""
+"Du har ännu inte verkställt eller avbrutit dina ändringar av metadata. Är du "
+"säker på att du vill avsluta?"
 
 #: src/gui/qt/main_window.cpp:1391
 msgid ""
 "You have not yet applied or cancelled your sorted load order. Are you sure "
 "you want to quit?"
 msgstr ""
+"Du har ännu inte tillämpat eller avbrutit din sorterade laddningsordning. Är "
+"du säker på att du vill avsluta?"
 
 #: src/gui/qt/main_window.cpp:1505 src/gui/qt/main_window.cpp:1543
 #: src/gui/qt/restore_load_order_dialog.cpp:222
