@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.2\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-22 14:14+0000\n"
+"POT-Creation-Date: 2026-12-28 19:27+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -188,18 +188,18 @@ msgstr ""
 msgid "Unknown Edge Type"
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:418
+#: crates/loot-rs/src/game/mod.rs:407
 #, rust-format
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
 "on \"{0}\", which is not installed."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:502
+#: crates/loot-rs/src/game/mod.rs:491
 msgid "You have not sorted your load order this session."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:581
+#: crates/loot-rs/src/game/mod.rs:570
 #, rust-format
 msgid ""
 "An error occurred while parsing the metadata list(s): {0}.\n"
@@ -207,7 +207,7 @@ msgid ""
 "Try updating your masterlist to resolve the error."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:614
+#: crates/loot-rs/src/game/mod.rs:603
 #, rust-format
 msgid ""
 "An error occurred while parsing your userlist: {0}.\n"
@@ -221,7 +221,7 @@ msgid ""
 "({1})."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:656
+#: crates/loot-rs/src/game/mod.rs:645
 #, rust-format
 msgid ""
 "The group \"{0}\" has been removed from the masterlist but was referenced by "
@@ -229,7 +229,7 @@ msgid ""
 "group."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:695
+#: crates/loot-rs/src/game/mod.rs:684
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -237,23 +237,23 @@ msgid ""
 "include the \"(Recovered)\" suffix in their names."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1035
+#: crates/loot-rs/src/game/mod.rs:1024
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1183
+#: crates/loot-rs/src/game/mod.rs:1172
 #, rust-format
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1210
+#: crates/loot-rs/src/game/mod.rs:1199
 #, rust-format
 msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1222
+#: crates/loot-rs/src/game/mod.rs:1211
 #, rust-format
 msgid "The group \"{0}\" does not exist."
 msgstr ""

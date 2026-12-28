@@ -291,15 +291,6 @@ dependencies = [
 
 [[package]]
 name = "dirs"
-version = "6.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c3e8aa94d75141228480295a7d0e7feb620b1a5ad9f12bc40be62411e38cce4e"
-dependencies = [
- "dirs-sys",
-]
-
-[[package]]
-name = "dirs"
 version = "7.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8d57d423b3c82e89b9a24ca3091fee61f456a26edbd28d26c65906f4bc1dcd8f"
@@ -566,19 +557,19 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
 name = "libloadorder"
-version = "18.8.2"
+version = "18.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f954bf837e054963beea549a85e2161ead8c45cb5535ac8057e68d967daa9458"
+checksum = "b26860d3619e4f77ffa39033f50f80830793ff6b5aa7514462e3236563e26473"
 dependencies = [
- "dirs 6.0.0",
+ "dirs",
  "encoding_rs",
  "esplugin",
  "keyvalues-parser",
  "rayon",
  "rust-ini",
  "unicase",
- "windows-result 0.4.1",
- "windows-sys 0.61.2",
+ "windows-result",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
@@ -660,7 +651,7 @@ name = "loot-rs"
 version = "0.29.2"
 dependencies = [
  "array-parameterized-test",
- "dirs 7.0.0",
+ "dirs",
  "encoding_rs",
  "formatx",
  "jiff",
@@ -678,7 +669,7 @@ dependencies = [
  "unicase",
  "walkdir",
  "windows-registry",
- "windows-result 0.101.0",
+ "windows-result",
  "windows-strings",
  "windows-sys 0.101.0",
  "zip",
@@ -1270,17 +1261,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "12fbe4d85e19fcacc2735a3585205c4fb144b6a434db14d4c17919f2caca2ae7"
 dependencies = [
  "windows-link 0.101.0",
- "windows-result 0.101.0",
+ "windows-result",
  "windows-strings",
-]
-
-[[package]]
-name = "windows-result"
-version = "0.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5"
-dependencies = [
- "windows-link 0.2.1",
 ]
 
 [[package]]

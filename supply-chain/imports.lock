@@ -41,8 +41,8 @@ when = "2026-10-16"
 trusted-publisher = "github:rust-lang/libc"
 
 [[publisher.libloadorder]]
-version = "18.8.2"
-when = "2026-05-04"
+version = "18.9.0"
+when = "2026-12-28"
 trusted-publisher = "github:Ortham/libloadorder"
 
 [[publisher.libloot]]
@@ -79,13 +79,6 @@ user-name = "Kenny Kerr"
 [[publisher.windows-registry]]
 version = "0.101.0"
 when = "2026-11-30"
-user-id = 64539
-user-login = "kennykerr"
-user-name = "Kenny Kerr"
-
-[[publisher.windows-result]]
-version = "0.4.1"
-when = "2025-10-06"
 user-id = 64539
 user-login = "kennykerr"
 user-name = "Kenny Kerr"
