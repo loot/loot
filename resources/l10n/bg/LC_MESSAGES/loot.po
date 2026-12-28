@@ -7,17 +7,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.22.5\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-22 14:14+0000\n"
-"PO-Revision-Date: 2026-10-29 17:22+0000\n"
+"POT-Creation-Date: 2026-12-28 19:29+0000\n"
+"PO-Revision-Date: 2026-12-28 20:10+0000\n"
 "Last-Translator: Georgi Georgiev <racerbg@users.noreply.hosted.weblate.org>\n"
-"Language-Team: Bulgarian <https://hosted.weblate.org/projects/loot/loot/bg/"
-">\n"
+"Language-Team: Bulgarian <https://hosted.weblate.org/projects/loot/loot/bg/>"
+"\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: crates/loot-rs/src/backups.rs:65
 msgid "Automatic Load Order Backup"
@@ -29,17 +29,17 @@ msgstr "Автоматично съхранение на реда за заре�
 #. ID or its download date, formatted as YYYY-MM-DD.
 #: crates/loot-rs/src/metadata_revision.rs:44
 msgid "{0} (edited)"
-msgstr ""
+msgstr "{0} (редактиран)"
 
-#: crates/loot-rs/src/plugin_item.rs:108
+#: crates/loot-rs/src/plugin_item.rs:109
 msgid "Location"
 msgstr "Местоположение"
 
-#: crates/loot-rs/src/plugin_item.rs:112
+#: crates/loot-rs/src/plugin_item.rs:113
 msgid "Location {0}"
 msgstr "Местоположение {0}"
 
-#: crates/loot-rs/src/plugin_item.rs:271
+#: crates/loot-rs/src/plugin_item.rs:276
 msgid "\"{0}\" contains a condition that could not be evaluated. Details: {1}"
 msgstr "„{0}“ съдържа условие, което не може да бъде оценено. Детайли: {1}"
 
@@ -96,7 +96,7 @@ msgid ""
 "migrated! You can check your LOOTDebugLog.txt (you can get to it through the "
 "File menu) for more information."
 msgstr ""
-"Връзката към хранилището и настройките на Вашия основен каталожен списък не "
+"Връзката към хранилището и настройките на вашия основен каталожен списък не "
 "могат да бъдат преместени! Вижте „LOOTDebugLog.txt“ (през главното меню) за "
 "повече информация."
 
@@ -106,7 +106,7 @@ msgid ""
 "You can check your LOOTDebugLog.txt (you can get to it through the File "
 "menu) for more information."
 msgstr ""
-"Връзката към хранилището и настройките на Вашия основен списък не могат да "
+"Връзката към хранилището и настройките на вашия основен списък не могат да "
 "бъдат преместени! Вижте „LOOTDebugLog.txt“ (през главното меню) за повече "
 "информация."
 
@@ -114,98 +114,100 @@ msgstr ""
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:53
 msgid "Hardcoded"
-msgstr ""
+msgstr "Твърдо кодирана"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:56
 msgid "Master Flag"
-msgstr ""
+msgstr "Основен флаг"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:59
 msgid "Master"
-msgstr ""
+msgstr "Основна"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:62
 msgid "Masterlist Requirement"
-msgstr ""
+msgstr "Основен списък: Изисквания"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:65
 msgid "User Requirement"
-msgstr ""
+msgstr "Потребителски: Изисквания"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:68
 msgid "Masterlist Load After"
-msgstr ""
+msgstr "Основен списък: Зареди след"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:71
 msgid "User Load After"
-msgstr ""
+msgstr "Потребителски: Зареди след"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:74
 msgid "Masterlist Group"
-msgstr ""
+msgstr "Група от основния списък"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:77
 msgid "User Group"
-msgstr ""
+msgstr "Потребителска група"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:80
 msgid "Record Overlap"
-msgstr ""
+msgstr "Застъпване на запис"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:83
 msgid "Asset Overlap"
-msgstr ""
+msgstr "Застъпване на ресурси"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:86
 msgid "Tie Break"
-msgstr ""
+msgstr "Разрешаване на равенство"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:89
 msgid "Blueprint Master"
-msgstr ""
+msgstr "Основна чертожна"
 
 #. translators: This is the descriptive name for an unrecognised type of
 #. interaction that appears within a cyclic interaction
 #. error message.
 #: crates/loot-rs/src/game/helpers.rs:93
 msgid "Unknown Edge Type"
-msgstr ""
+msgstr "Неизвестен тип връзка"
 
-#: crates/loot-rs/src/game/mod.rs:418
+#: crates/loot-rs/src/game/mod.rs:407
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
 "on \"{0}\", which is not installed."
 msgstr ""
+"Сортирането е неуспешно, защото има поне една инсталирана приставка, която "
+"зависи от неинсталираната „{0}“."
 
-#: crates/loot-rs/src/game/mod.rs:502
+#: crates/loot-rs/src/game/mod.rs:491
 msgid "You have not sorted your load order this session."
 msgstr "Редът за зареждане не е сортиран по време на тази сесия."
 
-#: crates/loot-rs/src/game/mod.rs:581
+#: crates/loot-rs/src/game/mod.rs:570
 msgid ""
 "An error occurred while parsing the metadata list(s): {0}.\n"
 "\n"
@@ -215,7 +217,7 @@ msgstr ""
 "\n"
 "Моля, обновете основния списък за да поправите грешката."
 
-#: crates/loot-rs/src/game/mod.rs:614
+#: crates/loot-rs/src/game/mod.rs:603
 msgid ""
 "An error occurred while parsing your userlist: {0}.\n"
 "\n"
@@ -230,14 +232,14 @@ msgstr ""
 "Възникна грешка, по време на разбора на потребителския списък: {0}\n"
 "\n"
 "Причината може да е в обновяване на LOOT, което е променило техния "
-"синтаксис. Добавените метаданни трябва да бъдат обновени ръчно.\n"
+"синтаксис. Потребителските метаданни трябва да бъдат обновени ръчно.\n"
 "\n"
 "За да го направите, изберете „Папка с данни на LOOT“ в падащото меню „Файл“, "
 "след това отворете файла „userlist.yaml“ в папката на играта. Може да "
 "редактирате метаданните, съобразно [документацията за синтаксиса на "
 "метаданните]({1})."
 
-#: crates/loot-rs/src/game/mod.rs:656
+#: crates/loot-rs/src/game/mod.rs:645
 msgid ""
 "The group \"{0}\" has been removed from the masterlist but was referenced by "
 "user metadata. It has been renamed to \"{1}\" and reintroduced as a user "
@@ -247,7 +249,7 @@ msgstr ""
 "имат препратка към нея. Преименувана е на „{1}“ и е въведена отново като "
 "потребителска група."
 
-#: crates/loot-rs/src/game/mod.rs:695
+#: crates/loot-rs/src/game/mod.rs:684
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -259,7 +261,7 @@ msgstr ""
 "засегнатите приставки към групи от основния списък или преименувайте "
 "потребителските групи, така че да не включват „(Възстановени)“ в имената си."
 
-#: crates/loot-rs/src/game/mod.rs:1035
+#: crates/loot-rs/src/game/mod.rs:1024
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
@@ -267,15 +269,15 @@ msgstr ""
 "Зареждането на текущия ред за зареждане е неуспешно, показаната информация "
 "може да е невалидна."
 
-#: crates/loot-rs/src/game/mod.rs:1183
+#: crates/loot-rs/src/game/mod.rs:1172
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr "LOOT установи, че „{0}“ е невалиден и ще бъде игнориран."
 
-#: crates/loot-rs/src/game/mod.rs:1210
+#: crates/loot-rs/src/game/mod.rs:1199
 msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
 msgstr "Установено е циклично взаимодействие между „{0}“ и „{1}“: {2}"
 
-#: crates/loot-rs/src/game/mod.rs:1222
+#: crates/loot-rs/src/game/mod.rs:1211
 msgid "The group \"{0}\" does not exist."
 msgstr "Групата „{0}“ не съществува."
 
@@ -306,6 +308,9 @@ msgid ""
 "This can cause issues in-game, and sorting will fail while this plugin is "
 "installed."
 msgstr ""
+"Тази приставка е малка основна и изисква неосновната „{0}“. Това може да "
+"причини проблеми в играта и сортирането ще е неуспешно, докато тази "
+"приставка е инсталирана."
 
 #: crates/loot-rs/src/game/validation/messages.rs:165
 msgid ""
@@ -313,6 +318,9 @@ msgid ""
 "This can cause issues in-game, and sorting will fail while this plugin is "
 "installed."
 msgstr ""
+"Тази приставка е лека основна и изисква неосновната „{0}“. Това може да "
+"причини проблеми в играта и сортирането ще е неуспешно, докато тази "
+"приставка е инсталирана."
 
 #: crates/loot-rs/src/game/validation/messages.rs:187
 msgid ""
@@ -320,9 +328,9 @@ msgid ""
 "an ESL plugin. Using this plugin will cause irreversible damage to your game "
 "saves."
 msgstr ""
-"Тази приставка съдържа записи, които имат „FormID“, извън валидния диапазон "
-"на ESL приставките. Използването на тази приставка може да причини "
-"непоправими щети на Вашите записи."
+"Тази приставка съдържа записи, които имат FormID, извън валидния диапазон на "
+"ESL приставките. Използването на тази приставка може да причини непоправими "
+"щети на вашите записи."
 
 #: crates/loot-rs/src/game/validation/messages.rs:201
 msgid ""
@@ -330,9 +338,9 @@ msgid ""
 "medium plugin. Using this plugin will cause irreversible damage to your game "
 "saves."
 msgstr ""
-"Тази приставка съдържа записи, които имат „FormID“, извън валидния диапазон "
-"на междинните приставки. Използването на тази приставка може да причини "
-"непоправими щети на Вашите записи."
+"Тази приставка съдържа записи, които имат FormID, извън валидния диапазон на "
+"средните приставки. Използването на тази приставка може да причини "
+"непоправими щети на вашите записи."
 
 #: crates/loot-rs/src/game/validation/messages.rs:215
 msgid ""
@@ -340,19 +348,23 @@ msgid ""
 "cause irreversible damage to your game saves."
 msgstr ""
 "Тази приставка ще добави нови записи. Използването на тази приставка може да "
-"причини непоправими щети на Вашите записи."
+"причини непоправими щети на вашите записи."
 
 #: crates/loot-rs/src/game/validation/messages.rs:233
 msgid ""
 "\"{0}\" is a light master, but {1} seems to be missing. Please ensure you "
 "have correctly installed {1} and all its requirements."
 msgstr ""
+"„{0}“ е лека основна приставка, но {1} изглежда липсва. Моля, убедете се, че "
+"сте инсталирали правилно {1} и всички необходими изисквания."
 
 #: crates/loot-rs/src/game/validation/messages.rs:238
 msgid ""
 "\"{0}\" is a light plugin, but {1} seems to be missing. Please ensure you "
 "have correctly installed {1} and all its requirements."
 msgstr ""
+"„{0}“ е лека приставка, но {1} изглежда липсва. Моля, убедете се, че сте "
+"инсталирали правилно {1} и всички необходими изисквания."
 
 #: crates/loot-rs/src/game/validation/messages.rs:258
 msgid ""
@@ -367,12 +379,16 @@ msgid ""
 "\"{0}\" is flagged as a light master, but the game does not support such "
 "plugins, and will load it as a full master."
 msgstr ""
+"„{0}“ е маркирана като лека основна приставка, но играта не поддържа такива "
+"приставки и ще я зареди като пълна основна."
 
 #: crates/loot-rs/src/game/validation/messages.rs:276
 msgid ""
 "\"{0}\" is flagged as a light plugin, but the game does not support such "
 "plugins, and will load it as a full plugin."
 msgstr ""
+"„{0}“ е маркирана като лека приставка, но играта не поддържа такива "
+"приставки и ще я зареди като пълна."
 
 #: crates/loot-rs/src/game/validation/messages.rs:298
 msgid ""
@@ -438,7 +454,7 @@ msgstr "Тази приставка има етикети на „Bash“, ко�
 
 #: crates/loot-rs/src/game/validation/messages.rs:444
 msgid "You have {0} active full plugins but the game only supports up to {1}."
-msgstr "Активни са {0} обикновени приставки, но играта поддържа само до {1}."
+msgstr "Активни са {0} пълни приставки, но играта поддържа само до {1}."
 
 #: crates/loot-rs/src/game/validation/messages.rs:450
 msgid "You have {0} active plugins but the game only supports up to {1}."
@@ -450,21 +466,21 @@ msgid ""
 "damage to your game."
 msgstr ""
 "Не стартирайте „Morrowind“ без MWSE, защото това може да причини сериозни "
-"щети на Вашата игра."
+"щети на вашата игра."
 
 #: crates/loot-rs/src/game/validation/messages.rs:489
 msgid "You have {0} active small plugin but the game only supports up to {1}."
 msgid_plural ""
 "You have {0} active small plugins but the game only supports up to {1}."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Имате {0} активна малка приставка, но играта поддържа до {1}."
+msgstr[1] "Имате {0} активни малки приставки, но играта поддържа до {1}."
 
 #: crates/loot-rs/src/game/validation/messages.rs:495
 msgid "You have {0} active light plugin but the game only supports up to {1}."
 msgid_plural ""
 "You have {0} active light plugins but the game only supports up to {1}."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Имате {0} активна лека приставка, но играта поддържа до {1}."
+msgstr[1] "Имате {0} активни леки приставки, но играта поддържа до {1}."
 
 #: crates/loot-rs/src/game/validation/messages.rs:525
 msgid ""
@@ -475,7 +491,13 @@ msgid_plural ""
 "index. Deactivate a full plugin or your small plugins to avoid potential "
 "issues."
 msgstr[0] ""
+"Имате пълна приставка и {0} малка приставка, които споделят индекса FE на "
+"реда за зареждане. Изключете пълна приставка или малката приставка, за да "
+"избегнете потенциални проблеми."
 msgstr[1] ""
+"Имате пълна приставка и {0} малки приставки, които споделят индекса FE на "
+"реда за зареждане. Изключете пълна приставка или малките приставки, за да "
+"избегнете потенциални проблеми."
 
 #: crates/loot-rs/src/game/validation/messages.rs:531
 msgid ""
@@ -486,12 +508,18 @@ msgid_plural ""
 "index. Deactivate a full plugin or your light plugins to avoid potential "
 "issues."
 msgstr[0] ""
+"Имате пълна приставка и {0} лека приставка, които споделят индекса FE на "
+"реда за зареждане. Изключете една пълна приставка или леката приставка, за "
+"да избегнете потенциални проблеми."
 msgstr[1] ""
+"Имате пълна приставка и {0} леки приставки, които споделят индекса FE на "
+"реда за зареждане. Изключете една пълна приставка или леките приставки, за "
+"да избегнете потенциални проблеми."
 
 #: crates/loot-rs/src/game/validation/messages.rs:554
 msgid ""
 "You have {0} active medium plugins but the game only supports up to {1}."
-msgstr "Активни са {0} междинни приставки, но играта поддържа само до {1}."
+msgstr "Активни са {0} средни приставки, но играта поддържа само до {1}."
 
 #: crates/loot-rs/src/game/validation/messages.rs:575
 msgid ""
@@ -499,9 +527,9 @@ msgid ""
 "order index. Deactivate a full plugin or all your medium plugins to avoid "
 "potential issues."
 msgstr ""
-"Имате обикновена приставка и поне една междинна, споделящи индекса FD на "
-"реда за зареждане. Изключете обикновената приставка или всички междинни за "
-"да избегнете потенциални проблеми."
+"Имате пълна приставка и поне една средна, споделящи индекса FD на реда за "
+"зареждане. Изключете пълната приставка или всички средни за да избегнете "
+"потенциални проблеми."
 
 #. translators: The placeholder is for the current game's name.
 #: crates/loot-rs/src/game/validation/messages.rs:586
@@ -542,8 +570,8 @@ msgstr[1] "{0} изтрити връзки"
 #: crates/loot-rs/src/game/validation/messages.rs:637
 msgid "{0} deleted navmesh"
 msgid_plural "{0} deleted navmeshes"
-msgstr[0] "{0} изтрит навигационен обект"
-msgstr[1] "{0} изтрити навигационни обекта"
+msgstr[0] "{0} изтрита навигационна мрежа"
+msgstr[1] "{0} изтрити навигационни мрежи"
 
 #: crates/loot-rs/src/game/validation/messages.rs:643
 msgid "{0} found {1}, {2} and {3}."
@@ -562,20 +590,20 @@ msgstr "„{0}“ намери {1} и {2}."
 #: crates/loot-rs/src/game/validation/messages.rs:675
 msgid "{0} found {1} ITM record."
 msgid_plural "{0} found {1} ITM records."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "„{0}“ намери {1} ITM запис."
+msgstr[1] "„{0}“ намери {1} ITM записа."
 
 #: crates/loot-rs/src/game/validation/messages.rs:685
 msgid "{0} found {1} deleted reference."
 msgid_plural "{0} found {1} deleted references."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "„{0}“ намери {1} изтрита връзка."
+msgstr[1] "„{0}“ намери {1} изтрити връзки."
 
 #: crates/loot-rs/src/game/validation/messages.rs:695
 msgid "{0} found {1} deleted navmesh."
 msgid_plural "{0} found {1} deleted navmeshes."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "„{0}“ намери {1} изтрита навигационна мрежа."
+msgstr[1] "„{0}“ намери {1} изтрити навигационни мрежи."
 
 #: src/gui/qt/back_up_load_order_dialog.cpp:67
 msgid "Back Up Load Order"
@@ -676,7 +704,7 @@ msgstr "Покажи само приставките с метаданни „З
 
 #: src/gui/qt/filters_widget.cpp:309
 msgid "Show only plugins with load after user metadata"
-msgstr "Покажи само приставките с добавени метаданни „Зареди след“"
+msgstr "Покажи само приставките с потребителски метаданни „Зареди след“"
 
 #: src/gui/qt/filters_widget.cpp:311
 msgid "Show only plugins without load order metadata"
@@ -760,11 +788,11 @@ msgstr "Активни приставки"
 
 #: src/gui/qt/general_info_card.cpp:252
 msgid "Active Full Plugins"
-msgstr "Активни обикновени приставки"
+msgstr "Активни пълни приставки"
 
 #: src/gui/qt/general_info_card.cpp:253
 msgid "Active Medium Plugins"
-msgstr "Активни междинни приставки"
+msgstr "Активни средни приставки"
 
 #: src/gui/qt/general_info_card.cpp:255
 msgid "Dirty Plugins"
@@ -934,7 +962,7 @@ msgstr "&Поправи реда за зареждане"
 #. translators: This string is an action in the Game menu.
 #: src/gui/qt/main_window.cpp:881
 msgid "Clear All &User Metadata…"
-msgstr "&Изчисти всички добавени метаданни…"
+msgstr "&Изчисти всички потребителски метаданни…"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
@@ -970,7 +998,7 @@ msgstr "Пока&жи индивидуалните скрити съобщени
 #. translators: This string is an action in the Plugin menu.
 #: src/gui/qt/main_window.cpp:898
 msgid "Clear &User Metadata…"
-msgstr "&Изчисти добавените метаданни…"
+msgstr "&Изчисти потребителските метаданни…"
 
 #. translators: The mnemonic in this string shouldn't conflict with other
 #. menus or sidebar sections.
@@ -1077,12 +1105,16 @@ msgid ""
 "You have not yet applied or cancelled your metadata edits. Are you sure you "
 "want to quit?"
 msgstr ""
+"Все още не сте приложили или прекратили редакциите на метаданните. Сигурни "
+"ли сте, че искате да излезете?"
 
 #: src/gui/qt/main_window.cpp:1391
 msgid ""
 "You have not yet applied or cancelled your sorted load order. Are you sure "
 "you want to quit?"
 msgstr ""
+"Все още не сте приложили или прекратили сортирането на реда за зареждане. "
+"Сигурни ли сте, че искате да излезете?"
 
 #: src/gui/qt/main_window.cpp:1505 src/gui/qt/main_window.cpp:1543
 #: src/gui/qt/restore_load_order_dialog.cpp:222
@@ -1170,12 +1202,12 @@ msgid ""
 "Are you sure you want to clear all existing user-added metadata from all "
 "plugins?"
 msgstr ""
-"Сигурни ли сте, че искате да изчистите съществуващите добавени метаданни от "
-"всички приставки?"
+"Сигурни ли сте, че искате да изчистите съществуващите потребителски "
+"метаданни от всички приставки?"
 
 #: src/gui/qt/main_window.cpp:1946
 msgid "All user-added metadata has been cleared."
-msgstr "Всички добавени метаданни бяха изчистени."
+msgstr "Всички потребителски метаданни бяха изчистени."
 
 #: src/gui/qt/main_window.cpp:1959
 msgid ""
@@ -1205,13 +1237,13 @@ msgstr "Съдържанието на „{0}“ е копирано в клип�
 msgid ""
 "Are you sure you want to clear all existing user-added metadata from \"{0}\"?"
 msgstr ""
-"Сигурни ли сте, че искате да изчистите съществуващите добавени метаданни от "
-"„{0}“?"
+"Сигурни ли сте, че искате да изчистите съществуващите потребителски "
+"метаданни от „{0}“?"
 
 #: src/gui/qt/main_window.cpp:2117
 #, c++-format
 msgid "The user-added metadata for \"{0}\" has been cleared."
-msgstr "Добавените метаданни на „{0}“ бяха изчистени."
+msgstr "Потребителските метаданни на „{0}“ бяха изчистени."
 
 #: src/gui/qt/main_window.cpp:2198
 #, c++-format
@@ -1336,7 +1368,7 @@ msgstr "Основна чертожна приставка"
 
 #: src/gui/qt/plugin_card.cpp:277
 msgid "Medium Plugin"
-msgstr "Междинна приставка"
+msgstr "Средна приставка"
 
 #: src/gui/qt/plugin_card.cpp:278
 msgid "Empty Plugin"
@@ -1348,7 +1380,7 @@ msgstr "Зарежда архив"
 
 #: src/gui/qt/plugin_card.cpp:280 src/gui/qt/plugin_item_model.cpp:320
 msgid "Has User Metadata"
-msgstr "Има добавени метаданни"
+msgstr "Има потребителски метаданни"
 
 #: src/gui/qt/plugin_card.cpp:283
 #: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:202
@@ -1501,7 +1533,7 @@ msgstr "Групата вече съществува!"
 
 #: src/gui/qt/groups_editor/node.cpp:240
 msgid "Only user groups can be removed!"
-msgstr "Само добавените групи могат да бъдат премахнати!"
+msgstr "Само потребителските групи могат да бъдат премахнати!"
 
 #: src/gui/qt/groups_editor/node.cpp:245
 msgid "A group that is not empty cannot be removed!"
@@ -1547,7 +1579,7 @@ msgstr "Местоположения"
 
 #: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:259
 msgid "This tab contains user metadata."
-msgstr "Този раздел съдържа добавени метаданни."
+msgstr "Този раздел съдържа потребителски метаданни."
 
 #: src/gui/qt/plugin_editor/table_tabs.cpp:277
 msgid "Add new row"
@@ -1579,7 +1611,7 @@ msgstr "Изтрити връзки"
 
 #: src/gui/qt/plugin_editor/models/cleaning_data_table_model.cpp:91
 msgid "Deleted Navmeshes"
-msgstr "Изтрити навигационни обекти"
+msgstr "Изтрити навигационни мрежи"
 
 #: src/gui/qt/plugin_editor/models/cleaning_data_table_model.cpp:93
 msgid "Cleaning Utility"

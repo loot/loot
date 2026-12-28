@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.24.1\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-22 14:14+0000\n"
+"POT-Creation-Date: 2026-12-28 19:29+0000\n"
 "PO-Revision-Date: 2026-04-22 15:55+0000\n"
 "Last-Translator: pStyl3 <qp-git@pm.me>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/loot/loot/ta/>\n"
@@ -30,15 +30,15 @@ msgstr "தானியங்கி சுமை ஆர்டர் காப்
 msgid "{0} (edited)"
 msgstr ""
 
-#: crates/loot-rs/src/plugin_item.rs:108
+#: crates/loot-rs/src/plugin_item.rs:109
 msgid "Location"
 msgstr "இடம்"
 
-#: crates/loot-rs/src/plugin_item.rs:112
+#: crates/loot-rs/src/plugin_item.rs:113
 msgid "Location {0}"
 msgstr "இடம் {0}"
 
-#: crates/loot-rs/src/plugin_item.rs:271
+#: crates/loot-rs/src/plugin_item.rs:276
 msgid "\"{0}\" contains a condition that could not be evaluated. Details: {1}"
 msgstr "\"{0}\" மதிப்பிட முடியாத ஒரு நிபந்தனையைக் கொண்டுள்ளது. விவரங்கள்: {1}"
 
@@ -194,17 +194,17 @@ msgstr ""
 msgid "Unknown Edge Type"
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:418
+#: crates/loot-rs/src/game/mod.rs:407
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
 "on \"{0}\", which is not installed."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:502
+#: crates/loot-rs/src/game/mod.rs:491
 msgid "You have not sorted your load order this session."
 msgstr "இந்த அமர்வில் உங்கள் சுமை வரிசையை நீங்கள் வரிசைப்படுத்தவில்லை."
 
-#: crates/loot-rs/src/game/mod.rs:581
+#: crates/loot-rs/src/game/mod.rs:570
 msgid ""
 "An error occurred while parsing the metadata list(s): {0}.\n"
 "\n"
@@ -214,7 +214,7 @@ msgstr ""
 "\n"
 "பிழையைத் தீர்க்க உங்கள் மாச்டர்லிச்ட்டைப் புதுப்பிக்க முயற்சிக்கவும்."
 
-#: crates/loot-rs/src/game/mod.rs:614
+#: crates/loot-rs/src/game/mod.rs:603
 msgid ""
 "An error occurred while parsing your userlist: {0}.\n"
 "\n"
@@ -236,14 +236,14 @@ msgstr ""
 "கோப்பைத் திறக்கவும். [மெட்டாடேட்டா தொடரியல் ஆவணங்கள்]({1}) உதவியுடன் அதில் உள்ள "
 "மெட்டாடேட்டாவை நீங்கள் திருத்தலாம்."
 
-#: crates/loot-rs/src/game/mod.rs:656
+#: crates/loot-rs/src/game/mod.rs:645
 msgid ""
 "The group \"{0}\" has been removed from the masterlist but was referenced by "
 "user metadata. It has been renamed to \"{1}\" and reintroduced as a user "
 "group."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:695
+#: crates/loot-rs/src/game/mod.rs:684
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -251,21 +251,21 @@ msgid ""
 "include the \"(Recovered)\" suffix in their names."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1035
+#: crates/loot-rs/src/game/mod.rs:1024
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
 msgstr "தற்போதைய சுமை வரிசையை ஏற்றுவதில் தோல்வி, காட்டப்படும் தகவல்கள் தவறாக இருக்கலாம்."
 
-#: crates/loot-rs/src/game/mod.rs:1183
+#: crates/loot-rs/src/game/mod.rs:1172
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr "\"{0}\" தவறானது, இப்போது அதைப் புறக்கணிக்கிறது என்று கொள்ளை கண்டறிந்துள்ளது."
 
-#: crates/loot-rs/src/game/mod.rs:1210
+#: crates/loot-rs/src/game/mod.rs:1199
 msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
 msgstr "\"{0}\" மற்றும் \"{1}\" க்கு இடையில் கண்டறியப்பட்ட சுழற்சி தொடர்பு: {2}"
 
-#: crates/loot-rs/src/game/mod.rs:1222
+#: crates/loot-rs/src/game/mod.rs:1211
 msgid "The group \"{0}\" does not exist."
 msgstr "\"{0}\" குழு இல்லை."
 
