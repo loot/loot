@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: LOOT 0.22.5\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
 "POT-Creation-Date: 2026-12-22 14:14+0000\n"
-"PO-Revision-Date: 2026-12-28 14:51+0000\n"
+"PO-Revision-Date: 2026-12-28 19:39+0000\n"
 "Last-Translator: Georgi Georgiev <racerbg@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/loot/loot/bg/>"
 "\n"
@@ -114,92 +114,94 @@ msgstr ""
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:53
 msgid "Hardcoded"
-msgstr ""
+msgstr "Твърдо кодирана"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:56
 msgid "Master Flag"
-msgstr ""
+msgstr "Основен флаг"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:59
 msgid "Master"
-msgstr ""
+msgstr "Основна"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:62
 msgid "Masterlist Requirement"
-msgstr ""
+msgstr "Изискване от основния списък"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:65
 msgid "User Requirement"
-msgstr ""
+msgstr "Потребителско изискване"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:68
 msgid "Masterlist Load After"
-msgstr ""
+msgstr "Основен списък: Зареди след"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:71
 msgid "User Load After"
-msgstr ""
+msgstr "Потребител: Зареди след"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:74
 msgid "Masterlist Group"
-msgstr ""
+msgstr "Група от основния списък"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:77
 msgid "User Group"
-msgstr ""
+msgstr "Потребителска група"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:80
 msgid "Record Overlap"
-msgstr ""
+msgstr "Застъпване на запис"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:83
 msgid "Asset Overlap"
-msgstr ""
+msgstr "Застъпване на ресурси"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:86
 msgid "Tie Break"
-msgstr ""
+msgstr "Разрешаване на равенство"
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
 #: crates/loot-rs/src/game/helpers.rs:89
 msgid "Blueprint Master"
-msgstr ""
+msgstr "Основна чертожна"
 
 #. translators: This is the descriptive name for an unrecognised type of
 #. interaction that appears within a cyclic interaction
 #. error message.
 #: crates/loot-rs/src/game/helpers.rs:93
 msgid "Unknown Edge Type"
-msgstr ""
+msgstr "Неизвестен тип връзка"
 
 #: crates/loot-rs/src/game/mod.rs:418
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
 "on \"{0}\", which is not installed."
 msgstr ""
+"Сортирането е неуспешно, защото има поне една инсталирана приставка, която "
+"зависи от неинсталираната „{0}“."
 
 #: crates/loot-rs/src/game/mod.rs:502
 msgid "You have not sorted your load order this session."
@@ -306,6 +308,9 @@ msgid ""
 "This can cause issues in-game, and sorting will fail while this plugin is "
 "installed."
 msgstr ""
+"Тази приставка е малка основна и изисква неосновната „{0}“. Това може да "
+"причини проблеми в играта и сортирането ще е неуспешно, докато тази "
+"приставка е инсталирана."
 
 #: crates/loot-rs/src/game/validation/messages.rs:165
 msgid ""
@@ -313,6 +318,9 @@ msgid ""
 "This can cause issues in-game, and sorting will fail while this plugin is "
 "installed."
 msgstr ""
+"Тази приставка е лека основна и изисква неосновната „{0}“. Това може да "
+"причини проблеми в играта и сортирането ще е неуспешно, докато тази "
+"приставка е инсталирана."
 
 #: crates/loot-rs/src/game/validation/messages.rs:187
 msgid ""
@@ -347,12 +355,16 @@ msgid ""
 "\"{0}\" is a light master, but {1} seems to be missing. Please ensure you "
 "have correctly installed {1} and all its requirements."
 msgstr ""
+"„{0}“ е лека основна приставка, но {1} изглежда липсва. Моля, убедете се, че "
+"сте инсталирали правилно {1} и всички необходими изисквания."
 
 #: crates/loot-rs/src/game/validation/messages.rs:238
 msgid ""
 "\"{0}\" is a light plugin, but {1} seems to be missing. Please ensure you "
 "have correctly installed {1} and all its requirements."
 msgstr ""
+"„{0}“ е лека приставка, но {1} изглежда липсва. Моля, убедете се, че сте "
+"инсталирали правилно {1} и всички необходими изисквания."
 
 #: crates/loot-rs/src/game/validation/messages.rs:258
 msgid ""
@@ -367,12 +379,16 @@ msgid ""
 "\"{0}\" is flagged as a light master, but the game does not support such "
 "plugins, and will load it as a full master."
 msgstr ""
+"„{0}“ е маркирана като лека основна приставка, но играта не поддържа такива "
+"приставки и ще я зареди като пълна основна."
 
 #: crates/loot-rs/src/game/validation/messages.rs:276
 msgid ""
 "\"{0}\" is flagged as a light plugin, but the game does not support such "
 "plugins, and will load it as a full plugin."
 msgstr ""
+"„{0}“ е маркирана като лека приставка, но играта не поддържа такива "
+"приставки и ще я зареди като пълна."
 
 #: crates/loot-rs/src/game/validation/messages.rs:298
 msgid ""
@@ -456,15 +472,15 @@ msgstr ""
 msgid "You have {0} active small plugin but the game only supports up to {1}."
 msgid_plural ""
 "You have {0} active small plugins but the game only supports up to {1}."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Имате {0} активна малка приставка, но играта поддържа до {1}."
+msgstr[1] "Имате {0} активни малки приставки, но играта поддържа до {1}."
 
 #: crates/loot-rs/src/game/validation/messages.rs:495
 msgid "You have {0} active light plugin but the game only supports up to {1}."
 msgid_plural ""
 "You have {0} active light plugins but the game only supports up to {1}."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Имате {0} активна лека приставка, но играта поддържа до {1}."
+msgstr[1] "Имате {0} активни леки приставки, но играта поддържа до {1}."
 
 #: crates/loot-rs/src/game/validation/messages.rs:525
 msgid ""
