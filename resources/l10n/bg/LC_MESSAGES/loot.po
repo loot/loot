@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: LOOT 0.22.5\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
 "POT-Creation-Date: 2026-12-28 19:29+0000\n"
-"PO-Revision-Date: 2026-12-28 20:10+0000\n"
+"PO-Revision-Date: 2026-12-29 19:17+0000\n"
 "Last-Translator: Georgi Georgiev <racerbg@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/loot/loot/bg/>"
 "\n"
@@ -213,9 +213,9 @@ msgid ""
 "\n"
 "Try updating your masterlist to resolve the error."
 msgstr ""
-"Възникна грешка, по време на разбора на списъ(ка)ците с метаданни: {0}\n"
+"Възникна грешка по време на разбора на списъците с метаданни: {0}\n"
 "\n"
-"Моля, обновете основния списък за да поправите грешката."
+"Моля, обновете основния списък, за да поправите грешката."
 
 #: crates/loot-rs/src/game/mod.rs:603
 msgid ""
@@ -229,7 +229,7 @@ msgid ""
 "metadata it contains, with the help of the [metadata syntax documentation]"
 "({1})."
 msgstr ""
-"Възникна грешка, по време на разбора на потребителския списък: {0}\n"
+"Възникна грешка по време на разбора на потребителския списък: {0}\n"
 "\n"
 "Причината може да е в обновяване на LOOT, което е променило техния "
 "синтаксис. Потребителските метаданни трябва да бъдат обновени ръчно.\n"
@@ -308,8 +308,8 @@ msgid ""
 "This can cause issues in-game, and sorting will fail while this plugin is "
 "installed."
 msgstr ""
-"Тази приставка е малка основна и изисква неосновната „{0}“. Това може да "
-"причини проблеми в играта и сортирането ще е неуспешно, докато тази "
+"Тази приставка е малка основна и изисква неосновната приставка „{0}“. Това "
+"може да причини проблеми в играта и сортирането ще е неуспешно, докато тази "
 "приставка е инсталирана."
 
 #: crates/loot-rs/src/game/validation/messages.rs:165
@@ -318,8 +318,8 @@ msgid ""
 "This can cause issues in-game, and sorting will fail while this plugin is "
 "installed."
 msgstr ""
-"Тази приставка е лека основна и изисква неосновната „{0}“. Това може да "
-"причини проблеми в играта и сортирането ще е неуспешно, докато тази "
+"Тази приставка е лека основна и изисква неосновната приставка „{0}“. Това "
+"може да причини проблеми в играта и сортирането ще е неуспешно, докато тази "
 "приставка е инсталирана."
 
 #: crates/loot-rs/src/game/validation/messages.rs:187
@@ -492,12 +492,12 @@ msgid_plural ""
 "issues."
 msgstr[0] ""
 "Имате пълна приставка и {0} малка приставка, които споделят индекса FE на "
-"реда за зареждане. Изключете пълна приставка или малката приставка, за да "
-"избегнете потенциални проблеми."
+"реда за зареждане. Изключете една пълна приставка или малката приставка, за "
+"да избегнете потенциални проблеми."
 msgstr[1] ""
 "Имате пълна приставка и {0} малки приставки, които споделят индекса FE на "
-"реда за зареждане. Изключете пълна приставка или малките приставки, за да "
-"избегнете потенциални проблеми."
+"реда за зареждане. Изключете една пълна приставка или малките приставки, за "
+"да избегнете потенциални проблеми."
 
 #: crates/loot-rs/src/game/validation/messages.rs:531
 msgid ""
@@ -528,7 +528,7 @@ msgid ""
 "potential issues."
 msgstr ""
 "Имате пълна приставка и поне една средна, споделящи индекса FD на реда за "
-"зареждане. Изключете пълната приставка или всички средни за да избегнете "
+"зареждане. Изключете пълната приставка или всички средни, за да избегнете "
 "потенциални проблеми."
 
 #. translators: The placeholder is for the current game's name.
@@ -579,7 +579,7 @@ msgstr "„{0}“ намери {1}, {2} и {3}."
 
 #: crates/loot-rs/src/game/validation/messages.rs:650
 msgid "{0} found dirty edits."
-msgstr "{0} намерени мръсни редакции."
+msgstr "„{0}“ намери мръсни редакции."
 
 #: crates/loot-rs/src/game/validation/messages.rs:653
 #: crates/loot-rs/src/game/validation/messages.rs:660
@@ -1059,7 +1059,7 @@ msgstr "Изглежда това е първото стартиране на LO
 
 #: src/gui/qt/main_window.cpp:1319
 msgid "Here are some tips to help you get started with the interface."
-msgstr "Ето няколко съвета, които ще са Ви от полза."
+msgstr "Ето няколко съвета, които ще са ви от полза."
 
 #: src/gui/qt/main_window.cpp:1322
 msgid ""
@@ -1128,8 +1128,8 @@ msgid ""
 "Failed to sort plugins. Details may be provided in the General Information "
 "section."
 msgstr ""
-"Сортирането на приставките е неуспешно. За повече подробности, вижте раздела "
-"„Обща информация“."
+"Сортирането на приставките е неуспешно. За повече подробности вижте раздела „"
+"Обща информация“."
 
 #: src/gui/qt/main_window.cpp:1584
 msgid "Sorting made no changes to the load order."
@@ -1147,8 +1147,8 @@ msgstr ""
 "LOOT установи, че текущият ред за зареждане е неточен (възможно е играта да "
 "използва различен ред за зареждане).\n"
 "\n"
-"Изберете „Поправи реда за зареждане“ в падащото меню „Игра“ за да използвате "
-"текущия ред за зареждане."
+"Изберете „Поправи реда за зареждане“ в падащото меню „Игра“, за да "
+"използвате текущия ред за зареждане."
 
 #: src/gui/qt/main_window.cpp:1692
 msgid "Updating all masterlists…"
@@ -1161,7 +1161,7 @@ msgstr "Данните на LOOT са съхранени в: {0}"
 
 #: src/gui/qt/main_window.cpp:1729
 msgid "No backup has been created as LOOT has no data to backup."
-msgstr "В момента, LOOT няма данни за съхранение."
+msgstr "В момента LOOT няма данни за съхранение."
 
 #: src/gui/qt/main_window.cpp:1772
 msgid "The load order has been copied to the clipboard."
@@ -1188,9 +1188,9 @@ msgid ""
 "Edition). Do you wish to continue?"
 msgstr ""
 "Тази функция е за потребителите, използващи „Creation Kit“, чрез нея те "
-"могат да променят реда за зареждане. Обаче, всеки мод от „Steam Workshop“ "
-"трябва да бъде изтеглен отново от „Steam“ (не важи за „Skyrim Special "
-"Edition“). Искате ли да продължите?"
+"могат да променят реда за зареждане. Обаче всеки мод от „Steam Workshop“ "
+"трябва да бъде изтеглен отново от „Steam“ (не важи за „Skyrim Special Edition"
+"“). Искате ли да продължите?"
 
 #. translators: Notification text.
 #: src/gui/qt/main_window.cpp:1891
@@ -1293,7 +1293,7 @@ msgid ""
 "Auto-sort has been cancelled as there is at least one error message "
 "displayed."
 msgstr ""
-"Автоматичното сортиране е прекратено, поради поне едно съобщение за грешка."
+"Автоматичното сортиране е прекратено поради поне едно съобщение за грешка."
 
 #: src/gui/qt/main_window.cpp:2820
 msgid "No masterlist update was necessary."
@@ -1344,7 +1344,7 @@ msgstr "Източници:"
 #: src/gui/qt/plugin_card.cpp:142
 #, c++-format
 msgid "Verified clean by {0}"
-msgstr "Според „{0}“, приставката е чиста"
+msgstr "Според „{0}“ приставката е чиста"
 
 #: src/gui/qt/plugin_card.cpp:150
 msgid "Small Plugin"
@@ -1547,7 +1547,7 @@ msgstr "„{0}“ (групата не съществува)"
 #: src/gui/qt/plugin_editor/group_tab.cpp:100
 #: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:196
 msgid "Group"
-msgstr "Групирай"
+msgstr "Група"
 
 #: src/gui/qt/plugin_editor/plugin_editor_widget.cpp:197
 msgid "Load After"
@@ -1743,7 +1743,7 @@ msgstr "Източник на основния каталожен списък"
 
 #: src/gui/qt/settings/general_tab.cpp:184
 msgid "Display dialog when sorting makes no changes"
-msgstr "Диалогoв прозорец, когато няма промени по реда за зареждане"
+msgstr "Диалогов прозорец, когато няма промени по реда за зареждане"
 
 #: src/gui/qt/settings/general_tab.cpp:186
 msgid "Warn if the game's paths are in a case-sensitive filesystem"
@@ -1756,7 +1756,7 @@ msgstr "Резултатите се записват във файла „LOOTDe
 
 #: src/gui/qt/settings/general_tab.cpp:191
 msgid "A prelude source is required."
-msgstr "Изисква се източник на каталога."
+msgstr "Изисква се източник на основния каталожен списък."
 
 #: src/gui/qt/settings/general_tab.cpp:194
 msgid "Language changes will be applied after LOOT is restarted."
