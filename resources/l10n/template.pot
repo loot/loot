@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.2\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-28 19:27+0000\n"
+"POT-Creation-Date: 2026-12-28 19:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,16 +31,16 @@ msgstr ""
 msgid "{0} (edited)"
 msgstr ""
 
-#: crates/loot-rs/src/plugin_item.rs:108
+#: crates/loot-rs/src/plugin_item.rs:109
 msgid "Location"
 msgstr ""
 
-#: crates/loot-rs/src/plugin_item.rs:112
+#: crates/loot-rs/src/plugin_item.rs:113
 #, rust-format
 msgid "Location {0}"
 msgstr ""
 
-#: crates/loot-rs/src/plugin_item.rs:271
+#: crates/loot-rs/src/plugin_item.rs:276
 #, rust-format
 msgid "\"{0}\" contains a condition that could not be evaluated. Details: {1}"
 msgstr ""

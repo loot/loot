@@ -2,6 +2,7 @@ use std::sync::Arc;
 
 use formatx::formatx;
 use libloot::metadata::{Location, MessageType, PluginMetadata};
+use rayon::prelude::*;
 
 use crate::{
     Error, Game, GameId, MessageSource, SourcedMessage, game::ActivePluginCounts, libloot::Plugin,
@@ -168,14 +169,16 @@ pub(crate) fn get_plugin_items<T: AsRef<str>>(
     })
 }
 
-pub(crate) fn map_from_load_order_data<T: AsRef<str>, I, F, P>(
+pub(crate) fn map_from_load_order_data<T, I, F, P>(
     plugin_names: &[T],
     game: &impl GameInspector<P>,
     mapper: F,
 ) -> Result<Vec<I>, Error>
 where
-    F: for<'a> Fn(&'a P, Option<u32>, bool) -> Result<I, Error>,
-    P: PluginInspector,
+    T: AsRef<str>,
+    I: Send,
+    F: for<'a> Fn(&'a P, Option<u32>, bool) -> Result<I, Error> + Sync,
+    P: PluginInspector + Send + Sync,
 {
     let mut plugin_data = Vec::with_capacity(plugin_names.len());
 
@@ -212,12 +215,14 @@ where
         plugin_data.push((plugin, load_order_index, is_active));
     }
 
-    plugin_data
-        .into_iter()
+    let result: Result<Vec<I>, String> = plugin_data
+        .into_par_iter()
         .map(|(plugin, load_order_index, is_active)| {
-            mapper(plugin.as_ref(), load_order_index, is_active)
+            mapper(plugin.as_ref(), load_order_index, is_active).map_err(|e| e.to_string())
         })
-        .collect()
+        .collect();
+
+    result.map_err(Into::into)
 }
 
 fn evaluate_metadata<P>(
