@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-22 14:14+0000\n"
+"POT-Creation-Date: 2026-12-28 19:29+0000\n"
 "PO-Revision-Date: 2026-12-01 14:51+0000\n"
 "Last-Translator: IllusiveMan196 "
 "<illusiveman196@users.noreply.hosted.weblate.org>\n"
@@ -30,15 +30,15 @@ msgstr "Автоматичне резервне копіювання поряд�
 msgid "{0} (edited)"
 msgstr ""
 
-#: crates/loot-rs/src/plugin_item.rs:108
+#: crates/loot-rs/src/plugin_item.rs:109
 msgid "Location"
 msgstr "Розташування"
 
-#: crates/loot-rs/src/plugin_item.rs:112
+#: crates/loot-rs/src/plugin_item.rs:113
 msgid "Location {0}"
 msgstr "Розташування {0}"
 
-#: crates/loot-rs/src/plugin_item.rs:271
+#: crates/loot-rs/src/plugin_item.rs:276
 msgid "\"{0}\" contains a condition that could not be evaluated. Details: {1}"
 msgstr "\"{0}\" містить умову, яку неможливо оцінити. Деталі: {1}"
 
@@ -194,17 +194,17 @@ msgstr ""
 msgid "Unknown Edge Type"
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:418
+#: crates/loot-rs/src/game/mod.rs:407
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
 "on \"{0}\", which is not installed."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:502
+#: crates/loot-rs/src/game/mod.rs:491
 msgid "You have not sorted your load order this session."
 msgstr "У цій сесії порядок завантаження ще не відсортовано."
 
-#: crates/loot-rs/src/game/mod.rs:581
+#: crates/loot-rs/src/game/mod.rs:570
 msgid ""
 "An error occurred while parsing the metadata list(s): {0}.\n"
 "\n"
@@ -214,7 +214,7 @@ msgstr ""
 "\n"
 "Спробуйте оновити правила сортування, щоб виправити помилку."
 
-#: crates/loot-rs/src/game/mod.rs:614
+#: crates/loot-rs/src/game/mod.rs:603
 msgid ""
 "An error occurred while parsing your userlist: {0}.\n"
 "\n"
@@ -236,7 +236,7 @@ msgstr ""
 "метадані у цьому файлі, послуговуючись [документацією синтаксису метаданих]"
 "({1})."
 
-#: crates/loot-rs/src/game/mod.rs:656
+#: crates/loot-rs/src/game/mod.rs:645
 msgid ""
 "The group \"{0}\" has been removed from the masterlist but was referenced by "
 "user metadata. It has been renamed to \"{1}\" and reintroduced as a user "
@@ -245,7 +245,7 @@ msgstr ""
 "Групу \"{0}\" видалено з правил сортування, але присутня у користувацьких "
 "метаданих. Назву групи змінено на \"{1} та додано як користувацьку."
 
-#: crates/loot-rs/src/game/mod.rs:695
+#: crates/loot-rs/src/game/mod.rs:684
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -257,7 +257,7 @@ msgstr ""
 "відповідні плагіни до стандартних груп або видаліть суфікс \"(Recovered)\" з "
 "назв відновлених груп."
 
-#: crates/loot-rs/src/game/mod.rs:1035
+#: crates/loot-rs/src/game/mod.rs:1024
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
@@ -265,15 +265,15 @@ msgstr ""
 "Не вдалося завантажити поточний порядок завантаження, відображена інформація "
 "може бути хибною."
 
-#: crates/loot-rs/src/game/mod.rs:1183
+#: crates/loot-rs/src/game/mod.rs:1172
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr "LOOT визначив, що \"{0}\" невірний та тепер ігнорує його."
 
-#: crates/loot-rs/src/game/mod.rs:1210
+#: crates/loot-rs/src/game/mod.rs:1199
 msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
 msgstr "Циклічну взаємодію знайдено між \"{0}\" та \"{1}\": {2}"
 
-#: crates/loot-rs/src/game/mod.rs:1222
+#: crates/loot-rs/src/game/mod.rs:1211
 msgid "The group \"{0}\" does not exist."
 msgstr "Група \"{0}\" не існує."
 

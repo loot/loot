@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.1\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-22 14:14+0000\n"
+"POT-Creation-Date: 2026-12-28 19:29+0000\n"
 "PO-Revision-Date: 2026-04-18 12:58+0200\n"
 "Last-Translator: pStyl3 <qp-git@pm.me>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/loot/loot/de/>\n"
@@ -33,15 +33,15 @@ msgstr "Automatisches Ladereihenfolge Backup"
 msgid "{0} (edited)"
 msgstr ""
 
-#: crates/loot-rs/src/plugin_item.rs:108
+#: crates/loot-rs/src/plugin_item.rs:109
 msgid "Location"
 msgstr "Ort"
 
-#: crates/loot-rs/src/plugin_item.rs:112
+#: crates/loot-rs/src/plugin_item.rs:113
 msgid "Location {0}"
 msgstr "Orte {0}"
 
-#: crates/loot-rs/src/plugin_item.rs:271
+#: crates/loot-rs/src/plugin_item.rs:276
 msgid "\"{0}\" contains a condition that could not be evaluated. Details: {1}"
 msgstr ""
 "\"{0}\" enthält eine Bedingung, die nicht ausgewertet werden konnte. "
@@ -204,17 +204,17 @@ msgstr ""
 msgid "Unknown Edge Type"
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:418
+#: crates/loot-rs/src/game/mod.rs:407
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
 "on \"{0}\", which is not installed."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:502
+#: crates/loot-rs/src/game/mod.rs:491
 msgid "You have not sorted your load order this session."
 msgstr "Sie haben Ihre Ladereihenfolge in dieser Sitzung noch nicht sortiert."
 
-#: crates/loot-rs/src/game/mod.rs:581
+#: crates/loot-rs/src/game/mod.rs:570
 msgid ""
 "An error occurred while parsing the metadata list(s): {0}.\n"
 "\n"
@@ -224,7 +224,7 @@ msgstr ""
 "\n"
 "Versuchen Sie, Ihre Masterliste zu aktualisieren, um den Fehler zu beheben."
 
-#: crates/loot-rs/src/game/mod.rs:614
+#: crates/loot-rs/src/game/mod.rs:603
 msgid ""
 "An error occurred while parsing your userlist: {0}.\n"
 "\n"
@@ -247,14 +247,14 @@ msgstr ""
 "Spielordner. Sie können dann die darin enthaltenen Metadaten mit Hilfe der "
 "[Metadaten-Syntax-Dokumentation]({1}) bearbeiten."
 
-#: crates/loot-rs/src/game/mod.rs:656
+#: crates/loot-rs/src/game/mod.rs:645
 msgid ""
 "The group \"{0}\" has been removed from the masterlist but was referenced by "
 "user metadata. It has been renamed to \"{1}\" and reintroduced as a user "
 "group."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:695
+#: crates/loot-rs/src/game/mod.rs:684
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -262,7 +262,7 @@ msgid ""
 "include the \"(Recovered)\" suffix in their names."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1035
+#: crates/loot-rs/src/game/mod.rs:1024
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
@@ -270,17 +270,17 @@ msgstr ""
 "Laden der derzeitigen Ladereihenfolge fehlgeschlagen, angezeigte "
 "Informationen sind womöglich inakkurat."
 
-#: crates/loot-rs/src/game/mod.rs:1183
+#: crates/loot-rs/src/game/mod.rs:1172
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr ""
 "LOOT hat festgestellt das \"{0}\" ungültig ist und wird es ab sofort "
 "ignorieren."
 
-#: crates/loot-rs/src/game/mod.rs:1210
+#: crates/loot-rs/src/game/mod.rs:1199
 msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
 msgstr "Zyklische Interaktion zwischen \"{0}\" und \"{1}\" festgestellt: {2}"
 
-#: crates/loot-rs/src/game/mod.rs:1222
+#: crates/loot-rs/src/game/mod.rs:1211
 msgid "The group \"{0}\" does not exist."
 msgstr "Die Gruppe \"{0}\" existiert nicht."
 

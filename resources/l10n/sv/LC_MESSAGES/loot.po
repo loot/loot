@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-22 14:14+0000\n"
+"POT-Creation-Date: 2026-12-28 19:29+0000\n"
 "PO-Revision-Date: 2026-12-28 19:39+0000\n"
 "Last-Translator: Ortham <ortham@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/loot/loot/sv/>\n"
@@ -30,15 +30,15 @@ msgstr "Automatisk säkerhetskopia av laddningsordningen"
 msgid "{0} (edited)"
 msgstr "{0} (redigerad)"
 
-#: crates/loot-rs/src/plugin_item.rs:108
+#: crates/loot-rs/src/plugin_item.rs:109
 msgid "Location"
 msgstr "Plats"
 
-#: crates/loot-rs/src/plugin_item.rs:112
+#: crates/loot-rs/src/plugin_item.rs:113
 msgid "Location {0}"
 msgstr "Plats {0}"
 
-#: crates/loot-rs/src/plugin_item.rs:271
+#: crates/loot-rs/src/plugin_item.rs:276
 msgid "\"{0}\" contains a condition that could not be evaluated. Details: {1}"
 msgstr ""
 "\"{0}\" innehåller ett villkor som inte kunde utvärderas. Information: {1}"
@@ -195,7 +195,7 @@ msgstr "Ritningsmästare"
 msgid "Unknown Edge Type"
 msgstr "Okänd kanttyp"
 
-#: crates/loot-rs/src/game/mod.rs:418
+#: crates/loot-rs/src/game/mod.rs:407
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
 "on \"{0}\", which is not installed."
@@ -203,11 +203,11 @@ msgstr ""
 "Sorteringen misslyckades eftersom det finns minst ett installerat "
 "insticksprogram som är beroende av ”{0}”, vilket inte är installerat."
 
-#: crates/loot-rs/src/game/mod.rs:502
+#: crates/loot-rs/src/game/mod.rs:491
 msgid "You have not sorted your load order this session."
 msgstr "Du har inte sorterat laddningsordningen under den här sessionen."
 
-#: crates/loot-rs/src/game/mod.rs:581
+#: crates/loot-rs/src/game/mod.rs:570
 msgid ""
 "An error occurred while parsing the metadata list(s): {0}.\n"
 "\n"
@@ -217,7 +217,7 @@ msgstr ""
 "\n"
 "Försök uppdatera huvudlistan för att lösa felet."
 
-#: crates/loot-rs/src/game/mod.rs:614
+#: crates/loot-rs/src/game/mod.rs:603
 msgid ""
 "An error occurred while parsing your userlist: {0}.\n"
 "\n"
@@ -238,7 +238,7 @@ msgstr ""
 "userlist.yaml i den aktuella spelmappen. Där kan du redigera metadata med "
 "hjälp av [dokumentationen om metadatasyntax]({1})."
 
-#: crates/loot-rs/src/game/mod.rs:656
+#: crates/loot-rs/src/game/mod.rs:645
 msgid ""
 "The group \"{0}\" has been removed from the masterlist but was referenced by "
 "user metadata. It has been renamed to \"{1}\" and reintroduced as a user "
@@ -248,7 +248,7 @@ msgstr ""
 "användarmetadata. Den har bytt namn till ”{1}” och återinförts som "
 "användargrupp."
 
-#: crates/loot-rs/src/game/mod.rs:695
+#: crates/loot-rs/src/game/mod.rs:684
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -260,7 +260,7 @@ msgstr ""
 "berörda insticksmoduler till huvudlistans grupper eller byt namn på "
 "användargrupperna så att de saknar suffixet ”(Recovered)”."
 
-#: crates/loot-rs/src/game/mod.rs:1035
+#: crates/loot-rs/src/game/mod.rs:1024
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
@@ -268,15 +268,15 @@ msgstr ""
 "Det gick inte att läsa in den aktuella laddningsordningen. Informationen som "
 "visas kan vara felaktig."
 
-#: crates/loot-rs/src/game/mod.rs:1183
+#: crates/loot-rs/src/game/mod.rs:1172
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr "LOOT har upptäckt att ”{0}” är ogiltig och ignorerar den nu."
 
-#: crates/loot-rs/src/game/mod.rs:1210
+#: crates/loot-rs/src/game/mod.rs:1199
 msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
 msgstr "Cykliskt beroende upptäcktes mellan ”{0}” och ”{1}”: {2}"
 
-#: crates/loot-rs/src/game/mod.rs:1222
+#: crates/loot-rs/src/game/mod.rs:1211
 msgid "The group \"{0}\" does not exist."
 msgstr "Gruppen ”{0}” finns inte."
 
