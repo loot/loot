@@ -46,8 +46,8 @@ when = "2026-05-04"
 trusted-publisher = "github:Ortham/libloadorder"
 
 [[publisher.libloot]]
-version = "0.29.8"
-when = "2026-11-27"
+version = "0.29.9"
+when = "2026-12-28"
 trusted-publisher = "github:loot/libloot"
 
 [[publisher.loot-condition-interpreter]]

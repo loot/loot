@@ -204,13 +204,6 @@ impl Game {
 
         let installed_plugin_paths = self.find_installed_plugin_paths(&inner)?;
 
-        // libloot can't be generic over Path/PathBuf without leaking its use of
-        // rayon to load the plugins at the given paths, creating a new Vec is
-        // less messy.
-        let installed_plugin_paths: Vec<_> = installed_plugin_paths
-            .iter()
-            .map(PathBuf::as_path)
-            .collect();
         inner.clear_loaded_plugins();
 
         if headers_only {
@@ -397,10 +390,6 @@ impl Game {
                 )
             })
             .collect();
-
-        // This inefficiency is unavoidable without leaking libloot internals,
-        // see the comment in load_all_installed_plugins() for details.
-        let plugin_paths: Vec<_> = plugin_paths.iter().map(PathBuf::as_path).collect();
 
         #[expect(
             clippy::ref_patterns,
