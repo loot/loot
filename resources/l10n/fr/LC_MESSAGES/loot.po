@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-28 19:29+0000\n"
+"POT-Creation-Date: 2026-12-29 00:05+0000\n"
 "PO-Revision-Date: 2024-05-22 20:01+0100\n"
 "Last-Translator: Simple Shawn\n"
 "Language-Team: French <https://hosted.weblate.org/projects/loot/loot/fr/>\n"
@@ -786,7 +786,7 @@ msgstr ""
 msgid "LOOT could not unambiguously set the load order."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:77 src/gui/qt/main_window.cpp:1613
+#: src/gui/qt/main_window.cpp:77 src/gui/qt/main_window.cpp:1616
 msgid "Ambiguous load order detected"
 msgstr "Ordre de chargement ambigu détecté"
 
@@ -980,12 +980,12 @@ msgstr "P&lugins"
 msgid "F&ilters"
 msgstr "F&iltres"
 
-#: src/gui/qt/main_window.cpp:1223 src/gui/qt/main_window.cpp:1671
-#: src/gui/qt/main_window.cpp:2350
+#: src/gui/qt/main_window.cpp:1226 src/gui/qt/main_window.cpp:1674
+#: src/gui/qt/main_window.cpp:2353
 msgid "Updating and parsing masterlist…"
 msgstr "Mise à jour et analyse de la masterlist…"
 
-#: src/gui/qt/main_window.cpp:1308
+#: src/gui/qt/main_window.cpp:1311
 #, c++-format
 msgid ""
 "This appears to be the first time you have run LOOT v{0}. Your current LOOT "
@@ -994,22 +994,22 @@ msgstr ""
 "Il semble que c'est la première fois que vous lancez LOOT v{0}. Vos données "
 "actuelles de LOOT ont été backup vers: {1}"
 
-#: src/gui/qt/main_window.cpp:1314
+#: src/gui/qt/main_window.cpp:1317
 #, c++-format
 msgid "This appears to be the first time you have run LOOT v{0}."
 msgstr "Il semble que c'est la première fois que vous lancez LOOT v{0}."
 
-#: src/gui/qt/main_window.cpp:1319
+#: src/gui/qt/main_window.cpp:1322
 msgid "Here are some tips to help you get started with the interface."
 msgstr "Voici quelques conseils pour vous aider à commencer avec l'interface."
 
-#: src/gui/qt/main_window.cpp:1322
+#: src/gui/qt/main_window.cpp:1325
 msgid ""
 "CRCs are only displayed after plugins have been loaded, either by overlap "
 "filtering, or by sorting."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1326
+#: src/gui/qt/main_window.cpp:1329
 msgid ""
 "Plugins can be drag and dropped from the sidebar into the metadata editor's "
 "\"load after\", \"requirements\" and \"incompatibility\" tables."
@@ -1018,7 +1018,7 @@ msgstr ""
 "tables \"Charger après\", \"Prérequis\" et \"Incompatibilités\" de l'éditeur "
 "de métadonnées."
 
-#: src/gui/qt/main_window.cpp:1331
+#: src/gui/qt/main_window.cpp:1334
 msgid ""
 "Some features are disabled while the metadata editor is open, or while there "
 "is a sorted load order that has not been applied or discarded."
@@ -1027,7 +1027,7 @@ msgstr ""
 "métadonnées est ouvert, ou pendant qu'un ordre de chargement trié n'a pas "
 "été appliqué/annulé."
 
-#: src/gui/qt/main_window.cpp:1337 src/gui/qt/main_window.cpp:2210
+#: src/gui/qt/main_window.cpp:1340 src/gui/qt/main_window.cpp:2213
 #, c++-format
 msgid ""
 "LOOT is free, but if you want to show your appreciation with some money, "
@@ -1038,30 +1038,30 @@ msgstr ""
 "l'argent, vos dons peuvent être envoyés à Ortham (créateur et développeur "
 "principal de LOOT) en utilisant {0}."
 
-#: src/gui/qt/main_window.cpp:1351
+#: src/gui/qt/main_window.cpp:1354
 msgid "First-Time Tips"
 msgstr "Astuces de première utilisation"
 
-#: src/gui/qt/main_window.cpp:1388
+#: src/gui/qt/main_window.cpp:1391
 msgid ""
 "You have not yet applied or cancelled your metadata edits. Are you sure you "
 "want to quit?"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1391
+#: src/gui/qt/main_window.cpp:1394
 msgid ""
 "You have not yet applied or cancelled your sorted load order. Are you sure "
 "you want to quit?"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1505 src/gui/qt/main_window.cpp:1543
+#: src/gui/qt/main_window.cpp:1508 src/gui/qt/main_window.cpp:1546
 #: src/gui/qt/restore_load_order_dialog.cpp:222
 #: src/gui/qt/groups_editor/groups_editor_dialog.cpp:450
 #: src/gui/qt/plugin_editor/table_tabs.cpp:427
 msgid "Error"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:1539
+#: src/gui/qt/main_window.cpp:1542
 msgid ""
 "Failed to sort plugins. Details may be provided in the General Information "
 "section."
@@ -1069,11 +1069,11 @@ msgstr ""
 "Erreur dans le tri des plugins. Les détails peuvent être observés dans la "
 "section Informations générales."
 
-#: src/gui/qt/main_window.cpp:1584
+#: src/gui/qt/main_window.cpp:1587
 msgid "Sorting made no changes to the load order."
 msgstr "Le tri n'a pas modifié l'ordre de chargement."
 
-#: src/gui/qt/main_window.cpp:1614
+#: src/gui/qt/main_window.cpp:1617
 msgid ""
 "LOOT has detected that the current load order is ambiguous, which means that "
 "other applications might use a different load order than what LOOT "
@@ -1089,37 +1089,37 @@ msgstr ""
 "Vous pouvez utiliser l'option \"Réparer l'ordre de chargement ambigu\" dans "
 "le menu Jeu pour instaurer un ordre de chargement tel que LOOT affiche."
 
-#: src/gui/qt/main_window.cpp:1692
+#: src/gui/qt/main_window.cpp:1695
 msgid "Updating all masterlists…"
 msgstr "Mise à jour des masterlists…"
 
-#: src/gui/qt/main_window.cpp:1724
+#: src/gui/qt/main_window.cpp:1727
 #, c++-format
 msgid "Your LOOT data has been backed up to: {0}"
 msgstr "Vos données LOOT ont été sauvegardées vers: {0}"
 
-#: src/gui/qt/main_window.cpp:1729
+#: src/gui/qt/main_window.cpp:1732
 msgid "No backup has been created as LOOT has no data to backup."
 msgstr "Aucune backup n'a été créée car LOOT n'a pas de donnée à sauvegarder."
 
-#: src/gui/qt/main_window.cpp:1772
+#: src/gui/qt/main_window.cpp:1775
 msgid "The load order has been copied to the clipboard."
 msgstr "L'ordre de chargement a été copié dans le presse-papier."
 
-#: src/gui/qt/main_window.cpp:1790
+#: src/gui/qt/main_window.cpp:1793
 msgid "LOOT's content has been copied to the clipboard."
 msgstr "Le contenu de LOOT a été copié dans le presse-papier."
 
-#: src/gui/qt/main_window.cpp:1824
+#: src/gui/qt/main_window.cpp:1827
 msgid "The load order displayed by LOOT has been set."
 msgstr "L'ordre de chargement affiché par LOOT a été instauré."
 
 #. translators: Title of a dialog box.
-#: src/gui/qt/main_window.cpp:1877
+#: src/gui/qt/main_window.cpp:1880
 msgid "Redate Plugins?"
 msgstr "Redater les plugins?"
 
-#: src/gui/qt/main_window.cpp:1879
+#: src/gui/qt/main_window.cpp:1882
 msgid ""
 "This feature is provided so that modders using the Creation Kit may set the "
 "load order it uses. A side-effect is that any subscribed Steam Workshop mods "
@@ -1132,11 +1132,11 @@ msgstr ""
 "(Skyrim Special Edition n'est pas affecté). Souhaitez-vous poursuivre?"
 
 #. translators: Notification text.
-#: src/gui/qt/main_window.cpp:1891
+#: src/gui/qt/main_window.cpp:1894
 msgid "Plugins were successfully redated."
 msgstr "Les plugins ont bien été redatés."
 
-#: src/gui/qt/main_window.cpp:1903
+#: src/gui/qt/main_window.cpp:1906
 msgid ""
 "Are you sure you want to clear all existing user-added metadata from all "
 "plugins?"
@@ -1144,11 +1144,11 @@ msgstr ""
 "Êtes-vous sur de vouloir effacer toutes les métadonnées ajoutées par "
 "l'utilisateur dans l'ensemble des plugins?"
 
-#: src/gui/qt/main_window.cpp:1946
+#: src/gui/qt/main_window.cpp:1949
 msgid "All user-added metadata has been cleared."
 msgstr "Toutes les métadonnées de l'utilisateur ont été effacées."
 
-#: src/gui/qt/main_window.cpp:1959
+#: src/gui/qt/main_window.cpp:1962
 msgid ""
 "The plugin metadata editor is already open, first close the editor before "
 "attempting to edit another plugin's metadata."
@@ -1156,22 +1156,22 @@ msgstr ""
 "L'éditeur de métadonnées est déjà ouvert, veuillez d'abord fermer l'éditeur "
 "avant d'essayer de modifier les métadonnées d'un autre plugin."
 
-#: src/gui/qt/main_window.cpp:2020
+#: src/gui/qt/main_window.cpp:2023
 #, c++-format
 msgid "The metadata for \"{0}\" has been copied to the clipboard."
 msgstr "Les métadonnées pour \"{0}\" ont été copiées dans le presse-papier."
 
-#: src/gui/qt/main_window.cpp:2036
+#: src/gui/qt/main_window.cpp:2039
 #, c++-format
 msgid "The plugin name \"{0}\" has been copied to the clipboard."
 msgstr "Le nom du plugin \"{0}\" a été copié dans le presse-papier."
 
-#: src/gui/qt/main_window.cpp:2054
+#: src/gui/qt/main_window.cpp:2057
 #, c++-format
 msgid "The card content for \"{0}\" has been copied to the clipboard."
 msgstr "Le contenu de la carte pour \"{0}\" a été copié dans le presse-papier."
 
-#: src/gui/qt/main_window.cpp:2084
+#: src/gui/qt/main_window.cpp:2087
 #, c++-format
 msgid ""
 "Are you sure you want to clear all existing user-added metadata from \"{0}\"?"
@@ -1179,29 +1179,29 @@ msgstr ""
 "Êtes-vous sûr de vouloir effacer toutes les métadonnées d'utilisateurs "
 "existantes de \"{0}\"?"
 
-#: src/gui/qt/main_window.cpp:2117
+#: src/gui/qt/main_window.cpp:2120
 #, c++-format
 msgid "The user-added metadata for \"{0}\" has been cleared."
 msgstr ""
 "Les métadonnées ajoutées par l'utilisateur pour \"{0}\" ont été effacées."
 
-#: src/gui/qt/main_window.cpp:2198
+#: src/gui/qt/main_window.cpp:2201
 #, c++-format
 msgid "Version {0} (build {1})"
 msgstr "Version {0} (build {1})"
 
-#: src/gui/qt/main_window.cpp:2203
+#: src/gui/qt/main_window.cpp:2206
 msgid ""
 "Load order optimisation for Starfield, Morrowind, Oblivion, Nehrim, Skyrim, "
 "Enderal, Skyrim Special Edition, Enderal Special Edition, Skyrim VR, Fallout "
 "3, Fallout: New Vegas, Fallout 4 and Fallout 4 VR."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2219
+#: src/gui/qt/main_window.cpp:2222
 msgid "About LOOT"
 msgstr "À propos de LOOT"
 
-#: src/gui/qt/main_window.cpp:2276
+#: src/gui/qt/main_window.cpp:2279
 #, c++-format
 msgid ""
 "Oh no, something went wrong! This is usually because \"{0}\" is set to be "
@@ -1215,39 +1215,39 @@ msgstr ""
 "(auquel vous pouvez accéder depuis le menu principal) pour plus "
 "d'informations."
 
-#: src/gui/qt/main_window.cpp:2552
+#: src/gui/qt/main_window.cpp:2555
 msgid "Identifying overlapping plugins…"
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2675
+#: src/gui/qt/main_window.cpp:2678
 msgid "A backup of the current load order has been created."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2713
+#: src/gui/qt/main_window.cpp:2716
 msgid "Restored load order from backup."
 msgstr ""
 
-#: src/gui/qt/main_window.cpp:2761
+#: src/gui/qt/main_window.cpp:2764
 msgid ""
 "Auto-sort has been cancelled as there is at least one error message "
 "displayed."
 msgstr ""
 "Le tri automatique a été annulé car au moins un message d'erreur est présent."
 
-#: src/gui/qt/main_window.cpp:2820
+#: src/gui/qt/main_window.cpp:2823
 msgid "No masterlist update was necessary."
 msgstr "Aucune mise à jour de la masterlist est nécessaire."
 
-#: src/gui/qt/main_window.cpp:2839
+#: src/gui/qt/main_window.cpp:2842
 #, c++-format
 msgid "Masterlist updated to revision {0}."
 msgstr "Masterlist mise à jour vers la version {0}."
 
-#: src/gui/qt/main_window.cpp:2901
+#: src/gui/qt/main_window.cpp:2904
 msgid "No masterlist updates were necessary."
 msgstr "Aucune mise à jour de la masterlist est nécessaire."
 
-#: src/gui/qt/main_window.cpp:2924
+#: src/gui/qt/main_window.cpp:2927
 msgid ""
 "Masterlists updated for the following games:\n"
 "\n"
@@ -1255,12 +1255,12 @@ msgstr ""
 "Les Masterlists ont été mises à jour pour les jeux suivants:\n"
 "\n"
 
-#: src/gui/qt/main_window.cpp:2986
+#: src/gui/qt/main_window.cpp:2989
 #, c++-format
 msgid "A [new release]({0}) of LOOT is available."
 msgstr "Une [nouvelle version]({0}) de LOOT est disponible."
 
-#: src/gui/qt/main_window.cpp:3001
+#: src/gui/qt/main_window.cpp:3004
 msgid ""
 "Failed to check for LOOT updates! You can check your LOOTDebugLog.txt (you "
 "can get to it through the main menu) for more information."
