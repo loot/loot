@@ -5,6 +5,91 @@ Version History
 Only application history is recorded here. A full history of masterlist changes
 may be viewed by browsing the GitHub repositories.
 
+0.29.3 - Unreleased
+===================
+
+Added
+-----
+
+- The LOOT Flatpak now includes a URI handler to allow other Flatpak
+  applications to launch LOOT using the ``loot://launch`` URI, without needing
+  additional permissions.
+
+Fixed
+-----
+
+- If the load orders in the Compare Load Orders dialog were of different
+  lengths (e.g. because a plugin was found to be invalid when it was fully
+  loaded before sorting) then opening the dialog would cause an error.
+- Initialisation error messages for when loading the LOOT settings file fails or
+  when the ``--auto-sort`` CLI parameter is passed without the ``--game``
+  parameter are now translated if a translation exists.
+- Error messages displayed for failing to load LOOT's settings file are no
+  longer duplicated.
+- When loading game data, LOOT now waits for both loading metadata and loading
+  plugins to complete before recovering deleted masterlist groups, to avoid
+  potentially leaving user metadata un-migrated because the relevant plugin has
+  not yet been loaded.
+- When displaying an error message about light (a.k.a. small) plugins being
+  unsupported by the current game, LOOT would refer to the plugin in question
+  as a master or a plugin based on its file extension. It now uses a more
+  accurate check that includes checking the plugin's flags when appropriate.
+- The sorting error message dialog text that directs the user to general error
+  messages is now only used if there are relevant general error messages.
+- Various multithreading data races, particularly when loading game data.
+
+Changed
+-------
+
+- If LOOT's settings file does not specify a language (e.g. on first run if the
+  Windows installer is not used), LOOT now uses the first of the user's
+  preferred UI languages instead of defaulting to English. Contributed by
+  wehrwolfmann.
+- LOOT's installer now always writes the language selected during installation
+  to LOOT's settings file. Contributed by wehrwolfmann.
+- The Linux desktop entry and metainfo files can now be translated. Contributed
+  by wehrwolfmann.
+- Improved the performance of filtering out non-plugin files when finding
+  installed plugins. A ~ 100x improvement was seen with 300k ``.cgid`` files in
+  the game's data folder.
+- Improved the performance of loading the current load order state, doubling
+  LOOT's startup speed with a ~ 1600 plugin load order.
+- Ported most of LOOT's non-UI code from C++ to Rust.
+
+  - Removed the Boost, ICU, minizip-ng, OGDF, TBB, toml++, ValveFileVDF and zlib
+    dependencies.
+  - Introduced dependencies on the jiff, rust-sugiyama, serde_json, sha1, toml,
+    walkdir, windows-registry, windows-result and zip Rust crates.
+  - The libloot dependency is now a Rust dependency, instead of depending on its
+    C++ wrapper. It is also now statically linked in the LOOT executable,
+    instead of being used as a separate ``.dll`` or ``.so`` file.
+
+- Case-sensitive path warnings are now logged even if displaying warnings is
+  disabled.
+- When a game is identified in LOOT's log messages, they now consistently use
+  its LOOT folder name, not the game's name, since the latter is not necessarily
+  unique.
+- Auto-sort and LOOT update check error messages are now stored as
+  non-game-specific messages so that they remain visible when the current game
+  is changed.
+- The error message that is displayed when sorting fails due to a missing master
+  now names the missing master file.
+- LOOT's ``lastGame`` setting is now omitted if it has no value when LOOT writes
+  its settings file, instead of writing the value ``auto``.
+- LOOT now frees memory associated with the current game when switching to a
+  different game, reducing cumulative memory usage.
+- LOOT directories are now created lazily, to improve resilience against
+  unexpected filesystem states.
+- Updated Brotli to v1.2.1. Brotli is only used when cross-compiling for Windows
+  from Linux. Official Windows builds are not cross-compiled.
+- Updated fmt to v12.2.1.
+- Updated libloot to v0.29.9.
+- Updated Qt to v6.12.1.
+- Updated the Bulgarian translation.
+- Updated the Simplified Chinese translation.
+- Updated the Swedish translation.
+- Updated the Ukrainian translation.
+
 0.29.2 - 2026-08-16
 ===================
 
