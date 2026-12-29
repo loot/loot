@@ -134,6 +134,10 @@ pub fn load_node_positions(path: &Path) -> Result<Vec<NamedNodePosition>, Error>
 }
 
 pub fn save_node_positions(path: &Path, positions: &[NamedNodePosition]) -> Result<(), Error> {
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+
     let mut writer = BufWriter::new(std::fs::File::create(path)?);
 
     writer.write_all(&LGNP_MAGIC_NUMBER)?;
@@ -364,7 +368,7 @@ mod tests {
     }
 
     #[test]
-    fn load_node_positions_and_load_node_positions_should_round_trip() {
+    fn load_node_positions_and_save_node_positions_should_round_trip() {
         let tempdir = tempdir().unwrap();
         let file_path = tempdir.path().join("group_node_positions.bin");
 
@@ -396,5 +400,19 @@ mod tests {
         let loaded_positions = load_node_positions(&file_path).unwrap();
 
         assert_eq!(positions, loaded_positions.as_slice());
+    }
+
+    #[test]
+    fn save_node_positions_should_create_parent_directories() {
+        let tempdir = tempdir().unwrap();
+        let file_path = tempdir
+            .path()
+            .join("outer")
+            .join("inner")
+            .join("group_node_positions.bin");
+
+        save_node_positions(&file_path, &[]).unwrap();
+
+        assert!(file_path.exists());
     }
 }
