@@ -1079,6 +1079,9 @@ void MainWindow::updateGeneralInformation() {
   const auto preludeInfo = getFileRevisionSummary(state->getPreludePath(),
                                                   FileType::MasterlistPrelude);
   std::vector<SourcedMessage> initMessages = state->getInitMessages();
+  initMessages.insert(initMessages.end(),
+                      globalStateMessages.begin(),
+                      globalStateMessages.end());
 
   if (!state->hasCurrentGame()) {
     pluginItemModel->setGeneralInformation(
