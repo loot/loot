@@ -89,17 +89,32 @@ mod windows {
 
             let root_key: &'static windows_registry::Key = path.root_key.into();
 
-            let key = root_key
-                .open(&path.sub_key)
-                .inspect_err(|e| {
-                    log::error!(
-                        "Failed to open registry sub-key {}\\{}: {}",
-                        path.root_key,
-                        path.sub_key,
-                        e
+            // Try opening using the 32-bit Registry view, since most of the
+            // Registry keys that LOOT looks up are written by 32-bit
+            // applications into that view.
+            let key = match root_key.options().read().wow64_32().open(&path.sub_key) {
+                Ok(k) => k,
+                Err(e) => {
+                    // Now try the 64-bit Registry view.
+                    log::debug!(
+                        "Failed to get string value from 32-bit Registry view, trying 64-bit Registry view. Error was: {e}"
                     );
-                })
-                .ok()?;
+                    root_key
+                        .options()
+                        .read()
+                        .wow64_64()
+                        .open(&path.sub_key)
+                        .inspect_err(|e| {
+                            log::error!(
+                                "Failed to open registry sub-key {}\\{}: {}",
+                                path.root_key,
+                                path.sub_key,
+                                e
+                            );
+                        })
+                        .ok()?
+                }
+            };
 
             key.get_hstring(path.value_name)
                 .map(|h| h.to_os_string())
