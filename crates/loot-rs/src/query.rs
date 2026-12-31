@@ -1,17 +1,10 @@
-use std::{
-    path::PathBuf,
-    sync::{
-        Arc, Mutex, RwLock,
-        atomic::{AtomicU8, Ordering},
-    },
-};
+use std::path::PathBuf;
+use std::sync::atomic::{AtomicU8, Ordering};
+use std::sync::{Arc, Mutex, RwLock};
 
-use crate::{
-    Error, GameSettings, PluginItem,
-    game::GameManager,
-    plugin_item::{get_plugin_items, map_from_load_order_data},
-    translate,
-};
+use crate::game::GameManager;
+use crate::plugin_item::{get_plugin_items, map_from_load_order_data};
+use crate::{Error, GameSettings, PluginItem, translate};
 
 const GAME_LOCK_POISONED: &str = "game manager lock should not be poisoned";
 const NO_CURRENT_GAME: &str = "no current game to get";

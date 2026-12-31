@@ -1,11 +1,11 @@
 use std::path::Path;
 
-use super::gog::get_gog_game_ids;
-use super::{GameInstall, InstallSource, is_valid_game_path};
 use crate::game::GameId;
 use crate::settings::GameSettings;
 
+use super::gog::get_gog_game_ids;
 use super::registry::{ReadRegistry, RegistryPath, RegistryRootKey};
+use super::{GameInstall, InstallSource, is_valid_game_path};
 
 fn get_registry_paths(game_id: GameId) -> Vec<RegistryPath> {
     match game_id {

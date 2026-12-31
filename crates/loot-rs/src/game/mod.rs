@@ -15,35 +15,36 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, RwLock};
 use std::time::{Duration, SystemTime};
 
+use formatx::formatx;
 use libloot::error::{LoadPluginsError, SortPluginsError};
 use libloot::metadata::{Group, MessageType, PluginMetadata, Tag, TagSuggestion};
 use libloot::{EvalMode, MergeMode, MetadataWriteOptions, Plugin, Vertex};
-
-pub use detection::{find_installed_games, is_installed};
-use formatx::formatx;
-pub use game_id::GameId;
-pub use helpers::{describe_cycle, find_removed_plugin_names, resolve_game_file_path};
-
-pub use official_plugins::is_official_plugin;
-pub use validation::{create_dirty_edits_warning, get_tag_conflicts, read_bash_tags_file};
-
-pub(crate) use game_id::ALL_GAME_IDS;
-pub(crate) use manager::GameManager;
 use rayon::iter::{IntoParallelIterator, ParallelIterator};
 use unicase::UniCase;
-pub(crate) use validation::ActivePluginCounts;
 
-use crate::{
-    Error, GameSettings, LoadOrderBackup, MessageSource, SourcedMessage,
-    create_automatic_load_order_backup, create_named_load_order_backup, find_load_order_backups,
-    game::validation::{
-        GameInspector, PluginInspector, check_install_validity, validate_active_plugin_counts,
-        validate_game_paths,
-    },
-    sourced_message::escape_markdown_ascii_punctuation,
-    to_sourced_messages, translate,
-    version::{LOOT_VERSION_MAJOR, LOOT_VERSION_MINOR, LOOT_VERSION_PATCH},
+use crate::backups::{
+    LoadOrderBackup, create_automatic_load_order_backup, create_named_load_order_backup,
+    find_load_order_backups,
 };
+use crate::sourced_message::{
+    MessageSource, SourcedMessage, escape_markdown_ascii_punctuation, to_sourced_messages,
+};
+use crate::version::{LOOT_VERSION_MAJOR, LOOT_VERSION_MINOR, LOOT_VERSION_PATCH};
+use crate::{Error, GameSettings, translate};
+
+use self::helpers::{describe_cycle, find_removed_plugin_names, resolve_game_file_path};
+use self::validation::{
+    GameInspector, PluginInspector, check_install_validity, validate_active_plugin_counts,
+    validate_game_paths,
+};
+
+pub use self::game_id::GameId;
+pub use self::official_plugins::is_official_plugin;
+
+pub(crate) use self::detection::{find_installed_games, is_installed};
+pub(crate) use self::game_id::ALL_GAME_IDS;
+pub(crate) use self::manager::GameManager;
+pub(crate) use self::validation::ActivePluginCounts;
 
 const MASTERLIST_FILENAME: &str = "masterlist.yaml";
 const RECOVERED_GROUP_SUFFIX: &str = " (Recovered)";
@@ -1527,7 +1528,7 @@ fn filter_for_plugins(
 }
 
 #[must_use]
-pub fn has_plugin_file_extension(game_id: GameId, filename: &str) -> bool {
+fn has_plugin_file_extension(game_id: GameId, filename: &str) -> bool {
     if let Some((_, ext)) = filename.rsplit_once('.') {
         ext.eq_ignore_ascii_case("esp")
             || ext.eq_ignore_ascii_case("esm")

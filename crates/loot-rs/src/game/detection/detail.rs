@@ -1,6 +1,8 @@
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
 
+use unicase::UniCase;
+
 use crate::game::{ALL_GAME_IDS, GameId};
 use crate::os::are_paths_equivalent;
 use crate::settings::GameSettings;
@@ -9,8 +11,6 @@ use super::registry::ReadRegistry;
 use super::{
     GameInstall, InstallSource, epic_games_launcher, generic, gog, heroic, microsoft_store, steam,
 };
-
-use unicase::UniCase;
 
 /// Deduplicate `GameInstall` objects by checking for equivalent install paths,
 /// keeping the first of each duplicate.

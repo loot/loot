@@ -13,7 +13,7 @@ pub(crate) use translate::SOURCE_LANGUAGE;
 
 static TRANSLATIONS: RwLock<Option<Translations>> = RwLock::new(None);
 
-pub fn set_up_translations(locale: &str, locales_path: &Path) -> Result<(), Error> {
+pub(crate) fn set_up_translations(locale: &str, locales_path: &Path) -> Result<(), Error> {
     translate::set_up_translations(&TRANSLATIONS, locale, locales_path)
 }
 

@@ -1,29 +1,27 @@
-use std::{
-    path::{Path, PathBuf},
-    sync::{
-        Arc, RwLock,
-        atomic::{AtomicU8, Ordering},
-    },
-};
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU8, Ordering};
+use std::sync::{Arc, RwLock};
 
 use formatx::formatx;
 use jiff::Timestamp;
 use libloot::metadata::{Group, MessageType, PluginMetadata};
 
+use crate::game::{GameManager, find_installed_games};
+use crate::gettext::{SOURCE_LANGUAGE, set_up_translations};
+use crate::groups_graph::{load_node_positions, save_node_positions};
+use crate::os::{
+    find_xbox_gaming_root_paths, get_executable_directory, get_local_app_data,
+    get_preferred_ui_languages,
+};
+use crate::plugin_item::{get_plugin_items, map_from_load_order_data};
+use crate::query::{
+    ChangeGameQuery, GetGameDataQuery, GetOverlappingPluginsQuery, Query, SortPluginsQuery,
+};
+use crate::settings::{SettingsMigrationResult, find_preferred_language};
 use crate::{
     Error, FilterSettings, GameId, GameSettings, GeneralSettings, HiddenMessage, Language,
     LoadOrderBackup, LootSettings, MessageSource, MetadataRevision, NamedNodePosition, PluginItem,
-    SettingsMigrationResult, SourcedMessage, WindowPosition, create_backup_zip,
-    find_installed_games, find_preferred_language, find_xbox_gaming_root_paths,
-    game::GameManager,
-    get_executable_directory, get_local_app_data, get_preferred_ui_languages,
-    gettext::SOURCE_LANGUAGE,
-    load_node_positions,
-    plugin_item::{get_plugin_items, map_from_load_order_data},
-    query::{
-        ChangeGameQuery, GetGameDataQuery, GetOverlappingPluginsQuery, Query, SortPluginsQuery,
-    },
-    save_node_positions, set_up_translations, translate,
+    SourcedMessage, WindowPosition, backups::create_backup_zip, translate,
 };
 
 const NO_CURRENT_GAME: &str = "no current game to get";

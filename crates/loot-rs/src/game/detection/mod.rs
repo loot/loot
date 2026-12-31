@@ -9,14 +9,14 @@ mod steam;
 
 use std::path::{Path, PathBuf};
 
-use detail::{
+use crate::settings::GameSettings;
+
+use self::detail::{
     append_new_games_settings, are_install_paths_equivalent, count_game_installs,
     detect_configured_installs, find_all_game_installs, update_matching_settings,
 };
-use heroic::get_heroic_games_launcher_config_paths;
-use registry::{ReadRegistry, Registry};
-
-use crate::settings::GameSettings;
+use self::heroic::get_heroic_games_launcher_config_paths;
+use self::registry::{ReadRegistry, Registry};
 
 use super::GameId;
 
@@ -78,7 +78,7 @@ impl LocalisedGameInstallPath {
 
 /// Returns true if the game is installed (valid path).
 #[must_use]
-pub fn is_installed(
+pub(crate) fn is_installed(
     game_id: GameId,
     game_folder_name: &str,
     master_filename: &str,
@@ -90,7 +90,7 @@ pub fn is_installed(
 
 /// Finds all installed games, updating and returning the settings list.
 #[must_use]
-pub fn find_installed_games<P: AsRef<Path>, S: AsRef<str>>(
+pub(crate) fn find_installed_games<P: AsRef<Path>, S: AsRef<str>>(
     mut games_settings: Vec<GameSettings>,
     xbox_gaming_root_paths: &[P],
     preferred_ui_languages: &[S],

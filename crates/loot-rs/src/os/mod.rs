@@ -13,20 +13,25 @@ use std::{cmp::Ordering, path::PathBuf};
 use unicase::UniCase;
 
 #[cfg(windows)]
-pub(crate) use windows::{are_paths_equivalent, program_data_path};
+pub(crate) use windows::{
+    are_paths_equivalent, find_xbox_gaming_root_paths, get_preferred_ui_languages,
+    program_data_path,
+};
 
 #[cfg(windows)]
-pub use windows::{find_xbox_gaming_root_paths, get_preferred_ui_languages, is_dll_loaded};
+pub use windows::is_dll_loaded;
 
 #[cfg(target_os = "linux")]
-pub(crate) use linux::are_paths_equivalent;
+pub(crate) use linux::{
+    are_paths_equivalent, find_xbox_gaming_root_paths, get_preferred_ui_languages,
+};
 
 #[cfg(target_os = "linux")]
-pub use linux::{find_xbox_gaming_root_paths, get_preferred_ui_languages, is_dll_loaded};
+pub use linux::is_dll_loaded;
 
 use crate::Error;
 
-pub fn get_executable_directory() -> Result<PathBuf, Error> {
+pub(crate) fn get_executable_directory() -> Result<PathBuf, Error> {
     let exe_path = std::env::current_exe()?;
     if let Some(parent) = exe_path.parent() {
         Ok(parent.to_path_buf())
@@ -52,7 +57,7 @@ pub fn get_user_profile_path() -> Option<PathBuf> {
 }
 
 #[must_use]
-pub fn get_local_app_data() -> Option<PathBuf> {
+pub(crate) fn get_local_app_data() -> Option<PathBuf> {
     dirs::data_local_dir()
 }
 

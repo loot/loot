@@ -1,13 +1,13 @@
 use std::sync::Arc;
 
 use formatx::formatx;
+use libloot::Plugin;
 use libloot::metadata::{Location, MessageType, PluginMetadata};
 use rayon::prelude::*;
 
-use crate::{
-    Error, Game, GameId, MessageSource, SourcedMessage, game::ActivePluginCounts, libloot::Plugin,
-    to_sourced_messages, translate,
-};
+use crate::game::ActivePluginCounts;
+use crate::sourced_message::to_sourced_messages;
+use crate::{Error, Game, GameId, MessageSource, SourcedMessage, translate};
 
 #[derive(Debug)]
 #[expect(clippy::struct_excessive_bools)]

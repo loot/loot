@@ -12,11 +12,13 @@ use crate::Error;
 pub use self::filters::FilterSettings;
 pub use self::game::{GameSettings, HiddenMessage, default_masterlist_url};
 pub use self::general::GeneralSettings;
-pub use self::language::{Language, find_preferred_language};
+pub use self::language::Language;
+pub use self::window_position::WindowPosition;
+
+pub(crate) use self::language::find_preferred_language;
 pub(crate) use self::metadata::{
     MetadataFileType, OLD_DEFAULT_BRANCHES, migrate_branch, migrate_using_regex,
 };
-pub use self::window_position::WindowPosition;
 
 #[derive(Clone, Copy, Debug, Default)]
 pub struct SettingsMigrationResult {

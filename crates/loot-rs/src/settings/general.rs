@@ -1,9 +1,9 @@
 use std::sync::LazyLock;
 
 use super::game::DEFAULT_MASTERLIST_BRANCH;
-use crate::settings::{
-    language::Language,
-    metadata::{MetadataFileType, OLD_DEFAULT_BRANCHES, migrate_branch, migrate_using_regex},
+use super::language::Language;
+use super::metadata::{
+    MetadataFileType, OLD_DEFAULT_BRANCHES, migrate_branch, migrate_using_regex,
 };
 
 static DEFAULT_PRELUDE_SOURCE: LazyLock<String> =

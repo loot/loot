@@ -22,19 +22,19 @@ use self::messages::{
     create_active_light_plugins_warning, create_active_medium_plugins_warning,
     create_blueprint_master_message, create_blueprint_ships_wrong_file_extension_message,
     create_case_sensitive_game_local_path_warning, create_case_sensitive_game_path_warning,
-    create_inactive_master_message, create_invalid_header_version_message,
-    create_invalid_light_plugin_message, create_invalid_medium_plugin_message,
-    create_invalid_update_plugin_message, create_light_master_with_non_master_master_message,
-    create_light_plugin_slot_warning, create_medium_plugin_slot_warning,
-    create_missing_master_message, create_missing_requirement_message,
-    create_mwse_active_full_plugins_warning, create_overridden_bash_tags_message,
-    create_present_incompatibility_message, create_self_master_message,
-    create_undefined_group_message, create_unsupported_blueprint_plugin_message,
-    create_unsupported_blueprint_ships_plugin_message, create_unsupported_light_plugin_message,
+    create_dirty_edits_warning, create_inactive_master_message,
+    create_invalid_header_version_message, create_invalid_light_plugin_message,
+    create_invalid_medium_plugin_message, create_invalid_update_plugin_message,
+    create_light_master_with_non_master_master_message, create_light_plugin_slot_warning,
+    create_medium_plugin_slot_warning, create_missing_master_message,
+    create_missing_requirement_message, create_mwse_active_full_plugins_warning,
+    create_overridden_bash_tags_message, create_present_incompatibility_message,
+    create_self_master_message, create_undefined_group_message,
+    create_unsupported_blueprint_plugin_message, create_unsupported_blueprint_ships_plugin_message,
+    create_unsupported_light_plugin_message,
 };
 
-pub use bash_tags::{get_tag_conflicts, read_bash_tags_file};
-pub use messages::create_dirty_edits_warning;
+pub(super) use bash_tags::{get_tag_conflicts, read_bash_tags_file};
 
 // OpenMW can theoretically support up to i32::MAX - 1 active plugins.
 #[derive(Default)]

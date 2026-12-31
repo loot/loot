@@ -1,7 +1,5 @@
-use std::{
-    collections::HashSet,
-    path::{Path, PathBuf},
-};
+use std::collections::HashSet;
+use std::path::{Path, PathBuf};
 
 use libloot::{EdgeType, Vertex};
 
@@ -14,7 +12,7 @@ const GHOST_EXTENSION: &str = "ghost";
 const DOT_GHOST_EXTENSION: &str = ".ghost";
 
 #[must_use]
-pub fn describe_cycle(cycle: &[Vertex]) -> String {
+pub(super) fn describe_cycle(cycle: &[Vertex]) -> String {
     use std::fmt::Write;
 
     let mut text = "\n\n".to_owned();
@@ -95,7 +93,7 @@ fn describe_edge_type(edge_type: EdgeType) -> String {
 }
 
 #[must_use]
-pub fn find_removed_plugin_names<'a, T1: AsRef<str>, T2: AsRef<str>>(
+pub(super) fn find_removed_plugin_names<'a, T1: AsRef<str>, T2: AsRef<str>>(
     plugin_names_before: &'a [T1],
     plugin_names_after: &[T2],
 ) -> Vec<&'a T1> {
@@ -117,7 +115,7 @@ fn trim_suffix<'a>(string: &'a str, suffix: &str) -> &'a str {
 }
 
 #[must_use]
-pub fn resolve_game_file_path(
+pub(super) fn resolve_game_file_path(
     game_id: GameId,
     external_data_paths: &[PathBuf],
     data_path: &Path,

@@ -286,7 +286,7 @@ fn get_preferred_ui_languages_for_source(source: UILanguagesSource) -> Result<Ve
 }
 
 #[must_use]
-pub fn get_preferred_ui_languages() -> Vec<String> {
+pub(crate) fn get_preferred_ui_languages() -> Vec<String> {
     let system_preferred_languages =
         get_preferred_ui_languages_for_source(UILanguagesSource::System).unwrap_or_default();
 
@@ -443,7 +443,7 @@ fn find_xbox_gaming_root_path(drive_root_path: &Path) -> Option<PathBuf> {
 }
 
 #[must_use]
-pub fn find_xbox_gaming_root_paths() -> Vec<PathBuf> {
+pub(crate) fn find_xbox_gaming_root_paths() -> Vec<PathBuf> {
     match get_drive_root_paths() {
         Ok(drive_root_paths) => drive_root_paths
             .iter()

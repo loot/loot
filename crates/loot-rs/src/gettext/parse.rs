@@ -1,8 +1,6 @@
-use std::{
-    collections::HashMap,
-    io::{Cursor, Read, Seek, SeekFrom},
-    path::Path,
-};
+use std::collections::HashMap;
+use std::io::{Cursor, Read, Seek, SeekFrom};
+use std::path::Path;
 
 use crate::{Error, gettext::plural_forms::parse_plural_forms, to_usize};
 

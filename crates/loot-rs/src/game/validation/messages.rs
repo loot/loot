@@ -613,7 +613,7 @@ pub(super) fn create_case_sensitive_game_local_path_warning(
     ))
 }
 
-pub fn create_dirty_edits_warning(
+pub(super) fn create_dirty_edits_warning(
     cleaning_data: &PluginCleaningData,
     language: &str,
 ) -> Result<SourcedMessage, Error> {

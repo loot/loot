@@ -1,6 +1,7 @@
 use std::path::PathBuf;
 
-use crate::{Error, Game, GameSettings, init_loot_game_folder, is_installed};
+use crate::game::is_installed;
+use crate::{Error, Game, GameSettings, init_loot_game_folder};
 
 #[derive(Debug)]
 pub(crate) struct GameManager {

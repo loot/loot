@@ -406,7 +406,7 @@ mod game {
         #[cfg(windows)]
         #[test]
         fn should_use_local_app_data_on_windows_when_game_local_path_is_none() {
-            use crate::get_local_app_data;
+            use crate::os::get_local_app_data;
 
             let temp = tempfile::tempdir().unwrap();
             let game_path = temp.path().join("install");

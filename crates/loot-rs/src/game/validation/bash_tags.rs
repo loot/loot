@@ -4,7 +4,7 @@ use libloot::metadata::{Tag, TagSuggestion};
 
 use crate::Error;
 
-pub fn read_bash_tags_file(data_path: &Path, plugin_name: &str) -> Result<Vec<Tag>, Error> {
+pub(crate) fn read_bash_tags_file(data_path: &Path, plugin_name: &str) -> Result<Vec<Tag>, Error> {
     let file_path = data_path
         .join("BashTags")
         .join(plugin_name)
@@ -35,7 +35,7 @@ pub fn read_bash_tags_file(data_path: &Path, plugin_name: &str) -> Result<Vec<Ta
     Ok(tags)
 }
 
-pub fn get_tag_conflicts(tags1: &[Tag], tags2: &[Tag]) -> Vec<String> {
+pub(crate) fn get_tag_conflicts(tags1: &[Tag], tags2: &[Tag]) -> Vec<String> {
     let additions1: HashSet<_> = tags1
         .iter()
         .filter(|t| t.is_addition())

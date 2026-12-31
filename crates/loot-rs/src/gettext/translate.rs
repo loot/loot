@@ -1,7 +1,7 @@
-use std::{path::Path, sync::RwLock};
+use std::path::Path;
+use std::sync::RwLock;
 
 use crate::Error;
-
 use crate::to_usize;
 
 use super::parse::{Translations, parse_mo_file};

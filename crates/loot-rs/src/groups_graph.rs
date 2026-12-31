@@ -1,7 +1,5 @@
-use std::{
-    io::{BufReader, BufWriter, ErrorKind, Read, Write},
-    path::Path,
-};
+use std::io::{BufReader, BufWriter, ErrorKind, Read, Write};
+use std::path::Path;
 
 use rust_sugiyama::configure::{Config, CrossingMinimization};
 
@@ -75,7 +73,7 @@ pub fn calculate_graph_layout(
     Ok(positions.into_iter().map(|(_, p)| p).collect())
 }
 
-pub fn load_node_positions(path: &Path) -> Result<Vec<NamedNodePosition>, Error> {
+pub(crate) fn load_node_positions(path: &Path) -> Result<Vec<NamedNodePosition>, Error> {
     if !path.exists() {
         return Ok(Vec::new());
     }
@@ -133,7 +131,10 @@ pub fn load_node_positions(path: &Path) -> Result<Vec<NamedNodePosition>, Error>
     Ok(node_positions)
 }
 
-pub fn save_node_positions(path: &Path, positions: &[NamedNodePosition]) -> Result<(), Error> {
+pub(crate) fn save_node_positions(
+    path: &Path,
+    positions: &[NamedNodePosition],
+) -> Result<(), Error> {
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent)?;
     }

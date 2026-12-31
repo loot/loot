@@ -1,10 +1,9 @@
 use std::path::{Path, PathBuf};
 
-use crate::{
-    Error, GameId, contains_ignore_ascii_case,
-    game::ALL_GAME_IDS,
-    settings::{MetadataFileType, OLD_DEFAULT_BRANCHES, migrate_branch, migrate_using_regex},
-};
+use crate::game::ALL_GAME_IDS;
+use crate::{Error, GameId, contains_ignore_ascii_case};
+
+use super::{MetadataFileType, OLD_DEFAULT_BRANCHES, migrate_branch, migrate_using_regex};
 
 pub(crate) const DEFAULT_MASTERLIST_BRANCH: &str = "v0.29";
 

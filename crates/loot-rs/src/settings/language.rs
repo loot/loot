@@ -38,7 +38,7 @@ impl Language {
 /// given supported languages. Preferred UI languages may be given as BCP 47
 /// language tags (e.g. pt-BR) or as POSIX locale names (e.g. pt_BR.UTF-8).
 #[must_use]
-pub fn find_preferred_language<S: AsRef<str>>(
+pub(crate) fn find_preferred_language<S: AsRef<str>>(
     preferred_ui_languages: &[S],
     supported_languages: &[Language],
 ) -> Option<String> {
@@ -50,7 +50,7 @@ pub fn find_preferred_language<S: AsRef<str>>(
             .map_or_else(|| preferred_language.as_ref(), |(s, _)| s)
             .replace('-', "_");
 
-        let language = tag.split_once('_').map_or_else(|| tag.as_str(), |(s, _)| s);
+        let language = tag.split_once('_').map_or(tag.as_str(), |(s, _)| s);
         if language.is_empty() {
             continue;
         }

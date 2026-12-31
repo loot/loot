@@ -1,8 +1,6 @@
-use std::{
-    fs::File,
-    io::BufReader,
-    path::{Path, PathBuf},
-};
+use std::fs::File;
+use std::io::BufReader;
+use std::path::{Path, PathBuf};
 
 use jiff::Timestamp;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
@@ -46,7 +44,7 @@ fn deserialize_timestamp<'de, D: Deserializer<'de>>(deserializer: D) -> Result<i
     Ok(timestamp.as_millisecond())
 }
 
-pub fn create_named_load_order_backup<S: AsRef<str> + Serialize>(
+pub(crate) fn create_named_load_order_backup<S: AsRef<str> + Serialize>(
     load_order: &[S],
     backups_directory: &Path,
     backup_name: &str,
@@ -58,7 +56,7 @@ pub fn create_named_load_order_backup<S: AsRef<str> + Serialize>(
     Ok(path)
 }
 
-pub fn create_automatic_load_order_backup<S: AsRef<str> + Serialize>(
+pub(crate) fn create_automatic_load_order_backup<S: AsRef<str> + Serialize>(
     load_order: &[S],
     backups_directory: &Path,
 ) -> Result<PathBuf, Error> {
@@ -231,7 +229,9 @@ fn remove_old_load_order_backups(backups_directory: &Path) {
     }
 }
 
-pub fn find_load_order_backups(backups_directory: &Path) -> Result<Vec<LoadOrderBackup>, Error> {
+pub(crate) fn find_load_order_backups(
+    backups_directory: &Path,
+) -> Result<Vec<LoadOrderBackup>, Error> {
     if !backups_directory.exists() {
         return Ok(Vec::new());
     }
@@ -266,7 +266,7 @@ pub fn find_load_order_backups(backups_directory: &Path) -> Result<Vec<LoadOrder
     Ok(backups)
 }
 
-pub fn create_backup_zip(source_dir: &Path, zip_file_path: &Path) -> Result<bool, Error> {
+pub(crate) fn create_backup_zip(source_dir: &Path, zip_file_path: &Path) -> Result<bool, Error> {
     if !source_dir.exists() {
         log::debug!(
             "Skipping backup of {} because it does not exist",

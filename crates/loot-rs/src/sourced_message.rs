@@ -79,7 +79,7 @@ impl SourcedMessage {
 }
 
 #[must_use]
-pub fn to_sourced_messages(
+pub(crate) fn to_sourced_messages(
     messages: &[Message],
     source: MessageSource,
     language: &str,
