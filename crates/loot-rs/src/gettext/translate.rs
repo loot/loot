@@ -106,19 +106,53 @@ mod tests {
         lock
     }
 
-    #[test]
-    fn set_up_translations_should_succeed_for_all_current_translations() {
-        let lock = RwLock::new(None);
+    mod set_up_translations {
+        use super::*;
 
-        let languages = std::fs::read_dir(L10N_PATH)
-            .unwrap()
-            .filter_map(Result::ok)
-            .filter(|e| e.file_type().is_ok_and(|t| t.is_dir()))
-            .map(|e| e.file_name().to_str().unwrap().to_owned())
-            .filter(|f| f != "en");
+        #[test]
+        fn should_succeed_for_all_current_translations() {
+            let lock = RwLock::new(None);
 
-        for language in languages {
-            set_up_translations(&lock, &language, Path::new(L10N_PATH)).unwrap();
+            let languages = std::fs::read_dir(L10N_PATH)
+                .unwrap()
+                .filter_map(Result::ok)
+                .filter(|e| e.file_type().is_ok_and(|t| t.is_dir()))
+                .map(|e| e.file_name().to_str().unwrap().to_owned())
+                .filter(|f| f != "en");
+
+            for language in languages {
+                set_up_translations(&lock, &language, Path::new(L10N_PATH)).unwrap();
+            }
+        }
+
+        #[test]
+        fn should_error_if_mo_file_cannot_be_found() {
+            let lock = RwLock::new(None);
+
+            // It's unlikely that LOOT will ever be translated into Latin.
+            let result = set_up_translations(&lock, "la", Path::new(L10N_PATH));
+
+            #[cfg(windows)]
+            let expected_err_string = format!(
+                "failed to read {}: The system cannot find the path specified. (os error 3)",
+                Path::new(L10N_PATH)
+                    .join("la")
+                    .join("LC_MESSAGES")
+                    .join("loot.mo")
+                    .display()
+            );
+
+            #[cfg(not(windows))]
+            let expected_err_string = format!(
+                "failed to read {}: No such file or directory (os error 2)",
+                Path::new(L10N_PATH)
+                    .join("la")
+                    .join("LC_MESSAGES")
+                    .join("loot.mo")
+                    .display()
+            );
+
+            assert_eq!(expected_err_string, result.unwrap_err().to_string());
         }
     }
 

@@ -172,7 +172,8 @@ fn split_plurals(mut translation_pair: TranslationPair) -> Result<Message, Error
 // See <https://www.gnu.org/software/gettext/manual/html_node/MO-Files.html>
 // Adapted from my library <https://github.com/Ortham/jed-gettext-parser/blob/master/jedGettextParser.js>
 pub(super) fn parse_mo_file(file_path: &Path) -> Result<Translations, Error> {
-    let content = std::fs::read(file_path)?;
+    let content = std::fs::read(file_path)
+        .map_err(|e| format!("failed to read {}: {}", file_path.display(), e))?;
     let mut cursor = Cursor::new(content);
 
     let mut u32_bytes = [0u8; 4];
