@@ -428,6 +428,19 @@ mod game {
         }
     }
 
+    #[test]
+    fn is_creation_club_plugin_should_return_true_for_plugins_listed_in_ccc_file() {
+        let fixture = create_game(GameId::TES5SE);
+        let ccc_path = fixture.game.settings().game_path().join("Skyrim.ccc");
+        let cc_plugin = "ccPlugin.esp";
+        fs::write(&ccc_path, cc_plugin).unwrap();
+
+        fixture.game.load_creation_club_plugins().unwrap();
+
+        assert!(!fixture.game.is_creation_club_plugin(BLANK_ESM.to_owned()));
+        assert!(fixture.game.is_creation_club_plugin(cc_plugin.to_owned()));
+    }
+
     #[parameterized_test(PARAMETERIZED_GAME_IDS)]
     fn redate_plugins_should_only_redate_supported_games_and_resolve_ghosted_files(
         game_id: GameId,
@@ -938,6 +951,24 @@ mod game {
             "You have not sorted your load order this session\\.",
             messages[0].text
         );
+    }
+
+    #[test]
+    fn is_load_order_ambiguous_should_return_true_when_ambiguous() {
+        let fixture = create_game(GameId::TES5SE);
+        fixture.copy_plugin(BLANK_ESM);
+        fixture.write_load_order(&[(BLANK_ESM, true)]);
+
+        let inner = &fixture.game.inner;
+        fixture
+            .game
+            .load_current_load_order_state(&mut inner.write().unwrap());
+
+        assert!(!fixture.game.is_load_order_ambiguous().unwrap());
+
+        fs::write(fixture.game.active_plugins_file_path(), "").unwrap();
+
+        assert!(fixture.game.is_load_order_ambiguous().unwrap());
     }
 
     mod sort_plugins {
@@ -1498,6 +1529,214 @@ mod game {
                     .unwrap()
                     .group()
             );
+        }
+    }
+
+    mod check_for_recovered_groups {
+        use super::*;
+
+        #[test]
+        fn should_not_add_a_message_if_no_recovered_groups_exist() {
+            let fixture = create_game(GameId::TES5SE);
+
+            fixture.game.check_for_recovered_groups();
+
+            let messages = fixture.game.messages("en", false).unwrap();
+            assert_eq!(1, messages.len());
+            assert_eq!(MessageSource::UnsortedLoadOrderCheck, messages[0].source);
+        }
+
+        #[test]
+        fn should_add_a_message_if_a_recovered_group_exists() {
+            let mut fixture = create_game(GameId::TES5SE);
+            fixture
+                .game
+                .set_user_groups(vec![Group::new("A (Recovered)".to_owned())]);
+
+            fixture.game.check_for_recovered_groups();
+
+            let messages = fixture.game.messages("en", false).unwrap();
+            assert_eq!(2, messages.len());
+            assert_eq!(SourcedMessage::from_formatted_text(
+                        MessageType::Warn,
+                        MessageSource::RecoveredGroupDetected,
+                        "One or more groups with names that end with \" (Recovered)\" were found in your group assignments. Please check your setup, and either reassign affected plugins to masterlist groups, or rename the user groups to not include the \"(Recovered)\" suffix in their names.".to_owned()
+                    ), messages[0]);
+            assert_eq!(MessageSource::UnsortedLoadOrderCheck, messages[1].source);
+        }
+
+        #[test]
+        fn should_replace_an_existing_recovered_group_detected_message() {
+            let mut fixture = create_game(GameId::TES5SE);
+            fixture
+                .game
+                .set_user_groups(vec![Group::new("A (Recovered)".to_owned())]);
+
+            fixture.game.check_for_recovered_groups();
+            fixture.game.check_for_recovered_groups();
+
+            let messages = fixture.game.messages("en", false).unwrap();
+            assert_eq!(2, messages.len());
+            assert_eq!(SourcedMessage::from_formatted_text(
+                        MessageType::Warn,
+                        MessageSource::RecoveredGroupDetected,
+                        "One or more groups with names that end with \" (Recovered)\" were found in your group assignments. Please check your setup, and either reassign affected plugins to masterlist groups, or rename the user groups to not include the \"(Recovered)\" suffix in their names.".to_owned()
+                    ), messages[0]);
+            assert_eq!(MessageSource::UnsortedLoadOrderCheck, messages[1].source);
+        }
+    }
+
+    #[test]
+    fn groups_should_include_masterlist_and_user_groups() {
+        let fixture = create_game(GameId::TES5SE);
+        fs::create_dir_all(fixture.game.loot_game_path()).unwrap();
+        fixture.copy_plugin(BLANK_ESP);
+
+        fixture.game.load_all_installed_plugins(true).unwrap();
+
+        fs::write(
+            fixture.game.masterlist_path(),
+            "groups: [{name: A},{name: B}]",
+        )
+        .unwrap();
+
+        fs::write(
+            fixture.game.userlist_path(),
+            "groups: [{name: C},{name: D}]",
+        )
+        .unwrap();
+
+        fixture.game.load_metadata(Path::new("")).unwrap();
+
+        let expected = vec![
+            Group::new("default".to_owned()),
+            Group::new("A".to_owned()),
+            Group::new("B".to_owned()),
+            Group::new("C".to_owned()),
+            Group::new("D".to_owned()),
+        ];
+
+        assert_eq!(expected, fixture.game.groups());
+    }
+
+    mod non_user_metadata {
+        use super::*;
+
+        fn set_plugin_description(plugin_path: &Path, description: &str) {
+            let mut content = std::fs::read(plugin_path).unwrap();
+
+            let header_data_len_range = 4..8;
+            let header_data_len =
+                u32::from_le_bytes(*content[header_data_len_range.clone()].as_array().unwrap());
+
+            #[expect(clippy::expect_used)]
+            let snam_offset = content
+                .windows(4)
+                .position(|w| w == b"SNAM")
+                .expect("SNAM field in plugin header record");
+
+            let snam_len_range = snam_offset + 4..snam_offset + 6;
+
+            let description_len =
+                u16::from_le_bytes(*content[snam_len_range.clone()].as_array().unwrap());
+            let snam_value_range =
+                snam_len_range.end..snam_len_range.end + usize::from(description_len);
+
+            let description = std::ffi::CString::new(description).unwrap();
+            let len_with_nul = u16::try_from(description.count_bytes() + 1).unwrap();
+
+            content.splice(snam_len_range, len_with_nul.to_le_bytes());
+            content.splice(
+                snam_value_range,
+                description.as_bytes_with_nul().iter().copied(),
+            );
+            content.splice(
+                header_data_len_range,
+                (header_data_len + u32::from(len_with_nul) - u32::from(description_len))
+                    .to_le_bytes(),
+            );
+
+            std::fs::write(plugin_path, content).unwrap();
+        }
+
+        #[test]
+        fn should_return_masterlist_metadata_if_plugin_has_no_bash_tags() {
+            let fixture = create_game(GameId::TES5SE);
+            fs::create_dir_all(fixture.game.loot_game_path()).unwrap();
+            fixture.copy_plugin(BLANK_ESP);
+
+            fs::write(
+                fixture.game.masterlist_path(),
+                "plugins:\n  - name: Blank.esp\n    tag: [A, {name: B, condition: 'file(\"Blank.esm\")'}]\n    group: C\n",
+            )
+            .unwrap();
+
+            fixture.game.load_metadata(Path::new("")).unwrap();
+
+            fixture.game.load_all_installed_plugins(true).unwrap();
+
+            let plugin = fixture.game.plugin(BLANK_ESP).unwrap();
+
+            let metadata = fixture.game.non_user_metadata(&plugin).unwrap().unwrap();
+
+            assert_eq!(
+                vec![Tag::new("A".to_owned(), TagSuggestion::Addition)],
+                metadata.tags()
+            );
+            assert_eq!("C", metadata.group().unwrap());
+        }
+
+        #[test]
+        fn should_merge_masterlist_metadata_with_plugin_bash_tags() {
+            let fixture = create_game(GameId::TES5SE);
+            fs::create_dir_all(fixture.game.loot_game_path()).unwrap();
+            let plugin_path = fixture.copy_plugin(BLANK_ESP);
+
+            set_plugin_description(&plugin_path, "{{BASH:Relev}}");
+
+            fs::write(
+                fixture.game.masterlist_path(),
+                "plugins:\n  - name: Blank.esp\n    tag: [A, {name: B, condition: 'file(\"Blank.esm\")'}]\n    group: C\n",
+            )
+            .unwrap();
+
+            fixture.game.load_metadata(Path::new("")).unwrap();
+
+            fixture.game.load_all_installed_plugins(true).unwrap();
+
+            let plugin = fixture.game.plugin(BLANK_ESP).unwrap();
+
+            let metadata = fixture.game.non_user_metadata(&plugin).unwrap().unwrap();
+
+            assert_eq!(
+                vec![
+                    Tag::new("A".to_owned(), TagSuggestion::Addition),
+                    Tag::new("Relev".to_owned(), TagSuggestion::Addition)
+                ],
+                metadata.tags()
+            );
+            assert_eq!("C", metadata.group().unwrap());
+        }
+
+        #[test]
+        fn should_return_plugin_bash_tags_if_plugin_has_no_masterlist_metadata() {
+            let fixture = create_game(GameId::TES5SE);
+            fs::create_dir_all(fixture.game.loot_game_path()).unwrap();
+            let plugin_path = fixture.copy_plugin(BLANK_ESP);
+
+            set_plugin_description(&plugin_path, "{{BASH:Relev}}");
+
+            fixture.game.load_all_installed_plugins(true).unwrap();
+
+            let plugin = fixture.game.plugin(BLANK_ESP).unwrap();
+
+            let metadata = fixture.game.non_user_metadata(&plugin).unwrap().unwrap();
+
+            assert_eq!(
+                vec![Tag::new("Relev".to_owned(), TagSuggestion::Addition)],
+                metadata.tags()
+            );
+            assert_eq!(None, metadata.group());
         }
     }
 
