@@ -1496,6 +1496,89 @@ mod game {
         }
 
         #[test]
+        fn should_remove_recovered_group_messages_that_name_groups_that_do_not_exist() {
+            let mut fixture = create_game(GameId::TES5SE);
+            fs::create_dir_all(fixture.game.loot_game_path()).unwrap();
+            fixture.copy_plugin(BLANK_ESP);
+
+            fixture.game.load_all_installed_plugins(true).unwrap();
+
+            fs::write(
+                fixture.game.masterlist_path(),
+                "groups: [{name: A},{name: B}]",
+            )
+            .unwrap();
+
+            fs::write(
+                fixture.game.userlist_path(),
+                "groups: [{name: C, after: [A]},{name: D, after: [B]}]",
+            )
+            .unwrap();
+
+            fixture.game.load_metadata(Path::new("")).unwrap();
+
+            let old_groups = fixture.game.masterlist_groups();
+
+            fs::write(fixture.game.masterlist_path(), "groups: []\n").unwrap();
+
+            fixture.game.load_metadata(Path::new("")).unwrap();
+
+            let new_groups = fixture.game.masterlist_groups();
+
+            fixture
+                .game
+                .recover_groups(&old_groups, &new_groups)
+                .unwrap();
+
+            let expected_user_groups = vec![
+                Group::new("default".to_owned()),
+                Group::new("C".to_owned()).with_after_groups(vec!["A (Recovered)".to_owned()]),
+                Group::new("D".to_owned()).with_after_groups(vec!["B (Recovered)".to_owned()]),
+                Group::new("A (Recovered)".to_owned()),
+                Group::new("B (Recovered)".to_owned()),
+            ];
+            assert_eq!(expected_user_groups, fixture.game.user_groups());
+
+            assert_eq!(
+                vec![
+                    recovered_group_message("A"),
+                    recovered_group_message("B"),
+                    SourcedMessage::from_plain_text(
+                        MessageType::Warn,
+                        MessageSource::UnsortedLoadOrderCheck,
+                        "You have not sorted your load order this session."
+                    ),
+                ],
+                fixture.game.messages("en", false).unwrap()
+            );
+
+            fixture.game.set_user_groups(vec![
+                Group::new("default".to_owned()),
+                Group::new("C".to_owned()).with_after_groups(vec!["A (Recovered)".to_owned()]),
+                Group::new("D".to_owned()).with_after_groups(vec!["B".to_owned()]),
+                Group::new("A (Recovered)".to_owned()),
+                Group::new("B".to_owned()),
+            ]);
+
+            fixture
+                .game
+                .recover_groups(&old_groups, &new_groups)
+                .unwrap();
+
+            assert_eq!(
+                vec![
+                    recovered_group_message("A"),
+                    SourcedMessage::from_plain_text(
+                        MessageType::Warn,
+                        MessageSource::UnsortedLoadOrderCheck,
+                        "You have not sorted your load order this session."
+                    ),
+                ],
+                fixture.game.messages("en", false).unwrap()
+            );
+        }
+
+        #[test]
         fn cannot_migrate_metadata_for_non_loaded_plugins() {
             let fixture = create_game(GameId::TES5SE);
             fs::create_dir_all(fixture.game.loot_game_path()).unwrap();

@@ -616,6 +616,28 @@ impl Game {
         old_groups: &[Group],
         new_groups: &[Group],
     ) -> Result<(), Error> {
+        // Remove recovered group messages for groups that are no longer
+        // recovered (because they've had their " (Recovered)" suffix removed),
+        // but keep any messages that were already added for recovered groups
+        // that have not had that suffix removed.
+        let user_groups = self.user_groups();
+        let existing_recovered_group_names: Vec<_> = user_groups
+            .iter()
+            .filter(|g| g.name().ends_with(RECOVERED_GROUP_SUFFIX))
+            .map(Group::name)
+            .collect();
+
+        self.messages
+            .lock()
+            .map_err(|_e| MESSAGE_LOCK_POISONED)?
+            .retain(|m| {
+                m.source != MessageSource::RecoveredGroup
+                    || existing_recovered_group_names
+                        .iter()
+                        .any(|r| m.text.contains(&format!("\"{r}\"")))
+            });
+
+        // Now recover any newly-removed groups.
         let removed_group_names = get_removed_groups(old_groups, new_groups);
 
         if !removed_group_names.is_empty() {
@@ -654,30 +676,14 @@ impl Game {
     }
 
     pub fn check_for_recovered_groups(&self) {
-        let user_groups = self.user_groups();
-        let recovered_group_names: Vec<_> = user_groups
-            .iter()
-            .filter(|g| g.name().ends_with(RECOVERED_GROUP_SUFFIX))
-            .map(Group::name)
-            .collect();
-
-        #[expect(
-            clippy::expect_used,
-            reason = "The lock is poisoned if a panic has occurred, and if that happened then CXX's panic handler will have already terminated the process."
-        )]
-        self.messages
-            .lock()
-            .expect(MESSAGE_LOCK_POISONED)
-            .retain(|m| {
-                m.source != MessageSource::RecoveredGroup
-                    || recovered_group_names
-                        .iter()
-                        .any(|r| m.text.contains(&format!("\"{r}\"")))
-            });
-
         self.remove_messages_from(&[MessageSource::RecoveredGroupDetected]);
 
-        if !recovered_group_names.is_empty() {
+        let has_recovered_groups = self
+            .user_groups()
+            .iter()
+            .any(|g| g.name().ends_with(RECOVERED_GROUP_SUFFIX));
+
+        if has_recovered_groups {
             self.append_message(SourcedMessage::from_formatted_text(
                 MessageType::Warn,
                 MessageSource::RecoveredGroupDetected,
