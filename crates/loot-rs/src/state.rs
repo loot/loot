@@ -247,7 +247,7 @@ impl LootState {
     }
 
     pub fn create_loot_data_backup(&self) -> Result<Option<PathBuf>, Error> {
-        let timestamp = ZonedDateTime::now().strftime("%Y%m%dT%H%M%S");
+        let timestamp = ZonedDateTime::now().strftime("%Y%m%dT%H%M%S%z");
 
         let backup_path = self
             .paths
@@ -2019,6 +2019,58 @@ mod tests {
 
             state.decrement_unapplied_change_count();
             assert!(!state.has_unapplied_changes());
+        }
+
+        mod create_loot_data_backup {
+            use std::time::Duration;
+
+            use super::*;
+
+            #[test]
+            fn should_create_backup_zip_with_timestamp_in_name() {
+                let fixture = create_state();
+
+                let creation_time = ZonedDateTime::now();
+                let path = fixture.state.create_loot_data_backup().unwrap().unwrap();
+
+                assert!(path.exists());
+                assert_eq!(
+                    fixture.state.loot_data_path().join("backups"),
+                    path.parent().unwrap()
+                );
+
+                let filename = path.file_name().unwrap().to_string_lossy();
+
+                let expected_prefix = "LOOT-backup-";
+                assert_eq!(expected_prefix, &filename[..expected_prefix.len()]);
+
+                let timestamp = &filename[expected_prefix.len()..expected_prefix.len() + 20];
+                let timestamp = ZonedDateTime::strptime("%Y%m%dT%H%M%S%z", timestamp).unwrap();
+
+                // Allow for this test running over a second boundary (possibly
+                // going from 23:59:59 to 00:00:00 the next day).
+                let tolerance = Duration::from_secs(1);
+                assert!(
+                    creation_time.clone() - tolerance <= timestamp
+                        && timestamp <= creation_time.clone() + tolerance,
+                    "filename timestamp {timestamp} was not within {tolerance:?} of {creation_time}"
+                );
+
+                let extension = &filename[expected_prefix.len() + 20..];
+
+                assert_eq!(".zip", extension);
+            }
+
+            #[test]
+            fn should_return_none_if_loot_data_path_does_not_exist() {
+                let fixture = create_state();
+
+                std::fs::remove_dir_all(fixture.state.loot_data_path()).unwrap();
+
+                let path = fixture.state.create_loot_data_backup().unwrap();
+
+                assert_eq!(None, path);
+            }
         }
     }
 }
