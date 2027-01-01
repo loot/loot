@@ -577,15 +577,23 @@ mod tests {
             let backup_path = tempdir.path().join("backups");
             fs::write(&backup_path, "").unwrap();
 
-            let expected_prefix = format!(
-                "Error creating backups directory at {}:",
+            #[cfg(windows)]
+            let expected_err_string = format!(
+                "Error creating backups directory at {}: Cannot create a file when that file already exists. (os error 183)",
                 backup_path.display()
             );
+
+            #[cfg(not(windows))]
+            let expected_err_string = format!(
+                "Error creating backups directory at {}: File exists (os error 17)",
+                backup_path.display()
+            );
+
             assert_eq!(
-                expected_prefix,
+                expected_err_string,
                 create_named_load_order_backup(&["Plugin.esp"], &backup_path, "Name")
                     .unwrap_err()
-                    .to_string()[..expected_prefix.len()]
+                    .to_string()
             );
         }
     }
@@ -741,11 +749,21 @@ mod tests {
             let file_path = tempdir.path().join("not-a-directory");
             fs::write(&file_path, "").unwrap();
 
-            let expected_prefix = format!("Error reading directory {}:", file_path.display());
+            #[cfg(windows)]
+            let expected_err_string = format!(
+                "Error reading directory {}: The directory name is invalid. (os error 267)",
+                file_path.display()
+            );
+
+            #[cfg(not(windows))]
+            let expected_err_string = format!(
+                "Error reading directory {}: Not a directory (os error 20)",
+                file_path.display()
+            );
+
             assert_eq!(
-                expected_prefix,
+                expected_err_string,
                 find_load_order_backups(&file_path).unwrap_err().to_string()
-                    [..expected_prefix.len()]
             );
         }
 
@@ -850,13 +868,23 @@ mod tests {
             let archive_path = tempdir.path().join("backup.zip");
             fs::write(&archive_path, "existing archive").unwrap();
 
-            let expected_prefix =
-                format!("Failed to create zip file at {}:", archive_path.display());
+            #[cfg(windows)]
+            let expected_err_string = format!(
+                "Failed to create zip file at {}: The file exists. (os error 80)",
+                archive_path.display()
+            );
+
+            #[cfg(not(windows))]
+            let expected_err_string = format!(
+                "Failed to create zip file at {}: File exists (os error 17)",
+                archive_path.display()
+            );
+
             assert_eq!(
-                expected_prefix,
+                expected_err_string,
                 create_backup_zip(&source_root, &archive_path)
                     .unwrap_err()
-                    .to_string()[..expected_prefix.len()]
+                    .to_string()
             );
             assert_eq!(
                 "existing archive",

@@ -727,15 +727,16 @@ mod tests {
         fn should_error_when_config_file_is_missing() {
             let fixture = HeroicTestFixture::new();
 
-            let expected_prefix = format!(
-                "Failed to read Heroic file at {}/GamesConfig/1454315831.json:",
+            let expected_err_string = format!(
+                "Failed to read Heroic file at {}/GamesConfig/1454315831.json: No such file or directory (os error 2)",
                 fixture.root_path.display()
             );
+
             assert_eq!(
-                expected_prefix,
+                expected_err_string,
                 get_game_local_path(&fixture.root_path, "1454315831", "Fallout3")
                     .unwrap_err()
-                    .to_string()[..expected_prefix.len()]
+                    .to_string()
             );
         }
 
