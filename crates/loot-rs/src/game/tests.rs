@@ -143,7 +143,7 @@ mod game {
     use array_parameterized_test::{parameterized_test, test_parameter};
     use encoding_rs::WINDOWS_1252;
 
-    use crate::tests::assert_eq_empty_slice;
+    use crate::tests::{BLANK_ESM, BLANK_ESP, BLANK_MASTER_DEPENDENT_ESM, assert_eq_empty_slice};
 
     use super::*;
 
@@ -165,11 +165,8 @@ mod game {
         GameId::Starfield,
     ];
 
-    const BLANK_ESP: &str = "Blank.esp";
-    const BLANK_ESM: &str = "Blank.esm";
     const BLANK_DIFFERENT_ESM: &str = "Blank - Different.esm";
     const BLANK_DIFFERENT_ESP: &str = "Blank - Different.esp";
-    const BLANK_MASTER_DEPENDENT_ESM: &str = "Blank - Master Dependent.esm";
     const BLANK_DIFFERENT_MASTER_DEPENDENT_ESM: &str = "Blank - Different Master Dependent.esm";
     const BLANK_DIFFERENT_MASTER_DEPENDENT_ESP: &str = "Blank - Different Master Dependent.esp";
     const NON_ASCII_ESP: &str = "nonÁscii.esp";
@@ -181,29 +178,14 @@ mod game {
 
     fn create_game(game_id: GameId) -> GameFixture {
         let temp = tempfile::tempdir().unwrap();
-        let game_path = temp.path().join("install");
 
-        create_game_at(temp, game_id, game_path)
+        create_game_at(temp, game_id)
     }
 
-    fn create_game_at(temp: TempDir, game_id: GameId, game_path: PathBuf) -> GameFixture {
-        let local_path = temp.path().join("local");
-        let loot_data_path = temp.path().join("loot");
+    fn create_game_at(temp: TempDir, game_id: GameId) -> GameFixture {
+        let fixture = crate::tests::GameFixture::new(game_id, temp.path());
 
-        fs::create_dir_all(game_id.data_path(&game_path)).unwrap();
-
-        if game_id == GameId::TES3 {
-            fs::write(game_path.join("Morrowind.ini"), "[Game Files]\n").unwrap();
-        }
-
-        fs::create_dir_all(&local_path).unwrap();
-
-        let mut settings = GameSettings::new(game_id, "non\u{00c1}sciiFolder".to_owned());
-        settings.set_name("Test Game".to_owned());
-        settings.set_game_path(game_path);
-        settings.set_game_local_path(Some(local_path));
-
-        let game = Game::new(settings, loot_data_path).unwrap();
+        let game = Game::new(fixture.settings, fixture.loot_data_path).unwrap();
 
         GameFixture { _temp: temp, game }
     }
@@ -226,12 +208,7 @@ mod game {
         }
 
         fn copy_plugin_as(&self, source_filename: &str, destination_filename: &str) -> PathBuf {
-            let source_path = testing_plugins_path(self.game.settings.id()).join(source_filename);
-            let destination_path = self.game.settings.data_path().join(destination_filename);
-
-            fs::copy(&source_path, &destination_path).unwrap();
-
-            destination_path
+            crate::tests::copy_plugin_as(&self.game.settings, source_filename, destination_filename)
         }
 
         fn write_load_order(&self, entries: &[(&str, bool)]) {
@@ -318,24 +295,6 @@ mod game {
 
         file.write_all(&encoded).unwrap();
         file.write_all(b"\n").unwrap();
-    }
-
-    fn testing_plugins_path(game_id: GameId) -> PathBuf {
-        #[expect(clippy::wildcard_enum_match_arm)]
-        let game_folder = match game_id {
-            GameId::TES3 => Path::new("Morrowind").join("Data Files"),
-            GameId::TES4 | GameId::Nehrim | GameId::OblivionRemastered => {
-                Path::new("Oblivion").join("Data")
-            }
-            GameId::TES5SE | GameId::TES5VR | GameId::EnderalSE => {
-                Path::new("SkyrimSE").join("Data")
-            }
-            _ => Path::new("Skyrim").join("Data"),
-        };
-
-        Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../build/testing-plugins")
-            .join(game_folder)
     }
 
     fn blank_esm_crc(game_id: GameId) -> u32 {
@@ -548,6 +507,8 @@ mod game {
     }
 
     mod load_all_installed_plugins {
+        use crate::tests::testing_plugins_path;
+
         use super::*;
 
         #[parameterized_test(PARAMETERIZED_GAME_IDS)]
@@ -620,7 +581,7 @@ mod game {
             )
             .unwrap();
 
-            let fixture = create_game_at(temp, GameId::FO4, game_path);
+            let fixture = create_game_at(temp, GameId::FO4);
 
             fixture.game.load_all_installed_plugins(false).unwrap();
 
@@ -980,6 +941,8 @@ mod game {
     }
 
     mod sort_plugins {
+        use crate::tests::testing_plugins_path;
+
         use super::*;
 
         #[test]
@@ -1006,7 +969,7 @@ mod game {
             )
             .unwrap();
 
-            let mut fixture = create_game_at(temp, GameId::FO4, game_path);
+            let mut fixture = create_game_at(temp, GameId::FO4);
 
             let expected_order = [
                 "DLCCoast.esm",

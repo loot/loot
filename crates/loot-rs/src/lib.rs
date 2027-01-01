@@ -6,6 +6,7 @@
         clippy::non_ascii_literal,
         clippy::string_slice,
         clippy::unwrap_used,
+        clippy::panic,
     )
 )]
 
@@ -85,6 +86,14 @@ const fn to_usize(value: u32) -> usize {
 
 #[cfg(test)]
 mod tests {
+    use std::path::{Path, PathBuf};
+
+    use crate::{GameId, GameSettings};
+
+    pub(crate) const BLANK_ESM: &str = "Blank.esm";
+    pub(crate) const BLANK_MASTER_DEPENDENT_ESM: &str = "Blank - Master Dependent.esm";
+    pub(crate) const BLANK_ESP: &str = "Blank.esp";
+
     macro_rules! assert_eq_empty_slice {
         ($type:ty, $cond:expr) => {{
             let empty: [$type; 0] = [];
@@ -102,4 +111,77 @@ mod tests {
     }
 
     pub(crate) use assert_ne_empty_slice;
+
+    pub(crate) struct GameFixture {
+        pub(crate) settings: GameSettings,
+        pub(crate) loot_data_path: PathBuf,
+    }
+
+    impl GameFixture {
+        pub(crate) fn new(game_id: GameId, base_path: &Path) -> Self {
+            let game_path = base_path.join("games").join("game");
+            let local_path = base_path.join("local");
+            let loot_data_path = base_path.join("loot");
+
+            std::fs::create_dir_all(&local_path).unwrap();
+
+            let mut settings = GameSettings::new(game_id, "non\u{00c1}sciiFolder".to_owned());
+            settings.set_name("Test Game".to_owned());
+            settings.set_game_path(game_path);
+            settings.set_game_local_path(Some(local_path));
+
+            std::fs::create_dir_all(settings.game_path()).unwrap();
+            std::fs::create_dir_all(settings.data_path()).unwrap();
+
+            let executable_path = settings.game_path().join(settings.id().executable_name());
+            std::fs::create_dir_all(executable_path.parent().unwrap()).unwrap();
+
+            std::fs::File::create_new(executable_path).unwrap();
+            std::fs::File::create_new(settings.data_path().join(settings.master_filename()))
+                .unwrap();
+
+            if game_id == GameId::TES3 {
+                std::fs::write(settings.game_path().join("Morrowind.ini"), "[Game Files]\n")
+                    .unwrap();
+            }
+
+            std::fs::create_dir_all(settings.game_local_path().unwrap()).unwrap();
+
+            Self {
+                settings,
+                loot_data_path,
+            }
+        }
+    }
+
+    pub(crate) fn copy_plugin_as(
+        settings: &GameSettings,
+        source_filename: &str,
+        destination_filename: &str,
+    ) -> PathBuf {
+        let source_path = testing_plugins_path(settings.id()).join(source_filename);
+        let destination_path = settings.data_path().join(destination_filename);
+
+        std::fs::copy(&source_path, &destination_path).unwrap();
+
+        destination_path
+    }
+
+    pub(crate) fn testing_plugins_path(game_id: GameId) -> PathBuf {
+        #[expect(clippy::wildcard_enum_match_arm)]
+        let game_folder = match game_id {
+            GameId::TES3 => Path::new("Morrowind").join("Data Files"),
+            GameId::TES4 | GameId::Nehrim | GameId::OblivionRemastered => {
+                Path::new("Oblivion").join("Data")
+            }
+            GameId::TES5SE | GameId::TES5VR | GameId::EnderalSE => {
+                Path::new("SkyrimSE").join("Data")
+            }
+            _ => Path::new("Skyrim").join("Data"),
+        };
+
+        Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../build/testing-plugins")
+            .join(game_folder)
+    }
 }

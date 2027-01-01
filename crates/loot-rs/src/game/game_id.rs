@@ -67,7 +67,7 @@ impl GameId {
         }
     }
 
-    pub(super) fn executable_name(self) -> &'static str {
+    pub(crate) fn executable_name(self) -> &'static str {
         match self {
             GameId::TES3 => "Morrowind.exe",
             GameId::TES4 | GameId::Nehrim => "Oblivion.exe",
