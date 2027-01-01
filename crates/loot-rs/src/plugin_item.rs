@@ -566,178 +566,229 @@ mod tests {
         }
     }
 
-    fn plugin_named(name: &str, is_light_plugin: bool) -> MockPlugin {
-        let mut plugin = plugin();
-        plugin.name = name.to_owned();
-        plugin.is_light_plugin = is_light_plugin;
-        plugin
-    }
+    mod plugin_item {
+        use super::*;
 
-    #[test]
-    fn constructor_populates_fields_from_plugin_and_merged_metadata() {
-        let mut user_metadata = PluginMetadata::new("test.esp").unwrap();
-        user_metadata.set_group("group1".to_owned());
-        user_metadata.set_tags(vec![Tag::new(
-            "C.Climate".to_owned(),
-            TagSuggestion::Removal,
-        )]);
-        user_metadata.set_locations(vec![
-            Location::new("https://example.com/one".to_owned()),
-            Location::new("https://example.com/two".to_owned()).with_name("Named".to_owned()),
-        ]);
-        user_metadata.set_dirty_info(vec![PluginCleaningData::new(123, "utility1".to_owned())]);
-        user_metadata.set_clean_info(vec![PluginCleaningData::new(456, "utility2".to_owned())]);
+        mod new_with_inspectors {
+            use super::*;
 
-        let mut masterlist_metadata = PluginMetadata::new("test.esp").unwrap();
-        masterlist_metadata.set_group("group2".to_owned());
-        masterlist_metadata.set_tags(vec![Tag::new("Relev".to_owned(), TagSuggestion::Addition)]);
+            #[test]
+            fn should_populate_fields_from_plugin_and_merged_metadata() {
+                let mut user_metadata = PluginMetadata::new("test.esp").unwrap();
+                user_metadata.set_group("group1".to_owned());
+                user_metadata.set_tags(vec![Tag::new(
+                    "C.Climate".to_owned(),
+                    TagSuggestion::Removal,
+                )]);
+                user_metadata.set_locations(vec![
+                    Location::new("https://example.com/one".to_owned()),
+                    Location::new("https://example.com/two".to_owned())
+                        .with_name("Named".to_owned()),
+                ]);
+                user_metadata
+                    .set_dirty_info(vec![PluginCleaningData::new(123, "utility1".to_owned())]);
+                user_metadata
+                    .set_clean_info(vec![PluginCleaningData::new(456, "utility2".to_owned())]);
 
-        let game = MockGame {
-            user_metadata: Some(user_metadata),
-            masterlist_metadata: Some(masterlist_metadata),
-            is_creation_club_plugin: true,
-            ..MockGame::default()
-        };
-        let plugin = plugin();
+                let mut masterlist_metadata = PluginMetadata::new("test.esp").unwrap();
+                masterlist_metadata.set_group("group2".to_owned());
+                masterlist_metadata
+                    .set_tags(vec![Tag::new("Relev".to_owned(), TagSuggestion::Addition)]);
 
-        let item =
-            PluginItem::new_with_inspectors(GameId::TES5SE, &plugin, &game, Some(7), true, "en")
-                .unwrap();
+                let game = MockGame {
+                    user_metadata: Some(user_metadata),
+                    masterlist_metadata: Some(masterlist_metadata),
+                    is_creation_club_plugin: true,
+                    ..MockGame::default()
+                };
+                let plugin = plugin();
 
-        assert_eq!(GameId::TES5SE, item.game_id);
-        assert_eq!("test.esp", item.name);
-        assert_eq!(Some(7), item.load_order_index);
-        assert_eq!(Some(123), item.crc);
-        assert_eq!(Some("1.2.3".to_owned()), item.version);
-        assert_eq!(Some("group1".to_owned()), item.group);
-        assert_eq!(Some("utility2".to_owned()), item.cleaning_utility);
-        assert!(item.is_active);
-        assert!(item.is_dirty);
-        assert!(item.is_empty);
-        assert!(item.is_master);
-        assert!(item.is_blueprint_master);
-        assert!(item.is_light_plugin);
-        assert!(!item.is_medium_plugin);
-        assert!(item.loads_archive);
-        assert!(item.has_user_metadata);
-        assert!(item.is_creation_club_plugin);
-        assert!(!item.has_load_after_metadata);
-        assert!(!item.has_load_after_user_metadata);
-        assert!(item.has_load_order_metadata);
-        assert_eq!(vec!["CurrentTag".to_owned()], item.current_tags);
-        assert_eq!(vec!["Relev".to_owned()], item.add_tags);
-        assert_eq!(vec!["C.Climate".to_owned()], item.remove_tags);
-        assert_eq!("Location 1", item.locations[0].name().unwrap());
-        assert_eq!("Named", item.locations[1].name().unwrap());
-    }
-
-    #[test]
-    fn constructor_labels_a_single_unnamed_location() {
-        let mut metadata = PluginMetadata::new("test.esp").unwrap();
-        metadata.set_locations(vec![Location::new("https://example.com".to_owned())]);
-
-        let game = MockGame {
-            masterlist_metadata: Some(metadata),
-            ..MockGame::default()
-        };
-
-        let item =
-            PluginItem::new_with_inspectors(GameId::TES5, &plugin(), &game, None, false, "en")
-                .unwrap();
-
-        assert_eq!("Location", item.locations[0].name().unwrap());
-    }
-
-    #[test]
-    fn constructor_records_metadata_condition_evaluation_errors() {
-        let game = MockGame {
-            fail_user_metadata_evaluation: true,
-            fail_masterlist_metadata_evaluation: true,
-            ..MockGame::default()
-        };
-
-        let item =
-            PluginItem::new_with_inspectors(GameId::TES5, &plugin(), &game, None, false, "en")
-                .unwrap();
-
-        assert_eq!(
-            vec![
-                SourcedMessage::from_plain_text(
-                    MessageType::Error,
-                    MessageSource::ConditionEvalFailed,
-                    "\"test.esp\" contains a condition that could not be evaluated. Details: masterlist condition evaluation failed"
-                ),
-                SourcedMessage::from_plain_text(
-                    MessageType::Error,
-                    MessageSource::ConditionEvalFailed,
-                    "\"test.esp\" contains a condition that could not be evaluated. Details: user condition evaluation failed"
-                )
-            ],
-            item.messages
-        );
-    }
-
-    #[test]
-    fn get_plugin_items_preserves_order_skips_unloaded_plugins_and_maps_active_indices() {
-        let names = vec![
-            "first.esp",
-            "missing.esp",
-            "second.esp",
-            "inactive.esp",
-            "light.esl",
-        ];
-        let mut plugins = HashMap::new();
-        plugins.insert(
-            "first.esp".to_owned(),
-            Arc::new(plugin_named("first.esp", false)),
-        );
-        plugins.insert(
-            "second.esp".to_owned(),
-            Arc::new(plugin_named("second.esp", false)),
-        );
-        plugins.insert(
-            "inactive.esp".to_owned(),
-            Arc::new(plugin_named("inactive.esp", false)),
-        );
-        plugins.insert(
-            "light.esl".to_owned(),
-            Arc::new(plugin_named("light.esl", true)),
-        );
-        let game = MockGame {
-            plugins,
-            active_plugins: ["first.esp", "second.esp", "light.esl"]
-                .into_iter()
-                .map(str::to_owned)
-                .collect(),
-            ..MockGame::default()
-        };
-
-        let items =
-            map_from_load_order_data(&names, &game, |plugin, load_order_index, is_active| {
-                PluginItem::new_with_inspectors(
-                    game.game_id(),
-                    plugin,
+                let item = PluginItem::new_with_inspectors(
+                    GameId::TES5SE,
+                    &plugin,
                     &game,
-                    load_order_index,
-                    is_active,
+                    Some(7),
+                    true,
                     "en",
                 )
-            })
-            .unwrap();
+                .unwrap();
 
-        let expected = vec![
-            ("first.esp", Some(0), true),
-            ("second.esp", Some(1), true),
-            ("inactive.esp", None, false),
-            ("light.esl", Some(0), true),
-        ];
+                assert_eq!(GameId::TES5SE, item.game_id);
+                assert_eq!("test.esp", item.name);
+                assert_eq!(Some(7), item.load_order_index);
+                assert_eq!(Some(123), item.crc);
+                assert_eq!(Some("1.2.3".to_owned()), item.version);
+                assert_eq!(Some("group1".to_owned()), item.group);
+                assert_eq!(Some("utility2".to_owned()), item.cleaning_utility);
+                assert!(item.is_active);
+                assert!(item.is_dirty);
+                assert!(item.is_empty);
+                assert!(item.is_master);
+                assert!(item.is_blueprint_master);
+                assert!(item.is_light_plugin);
+                assert!(!item.is_medium_plugin);
+                assert!(item.loads_archive);
+                assert!(item.has_user_metadata);
+                assert!(item.is_creation_club_plugin);
+                assert!(!item.has_load_after_metadata);
+                assert!(!item.has_load_after_user_metadata);
+                assert!(item.has_load_order_metadata);
+                assert_eq!(vec!["CurrentTag".to_owned()], item.current_tags);
+                assert_eq!(vec!["Relev".to_owned()], item.add_tags);
+                assert_eq!(vec!["C.Climate".to_owned()], item.remove_tags);
+                assert_eq!("Location 1", item.locations[0].name().unwrap());
+                assert_eq!("Named", item.locations[1].name().unwrap());
+            }
 
-        assert_eq!(
-            expected,
-            items
-                .iter()
-                .map(|item| (item.name.as_str(), item.load_order_index, item.is_active))
-                .collect::<Vec<_>>()
-        );
+            #[test]
+            fn should_label_a_single_unnamed_location() {
+                let mut metadata = PluginMetadata::new("test.esp").unwrap();
+                metadata.set_locations(vec![Location::new("https://example.com".to_owned())]);
+
+                let game = MockGame {
+                    masterlist_metadata: Some(metadata),
+                    ..MockGame::default()
+                };
+
+                let item = PluginItem::new_with_inspectors(
+                    GameId::TES5,
+                    &plugin(),
+                    &game,
+                    None,
+                    false,
+                    "en",
+                )
+                .unwrap();
+
+                assert_eq!("Location", item.locations[0].name().unwrap());
+            }
+
+            #[test]
+            fn should_record_metadata_condition_evaluation_errors() {
+                let game = MockGame {
+                    fail_user_metadata_evaluation: true,
+                    fail_masterlist_metadata_evaluation: true,
+                    ..MockGame::default()
+                };
+
+                let item = PluginItem::new_with_inspectors(
+                    GameId::TES5,
+                    &plugin(),
+                    &game,
+                    None,
+                    false,
+                    "en",
+                )
+                .unwrap();
+
+                assert_eq!(
+                    vec![
+                        SourcedMessage::from_plain_text(
+                            MessageType::Error,
+                            MessageSource::ConditionEvalFailed,
+                            "\"test.esp\" contains a condition that could not be evaluated. Details: masterlist condition evaluation failed"
+                        ),
+                        SourcedMessage::from_plain_text(
+                            MessageType::Error,
+                            MessageSource::ConditionEvalFailed,
+                            "\"test.esp\" contains a condition that could not be evaluated. Details: user condition evaluation failed"
+                        )
+                    ],
+                    item.messages
+                );
+            }
+        }
+    }
+
+    mod map_from_load_order_data {
+        use super::*;
+
+        fn plugin_named(name: &str) -> MockPlugin {
+            let mut plugin = plugin();
+            plugin.name = name.to_owned();
+            plugin.is_light_plugin = false;
+            plugin.is_medium_plugin = false;
+            plugin
+        }
+
+        fn light_plugin(name: &str) -> MockPlugin {
+            let mut plugin = plugin();
+            plugin.name = name.to_owned();
+            plugin.is_light_plugin = true;
+            plugin.is_medium_plugin = false;
+            plugin
+        }
+
+        fn medium_plugin(name: &str) -> MockPlugin {
+            let mut plugin = plugin();
+            plugin.name = name.to_owned();
+            plugin.is_light_plugin = false;
+            plugin.is_medium_plugin = true;
+            plugin
+        }
+
+        #[test]
+        fn should_preserve_order_skips_unloaded_plugins_and_maps_active_indices() {
+            let names = vec![
+                "first.esp",
+                "missing.esp",
+                "second.esp",
+                "inactive.esp",
+                "medium.esp",
+                "light.esl",
+            ];
+            let mut plugins = HashMap::new();
+            plugins.insert("first.esp".to_owned(), Arc::new(plugin_named("first.esp")));
+            plugins.insert(
+                "second.esp".to_owned(),
+                Arc::new(plugin_named("second.esp")),
+            );
+            plugins.insert(
+                "inactive.esp".to_owned(),
+                Arc::new(plugin_named("inactive.esp")),
+            );
+            plugins.insert("light.esl".to_owned(), Arc::new(light_plugin("light.esl")));
+            plugins.insert(
+                "medium.esp".to_owned(),
+                Arc::new(medium_plugin("medium.esp")),
+            );
+            let game = MockGame {
+                plugins,
+                active_plugins: ["first.esp", "second.esp", "light.esl", "medium.esp"]
+                    .into_iter()
+                    .map(str::to_owned)
+                    .collect(),
+                ..MockGame::default()
+            };
+
+            let items =
+                map_from_load_order_data(&names, &game, |plugin, load_order_index, is_active| {
+                    PluginItem::new_with_inspectors(
+                        game.game_id(),
+                        plugin,
+                        &game,
+                        load_order_index,
+                        is_active,
+                        "en",
+                    )
+                })
+                .unwrap();
+
+            let expected = vec![
+                ("first.esp", Some(0), true),
+                ("second.esp", Some(1), true),
+                ("inactive.esp", None, false),
+                ("medium.esp", Some(0), true),
+                ("light.esl", Some(0), true),
+            ];
+
+            assert_eq!(
+                expected,
+                items
+                    .iter()
+                    .map(|item| (item.name.as_str(), item.load_order_index, item.is_active))
+                    .collect::<Vec<_>>()
+            );
+        }
     }
 }
