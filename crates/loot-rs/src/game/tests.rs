@@ -1508,9 +1508,18 @@ mod game {
 
             fixture.game.load_metadata(Path::new("")).unwrap();
 
+            let old_groups = fixture.game.masterlist_groups();
+
             fs::write(fixture.game.masterlist_path(), "groups: []\n").unwrap();
 
             fixture.game.load_metadata(Path::new("")).unwrap();
+
+            let new_groups = fixture.game.masterlist_groups();
+
+            fixture
+                .game
+                .recover_groups(&old_groups, &new_groups)
+                .unwrap();
 
             let expected_groups = vec![Group::new("default".to_owned())];
 
