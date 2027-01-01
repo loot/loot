@@ -3,7 +3,7 @@ use std::sync::atomic::{AtomicU8, Ordering};
 use std::sync::{Arc, RwLock};
 
 use formatx::formatx;
-use jiff::Timestamp;
+use jiff::ZonedDateTime;
 use libloot::metadata::{Group, MessageType, PluginMetadata};
 
 use crate::game::{GameManager, ReadRegistry, Registry, find_installed_games};
@@ -247,7 +247,7 @@ impl LootState {
     }
 
     pub fn create_loot_data_backup(&self) -> Result<Option<PathBuf>, Error> {
-        let timestamp = Timestamp::now().strftime("%Y%m%dT%H%M%S");
+        let timestamp = ZonedDateTime::now().strftime("%Y%m%dT%H%M%S");
 
         let backup_path = self
             .paths
