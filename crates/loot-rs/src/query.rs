@@ -870,7 +870,7 @@ mod tests {
             match query.execute_logic() {
                 QueryResult::Err(e) => {
                     assert_eq!(
-                        "error changing game: The game with folder \"nonÁsciiFolder\" cannot be found.",
+                        "error changing game: The game with folder \"Oblivion-nonÁscii\" cannot be found.",
                         e
                     );
                 }

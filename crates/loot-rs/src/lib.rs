@@ -109,7 +109,10 @@ mod tests {
 
             std::fs::create_dir_all(&local_path).unwrap();
 
-            let mut settings = GameSettings::new(game_id, "non\u{00c1}sciiFolder".to_owned());
+            let mut settings = GameSettings::new(
+                game_id,
+                format!("{}-non\u{00c1}scii", game_id.default_loot_folder_name()),
+            );
             settings.set_name("Test Game".to_owned());
             settings.set_game_path(game_path);
             settings.set_game_local_path(Some(local_path));
