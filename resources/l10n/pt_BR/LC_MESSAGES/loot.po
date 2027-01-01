@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-29 00:05+0000\n"
+"POT-Creation-Date: 2027-01-01 19:28+0000\n"
 "PO-Revision-Date: 2026-03-14 18:09+0000\n"
 "Last-Translator: Carlos Gabriel <carlos2324feitosa@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/loot/"
@@ -17,7 +17,7 @@ msgstr ""
 "X-Generator: Weblate 5.17-dev\n"
 "X-Poedit-Basepath: .\n"
 
-#: crates/loot-rs/src/backups.rs:65
+#: crates/loot-rs/src/backups.rs:63
 msgid "Automatic Load Order Backup"
 msgstr "Backup Automática da Ordem de Carregamento"
 
@@ -41,11 +41,11 @@ msgstr "Localização {0}"
 msgid "\"{0}\" contains a condition that could not be evaluated. Details: {1}"
 msgstr "\"{0}\" contém uma condição que não pôde ser avaliada. Detalhes: {1}"
 
-#: crates/loot-rs/src/query.rs:57
+#: crates/loot-rs/src/query.rs:50
 msgid "Parsing, merging and evaluating metadata…"
 msgstr "Analisando, juntando e avaliando metadados…"
 
-#: crates/loot-rs/src/query.rs:296
+#: crates/loot-rs/src/query.rs:299
 msgid "Sorting load order…"
 msgstr "Organizando ordem de carregamento…"
 
@@ -54,25 +54,25 @@ msgstr "Organizando ordem de carregamento…"
 #. file. The placeholder is for
 #. additional detail about what went
 #. wrong.
-#: crates/loot-rs/src/state.rs:1109
+#: crates/loot-rs/src/state.rs:1111
 msgid "Error: Settings parsing failed. {0}"
 msgstr "Erro: Falha na análise das configurações. {0}"
 
 #. translators: --auto-sort and --game are command-line
 #. arguments and shouldn't be translated.
-#: crates/loot-rs/src/state.rs:1139
+#: crates/loot-rs/src/state.rs:1141
 msgid "Error: --auto-sort was passed but no --game parameter was provided."
 msgstr ""
 "Erro: --auto-sort foi dado mas nenhum parâmetro --game foi providenciado."
 
 #. translators: --game and --game-path are command-line
 #. arguments and shouldn't be translated.
-#: crates/loot-rs/src/state.rs:1159
+#: crates/loot-rs/src/state.rs:1161
 msgid "Error: --game-path was passed but no --game parameter was provided."
 msgstr ""
 "Erro: --game-path foi passado, mas nenhum parâmetro --game foi fornecido."
 
-#: crates/loot-rs/src/state.rs:1206
+#: crates/loot-rs/src/state.rs:1208
 msgid ""
 "No supported games were detected. Try running the launcher(s) for the "
 "supported game(s) that you have installed (e.g. press \"Play\" in Steam or "
@@ -82,7 +82,7 @@ msgstr ""
 "jogo(s) suportado(s) que você tem instalado(s) (por exemplo, pressione "
 "'Jogar' no Steam ou GOG Galaxy), depois reinicie o LOOT."
 
-#: crates/loot-rs/src/state.rs:1224
+#: crates/loot-rs/src/state.rs:1226
 msgid ""
 "The initial game with folder name \"{0}\" could not be set. If it is "
 "installed, try running its launcher then restarting LOOT."
@@ -90,7 +90,7 @@ msgstr ""
 "O jogo inicial com o nome de pasta '{0}' não pôde ser definido. Se estiver "
 "instalado, tente executar o seu lançador e depois reiniciar o LOOT."
 
-#: crates/loot-rs/src/state.rs:1271
+#: crates/loot-rs/src/state.rs:1274
 msgid ""
 "Your masterlist prelude repository URL and branch settings could not be "
 "migrated! You can check your LOOTDebugLog.txt (you can get to it through the "
@@ -101,7 +101,7 @@ msgstr ""
 "(você pode acessá-lo através do menu Arquivo) para obter mais informações."
 
 # Same here re "master".
-#: crates/loot-rs/src/state.rs:1281
+#: crates/loot-rs/src/state.rs:1284
 msgid ""
 "Your masterlist repository URL and branch settings could not be migrated! "
 "You can check your LOOTDebugLog.txt (you can get to it through the File "
@@ -113,100 +113,100 @@ msgstr ""
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
-#: crates/loot-rs/src/game/helpers.rs:53
+#: crates/loot-rs/src/game/helpers.rs:51
 msgid "Hardcoded"
 msgstr ""
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
-#: crates/loot-rs/src/game/helpers.rs:56
+#: crates/loot-rs/src/game/helpers.rs:54
 msgid "Master Flag"
 msgstr ""
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
-#: crates/loot-rs/src/game/helpers.rs:59
+#: crates/loot-rs/src/game/helpers.rs:57
 msgid "Master"
 msgstr ""
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
-#: crates/loot-rs/src/game/helpers.rs:62
+#: crates/loot-rs/src/game/helpers.rs:60
 msgid "Masterlist Requirement"
 msgstr ""
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
-#: crates/loot-rs/src/game/helpers.rs:65
+#: crates/loot-rs/src/game/helpers.rs:63
 msgid "User Requirement"
 msgstr ""
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
-#: crates/loot-rs/src/game/helpers.rs:68
+#: crates/loot-rs/src/game/helpers.rs:66
 msgid "Masterlist Load After"
 msgstr ""
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
-#: crates/loot-rs/src/game/helpers.rs:71
+#: crates/loot-rs/src/game/helpers.rs:69
 msgid "User Load After"
 msgstr ""
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
-#: crates/loot-rs/src/game/helpers.rs:74
+#: crates/loot-rs/src/game/helpers.rs:72
 msgid "Masterlist Group"
 msgstr ""
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
-#: crates/loot-rs/src/game/helpers.rs:77
+#: crates/loot-rs/src/game/helpers.rs:75
 msgid "User Group"
 msgstr ""
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
-#: crates/loot-rs/src/game/helpers.rs:80
+#: crates/loot-rs/src/game/helpers.rs:78
 msgid "Record Overlap"
 msgstr ""
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
-#: crates/loot-rs/src/game/helpers.rs:83
+#: crates/loot-rs/src/game/helpers.rs:81
 msgid "Asset Overlap"
 msgstr ""
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
-#: crates/loot-rs/src/game/helpers.rs:86
+#: crates/loot-rs/src/game/helpers.rs:84
 msgid "Tie Break"
 msgstr ""
 
 #. translators: This is the descriptive name for a type of interaction
 #. that appears within a cyclic interaction error message.
-#: crates/loot-rs/src/game/helpers.rs:89
+#: crates/loot-rs/src/game/helpers.rs:87
 msgid "Blueprint Master"
 msgstr ""
 
 #. translators: This is the descriptive name for an unrecognised type of
 #. interaction that appears within a cyclic interaction
 #. error message.
-#: crates/loot-rs/src/game/helpers.rs:93
+#: crates/loot-rs/src/game/helpers.rs:91
 msgid "Unknown Edge Type"
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:407
+#: crates/loot-rs/src/game/mod.rs:414
 msgid ""
 "Sorting failed because there is at least one installed plugin that depends "
 "on \"{0}\", which is not installed."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:491
+#: crates/loot-rs/src/game/mod.rs:498
 msgid "You have not sorted your load order this session."
 msgstr "Você não organizou sua ordem de carregamento esta sessão."
 
-#: crates/loot-rs/src/game/mod.rs:570
+#: crates/loot-rs/src/game/mod.rs:577
 msgid ""
 "An error occurred while parsing the metadata list(s): {0}.\n"
 "\n"
@@ -216,7 +216,7 @@ msgstr ""
 "\n"
 "Tente atualizar sua lista mestre para resolver o erro."
 
-#: crates/loot-rs/src/game/mod.rs:603
+#: crates/loot-rs/src/game/mod.rs:610
 msgid ""
 "An error occurred while parsing your userlist: {0}.\n"
 "\n"
@@ -239,14 +239,14 @@ msgstr ""
 "pode editar os metadados contidos nele com a ajuda da [documentação sobre "
 "sintaxe de metadados]({1})."
 
-#: crates/loot-rs/src/game/mod.rs:645
+#: crates/loot-rs/src/game/mod.rs:674
 msgid ""
 "The group \"{0}\" has been removed from the masterlist but was referenced by "
 "user metadata. It has been renamed to \"{1}\" and reintroduced as a user "
 "group."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:684
+#: crates/loot-rs/src/game/mod.rs:697
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -254,7 +254,7 @@ msgid ""
 "include the \"(Recovered)\" suffix in their names."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1024
+#: crates/loot-rs/src/game/mod.rs:1037
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
@@ -262,15 +262,15 @@ msgstr ""
 "Falha ao criar a atual ordem de carregamento, a informação mostrada pode "
 "estar incorreta."
 
-#: crates/loot-rs/src/game/mod.rs:1172
+#: crates/loot-rs/src/game/mod.rs:1185
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr "O LOOT detectou que \"{0}\" é inválido e vai ignorá-lo."
 
-#: crates/loot-rs/src/game/mod.rs:1199
+#: crates/loot-rs/src/game/mod.rs:1212
 msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
 msgstr "Interação cíclica detectada entre \"{0}\" e \"{1}\": {2}"
 
-#: crates/loot-rs/src/game/mod.rs:1211
+#: crates/loot-rs/src/game/mod.rs:1224
 msgid "The group \"{0}\" does not exist."
 msgstr "O grupo \"{0}\" não existe."
 
@@ -768,7 +768,7 @@ msgstr "Plugins Sujos"
 msgid "Total Plugins"
 msgstr "Total de Plugins"
 
-#: src/gui/qt/helpers.cpp:67
+#: src/gui/qt/helpers.cpp:60
 msgid ""
 "Oh no, something went wrong! You can check your LOOTDebugLog.txt (you can "
 "get to it through the main menu) for more information."
@@ -776,22 +776,22 @@ msgstr ""
 "Oh não, algo de errado aconteceu! Você pode checar sua LOOTDebugLog.txt "
 "(você pode obtê-la pelo menu principal) para obter mais informações."
 
-#: src/gui/qt/helpers.cpp:108
+#: src/gui/qt/helpers.cpp:101
 msgid "N/A: No masterlist present"
 msgstr "N/A: Sem presença da lista mestre"
 
 #. translators: N/A is an abbreviation for Not Applicable.
 #. A masterlist is a database that contains information
 #. for various mods.
-#: src/gui/qt/helpers.cpp:113
+#: src/gui/qt/helpers.cpp:106
 msgid "N/A: No masterlist prelude present"
 msgstr "N/A: Sem presença do prelúdio da lista mestre"
 
-#: src/gui/qt/helpers.cpp:121
+#: src/gui/qt/helpers.cpp:114
 msgid "Unknown: No revision metadata found"
 msgstr "Desconhecido: Nenhum metadados de revisão encontrado"
 
-#: src/gui/qt/helpers.cpp:174
+#: src/gui/qt/helpers.cpp:167
 #, c++-format
 msgid "Invalid regular expression: {0}"
 msgstr "Expressão inválida regular: {0}"
