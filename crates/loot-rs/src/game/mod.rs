@@ -41,10 +41,16 @@ use self::validation::{
 pub use self::game_id::GameId;
 pub use self::official_plugins::is_official_plugin;
 
-pub(crate) use self::detection::{find_installed_games, is_installed};
+pub(crate) use self::detection::{ReadRegistry, Registry, find_installed_games, is_installed};
 pub(crate) use self::game_id::ALL_GAME_IDS;
 pub(crate) use self::manager::GameManager;
 pub(crate) use self::validation::ActivePluginCounts;
+
+#[cfg(test)]
+pub(crate) use self::detection::TestRegistry;
+
+#[cfg(all(test, windows))]
+pub(crate) use self::detection::{RegistryPath, RegistryRootKey};
 
 const MASTERLIST_FILENAME: &str = "masterlist.yaml";
 const RECOVERED_GROUP_SUFFIX: &str = " (Recovered)";

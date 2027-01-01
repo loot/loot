@@ -1,16 +1,16 @@
 use std::{ffi::OsString, path::PathBuf};
 
 #[cfg(windows)]
-pub(super) use windows::WindowsRegistry as Registry;
+pub(crate) use windows::WindowsRegistry as Registry;
 
 #[cfg(not(windows))]
-pub(super) use empty::EmptyRegistry as Registry;
+pub(crate) use empty::EmptyRegistry as Registry;
 
 #[cfg(test)]
-pub(super) use tests::TestRegistry;
+pub(crate) use tests::TestRegistry;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub(super) enum RegistryRootKey {
+pub(crate) enum RegistryRootKey {
     CurrentUser,
     LocalMachine,
 }
@@ -25,14 +25,14 @@ impl std::fmt::Display for RegistryRootKey {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub(super) struct RegistryPath {
+pub(crate) struct RegistryPath {
     root_key: RegistryRootKey,
     sub_key: String,
     value_name: &'static str,
 }
 
 impl RegistryPath {
-    pub(super) fn new(
+    pub(crate) fn new(
         root_key: RegistryRootKey,
         sub_key: String,
         value_name: &'static str,
@@ -45,7 +45,7 @@ impl RegistryPath {
     }
 }
 
-pub(super) trait ReadRegistry {
+pub(crate) trait ReadRegistry: std::fmt::Debug {
     fn read_string_value(&self, path: &RegistryPath) -> Option<OsString>;
 
     fn read_path_value(&self, path: &RegistryPath) -> Option<PathBuf> {
@@ -57,6 +57,12 @@ pub(super) trait ReadRegistry {
             .iter()
             .filter_map(|p| self.read_path_value(p))
             .collect()
+    }
+}
+
+impl<R: ReadRegistry + ?Sized> ReadRegistry for Box<R> {
+    fn read_string_value(&self, path: &RegistryPath) -> Option<OsString> {
+        self.as_ref().read_string_value(path)
     }
 }
 
@@ -75,7 +81,7 @@ mod windows {
         }
     }
 
-    #[derive(Default)]
+    #[derive(Debug, Default)]
     pub(crate) struct WindowsRegistry;
 
     impl ReadRegistry for WindowsRegistry {
@@ -134,7 +140,7 @@ mod windows {
 
 #[cfg(not(windows))]
 mod empty {
-    #[derive(Default)]
+    #[derive(Debug, Default)]
     pub(crate) struct EmptyRegistry;
 
     impl super::ReadRegistry for EmptyRegistry {
@@ -150,7 +156,7 @@ mod tests {
 
     use super::{ReadRegistry, RegistryPath, RegistryRootKey};
 
-    #[derive(Default)]
+    #[derive(Debug, Default)]
     pub(crate) struct TestRegistry {
         string_values: HashMap<RegistryPath, String>,
     }

@@ -16,7 +16,13 @@ use self::detail::{
     detect_configured_installs, find_all_game_installs, update_matching_settings,
 };
 use self::heroic::get_heroic_games_launcher_config_paths;
-use self::registry::{ReadRegistry, Registry};
+pub(crate) use self::registry::{ReadRegistry, Registry};
+
+#[cfg(test)]
+pub(crate) use self::registry::TestRegistry;
+
+#[cfg(all(test, windows))]
+pub(crate) use self::registry::{RegistryPath, RegistryRootKey};
 
 use super::GameId;
 
@@ -90,16 +96,17 @@ pub(crate) fn is_installed(
 
 /// Finds all installed games, updating and returning the settings list.
 #[must_use]
-pub(crate) fn find_installed_games<P: AsRef<Path>, S: AsRef<str>>(
+pub(crate) fn find_installed_games<P: AsRef<Path>, S: AsRef<str>, R: ReadRegistry>(
     mut games_settings: Vec<GameSettings>,
     xbox_gaming_root_paths: &[P],
     preferred_ui_languages: &[S],
+    registry: &R,
 ) -> Vec<GameSettings> {
     let heroic_config_paths = get_heroic_games_launcher_config_paths();
 
     update_installed_games_settings(
         &mut games_settings,
-        &Registry,
+        registry,
         &heroic_config_paths,
         xbox_gaming_root_paths,
         preferred_ui_languages,

@@ -6,7 +6,7 @@ use formatx::formatx;
 use jiff::Timestamp;
 use libloot::metadata::{Group, MessageType, PluginMetadata};
 
-use crate::game::{GameManager, find_installed_games};
+use crate::game::{GameManager, ReadRegistry, Registry, find_installed_games};
 use crate::gettext::{SOURCE_LANGUAGE, set_up_translations};
 use crate::groups_graph::{load_node_positions, save_node_positions};
 use crate::os::{
@@ -131,6 +131,7 @@ pub struct LootState {
     unapplied_change_count: Arc<AtomicU8>,
     auto_sort: bool,
     game_manager: Arc<RwLock<GameManager>>,
+    registry: Box<dyn ReadRegistry>,
 }
 
 impl LootState {
@@ -146,6 +147,7 @@ impl LootState {
             unapplied_change_count: Arc::new(AtomicU8::new(0)),
             auto_sort: false,
             game_manager: Arc::new(RwLock::new(GameManager::new(loot_data_path))),
+            registry: Box::new(Registry),
         }
     }
 
@@ -164,8 +166,10 @@ impl LootState {
         });
 
         let language = &self.settings.general_settings.language;
-        if language != SOURCE_LANGUAGE {
-            set_up_translations(language, self.paths.locales_path())?;
+        if language != SOURCE_LANGUAGE
+            && let Err(e) = set_up_translations(language, self.paths.locales_path())
+        {
+            log::error!("Failed to set up translations for language {language}: {e}");
         }
 
         for creator in lazy_message_creators {
