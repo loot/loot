@@ -24,6 +24,11 @@ impl GameManager {
         self.current_game.is_some()
     }
 
+    #[cfg(test)]
+    pub(crate) fn game_path_override(&self) -> Option<&(String, PathBuf)> {
+        self.game_path_override.as_ref()
+    }
+
     pub(crate) fn set_game_path_override(&mut self, game_folder_name: String, game_path: PathBuf) {
         self.game_path_override = Some((game_folder_name, game_path));
     }

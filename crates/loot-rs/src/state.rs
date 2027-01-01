@@ -1247,6 +1247,7 @@ impl LootState {
             game_settings,
             &self.xbox_gaming_root_paths,
             &self.preferred_ui_languages,
+            &self.registry,
         );
 
         self.game_manager
@@ -1408,28 +1409,616 @@ mod tests {
         }
     }
 
-    #[test]
-    fn unapplied_change_count_cannot_underflow() {
-        let paths =
-            LootPaths::new(Some(PathBuf::from("app")), Some(PathBuf::from("data"))).unwrap();
+    mod loot_state {
+        use tempfile::{TempDir, tempdir};
 
-        let state = LootState::new(paths);
+        use crate::game::TestRegistry;
+        use crate::tests::GameFixture;
 
-        assert!(!state.has_unapplied_changes());
+        use super::*;
 
-        state.decrement_unapplied_change_count();
-        assert!(!state.has_unapplied_changes());
+        struct Fixture {
+            tempdir: TempDir,
+            state: LootState,
+        }
 
-        state.increment_unapplied_change_count();
-        assert!(state.has_unapplied_changes());
+        fn create_state() -> Fixture {
+            let tempdir = tempdir().unwrap();
+            let loot_app_path = tempdir.path().join("app");
+            let loot_data_path = tempdir.path().join("local").join("loot");
 
-        state.increment_unapplied_change_count();
-        assert!(state.has_unapplied_changes());
+            std::fs::create_dir_all(&loot_app_path).unwrap();
+            std::fs::create_dir_all(&loot_data_path).unwrap();
 
-        state.decrement_unapplied_change_count();
-        assert!(state.has_unapplied_changes());
+            let mut state =
+                LootState::new(LootPaths::new(Some(loot_app_path), Some(loot_data_path)).unwrap());
 
-        state.decrement_unapplied_change_count();
-        assert!(!state.has_unapplied_changes());
+            state.registry = Box::new(TestRegistry::default());
+
+            Fixture { tempdir, state }
+        }
+
+        mod init {
+
+            use crate::{get_loot_game_path, tests::assert_eq_empty_slice};
+
+            use super::*;
+
+            fn no_games_error() -> SourcedMessage {
+                SourcedMessage::from_plain_text(
+                    MessageType::Error,
+                    MessageSource::Init,
+                    "No supported games were detected. Try running the launcher(s) for the supported game(s) that you have installed (e.g. press \"Play\" in Steam or GOG Galaxy), then restarting LOOT.",
+                )
+            }
+
+            #[test]
+            fn should_not_error_if_the_language_mo_file_does_not_exist() {
+                let mut fixture = create_state();
+
+                let settings = toml::toml! {
+                    language = "fr"
+                };
+
+                std::fs::write(
+                    fixture.state.loot_data_path().join("settings.toml"),
+                    settings.to_string(),
+                )
+                .unwrap();
+
+                fixture.state.init(None, None, false).unwrap();
+
+                assert_eq!("fr", fixture.state.get_general_settings().language);
+            }
+
+            #[test]
+            #[ignore = "This test checks global state that is also modified by all other init tests, it will only reliably pass when run on its own."]
+            fn should_set_log_level_to_trace_if_debug_logging_is_enabled() {
+                let mut fixture = create_state();
+
+                let settings = toml::toml! {
+                    enableDebugLogging = true
+                };
+
+                std::fs::write(
+                    fixture.state.loot_data_path().join("settings.toml"),
+                    settings.to_string(),
+                )
+                .unwrap();
+
+                fixture.state.init(None, None, false).unwrap();
+
+                assert!(fixture.state.get_general_settings().enable_debug_logging);
+                assert_eq!(log::LevelFilter::Trace, log::max_level());
+            }
+
+            #[test]
+            #[ignore = "This test checks global state that is also modified by all other init tests, it will only reliably pass when run on its own."]
+            fn should_set_log_level_to_info_if_debug_logging_is_disabled() {
+                let mut fixture = create_state();
+
+                let settings = toml::toml! {
+                    enableDebugLogging = false
+                };
+
+                std::fs::write(
+                    fixture.state.loot_data_path().join("settings.toml"),
+                    settings.to_string(),
+                )
+                .unwrap();
+
+                fixture.state.init(None, None, false).unwrap();
+
+                assert!(!fixture.state.get_general_settings().enable_debug_logging);
+                assert_eq!(log::LevelFilter::Info, log::max_level());
+            }
+
+            #[test]
+            fn should_add_init_error_message_if_loading_settings_fails() {
+                let mut fixture = create_state();
+
+                std::fs::write(
+                    fixture.state.loot_data_path().join("settings.toml"),
+                    "enableDebugLogging = invalid-value",
+                )
+                .unwrap();
+
+                fixture.state.init(None, None, false).unwrap();
+
+                assert_eq!(
+                    vec![
+                        SourcedMessage::from_plain_text(
+                            MessageType::Error,
+                            MessageSource::Init,
+                            "Error: Settings parsing failed. TOML parse error at line 1, column 22\n  |\n1 | enableDebugLogging = invalid-value\n  |                      ^^^^^^^^^^^^^\ninvalid float, expected `inf`\n"
+                        ),
+                        no_games_error()
+                    ],
+                    fixture.state.init_messages()
+                );
+            }
+
+            #[test]
+            fn should_add_init_warning_messages_if_settings_migrations_fail() {
+                let mut fixture = create_state();
+
+                let settings = toml::toml! {
+                    preludeRepo = "https://loot.test/loot/prelude.git"
+                    [[games]]
+                    gameId = "Oblivion"
+                    name = "TES IV: Oblivion"
+                    folder = "Oblivion"
+                    repo = "https://loot.test/loot/oblivion.git"
+                };
+
+                std::fs::write(
+                    fixture.state.loot_data_path().join("settings.toml"),
+                    settings.to_string(),
+                )
+                .unwrap();
+
+                fixture.state.init(None, None, false).unwrap();
+
+                assert_eq!(
+                    vec![
+                        SourcedMessage::from_plain_text(
+                            MessageType::Warn,
+                            MessageSource::Init,
+                            "Your masterlist prelude repository URL and branch settings could not be migrated! You can check your LOOTDebugLog.txt (you can get to it through the File menu) for more information."
+                        ),
+                        SourcedMessage::from_plain_text(
+                            MessageType::Warn,
+                            MessageSource::Init,
+                            "Your masterlist repository URL and branch settings could not be migrated! You can check your LOOTDebugLog.txt (you can get to it through the File menu) for more information."
+                        ),
+                        no_games_error()
+                    ],
+                    fixture.state.init_messages()
+                );
+            }
+
+            #[test]
+            fn should_set_language_to_the_first_preferred_supported_language_if_no_settings_file_exists()
+             {
+                let mut fixture = create_state();
+
+                // Overwrite preferred languages to avoid variation between
+                // test environments.
+                fixture.state.preferred_ui_languages = vec!["fr-FR".to_owned()];
+
+                fixture.state.init(None, None, false).unwrap();
+
+                assert_eq!("fr", fixture.state.get_general_settings().language);
+            }
+
+            #[test]
+            fn should_not_change_language_if_preferred_language_is_not_supported() {
+                let mut fixture = create_state();
+
+                // Fake LOOT's default settings only supporting languages that
+                // are unlikely to be OS preferred UI languages (Latin and
+                // Sanskrit).
+                fixture.state.settings.general_settings.language = "la".to_owned();
+                fixture.state.settings.languages = vec![Language {
+                    locale: "sa".to_owned(),
+                    name: "Sanskrit".to_owned(),
+                }];
+
+                fixture.state.init(None, None, false).unwrap();
+
+                assert_eq!("la", fixture.state.get_general_settings().language);
+            }
+
+            #[test]
+            fn should_add_current_language_to_preferred_if_preferred_is_empty() {
+                let mut fixture = create_state();
+
+                // Fake there being no preferred languages.
+                fixture.state.preferred_ui_languages.clear();
+
+                fixture.state.init(None, None, false).unwrap();
+
+                assert_eq!(vec!["en".to_owned()], fixture.state.preferred_ui_languages);
+            }
+
+            #[test]
+            fn should_not_add_current_language_to_preferred_if_preferred_and_language_are_empty() {
+                let mut fixture = create_state();
+
+                // Fake there being no preferred languages.
+                fixture.state.preferred_ui_languages.clear();
+                fixture.state.settings.general_settings.language = String::new();
+
+                fixture.state.init(None, None, false).unwrap();
+
+                assert_eq_empty_slice!(String, fixture.state.preferred_ui_languages);
+            }
+
+            #[test]
+            fn should_add_init_error_message_if_auto_sort_is_true_and_no_game_folder_is_given() {
+                let mut fixture = create_state();
+
+                fixture.state.init(None, None, true).unwrap();
+
+                assert_eq!(
+                    vec![
+                        SourcedMessage::from_plain_text(
+                            MessageType::Error,
+                            MessageSource::Init,
+                            "Error: --auto-sort was passed but no --game parameter was provided."
+                        ),
+                        no_games_error()
+                    ],
+                    fixture.state.init_messages()
+                );
+
+                assert!(!fixture.state.auto_sort);
+            }
+
+            #[test]
+            fn should_add_init_error_message_if_auto_sort_is_true_and_an_empty_game_folder_is_given()
+             {
+                let mut fixture = create_state();
+
+                fixture.state.init(Some(""), None, true).unwrap();
+
+                assert_eq!(
+                    vec![
+                        SourcedMessage::from_plain_text(
+                            MessageType::Error,
+                            MessageSource::Init,
+                            "Error: --auto-sort was passed but no --game parameter was provided."
+                        ),
+                        no_games_error()
+                    ],
+                    fixture.state.init_messages()
+                );
+
+                assert!(!fixture.state.auto_sort);
+            }
+
+            #[test]
+            fn should_set_auto_sort_true_if_it_and_a_game_are_given_on_cli() {
+                let mut fixture = create_state();
+
+                fixture.state.init(Some("Oblivion"), None, true).unwrap();
+                assert_eq!(vec![no_games_error()], fixture.state.init_messages());
+
+                assert!(fixture.state.auto_sort);
+            }
+
+            #[test]
+            fn should_add_init_error_message_if_game_path_is_non_empty_and_game_folder_is_none() {
+                let mut fixture = create_state();
+
+                fixture
+                    .state
+                    .init(None, Some(Path::new("path")), false)
+                    .unwrap();
+
+                assert_eq!(
+                    vec![
+                        SourcedMessage::from_plain_text(
+                            MessageType::Error,
+                            MessageSource::Init,
+                            "Error: --game-path was passed but no --game parameter was provided."
+                        ),
+                        no_games_error()
+                    ],
+                    fixture.state.init_messages()
+                );
+
+                assert_eq!(
+                    None,
+                    fixture
+                        .state
+                        .game_manager
+                        .read()
+                        .unwrap()
+                        .game_path_override()
+                );
+            }
+
+            #[test]
+            fn should_add_init_error_message_if_game_path_is_non_empty_and_game_folder_is_empty() {
+                let mut fixture = create_state();
+
+                fixture
+                    .state
+                    .init(Some(""), Some(Path::new("path")), false)
+                    .unwrap();
+
+                assert_eq!(
+                    vec![
+                        SourcedMessage::from_plain_text(
+                            MessageType::Error,
+                            MessageSource::Init,
+                            "Error: --game-path was passed but no --game parameter was provided."
+                        ),
+                        no_games_error()
+                    ],
+                    fixture.state.init_messages()
+                );
+
+                assert_eq!(
+                    None,
+                    fixture
+                        .state
+                        .game_manager
+                        .read()
+                        .unwrap()
+                        .game_path_override()
+                );
+            }
+
+            #[test]
+            fn should_treat_empty_game_path_as_no_game_path() {
+                let mut fixture = create_state();
+
+                fixture
+                    .state
+                    .init(Some(""), Some(Path::new("")), false)
+                    .unwrap();
+
+                assert_eq!(vec![no_games_error()], fixture.state.init_messages());
+
+                assert_eq!(
+                    None,
+                    fixture
+                        .state
+                        .game_manager
+                        .read()
+                        .unwrap()
+                        .game_path_override()
+                );
+            }
+
+            #[test]
+            fn should_set_game_path_override_to_given_path_for_given_game() {
+                let mut fixture = create_state();
+
+                let game_folder = "Oblivion";
+                let game_path = Path::new("C:\\Games\\Oblivion");
+
+                fixture
+                    .state
+                    .init(Some(game_folder), Some(game_path), false)
+                    .unwrap();
+
+                assert_eq!(vec![no_games_error()], fixture.state.init_messages());
+
+                assert_eq!(
+                    Some(&(game_folder.to_owned(), game_path.to_owned())),
+                    fixture
+                        .state
+                        .game_manager
+                        .read()
+                        .unwrap()
+                        .game_path_override()
+                );
+            }
+
+            // This test is Windows-only because the Registry lookups are only
+            // done on Windows and all discovery on Linux uses paths relative to
+            // things like the user's home directory.
+            #[cfg(windows)]
+            #[test]
+            fn should_update_game_settings_with_found_installed_games() {
+                use crate::game::{RegistryPath, RegistryRootKey};
+
+                let mut fixture = create_state();
+                let game_fixture = GameFixture::new(GameId::TES4, fixture.tempdir.path());
+
+                let mut registry = TestRegistry::default();
+                registry.set_string_value(
+                    RegistryPath::new(
+                        RegistryRootKey::LocalMachine,
+                        "Software\\Bethesda Softworks\\Oblivion".to_owned(),
+                        "Installed Path",
+                    ),
+                    game_fixture
+                        .settings
+                        .game_path()
+                        .to_string_lossy()
+                        .into_owned(),
+                );
+
+                fixture.state.registry = Box::new(registry);
+
+                assert_eq_empty_slice!(GameSettings, fixture.state.get_game_settings());
+
+                fixture.state.init(None, None, false).unwrap();
+
+                let mut expected = GameSettings::new(GameId::TES4, "Oblivion".to_owned());
+                expected.set_game_path(game_fixture.settings.game_path().to_path_buf());
+
+                assert_eq!(vec![expected], fixture.state.get_game_settings());
+
+                assert_eq_empty_slice!(SourcedMessage, fixture.state.init_messages());
+            }
+
+            #[test]
+            fn should_add_init_error_message_if_no_supported_games_detected() {
+                let mut fixture = create_state();
+
+                fixture.state.init(None, None, false).unwrap();
+
+                assert_eq_empty_slice!(GameSettings, fixture.state.get_game_settings());
+
+                assert_eq!(vec![no_games_error()], fixture.state.init_messages());
+            }
+
+            #[test]
+            fn should_set_initial_game_to_non_empty_cli_game_if_given() {
+                let mut fixture = create_state();
+
+                let tes3 = GameFixture::new(GameId::TES3, fixture.tempdir.path()).settings;
+                let tes4 = GameFixture::new(GameId::TES4, fixture.tempdir.path()).settings;
+                let tes5 = GameFixture::new(GameId::TES5, fixture.tempdir.path()).settings;
+                let fo3 = GameFixture::new(GameId::FO3, fixture.tempdir.path()).settings;
+
+                fixture.state.settings.general_settings.default_game =
+                    tes5.loot_folder_name().to_owned();
+                fixture.state.settings.last_game = Some(tes4.loot_folder_name().to_owned());
+                fixture.state.settings.game_settings =
+                    vec![tes3.clone(), tes4.clone(), tes5.clone(), fo3.clone()];
+
+                fixture
+                    .state
+                    .init(Some(fo3.loot_folder_name()), None, false)
+                    .unwrap();
+
+                assert_eq!(
+                    fo3.loot_folder_name(),
+                    fixture.state.current_game_folder_name().unwrap()
+                );
+            }
+
+            #[test]
+            fn should_set_initial_game_to_default_game_if_cli_game_is_empty() {
+                let mut fixture = create_state();
+
+                let tes3 = GameFixture::new(GameId::TES3, fixture.tempdir.path()).settings;
+                let tes4 = GameFixture::new(GameId::TES4, fixture.tempdir.path()).settings;
+                let tes5 = GameFixture::new(GameId::TES5, fixture.tempdir.path()).settings;
+                let fo3 = GameFixture::new(GameId::FO3, fixture.tempdir.path()).settings;
+
+                fixture.state.settings.general_settings.default_game =
+                    tes5.loot_folder_name().to_owned();
+                fixture.state.settings.last_game = Some(tes4.loot_folder_name().to_owned());
+                fixture.state.settings.game_settings =
+                    vec![tes3.clone(), tes4.clone(), tes5.clone(), fo3.clone()];
+
+                fixture.state.init(Some(""), None, false).unwrap();
+
+                assert_eq!(
+                    tes5.loot_folder_name(),
+                    fixture.state.current_game_folder_name().unwrap()
+                );
+            }
+
+            #[test]
+            fn should_set_initial_game_to_last_game_if_cli_game_is_none_and_default_game_is_auto() {
+                let mut fixture = create_state();
+
+                let tes3 = GameFixture::new(GameId::TES3, fixture.tempdir.path()).settings;
+                let tes4 = GameFixture::new(GameId::TES4, fixture.tempdir.path()).settings;
+                let tes5 = GameFixture::new(GameId::TES5, fixture.tempdir.path()).settings;
+                let fo3 = GameFixture::new(GameId::FO3, fixture.tempdir.path()).settings;
+
+                fixture.state.settings.general_settings.default_game = "auto".to_owned();
+                fixture.state.settings.last_game = Some(tes4.loot_folder_name().to_owned());
+                fixture.state.settings.game_settings =
+                    vec![tes3.clone(), tes4.clone(), tes5.clone(), fo3.clone()];
+
+                fixture.state.init(None, None, false).unwrap();
+
+                assert_eq!(
+                    tes4.loot_folder_name(),
+                    fixture.state.current_game_folder_name().unwrap()
+                );
+            }
+
+            #[test]
+            fn should_set_initial_game_to_first_game_if_cli_game_is_none_and_default_game_and_last_game_are_auto()
+             {
+                let mut fixture = create_state();
+
+                let tes3 = GameFixture::new(GameId::TES3, fixture.tempdir.path()).settings;
+                let tes4 = GameFixture::new(GameId::TES4, fixture.tempdir.path()).settings;
+                let tes5 = GameFixture::new(GameId::TES5, fixture.tempdir.path()).settings;
+                let fo3 = GameFixture::new(GameId::FO3, fixture.tempdir.path()).settings;
+
+                fixture.state.settings.general_settings.default_game = "auto".to_owned();
+                fixture.state.settings.last_game = Some("auto".to_owned());
+                fixture.state.settings.game_settings =
+                    vec![tes3.clone(), tes4.clone(), tes5.clone(), fo3.clone()];
+
+                fixture.state.init(None, None, false).unwrap();
+
+                assert_eq!(
+                    tes3.loot_folder_name(),
+                    fixture.state.current_game_folder_name().unwrap()
+                );
+            }
+
+            #[test]
+            fn should_set_initial_game_to_first_installed_game_if_preferred_game_is_not_installed()
+            {
+                let mut fixture = create_state();
+
+                let tes3 = GameSettings::new(
+                    GameId::TES3,
+                    GameId::TES3.default_loot_folder_name().to_owned(),
+                );
+                let tes4 = GameFixture::new(GameId::TES4, fixture.tempdir.path()).settings;
+
+                fixture.state.settings.game_settings = vec![tes3.clone(), tes4.clone()];
+
+                fixture
+                    .state
+                    .init(Some(tes3.loot_folder_name()), None, false)
+                    .unwrap();
+
+                assert_eq!(
+                    tes4.loot_folder_name(),
+                    fixture.state.current_game_folder_name().unwrap()
+                );
+            }
+
+            #[test]
+            fn should_add_init_error_message_if_creating_initial_game_object_fails() {
+                let mut fixture = create_state();
+
+                let tes3 = GameFixture::new(GameId::TES3, fixture.tempdir.path()).settings;
+
+                // Prevent LOOT game directory creation.
+                let loot_game_path =
+                    get_loot_game_path(fixture.state.loot_data_path(), tes3.loot_folder_name());
+                std::fs::create_dir_all(loot_game_path.parent().unwrap()).unwrap();
+                std::fs::write(&loot_game_path, "").unwrap();
+
+                fixture.state.settings.game_settings = vec![tes3.clone()];
+
+                fixture.state.init(None, None, false).unwrap();
+
+                assert_eq!(
+                    vec![SourcedMessage::from_plain_text(
+                        MessageType::Error,
+                        MessageSource::Init,
+                        &format!(
+                            "The initial game with folder name \"{}\" could not be set. If it is installed, try running its launcher then restarting LOOT.",
+                            tes3.loot_folder_name()
+                        )
+                    )],
+                    fixture.state.init_messages()
+                );
+            }
+        }
+
+        #[test]
+        fn unapplied_change_count_cannot_underflow() {
+            let paths =
+                LootPaths::new(Some(PathBuf::from("app")), Some(PathBuf::from("data"))).unwrap();
+
+            let state = LootState::new(paths);
+
+            assert!(!state.has_unapplied_changes());
+
+            state.decrement_unapplied_change_count();
+            assert!(!state.has_unapplied_changes());
+
+            state.increment_unapplied_change_count();
+            assert!(state.has_unapplied_changes());
+
+            state.increment_unapplied_change_count();
+            assert!(state.has_unapplied_changes());
+
+            state.decrement_unapplied_change_count();
+            assert!(state.has_unapplied_changes());
+
+            state.decrement_unapplied_change_count();
+            assert!(!state.has_unapplied_changes());
+        }
     }
 }
