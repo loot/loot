@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.29.2\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2026-12-29 20:49+0000\n"
+"POT-Creation-Date: 2027-01-01 11:54+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -49,7 +49,7 @@ msgstr ""
 msgid "Parsing, merging and evaluating metadata…"
 msgstr ""
 
-#: crates/loot-rs/src/query.rs:296
+#: crates/loot-rs/src/query.rs:306
 msgid "Sorting load order…"
 msgstr ""
 
@@ -221,7 +221,7 @@ msgid ""
 "({1})."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:645
+#: crates/loot-rs/src/game/mod.rs:667
 #, rust-format
 msgid ""
 "The group \"{0}\" has been removed from the masterlist but was referenced by "
@@ -229,7 +229,7 @@ msgid ""
 "group."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:684
+#: crates/loot-rs/src/game/mod.rs:690
 msgid ""
 "One or more groups with names that end with \" (Recovered)\" were found in "
 "your group assignments. Please check your setup, and either reassign "
@@ -237,23 +237,23 @@ msgid ""
 "include the \"(Recovered)\" suffix in their names."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1024
+#: crates/loot-rs/src/game/mod.rs:1030
 msgid ""
 "Failed to load the current load order, information displayed may be "
 "incorrect."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1172
+#: crates/loot-rs/src/game/mod.rs:1178
 #, rust-format
 msgid "LOOT has detected that \"{0}\" is invalid and is now ignoring it."
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1199
+#: crates/loot-rs/src/game/mod.rs:1205
 #, rust-format
 msgid "Cyclic interaction detected between \"{0}\" and \"{1}\": {2}"
 msgstr ""
 
-#: crates/loot-rs/src/game/mod.rs:1211
+#: crates/loot-rs/src/game/mod.rs:1217
 #, rust-format
 msgid "The group \"{0}\" does not exist."
 msgstr ""
