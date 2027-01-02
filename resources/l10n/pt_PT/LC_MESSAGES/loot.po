@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2027-01-01 19:28+0000\n"
+"POT-Creation-Date: 2027-01-02 17:20+0000\n"
 "PO-Revision-Date: 2025-07-29 20:55+0000\n"
 "Last-Translator: pStyl3 <qp-git@pm.me>\n"
 "Language-Team: Portuguese (Portugal) <https://hosted.weblate.org/projects/"
@@ -43,11 +43,11 @@ msgstr "Localização {0}"
 msgid "\"{0}\" contains a condition that could not be evaluated. Details: {1}"
 msgstr "\"{0}\" contém uma condição que não pôde ser avaliada. Detalhes: {1}"
 
-#: crates/loot-rs/src/query.rs:50
+#: crates/loot-rs/src/query.rs:60
 msgid "Parsing, merging and evaluating metadata…"
 msgstr "Analisando, juntando e avaliando metadados…"
 
-#: crates/loot-rs/src/query.rs:299
+#: crates/loot-rs/src/query.rs:321
 msgid "Sorting load order…"
 msgstr "Ordenando a ordem de carregamento…"
 

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2027-01-01 19:28+0000\n"
+"POT-Creation-Date: 2027-01-02 17:20+0000\n"
 "PO-Revision-Date: 2026-09-28 03:51+0000\n"
 "Last-Translator: reducedradius "
 "<137701630+flytothehighest@users.noreply.github.com>\n"
@@ -41,11 +41,11 @@ msgstr "位置 {0}"
 msgid "\"{0}\" contains a condition that could not be evaluated. Details: {1}"
 msgstr "\"{0}\" 包含无法评估的条件. 详情: {1}"
 
-#: crates/loot-rs/src/query.rs:50
+#: crates/loot-rs/src/query.rs:60
 msgid "Parsing, merging and evaluating metadata…"
 msgstr "正在分析，合并和评估元数据…"
 
-#: crates/loot-rs/src/query.rs:299
+#: crates/loot-rs/src/query.rs:321
 msgid "Sorting load order…"
 msgstr "正在排序加载顺序…"
 

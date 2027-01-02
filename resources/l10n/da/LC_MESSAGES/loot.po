@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LOOT 0.22.4\n"
 "Report-Msgid-Bugs-To: https://github.com/loot/loot/issues\n"
-"POT-Creation-Date: 2027-01-01 19:28+0000\n"
+"POT-Creation-Date: 2027-01-02 17:20+0000\n"
 "PO-Revision-Date: 2024-05-22 19:59+0100\n"
 "Last-Translator: Kasper \"ZyPA\" R. Kristensen <rytterkasper972@gmail.com>\n"
 "Language-Team: Danish <https://hosted.weblate.org/projects/loot/loot/da/>\n"
@@ -47,11 +47,11 @@ msgstr ""
 msgid "\"{0}\" contains a condition that could not be evaluated. Details: {1}"
 msgstr "“{0}” indeholder en betingelse der ikke kunne løses. Detaljer: {1}"
 
-#: crates/loot-rs/src/query.rs:50
+#: crates/loot-rs/src/query.rs:60
 msgid "Parsing, merging and evaluating metadata…"
 msgstr "Læser, sammenfletter og evaluerer metadata…"
 
-#: crates/loot-rs/src/query.rs:299
+#: crates/loot-rs/src/query.rs:321
 msgid "Sorting load order…"
 msgstr "Sortere indlæsningsrækkefølgen…"
 
