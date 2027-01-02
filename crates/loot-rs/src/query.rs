@@ -17,7 +17,7 @@ pub enum QueryResult {
     Err(String),
 }
 
-pub trait Query {
+pub trait Query: std::fmt::Debug {
     fn execute_logic(&mut self) -> QueryResult;
 }
 
@@ -26,6 +26,16 @@ pub(crate) struct GetGameDataQuery {
     prelude_path: PathBuf,
     language: String,
     send_progress_update: Box<dyn Fn(String)>,
+}
+
+impl std::fmt::Debug for GetGameDataQuery {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("GetGameDataQuery")
+            .field("game_manager", &self.game_manager)
+            .field("prelude_path", &self.prelude_path)
+            .field("language", &self.language)
+            .finish_non_exhaustive()
+    }
 }
 
 impl GetGameDataQuery {
@@ -157,6 +167,7 @@ impl Query for GetGameDataQuery {
     }
 }
 
+#[derive(Debug)]
 pub(crate) struct ChangeGameQuery {
     game_manager: Arc<RwLock<GameManager>>,
     new_game_settings: GameSettings,
@@ -202,6 +213,7 @@ impl Query for ChangeGameQuery {
     }
 }
 
+#[derive(Debug)]
 pub(crate) struct GetOverlappingPluginsQuery {
     game_manager: Arc<RwLock<GameManager>>,
     language: String,
@@ -289,6 +301,16 @@ impl SortPluginsQuery {
             unapplied_change_count,
             send_progress_update,
         }
+    }
+}
+
+impl std::fmt::Debug for SortPluginsQuery {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("SortPluginsQuery")
+            .field("game_manager", &self.game_manager)
+            .field("language", &self.language)
+            .field("unapplied_change_count", &self.unapplied_change_count)
+            .finish_non_exhaustive()
     }
 }
 

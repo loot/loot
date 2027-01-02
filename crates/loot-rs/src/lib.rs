@@ -76,6 +76,7 @@ mod tests {
 
     pub(crate) const BLANK_ESM: &str = "Blank.esm";
     pub(crate) const BLANK_MASTER_DEPENDENT_ESM: &str = "Blank - Master Dependent.esm";
+    pub(crate) const BLANK_DIFFERENT_ESM: &str = "Blank - Different.esm";
     pub(crate) const BLANK_ESP: &str = "Blank.esp";
 
     macro_rules! assert_eq_empty_slice {
@@ -103,7 +104,9 @@ mod tests {
 
     impl GameFixture {
         pub(crate) fn new(game_id: GameId, base_path: &Path) -> Self {
-            let game_path = base_path.join("games").join("game");
+            let game_path = base_path
+                .join("games")
+                .join(game_id.default_loot_folder_name());
             let local_path = base_path.join("local");
             let loot_data_path = base_path.join("loot");
 
@@ -170,5 +173,41 @@ mod tests {
         Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../build/testing-plugins")
             .join(game_folder)
+    }
+
+    pub(crate) fn set_plugin_description(plugin_path: &Path, description: &str) {
+        let mut content = std::fs::read(plugin_path).unwrap();
+
+        let header_data_len_range = 4..8;
+        let header_data_len =
+            u32::from_le_bytes(*content[header_data_len_range.clone()].as_array().unwrap());
+
+        #[expect(clippy::expect_used)]
+        let snam_offset = content
+            .windows(4)
+            .position(|w| w == b"SNAM")
+            .expect("SNAM field in plugin header record");
+
+        let snam_len_range = snam_offset + 4..snam_offset + 6;
+
+        let description_len =
+            u16::from_le_bytes(*content[snam_len_range.clone()].as_array().unwrap());
+        let snam_value_range =
+            snam_len_range.end..snam_len_range.end + usize::from(description_len);
+
+        let description = std::ffi::CString::new(description).unwrap();
+        let len_with_nul = u16::try_from(description.count_bytes() + 1).unwrap();
+
+        content.splice(snam_len_range, len_with_nul.to_le_bytes());
+        content.splice(
+            snam_value_range,
+            description.as_bytes_with_nul().iter().copied(),
+        );
+        content.splice(
+            header_data_len_range,
+            (header_data_len + u32::from(len_with_nul) - u32::from(description_len)).to_le_bytes(),
+        );
+
+        std::fs::write(plugin_path, content).unwrap();
     }
 }

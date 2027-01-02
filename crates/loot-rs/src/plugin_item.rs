@@ -9,7 +9,7 @@ use crate::game::ActivePluginCounts;
 use crate::sourced_message::to_sourced_messages;
 use crate::{Error, Game, GameId, MessageSource, SourcedMessage, translate};
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 #[expect(clippy::struct_excessive_bools)]
 pub struct PluginItem {
     pub game_id: GameId,

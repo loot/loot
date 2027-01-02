@@ -143,7 +143,10 @@ mod game {
     use array_parameterized_test::{parameterized_test, test_parameter};
     use encoding_rs::WINDOWS_1252;
 
-    use crate::tests::{BLANK_ESM, BLANK_ESP, BLANK_MASTER_DEPENDENT_ESM, assert_eq_empty_slice};
+    use crate::tests::{
+        BLANK_DIFFERENT_ESM, BLANK_ESM, BLANK_ESP, BLANK_MASTER_DEPENDENT_ESM,
+        assert_eq_empty_slice,
+    };
 
     use super::*;
 
@@ -165,7 +168,6 @@ mod game {
         GameId::Starfield,
     ];
 
-    const BLANK_DIFFERENT_ESM: &str = "Blank - Different.esm";
     const BLANK_DIFFERENT_ESP: &str = "Blank - Different.esp";
     const BLANK_DIFFERENT_MASTER_DEPENDENT_ESM: &str = "Blank - Different Master Dependent.esm";
     const BLANK_DIFFERENT_MASTER_DEPENDENT_ESP: &str = "Blank - Different Master Dependent.esp";
@@ -572,7 +574,10 @@ mod game {
         #[test]
         fn should_load_plugins_at_external_paths() {
             let temp = tempfile::tempdir().unwrap();
-            let game_path = temp.path().join("games").join("game");
+            let game_path = temp
+                .path()
+                .join("games")
+                .join(GameId::FO4.default_loot_folder_name());
             let dlc_plugin_name = "DLCCoast.esm";
 
             fs::create_dir_all(&game_path).unwrap();
@@ -979,7 +984,10 @@ mod game {
         #[test]
         fn should_include_external_plugins() {
             let temp = tempfile::tempdir().unwrap();
-            let game_path = temp.path().join("games").join("game");
+            let game_path = temp
+                .path()
+                .join("games")
+                .join(GameId::FO4.default_loot_folder_name());
 
             fs::create_dir_all(&game_path).unwrap();
             fs::write(game_path.join("appxmanifest.xml"), "").unwrap();
@@ -1712,44 +1720,9 @@ mod game {
     }
 
     mod non_user_metadata {
+        use crate::tests::set_plugin_description;
+
         use super::*;
-
-        fn set_plugin_description(plugin_path: &Path, description: &str) {
-            let mut content = std::fs::read(plugin_path).unwrap();
-
-            let header_data_len_range = 4..8;
-            let header_data_len =
-                u32::from_le_bytes(*content[header_data_len_range.clone()].as_array().unwrap());
-
-            #[expect(clippy::expect_used)]
-            let snam_offset = content
-                .windows(4)
-                .position(|w| w == b"SNAM")
-                .expect("SNAM field in plugin header record");
-
-            let snam_len_range = snam_offset + 4..snam_offset + 6;
-
-            let description_len =
-                u16::from_le_bytes(*content[snam_len_range.clone()].as_array().unwrap());
-            let snam_value_range =
-                snam_len_range.end..snam_len_range.end + usize::from(description_len);
-
-            let description = std::ffi::CString::new(description).unwrap();
-            let len_with_nul = u16::try_from(description.count_bytes() + 1).unwrap();
-
-            content.splice(snam_len_range, len_with_nul.to_le_bytes());
-            content.splice(
-                snam_value_range,
-                description.as_bytes_with_nul().iter().copied(),
-            );
-            content.splice(
-                header_data_len_range,
-                (header_data_len + u32::from(len_with_nul) - u32::from(description_len))
-                    .to_le_bytes(),
-            );
-
-            std::fs::write(plugin_path, content).unwrap();
-        }
 
         #[test]
         fn should_return_masterlist_metadata_if_plugin_has_no_bash_tags() {

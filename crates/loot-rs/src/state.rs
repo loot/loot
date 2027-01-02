@@ -1033,7 +1033,7 @@ impl LootState {
         else {
             log::error!("Could not find settings for game with folder name {game_folder_name}");
             return Err(format!(
-                "Could not find settings for game with folder name {game_folder_name}"
+                "Could not find settings for game with folder name \"{game_folder_name}\""
             )
             .into());
         };
@@ -1410,16 +1410,40 @@ mod tests {
     }
 
     mod loot_state {
+        use libloot::metadata::File;
         use tempfile::{TempDir, tempdir};
 
         use crate::game::TestRegistry;
-        use crate::tests::GameFixture;
+        use crate::tests::{
+            BLANK_DIFFERENT_ESM, BLANK_ESM, BLANK_ESP, BLANK_MASTER_DEPENDENT_ESM, GameFixture,
+            assert_eq_empty_slice,
+        };
 
         use super::*;
 
         struct Fixture {
             tempdir: TempDir,
             state: LootState,
+        }
+
+        impl Fixture {
+            fn copy_plugin(&self, filename: &str) -> PathBuf {
+                self.copy_plugin_as(filename, filename)
+            }
+
+            fn copy_plugin_as(&self, source_filename: &str, destination_filename: &str) -> PathBuf {
+                crate::tests::copy_plugin_as(
+                    self.state
+                        .game_manager
+                        .read()
+                        .unwrap()
+                        .current_game()
+                        .unwrap()
+                        .settings(),
+                    source_filename,
+                    destination_filename,
+                )
+            }
         }
 
         fn create_state() -> Fixture {
@@ -1436,6 +1460,17 @@ mod tests {
             state.registry = Box::new(TestRegistry::default());
 
             Fixture { tempdir, state }
+        }
+
+        fn create_initialised_state() -> Fixture {
+            let mut fixture = create_state();
+
+            fixture.state.settings.game_settings =
+                vec![GameFixture::new(GameId::TES4, fixture.tempdir.path()).settings];
+
+            fixture.state.init(None, None, false).unwrap();
+
+            fixture
         }
 
         mod init {
@@ -1997,6 +2032,52 @@ mod tests {
         }
 
         #[test]
+        fn is_first_run_should_be_true_when_current_version_is_not_equal_to_last_version() {
+            let mut fixture = create_state();
+
+            fixture.state.settings.last_version = Some(env!("CARGO_PKG_VERSION").to_owned());
+            assert!(!fixture.state.is_first_run());
+
+            fixture.state.settings.last_version = Some("different".to_owned());
+            assert!(fixture.state.is_first_run());
+        }
+
+        #[test]
+        fn get_installed_games_should_return_games_from_settings_that_are_installed() {
+            let mut fixture = create_state();
+
+            let tes3 = GameSettings::new(
+                GameId::TES3,
+                GameId::TES3.default_loot_folder_name().to_owned(),
+            );
+            let tes4 = GameFixture::new(GameId::TES4, fixture.tempdir.path()).settings;
+            let tes5 = GameSettings::new(
+                GameId::TES5,
+                GameId::TES5.default_loot_folder_name().to_owned(),
+            );
+            let fo3 = GameFixture::new(GameId::FO3, fixture.tempdir.path()).settings;
+
+            fixture.state.settings.game_settings =
+                vec![tes3.clone(), tes4.clone(), tes5.clone(), fo3.clone()];
+
+            let installed_games = fixture.state.get_installed_games();
+
+            assert_eq!(
+                vec![
+                    InstalledGame {
+                        name: tes4.name().to_owned(),
+                        folder_name: tes4.loot_folder_name().to_owned()
+                    },
+                    InstalledGame {
+                        name: fo3.name().to_owned(),
+                        folder_name: fo3.loot_folder_name().to_owned()
+                    }
+                ],
+                installed_games
+            );
+        }
+
+        #[test]
         fn unapplied_change_count_cannot_underflow() {
             let paths =
                 LootPaths::new(Some(PathBuf::from("app")), Some(PathBuf::from("data"))).unwrap();
@@ -2070,6 +2151,732 @@ mod tests {
                 let path = fixture.state.create_loot_data_backup().unwrap();
 
                 assert_eq!(None, path);
+            }
+        }
+
+        #[test]
+        fn record_current_game_hidden_messages_should_set_hidden_messages_for_the_current_game_in_settings()
+         {
+            let mut fixture = create_state();
+
+            let tes3 = GameSettings::new(
+                GameId::TES3,
+                GameId::TES3.default_loot_folder_name().to_owned(),
+            );
+            let tes4 = GameFixture::new(GameId::TES4, fixture.tempdir.path()).settings;
+            let tes5 = GameFixture::new(GameId::TES5, fixture.tempdir.path()).settings;
+
+            fixture.state.settings.game_settings = vec![tes3.clone(), tes4.clone(), tes5.clone()];
+
+            fixture.state.init(None, None, false).unwrap();
+
+            fixture
+                .state
+                .hide_current_game_message("plugin", "text")
+                .unwrap();
+
+            let expected = vec![HiddenMessage {
+                plugin_name: Some("plugin".to_owned()),
+                text: "text".to_owned(),
+            }];
+
+            assert_eq!(
+                expected,
+                fixture.state.current_game_hidden_messages().unwrap()
+            );
+
+            assert_eq!(GameId::TES3, fixture.state.get_game_settings()[0].id());
+            assert_eq_empty_slice!(
+                HiddenMessage,
+                fixture.state.get_game_settings()[0].hidden_messages()
+            );
+
+            assert_eq!(GameId::TES4, fixture.state.get_game_settings()[1].id());
+            assert_eq_empty_slice!(
+                HiddenMessage,
+                fixture.state.get_game_settings()[1].hidden_messages()
+            );
+
+            assert_eq!(GameId::TES5, fixture.state.get_game_settings()[2].id());
+            assert_eq_empty_slice!(
+                HiddenMessage,
+                fixture.state.get_game_settings()[2].hidden_messages()
+            );
+
+            fixture.state.record_current_game_hidden_messages().unwrap();
+
+            assert_eq!(GameId::TES3, fixture.state.get_game_settings()[0].id());
+            assert_eq_empty_slice!(
+                HiddenMessage,
+                fixture.state.get_game_settings()[0].hidden_messages()
+            );
+
+            assert_eq!(GameId::TES4, fixture.state.get_game_settings()[1].id());
+            assert_eq!(
+                expected,
+                fixture.state.get_game_settings()[1].hidden_messages()
+            );
+
+            assert_eq!(GameId::TES5, fixture.state.get_game_settings()[2].id());
+            assert_eq_empty_slice!(
+                HiddenMessage,
+                fixture.state.get_game_settings()[2].hidden_messages()
+            );
+        }
+
+        // This test is Windows-only because the Registry lookups are only
+        // done on Windows and all discovery on Linux uses paths relative to
+        // things like the user's home directory.
+        #[cfg(windows)]
+        #[test]
+        fn record_settings_should_update_given_game_settings_with_installed_games() {
+            use crate::game::{RegistryPath, RegistryRootKey};
+
+            let mut fixture = create_state();
+
+            let tes3 = GameSettings::new(
+                GameId::TES3,
+                GameId::TES3.default_loot_folder_name().to_owned(),
+            );
+            let tes4 = GameFixture::new(GameId::TES4, fixture.tempdir.path()).settings;
+            let tes5 = GameFixture::new(GameId::TES5, fixture.tempdir.path()).settings;
+
+            let mut registry = TestRegistry::default();
+            registry.set_string_value(
+                RegistryPath::new(
+                    RegistryRootKey::LocalMachine,
+                    "Software\\Bethesda Softworks\\Oblivion".to_owned(),
+                    "Installed Path",
+                ),
+                tes4.game_path().to_string_lossy().into_owned(),
+            );
+            registry.set_string_value(
+                RegistryPath::new(
+                    RegistryRootKey::LocalMachine,
+                    "Software\\Bethesda Softworks\\Skyrim".to_owned(),
+                    "Installed Path",
+                ),
+                tes5.game_path().to_string_lossy().into_owned(),
+            );
+
+            fixture.state.registry = Box::new(registry);
+
+            let general = GeneralSettings {
+                enable_debug_logging: true,
+                ..GeneralSettings::default()
+            };
+
+            let games = vec![
+                tes3.clone(),
+                GameSettings::new(
+                    GameId::TES4,
+                    GameId::TES4.default_loot_folder_name().to_owned(),
+                ),
+            ];
+
+            fixture
+                .state
+                .record_settings(general.clone(), games)
+                .unwrap();
+
+            let mut expected_tes4 = GameSettings::new(
+                GameId::TES4,
+                GameId::TES4.default_loot_folder_name().to_owned(),
+            );
+            expected_tes4.set_game_path(tes4.game_path().to_path_buf());
+
+            let mut expected_tes5 = GameSettings::new(
+                GameId::TES5,
+                GameId::TES5.default_loot_folder_name().to_owned(),
+            );
+            expected_tes5.set_game_path(tes5.game_path().to_path_buf());
+
+            assert_eq!(&general, fixture.state.get_general_settings());
+            assert_eq!(
+                vec![tes3, expected_tes4, expected_tes5],
+                fixture.state.get_game_settings()
+            );
+        }
+
+        #[test]
+        fn update_last_game_should_set_last_game_to_current_game_folder_name() {
+            let mut fixture = create_initialised_state();
+
+            assert_eq!(None, fixture.state.settings.last_game);
+
+            fixture.state.update_last_game().unwrap();
+
+            assert_eq!(
+                Some(fixture.state.current_game_folder_name().unwrap()),
+                fixture.state.settings.last_game
+            );
+        }
+
+        #[test]
+        fn update_last_version_should_set_last_version_to_current_version() {
+            let mut fixture = create_state();
+
+            assert_eq!(None, fixture.state.settings.last_version);
+
+            fixture.state.update_last_version();
+
+            assert_eq!(
+                Some(env!("CARGO_PKG_VERSION").to_owned()),
+                fixture.state.settings.last_version
+            );
+        }
+
+        #[test]
+        fn current_game_general_messages_should_get_messages_using_language_and_case_sensitivity_warning_settings()
+         {
+            let mut fixture = create_initialised_state();
+
+            fixture.state.settings.general_settings.language = "fr".to_owned();
+            fixture
+                .state
+                .settings
+                .general_settings
+                .warn_on_case_sensitive_game_paths = false;
+
+            let masterlist_path = fixture
+                .state
+                .game_manager
+                .write()
+                .unwrap()
+                .current_game_mut()
+                .unwrap()
+                .masterlist_path();
+
+            std::fs::write(masterlist_path, "{globals: [{type: error, content: [{lang: en, text: a message},{lang: fr, text: un message}]}]}").unwrap();
+
+            fixture.state.load_current_game_metadata().unwrap();
+
+            let messages = fixture.state.current_game_general_messages().unwrap();
+
+            let expected = vec![
+                SourcedMessage::from_plain_text(
+                    MessageType::Error,
+                    MessageSource::MessageMetadata,
+                    "un message",
+                ),
+                SourcedMessage::from_plain_text(
+                    MessageType::Warn,
+                    MessageSource::UnsortedLoadOrderCheck,
+                    "You have not sorted your load order this session.",
+                ),
+            ];
+
+            assert_eq!(expected, messages);
+
+            #[cfg(not(windows))]
+            {
+                fixture
+                    .state
+                    .settings
+                    .general_settings
+                    .warn_on_case_sensitive_game_paths = true;
+
+                let expected = vec![
+                    SourcedMessage::from_plain_text(
+                        MessageType::Error,
+                        MessageSource::MessageMetadata,
+                        "un message",
+                    ),
+                    SourcedMessage::from_plain_text(
+                        MessageType::Warn,
+                        MessageSource::UnsortedLoadOrderCheck,
+                        "You have not sorted your load order this session.",
+                    ),
+                    SourcedMessage::from_plain_text(
+                        MessageType::Warn,
+                        MessageSource::CaseSensitivePathCheck,
+                        "Test Game is installed in a case-sensitive location. This may cause issues as the game, mods and LOOT may assume that filesystem paths are not case-sensitive, which is the default on Windows.",
+                    ),
+                    SourcedMessage::from_plain_text(
+                        MessageType::Warn,
+                        MessageSource::CaseSensitivePathCheck,
+                        "Test Game's local application data is stored in a case-sensitive location. This may cause issues as the game, mods and LOOT may assume that filesystem paths are not case-sensitive, which is the default on Windows.",
+                    ),
+                ];
+
+                let messages = fixture.state.current_game_general_messages().unwrap();
+
+                assert_eq!(expected, messages);
+            }
+        }
+
+        #[test]
+        fn current_game_user_metadata_should_not_evaluate_metadata_conditions() {
+            let fixture = create_initialised_state();
+
+            let mut metadata = PluginMetadata::new(BLANK_ESP).unwrap();
+            metadata.set_load_after_files(vec![
+                File::new(BLANK_ESM.to_owned()).with_condition("file(\"missing.esp\")".to_owned()),
+            ]);
+
+            fixture
+                .state
+                .add_current_game_user_metadata(metadata.clone())
+                .unwrap();
+
+            assert_eq!(
+                Some(metadata),
+                fixture.state.current_game_user_metadata(BLANK_ESP).unwrap()
+            );
+        }
+
+        mod current_game_non_user_metadata {
+            use libloot::metadata::{Tag, TagSuggestion};
+
+            use crate::tests::set_plugin_description;
+
+            use super::*;
+
+            #[test]
+            fn should_return_none_if_plugin_is_not_loaded() {
+                let fixture = create_initialised_state();
+
+                fixture.copy_plugin(BLANK_ESP);
+
+                assert_eq!(
+                    None,
+                    fixture
+                        .state
+                        .current_game_non_user_metadata(BLANK_ESP)
+                        .unwrap()
+                );
+            }
+
+            #[test]
+            fn should_return_non_user_metadata_if_plugin_is_loaded() {
+                let fixture = create_initialised_state();
+
+                let plugin_path = fixture.copy_plugin(BLANK_ESP);
+
+                set_plugin_description(&plugin_path, "{{BASH:Relev}}");
+
+                let masterlist_path = fixture
+                    .state
+                    .game_manager
+                    .write()
+                    .unwrap()
+                    .current_game_mut()
+                    .unwrap()
+                    .masterlist_path();
+
+                std::fs::write(
+                    masterlist_path,
+                    "plugins:\n  - name: Blank.esp\n    tag: [A, {name: B, condition: 'file(\"Blank.esm\")'}]\n    group: C\n",
+                )
+                .unwrap();
+
+                fixture.state.load_current_game_metadata().unwrap();
+
+                fixture
+                    .state
+                    .game_manager
+                    .read()
+                    .unwrap()
+                    .current_game()
+                    .unwrap()
+                    .load_all_installed_plugins(true)
+                    .unwrap();
+
+                let metadata = fixture
+                    .state
+                    .current_game_non_user_metadata(BLANK_ESP)
+                    .unwrap()
+                    .unwrap();
+
+                assert_eq!(
+                    vec![
+                        Tag::new("A".to_owned(), TagSuggestion::Addition),
+                        Tag::new("Relev".to_owned(), TagSuggestion::Addition)
+                    ],
+                    metadata.tags()
+                );
+                assert_eq!("C", metadata.group().unwrap());
+            }
+        }
+
+        mod apply_current_game_user_metadata {
+            use super::*;
+
+            #[test]
+            fn should_store_and_save_user_metadata() {
+                let fixture = create_initialised_state();
+
+                let mut metadata = PluginMetadata::new(BLANK_ESP).unwrap();
+                metadata.set_group("group".to_owned());
+
+                fixture
+                    .state
+                    .apply_current_game_user_metadata(metadata.clone())
+                    .unwrap();
+
+                fixture.state.load_current_game_metadata().unwrap();
+
+                let stored_metadata = fixture
+                    .state
+                    .current_game_user_metadata(BLANK_ESP)
+                    .unwrap()
+                    .unwrap();
+                assert_eq!(metadata, stored_metadata);
+            }
+
+            #[test]
+            fn should_clear_user_metadata_for_plugin_if_given_object_is_name_only() {
+                let fixture = create_initialised_state();
+
+                let mut metadata = PluginMetadata::new(BLANK_ESP).unwrap();
+                metadata.set_group("group".to_owned());
+
+                fixture
+                    .state
+                    .apply_current_game_user_metadata(metadata.clone())
+                    .unwrap();
+
+                let stored_metadata = fixture
+                    .state
+                    .current_game_user_metadata(BLANK_ESP)
+                    .unwrap()
+                    .unwrap();
+                assert_eq!(metadata, stored_metadata);
+
+                fixture
+                    .state
+                    .apply_current_game_user_metadata(PluginMetadata::new(BLANK_ESP).unwrap())
+                    .unwrap();
+
+                assert_eq!(
+                    None,
+                    fixture.state.current_game_user_metadata(BLANK_ESP).unwrap()
+                );
+            }
+        }
+
+        #[test]
+        fn clear_current_game_user_metadata_should_clear_user_metadata_for_plugin_and_save() {
+            let fixture = create_initialised_state();
+
+            fixture.copy_plugin(BLANK_ESP);
+
+            fixture
+                .state
+                .game_manager
+                .read()
+                .unwrap()
+                .current_game()
+                .unwrap()
+                .load_all_installed_plugins(true)
+                .unwrap();
+
+            let mut metadata = PluginMetadata::new(BLANK_ESP).unwrap();
+            metadata.set_group("group".to_owned());
+
+            fixture
+                .state
+                .apply_current_game_user_metadata(metadata.clone())
+                .unwrap();
+
+            let item = fixture
+                .state
+                .clear_current_game_user_metadata(BLANK_ESP)
+                .unwrap()
+                .unwrap();
+
+            assert_eq!(
+                None,
+                fixture.state.current_game_user_metadata(BLANK_ESP).unwrap()
+            );
+            assert_eq!(BLANK_ESP, item.name);
+            assert_eq!(None, item.group);
+        }
+
+        #[test]
+        fn clear_all_current_game_user_metadata_should_clear_all_user_metadata_and_save() {
+            let fixture = create_initialised_state();
+
+            fixture.copy_plugin(BLANK_ESM);
+            fixture.copy_plugin(BLANK_MASTER_DEPENDENT_ESM);
+            fixture.copy_plugin(BLANK_ESP);
+
+            fixture
+                .state
+                .game_manager
+                .read()
+                .unwrap()
+                .current_game()
+                .unwrap()
+                .load_all_installed_plugins(true)
+                .unwrap();
+
+            let mut metadata = PluginMetadata::new(BLANK_ESM).unwrap();
+            metadata.set_group("group".to_owned());
+
+            fixture
+                .state
+                .apply_current_game_user_metadata(metadata.clone())
+                .unwrap();
+
+            let mut metadata = PluginMetadata::new(BLANK_ESP).unwrap();
+            metadata.set_group("group".to_owned());
+
+            fixture
+                .state
+                .apply_current_game_user_metadata(metadata.clone())
+                .unwrap();
+
+            let items = fixture
+                .state
+                .clear_all_current_game_user_metadata()
+                .unwrap();
+
+            assert_eq!(2, items.len());
+            assert_eq!(BLANK_ESM, items[0].name);
+            assert_eq!(None, items[0].group);
+            assert_eq!(BLANK_ESP, items[1].name);
+            assert_eq!(None, items[1].group);
+        }
+
+        #[test]
+        fn save_group_node_positions_should_use_the_correct_path() {
+            let fixture = create_initialised_state();
+
+            let positions = vec![NamedNodePosition {
+                group_name: "A".to_owned(),
+                x: 1.5,
+                y: 2.3,
+            }];
+
+            fixture.state.save_group_node_positions(&positions).unwrap();
+
+            assert!(
+                fixture
+                    .state
+                    .game_manager
+                    .read()
+                    .unwrap()
+                    .current_game()
+                    .unwrap()
+                    .group_node_positions_path()
+                    .exists()
+            );
+
+            let saved_positions = fixture.state.load_group_node_positions().unwrap();
+
+            assert_eq!(positions, saved_positions);
+        }
+
+        #[test]
+        fn cancel_sort_should_decrement_sort_count_and_return_current_load_order_names_and_indexes()
+        {
+            let mut fixture = create_initialised_state();
+
+            fixture
+                .state
+                .settings
+                .general_settings
+                .warn_on_case_sensitive_game_paths = false;
+
+            fixture.copy_plugin(BLANK_ESM);
+            fixture.copy_plugin(BLANK_MASTER_DEPENDENT_ESM);
+            fixture.copy_plugin(BLANK_ESP);
+
+            let plugins_txt_path = fixture
+                .state
+                .current_game_active_plugins_file_path()
+                .unwrap();
+            std::fs::write(plugins_txt_path, BLANK_MASTER_DEPENDENT_ESM).unwrap();
+
+            fixture
+                .state
+                .game_manager
+                .write()
+                .unwrap()
+                .current_game_mut()
+                .unwrap()
+                .load_all_installed_plugins(true)
+                .unwrap();
+
+            fixture
+                .state
+                .game_manager
+                .write()
+                .unwrap()
+                .current_game_mut()
+                .unwrap()
+                .increment_sort_count();
+
+            let plugins = fixture.state.cancel_sort().unwrap();
+
+            assert_eq!(
+                vec![
+                    (BLANK_ESM.to_owned(), None),
+                    (BLANK_MASTER_DEPENDENT_ESM.to_owned(), Some(0)),
+                    (BLANK_ESP.to_owned(), None)
+                ],
+                plugins
+            );
+
+            let messages = fixture.state.current_game_general_messages().unwrap();
+
+            assert_eq!(1, messages.len());
+            assert_eq!(MessageSource::UnsortedLoadOrderCheck, messages[0].source);
+        }
+
+        #[test]
+        fn apply_sorted_load_order_should_set_load_order_and_decrement_sort_count() {
+            let mut fixture = create_initialised_state();
+
+            fixture
+                .state
+                .settings
+                .general_settings
+                .warn_on_case_sensitive_game_paths = false;
+
+            fixture.copy_plugin(BLANK_DIFFERENT_ESM);
+            fixture.copy_plugin(BLANK_ESM);
+            fixture.copy_plugin(BLANK_MASTER_DEPENDENT_ESM);
+            fixture.copy_plugin(BLANK_ESP);
+
+            let plugins_txt_path = fixture
+                .state
+                .current_game_active_plugins_file_path()
+                .unwrap();
+            std::fs::write(plugins_txt_path, BLANK_MASTER_DEPENDENT_ESM).unwrap();
+
+            fixture
+                .state
+                .game_manager
+                .write()
+                .unwrap()
+                .current_game_mut()
+                .unwrap()
+                .load_all_installed_plugins(true)
+                .unwrap();
+
+            fixture
+                .state
+                .game_manager
+                .write()
+                .unwrap()
+                .current_game_mut()
+                .unwrap()
+                .increment_sort_count();
+
+            let load_order = &[
+                BLANK_ESM,
+                BLANK_MASTER_DEPENDENT_ESM,
+                BLANK_DIFFERENT_ESM,
+                BLANK_ESP,
+            ];
+
+            fixture.state.apply_sorted_load_order(load_order).unwrap();
+
+            assert_eq!(
+                load_order,
+                fixture.state.current_game_load_order().unwrap().as_slice()
+            );
+
+            assert_eq_empty_slice!(
+                SourcedMessage,
+                fixture.state.current_game_general_messages().unwrap()
+            );
+        }
+
+        mod create_plugin_item {
+            use super::*;
+
+            #[test]
+            fn should_return_some_if_plugin_is_loaded() {
+                let fixture = create_initialised_state();
+
+                fixture.copy_plugin(BLANK_ESP);
+
+                assert_eq!(
+                    None,
+                    fixture
+                        .state
+                        .create_plugin_item(
+                            BLANK_ESP,
+                            &fixture.state.current_game_load_order().unwrap()
+                        )
+                        .unwrap()
+                );
+            }
+
+            #[test]
+            fn should_return_none_if_plugin_is_not_loaded() {
+                let fixture = create_initialised_state();
+
+                fixture.copy_plugin(BLANK_ESP);
+
+                fixture
+                    .state
+                    .game_manager
+                    .read()
+                    .unwrap()
+                    .current_game()
+                    .unwrap()
+                    .load_all_installed_plugins(true)
+                    .unwrap();
+
+                let item = fixture
+                    .state
+                    .create_plugin_item(
+                        BLANK_ESP,
+                        &fixture.state.current_game_load_order().unwrap(),
+                    )
+                    .unwrap()
+                    .unwrap();
+
+                assert_eq!(BLANK_ESP, item.name);
+                assert!(item.is_empty);
+            }
+        }
+
+        mod create_change_game_query {
+            use super::*;
+
+            #[test]
+            fn should_error_if_given_game_folder_name_has_no_matching_game_settings() {
+                let fixture = create_state();
+
+                assert_eq!(
+                    "Could not find settings for game with folder name \"missing\"",
+                    fixture
+                        .state
+                        .create_change_game_query("missing", Box::new(|_| {}))
+                        .unwrap_err()
+                        .to_string()
+                );
+            }
+
+            #[test]
+            fn should_return_query_object_holding_relevant_game_settings() {
+                let mut fixture = create_state();
+
+                fixture.state.settings.game_settings = vec![
+                    GameFixture::new(GameId::TES4, fixture.tempdir.path()).settings,
+                    GameFixture::new(GameId::TES5, fixture.tempdir.path()).settings,
+                ];
+
+                fixture.state.init(None, None, false).unwrap();
+
+                assert_eq!(GameId::TES4, fixture.state.current_game_id().unwrap());
+
+                let mut query = fixture
+                    .state
+                    .create_change_game_query(
+                        fixture.state.settings.game_settings[1].loot_folder_name(),
+                        Box::new(|_| {}),
+                    )
+                    .unwrap();
+
+                query.execute_logic();
+
+                assert_eq!(GameId::TES5, fixture.state.current_game_id().unwrap());
             }
         }
     }
